@@ -15801,13 +15801,13 @@
       - -3
       - 3
       - 7
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 1669.0
-    recorded_at: 2026-11-29 19:08:01.653905+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46296854356/attempts/1
-    database_revision: bafb71bfe544f711b715cecae003cae4d47f1125
-    research_revision: 6bfc379b4aeeeee1c15ad1b95543e232b8859d35
+    seconds: 19491.0
+    recorded_at: 2026-11-29 23:26:04.383068+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: a3a6bc36b73336d00e98057dfe7edb333a90a3c4
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
   notes: []
 3I8D integral.discriminant_form:
   disposition: open
