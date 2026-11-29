@@ -3515,6 +3515,10 @@
 3GRU integral.discriminant_sequence:
   hash: 0873c77aea247747beee5f6503d4678ca0c393ad59c2a14ff0e34fd7c44871c6
   seconds: 18241
+3GSD integral.discriminant_sequence:
+  hash: a79688540da9c9da3eb48439579f78fc4aeac83e848eda6eb3369407baaa3948
+  seconds: 14223
+  lost: true
 3GSR integral.discriminant_sequence:
   hash: a4768ee39d81678cf4d6e8bb88fa4a8380d184e12d1efdc12f5843601e91fc76
   seconds: 1662
@@ -3744,14 +3748,6 @@
 64DV definite.automorphism_group_order:
   hash: 1e28b7d8e75778a5868ccc158f6189c5df3422e6e73c663d139bb65d0fc8bcac
   seconds: 19345
-64J3 definite.automorphism_group_generator_morphisms:
-  hash: 91769e07583034057765c1b73ce968a6b2fcde55488cd691baff462dfa205bb8
-  seconds: 14118
-  lost: true
-64J3 definite.automorphism_group_order:
-  hash: 2f2053fa728405e9ea3b6ca7be8b6684676a5000199a1326c9bcd2fc66a8c169
-  seconds: 14118
-  lost: true
 65SP definite.automorphism_group_generator_morphisms:
   hash: 0afde1b941e2a109d0db182b26b19772799f2f546f8b0aff0066951a5b4c9912
   seconds: 11118
