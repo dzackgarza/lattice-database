@@ -17872,6 +17872,9 @@
 1NHH integral.anisotropic_primes:
   hash: 5128d1693cca4ac8942511dfd7f3f568394cab1b80a9ad353f6528df14079f26
   by: research preamble
+1NHH integral.discriminant_form:
+  hash: 4783c306f936938be20b8ed6178aab5c0c5c78e942224a31cdb9a1cbdbeb447c
+  by: research preamble
 1NHH integral.discriminant_sequence:
   hash: 8bb933859161a6c38beec7a8326f1e9a9c3ac11bbf9cfb87122cf6229b4d8668
   by: research preamble
@@ -27867,4 +27870,37 @@
   by: research preamble
 5IAQ integral.spinor_genus_count:
   hash: 068ba905f299d7bcb12e3002c2ef0cb07709edc1d385d47546383a18d90b20c5
+  by: research preamble
+657E automorphisms.automorphism_group_generator_morphisms:
+  hash: f98cee20500c117a86ddca4095ec0ebc03addc13bd2a3fa565dbf54197903992
+  by: research preamble
+657E automorphisms.automorphism_group_order:
+  hash: d51596bb9de67cfd1d3e0c747ea29852e926cd78b635df1bfafeb47e364521c9
+  by: research preamble
+657E derive:
+  hash: 7d05b1fa8ae56029d427ef8c6c4c445b8c2deb1ddf1d2ec97b2b64ed796cc454
+  by: research preamble
+657E form.integer_valued:
+  hash: 4b745c5ab61df69c288ef34773c19156e38cc3251ed421a9e4d3b325730c4479
+  by: research preamble
+657E integral.elementary_primes:
+  hash: 7e3f1ce9571bbb6be47840fdbcaa98a9ff0944f73e008c4548f9757841264119
+  by: research preamble
+657E integral.genus_class_count:
+  hash: 78662fe34e868a0c392c9ffdeec65501e02325724f5b64e677e7da40f617edae
+  by: research preamble
+657E integral.genus_symbol:
+  hash: c670a698ffaa54d0b34d2ea2da0f9b5ef0dcb1f38f762ee3cc66f2e807cf765e
+  by: research preamble
+657E integral.hyperbolic_index:
+  hash: 1347ab039bc60c9e00e60d61d18fb29bd9364dee97c6a0ec2970eb69e23ca9ef
+  by: research preamble
+657E integral.overlattice_count:
+  hash: 107b18397a6ebaf92750e0ace06cc2cded27d43f021a438978796489ada14a79
+  by: research preamble
+657E integral.spinor_genera:
+  hash: 90954e0dd70ef56636aee4327a0a0d5a07cafdfb7391704541c8a39028bde803
+  by: research preamble
+657E integral.spinor_genus_count:
+  hash: 374127ffdb0feacda8de7a8b00531a8db3086ec3128536149ffffc3ed4170cdf
   by: research preamble

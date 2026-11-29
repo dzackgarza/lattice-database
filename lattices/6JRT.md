@@ -13,9 +13,12 @@ certifications:
   integral.spinor_genus_count: 269a3cab289d8fc3209aabe12925159789e0530e2930d203bcb37bad1d620bd3
   integral.spinor_genera: 80315396ef2d6769b709bd0b2b5d696abfcf375bd69be01b1a17240fc71d0652
   integral.hyperbolic_index: c0d8cafe2806a67667db1051b803499e8e5a653f77ff125df031e052cccd1f7d
-  automorphisms.automorphism_group_generator_morphisms: 6a4dfe61cb32d68f117d0917dfa0ccf380e9288063a9be73b80af361d7d89cd3
+  automorphisms.automorphism_group_generator_morphisms: 089cb92ae6b6c5a31bb43e632ffe658d0ac37ebfee025dcc7cf17bce5ff375e4
   integral.discriminant_form: a8dc2dee6139b11dd0a3c6a932570ed7d0b1735ce0f86e2110645e2ee0a03676
-  integral.primitive_orbits: 8537eac6fefc10bdc48fc25bda59e12d5c75d8b68e8c244e14ca7a4f93b9a17c
+  integral.primitive_orbits: 421be8f050a983f61aaa7ec9205abc63791b866c055d76948fe6e0b504104931
+  automorphisms.automorphism_group_order: 9625ee84158623d24d7387f368563f80d6f2245d93be1a682a06e0caddf1e931
+  integral.discriminant_orbits: 5c834f999c481700273a95ded9b82d89d5f987f2a7184c0ee9a19cbe8e741669
+  integral.modular_scale: 9a45733194d72118d0c7d3a994865e3ac610fb35546fdfe322b2ba57c7003cbc
 rank: 5
 gram_tensor:
 - [0, 1, 0, 0, 0]
@@ -38,6 +41,7 @@ integral:
   elementary_primes: []
   parity: even
   level: 8
+  modular_scale: false
   discriminant_group: [4]
   overlattice_count: 2
   bad_reduction_primes: [2]
@@ -59,12 +63,67 @@ integral:
       constant: 1
       z: []
       w: []
+    O+:
+      constant: 1
+      z: []
+      w: []
+    SO:
+      constant: 1
+      z: []
+      w: []
+    SO+:
+      constant: 1
+      z: []
+      w: []
+    SOtilde:
+      constant: 1
+      z: []
+      w: []
+    SOtilde+:
+      constant: 1
+      z: []
+      w: []
   discriminant_form:
     orthogonal_group_order: 2
     isotropic_classes: 1
     isotropic_orbits: 1
+  discriminant_orbits:
+    Otilde:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 4]
+    SOtilde:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 4]
+    Otilde+:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 4]
+    SOtilde+:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 4]
+    O:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 3]
+    SO:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 3]
+    O+:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 3]
+    SO+:
+      constant: 1
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 3]
+  anisotropic_primes: []
 automorphisms:
-  automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10, O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 14, O(L) generator 15, O(L) generator 16, O(L) generator 17, O(L) generator 18, O(L) generator 19, O(L) generator 20, O(L) generator 21, O(L) generator 22, O(L) generator 23, O(L) generator 24, O(L) generator 25, O(L) generator 26]
+  automorphism_group_order: aleph0
+  automorphism_group_generator_morphisms: ['O(L) generator 1 #2', 'O(L) generator 2 #2', 'O(L) generator 3 #2', 'O(L) generator 4 #2', O(L) generator 5, 'O(L) generator 6 #2', O(L) generator 9, O(L) generator 10, 'O(L) generator 9 #2', 'O(L) generator 10 #2', O(L) generator 16, O(L) generator 8, O(L) generator 17, O(L) generator 18, 'O(L) generator 15 #2', 'O(L) generator 16 #2', 'O(L) generator 17 #2', O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 3, 'O(L) generator 22 #2', 'O(L) generator 23 #2', 'O(L) generator 24 #2', 'O(L) generator 25 #2', O(L) generator 26]
 indefinite:
   isotropic: true
 morphisms:
@@ -301,6 +360,132 @@ morphisms:
   - [0, 0, 1, 0, 0]
   - [0, 0, 0, 1, 0]
   - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 1 #2'
+  matrix:
+  - [0, 1, 0, 1, 0]
+  - [1, 0, 0, -1, 0]
+  - [-1, 1, 1, 1, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 2 #2'
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, -1, 0, -2, 0]
+  - [-2, 0, 1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 3 #2'
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [1, 1, -1, 1, 0]
+  - [1, 0, 0, 1, 0]
+  - [-1, 0, 1, 0, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 4 #2'
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 2, 0]
+  - [2, 0, -1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 6 #2'
+  matrix:
+  - [1, 0, -1, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, -1, 0, -1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 9 #2'
+  matrix:
+  - [1, 0, -1, 0, 0]
+  - [0, -1, 0, -2, 0]
+  - [2, 0, -1, 0, 0]
+  - [0, 1, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 10 #2'
+  matrix:
+  - [2, 0, -1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 2, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 15 #2'
+  matrix:
+  - [1, 2, 0, 2, -4]
+  - [0, 1, 0, 0, 0]
+  - [0, 2, 1, 2, -4]
+  - [0, 0, 0, 1, 0]
+  - [0, -1, 0, -1, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 16 #2'
+  matrix:
+  - [0, 0, 1, 0, 0]
+  - [0, 2, 0, 1, 0]
+  - [-1, 0, 2, 0, 0]
+  - [0, -1, 0, 0, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 17 #2'
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [2, 1, -2, 0, -4]
+  - [0, 0, 1, 0, 0]
+  - [-2, 0, 2, 1, 4]
+  - [-1, 0, 1, 0, 1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 22 #2'
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 2, -4]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 1, -1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 23 #2'
+  matrix:
+  - [0, 2, -1, 0, 0]
+  - [1, 0, 0, 1, 0]
+  - [1, 0, 0, 2, 0]
+  - [0, -1, 1, 0, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 24 #2'
+  matrix:
+  - [0, 1, 0, -1, 0]
+  - [1, 0, 0, 1, 0]
+  - [1, -1, 1, 3, 4]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, -1, -1]
+  scale: 1
+- target: 6JRT
+  name: 'O(L) generator 25 #2'
+  matrix:
+  - [0, 1, 0, 1, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [1, 0, -1, 0, 0]
+  - [0, 0, 0, 0, -1]
   scale: 1
 ---
 
