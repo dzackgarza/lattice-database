@@ -11542,6 +11542,44 @@
     database_revision: 342d8c611b6b9b10d07d272ea275fecdc91ef09e
     research_revision: ac057001e18c827e6eddac665d7bc3df71cef551
   notes: []
+44LI integral.primitive_orbits[SO]:
+  disposition: open
+  attempts:
+  - hash: 48aa334f2d9f40e33f4c82184162b27835a64157869028cb97fa8bc38a1740e3
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1653.0
+    recorded_at: 2026-11-29 19:08:55.341559+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46296854356/attempts/1
+    database_revision: bafb71bfe544f711b715cecae003cae4d47f1125
+    research_revision: 6bfc379b4aeeeee1c15ad1b95543e232b8859d35
+  notes: []
 4HLG definite.siegel_eisenstein_coefficients:
   disposition: open
   attempts:

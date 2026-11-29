@@ -10060,13 +10060,14 @@
       - 0
       - 0
       - 26
-    reason: memory exhausted
+    reason: memory exhausted at 12.1 GiB while the run kept 1.6 GiB free (recovered
+      from exceeded.yaml)
     stderr: ''
-    seconds: 51.072182624000106
-    recorded_at: 2026-11-29 18:30:36.029949+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
-    database_revision: 230dbed096f509008b4140ebddfd6bb6117df088
-    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+    seconds: 51.0
+    recorded_at: 2026-11-29 19:06:35.496219+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46296854356/attempts/1
+    database_revision: bafb71bfe544f711b715cecae003cae4d47f1125
+    research_revision: 6bfc379b4aeeeee1c15ad1b95543e232b8859d35
   notes: []
 2AL0 derive:
   disposition: open
