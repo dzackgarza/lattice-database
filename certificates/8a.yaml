@@ -20188,6 +20188,9 @@
 28SZ form.integer_valued:
   hash: 0ebf2b5f33294471ecb4fb1701934c770a8446f8f13695cdef43c435d263f743
   by: research preamble
+28SZ integral.anisotropic_primes:
+  hash: 49bbfd45558822d2bd613a4a3cc0bc0a571aba49d9b0b86f753c1ebc2b8ba9a9
+  by: research preamble
 28SZ integral.discriminant_form:
   hash: 5a16abca3cb80503a0bd95cd91b6b10e485d337f87f6c7479707561970135f0b
   by: research preamble
@@ -20205,6 +20208,12 @@
   by: research preamble
 28SZ integral.hyperbolic_index:
   hash: e685bcb6ac907d0ceb2daa6beab8ea82f8e3b0e0d5c3f8ac3cc7c97ada9b1b77
+  by: research preamble
+28SZ integral.local_densities:
+  hash: 727241ce4e2221d5818be04df1cdd9945375887615d2be5f699909a977cbe86f
+  by: research preamble
+28SZ integral.local_representations:
+  hash: 32f56378b53837472eb188fd913cae8b22ed38625cd0a3c691e3c75e3292eda5
   by: research preamble
 28SZ integral.modular_scale:
   hash: d08448f854aad9f7a272e863b4ca29bfa2b1d70b4f1312152da5f43c1dcd72da

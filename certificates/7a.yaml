@@ -21130,6 +21130,9 @@
 29QA form.integer_valued:
   hash: ebc7c38bfd1bcb1069081486807150d3df03a652cd0984996a988b4c5666e23e
   by: research preamble
+29QA integral.anisotropic_primes:
+  hash: 5b6735c5b9ee0c72a40925e0c5f3f848cab74c7a6944c8e020f6205aa1fb9c47
+  by: research preamble
 29QA integral.discriminant_form:
   hash: e9e909c34b393b0326c653997b4fb5702634272eb01051697dd36736c1bcb21f
   by: research preamble
@@ -21147,6 +21150,12 @@
   by: research preamble
 29QA integral.hyperbolic_index:
   hash: 7551b3278cd576f2ae604bd8fc31ed643d5076c0f51d19c24264be80b7ff38d8
+  by: research preamble
+29QA integral.local_densities:
+  hash: 1cb238c3e4e1f59613bcfdff6cdc8c3d25270103dcad2ec8698ab113e3696115
+  by: research preamble
+29QA integral.local_representations:
+  hash: f633f3d4e88a8ba8637d961e9249ce1d78061bea65de890d0bf55d0ed6383157
   by: research preamble
 29QA integral.modular_scale:
   hash: 8b53cf9b6e3baa078a0ad74d93b7e1b0dd83730ae398d982d2a85e9aea9e0765
