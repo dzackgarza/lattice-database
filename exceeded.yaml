@@ -3772,6 +3772,14 @@
 64DV definite.automorphism_group_order:
   hash: 1e28b7d8e75778a5868ccc158f6189c5df3422e6e73c663d139bb65d0fc8bcac
   seconds: 19345
+64J3 definite.automorphism_group_generator_morphisms:
+  hash: 91769e07583034057765c1b73ce968a6b2fcde55488cd691baff462dfa205bb8
+  seconds: 15922
+  lost: true
+64J3 definite.automorphism_group_order:
+  hash: 2f2053fa728405e9ea3b6ca7be8b6684676a5000199a1326c9bcd2fc66a8c169
+  seconds: 15922
+  lost: true
 66NC definite.automorphism_group_generator_morphisms:
   hash: d045b467b278d99a904875d1903c4d606ba03fa478a85f1dd2e6066c4341ad31
   seconds: 601
