@@ -14,6 +14,11 @@ certifications:
   integral.hyperbolic_index: af7d8363998756f8ce5590e1c8793b8a663470b799b57b1584c1c67fd06e414d
   automorphisms.automorphism_group_order: be701012655c8a1aec558abff9e734b8c2f171d760ed70758b6b032e8bb91add
   automorphisms.automorphism_group_generator_morphisms: 8c24e4cba52474ec25d63422e71721a2a6094c35b7216e00e4bdd9e56bab8948
+  integral.primitive_orbits: d0d6c3968ffa92f43fdafce0355ef8328244912a07a8503dd9ba9cb446c8b64c
+  integral.modular_scale: 55e57525f9537add25390e3ad86a11dba78e559271799710f2e3b78b727237d5
+  integral.anisotropic_primes: 527ba4c675e13550860b1ded81e1a74e9c64beb4cf30ddea9ee64a0dee372fd8
+  integral.local_representations: dfa4b8c73bd4b804e00860d3c917b5a52c62223ef53690b2327dc2918dbcf44d
+  integral.local_densities: 76ea4329967eb5e684299fb8be670dcd233b6d5f3a408cd4e36c5c2b3283dc26
 rank: 5
 gram_tensor:
 - [1, 0, 0, 0, 0]
@@ -36,6 +41,7 @@ integral:
   elementary_primes: []
   parity: odd
   level: 2
+  modular_scale: 1
   discriminant_group: []
   overlattice_count: 1
   bad_reduction_primes: [2]
@@ -44,6 +50,40 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 1
+  primitive_orbits:
+    O:
+      constant: 1
+      z: []
+      w: []
+    O+:
+      constant: 1
+      z: []
+      w: []
+    SO:
+      constant: 1
+      z: []
+      w: []
+    Otilde:
+      constant: 1
+      z: []
+      w: []
+    Otilde+:
+      constant: 1
+      z: []
+      w: []
+    SOtilde:
+      constant: 1
+      z: []
+      w: []
+    SOtilde+:
+      constant: 1
+      z: []
+      w: []
+  anisotropic_primes: []
+  local_representations: []
+  local_densities:
+  - prime: 2
+    densities: [5/4, 5/4, 7/8, 25/32, 5/4, 5/4, 5/8, 25/32]
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5]

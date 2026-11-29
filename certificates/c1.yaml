@@ -31480,6 +31480,9 @@
 3KYE form.integer_valued:
   hash: a3445c7c04876464cd6c57ac336166e03bd69cb3dd1aaa90032ed70939eab70c
   by: research preamble
+3KYE integral.anisotropic_primes:
+  hash: 964e199016af596ff139e627c259868ade3d31a6d6619f3dbb3817d615c646c0
+  by: research preamble
 3KYE integral.elementary_primes:
   hash: 4f76a41098dd0fdd4d2aaf4c26da278322a9098a472cef948fcd65f7c360306d
   by: research preamble
@@ -31492,8 +31495,20 @@
 3KYE integral.hyperbolic_index:
   hash: 9660271ef4ad8815132ad2f9ef8707f741b81343dfa536ec3c4f9d4078ce61d7
   by: research preamble
+3KYE integral.local_densities:
+  hash: bbadd432db1144a3885a9cf4937db2daeedaf9965278bd44b37685c21ead2a35
+  by: research preamble
+3KYE integral.local_representations:
+  hash: 55cf1bab4fd8454da918bc913d12d691e3d003a284d6e7e960e6bf1a8baed66c
+  by: research preamble
+3KYE integral.modular_scale:
+  hash: 5379f988e5e2b52e5397ba6875a61e094b362101975e86e6a9f0d12d72c265c3
+  by: research preamble
 3KYE integral.overlattice_count:
   hash: 68670f77c57d87d71978fb482bb50e9ee628bb1939ef777c26cca2faed73c9cf
+  by: research preamble
+3KYE integral.primitive_orbits:
+  hash: fa3245d7caa2b19a71a13a363af1486e17c82cb12d0ba8f5f74c5a3a3e9b9cdd
   by: research preamble
 3KYE integral.spinor_genera:
   hash: 6e6015b8f71bddc38543831d7bf3a01d53d45c6a8d8f545ab9271346b0b680b8

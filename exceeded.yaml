@@ -3515,10 +3515,6 @@
 3GRU integral.discriminant_sequence:
   hash: 0873c77aea247747beee5f6503d4678ca0c393ad59c2a14ff0e34fd7c44871c6
   seconds: 18241
-3GSD integral.discriminant_sequence:
-  hash: a79688540da9c9da3eb48439579f78fc4aeac83e848eda6eb3369407baaa3948
-  seconds: 3401
-  lost: true
 3GSR integral.discriminant_sequence:
   hash: a4768ee39d81678cf4d6e8bb88fa4a8380d184e12d1efdc12f5843601e91fc76
   seconds: 1662
@@ -3695,6 +3691,14 @@
 4N33 automorphisms.automorphism_group_order:
   hash: 7424a531255ff56a461b04c8f76fb810ba13d2dac8be3b64dcec72cc8b9f7b25
   seconds: 19328
+4NT0 automorphisms.automorphism_group_generator_morphisms:
+  hash: 31c9ff646ed8646b0789c1816f2f67bd26a5bc87c43ff98bf193d59cbbd5ef21
+  seconds: 1147
+  lost: true
+4NT0 automorphisms.automorphism_group_order:
+  hash: 4b66c83cc004314ec1583a780da41b7b850ff4b576a5e4790d8fa5199cb07180
+  seconds: 1147
+  lost: true
 4OEZ automorphisms.automorphism_group_generator_morphisms:
   hash: 87718923f329d6330375f064530195bd21116f30fb49583d8c56092276cf780c
   seconds: 17936
@@ -3771,10 +3775,6 @@
 66NC definite.automorphism_group_order:
   hash: 41e5867437833688acb060ec98a13d5ee87e59ea518b0cd41a1b1ea41d377095
   seconds: 601
-  lost: true
-6GYD integral.genus_class_count:
-  hash: 5e1a96e4d500c9587d6890950715ad6e68e7cfbc3e4e6cd040725b7a02fd7fde
-  seconds: 0
   lost: true
 6JRR arithmetic-group.otilde-plus-t-co.index_in_orthogonal_group:
   hash: acad0e18f0c158ad5bda122e435bae4133bd93287223e2a8ce2c8b611148e2d3
