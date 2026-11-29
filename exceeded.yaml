@@ -2778,26 +2778,16 @@
   killed_by: memory
   peak_bytes: 13729443840
   limit_bytes: 1675943116
+2ADT derive:
+  hash: f889c5122bb06c80934da3f05bed3f6704a5c7462fcb6866bd409260bbbc2310
+  seconds: 0
+  lost: true
 2AJY derive:
   hash: 7b121407f595a838ddbee9bdb05d79b1d635aeda61768426ca7603c55d27d03e
   seconds: 54
   lost: true
   killed_by: memory
   peak_bytes: 13714235392
-  limit_bytes: 1675943116
-2AQY derive:
-  hash: fece23950d2e0c510031ef94e347f1e781ee57fb029e8f5ba69fcd7a44d70f2f
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13662384128
-  limit_bytes: 1675943116
-2ARV derive:
-  hash: 142fc0416170ddfe1b91ecbb52eef0486efda97154e92434d70b08e51a3ee9bf
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13754912768
   limit_bytes: 1675943116
 2AS5 derive:
   hash: 7fa15cd1a4dd2d2d5efbb7847f82cd6cef272a42ea42a0c511ae65285cf7ac04
@@ -2813,48 +2803,6 @@
   lost: true
   killed_by: memory
   peak_bytes: 12718522368
-  limit_bytes: 1675943116
-2B0L derive:
-  hash: db26d3d81bdeb7a4c4cbe9201e1964b7369d2dabe75d12dd7f7840d87a73e6a9
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13870395392
-  limit_bytes: 1675943116
-2B10 derive:
-  hash: 7a0f5001b9a283c12e82d468e57344d974c9335df926e43487fd3c3ebd331256
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13770756096
-  limit_bytes: 1675943116
-2B1J derive:
-  hash: 0c618349677143d6dc19bc66813c7a5b205e9332b212e90e25a85fdd621f91fe
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13392670720
-  limit_bytes: 1675943116
-2B21 derive:
-  hash: 970f98878b1fe973ee2eff5f0c8aa7eb41e3028b6848a4fcb26360254860a859
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13368836096
-  limit_bytes: 1675943116
-2B25 derive:
-  hash: 77ac414f73107ee537b979335f647213da662cf2a55a1fbb64263bcab9fd101c
-  seconds: 45
-  lost: true
-  killed_by: memory
-  peak_bytes: 13067345920
-  limit_bytes: 1675943116
-2B2N derive:
-  hash: e992fcff658783225439add9ec69a3bd42969b8ccc62b64202f064d5eb738cb1
-  seconds: 45
-  lost: true
-  killed_by: memory
-  peak_bytes: 13659189248
   limit_bytes: 1675943116
 2B3J derive:
   hash: d4ec830fe9e7c79386e102142b3ca7129d7a362e3b62a79544c1c3b0dfea0183
@@ -2982,103 +2930,12 @@
   killed_by: memory
   peak_bytes: 13484433408
   limit_bytes: 1675943116
-2BMF derive:
-  hash: 8024eaadaf893d5a820fe550338c30dab61f727d9257e843ffcfc1885e1e0d1b
-  seconds: 55
-  lost: true
-  killed_by: memory
-  peak_bytes: 13611745280
-  limit_bytes: 1675943116
-2BNC derive:
-  hash: 8a996d186fd4a6c692595462b0b1de412344e1c04cc05ca679a6befadeb6721f
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13768159232
-  limit_bytes: 1675943116
-2BND derive:
-  hash: 127afb8d8c967a6eaa31e74a494a67d03f1388deca0efac8ae45d9a476a67760
-  seconds: 45
-  lost: true
-  killed_by: memory
-  peak_bytes: 13523083264
-  limit_bytes: 1675943116
-2BO2 derive:
-  hash: ca2f6cf615e2e661f9bb19d63177c6ed2ec255d4ae450f986e26f2cda958d724
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13423349760
-  limit_bytes: 1675943116
-2BOW derive:
-  hash: a8e7da7b7333a31409a48e06f0875e7b8b259b7328d851d077c941c91a42d312
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13398671360
-  limit_bytes: 1675943116
-2BP4 derive:
-  hash: 39a0ac13a0486c34babe0abb8251922ab40a69fd00ee361e6987b68a746a208d
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13402533888
-  limit_bytes: 1675943116
-2BPE derive:
-  hash: f69f41c024022ea42461c2b0a6c42b052b3bc20975146ea35f807d471b95b0ac
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13463060480
-  limit_bytes: 1675943116
-2BPG derive:
-  hash: 960c13d33766c2525fed2b6e861b044852686976f73e85218d1156c107a1abbf
-  seconds: 45
-  lost: true
-  killed_by: memory
-  peak_bytes: 13626294272
-  limit_bytes: 1675943116
-2BPQ derive:
-  hash: d80b59650dfb1e3f4fb44727078b1579b38172c33c338955b18f2bca9548826d
-  seconds: 45
-  lost: true
-  killed_by: memory
-  peak_bytes: 13422022656
-  limit_bytes: 1675943116
-2BSO derive:
-  hash: bc72143ad0e56f8732d948819f356759263c43813aaa2325c5246bbeefefc902
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 14029234176
-  limit_bytes: 1675943116
-2BUO derive:
-  hash: a4e8c93ebc271b901de7a4834c382c2226b1e54b10e92cde404df3009b9a30b8
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 14054842368
-  limit_bytes: 1675943116
 2BUX derive:
   hash: d60d272244003c14d62ca96351e22a4e325a5a63931a8d5019e68de934ab9718
   seconds: 56
   lost: true
   killed_by: memory
   peak_bytes: 13969657856
-  limit_bytes: 1675943116
-2BVI derive:
-  hash: a743962c5e11dc1a2ce3a1c56eeb6840c5e23ce42421e1c77c8e07f1e0b3309c
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13830492160
-  limit_bytes: 1675943116
-2BWM derive:
-  hash: 3ef54f695d15b6a81d8fda2df35f6d20fa94e71ee5d0d003cefd66f4c232c2f1
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13960192000
   limit_bytes: 1675943116
 2C00 derive:
   hash: 97b56710016c8e67c808b1fc12af924cb9d1821b9cd6283f57a9bd08c64d59d3
@@ -4244,7 +4101,7 @@
   lost: true
 3GXO integral.discriminant_sequence:
   hash: 1a9a188251a73a002bb035f98f04783551e668327ba2778e903467c325d64c21
-  seconds: 12454
+  seconds: 1634
   lost: true
 3GXO integral.overlattice_count:
   hash: 8392a80454dd1af739e9d6163b1538aaafd76392d9cca73846c1dc3e312e9aa8
@@ -4256,7 +4113,7 @@
   lost: true
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
-  seconds: 12520
+  seconds: 1669
   lost: true
 3H5V integral.discriminant_sequence:
   hash: b994814590f6fd6517bdb6f95c5c8093f0fb9f846dcdfd0cd31eb72366bc9382
@@ -4313,21 +4170,23 @@
   lost: true
 3ICY root_span.norms:
   hash: 280b56fb25e5f3ea9dd5a424718d1a0882b87abeb0586db1862baac2154f4e79
-  seconds: 17235
+  seconds: 8714
+  lost: true
 3ICY root_span.roots:
   hash: 9e8529ead666503aabc3279e1ba2035a2ba4bf8751729d51d22676a551f961c7
-  seconds: 17235
+  seconds: 8714
+  lost: true
 3IEA integral.hyperbolic_index:
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
   lost: true
 3TE2 automorphisms.automorphism_group_generator_morphisms:
   hash: cd225227a8f32f7da8852dabde8dfce5bf186ad5e51b49e1cb422fe48edbc5be
-  seconds: 12352
+  seconds: 1532
   lost: true
 3TE2 automorphisms.automorphism_group_order:
   hash: d3151164a8670fd1bcb27738b45638f5b60aa566980abce2d97000b9fb46a813
-  seconds: 12352
+  seconds: 1532
   lost: true
 44LI automorphisms.automorphism_group_generator_morphisms:
   hash: 2d50e424fd70a09337d5b717025496a8199b71ce093d2f070fd801742d9c412f
@@ -4347,7 +4206,7 @@
   lost: true
 44LI integral.primitive_orbits[SO]:
   hash: 48aa334f2d9f40e33f4c82184162b27835a64157869028cb97fa8bc38a1740e3
-  seconds: 12474
+  seconds: 1653
   lost: true
 48YN integral.primitive_orbits[SOtilde]:
   hash: 9e1c166422b378d94310bb7b61abeb33d8e2cd6ec2a08cf2b0a62e00dcdedc04
