@@ -18523,11 +18523,20 @@
 26YM definite.automorphism_group_order:
   hash: 8cdc69da39d838b6b11b015bcd32d0ca7034b0565f1cd13eedc496b033d75aff
   by: research preamble
+26YM definite.genus_theta_series:
+  hash: 62077ec237888da0dc52433634c760db2efc969d657962ef6df2d84f9e151b17
+  by: research preamble
+26YM definite.theta_series_cuspidal_component:
+  hash: 4396dba1e9e6e5904585d8a67022c365b0e7b59e620f8daf77e6d6b2760ea25e
+  by: research preamble
 26YM derive:
   hash: a3367a3e700e8bf55264fb66265764540cceb0b637a1730c05fa7ca22665a7ba
   by: research preamble
 26YM form.integer_valued:
   hash: 0a378bb41163a72970c8d8ec1f2efdc330a689f234bd2f6b1ab41826cc8cdc51
+  by: research preamble
+26YM integral.discriminant_form:
+  hash: 8ea99aa71fd26fa8dc808716ceeb46de7532ee052453184997deb7fd231b6290
   by: research preamble
 26YM integral.discriminant_sequence:
   hash: 6d0951d8049b2d30d2aabb8a5c271a1f0132b6febd90a014c47fc5f7b5f207ed
@@ -18544,14 +18553,71 @@
 26YM integral.hyperbolic_index:
   hash: 138f135b467f86a33cdd7e18594ed8ac4a990d0dd266c4024ddee81e74dfc641
   by: research preamble
+26YM integral.modular_scale:
+  hash: f5eba8dfde37fa6c0a69acdedbc149a28d1addf9c225ce0f0921e34490617fa5
+  by: research preamble
 26YM integral.overlattice_count:
   hash: f8ea508ab3b715cd73bbc9f410f9f54d287239a22a37f92f79d7811c2f781a56
+  by: research preamble
+26YM integral.primitive_orbits:
+  hash: 974e78eeae0246efd9d79527fb934fcd1ffe7e4df4fcf425915733fa10bb31cf
   by: research preamble
 26YM integral.spinor_genera:
   hash: f0f6f84c1e0743300c07607070667fb24da9687ed28c6c100f607dc69a0fb16c
   by: research preamble
 26YM integral.spinor_genus_count:
   hash: 43701082f30b6caaadf6e139ebb2324183e53399528e9b31034a248e087d7f1c
+  by: research preamble
+27BD definite.automorphism_group_generator_morphisms:
+  hash: bb79c75f314880c356e447479e31792ffdd0f5cb3bcab404a6592515b4187acb
+  by: research preamble
+27BD definite.automorphism_group_order:
+  hash: 5d5748290b00587cb0fd3e8b3736c0904d2332377451ada3ccf63eb4e3b0c20a
+  by: research preamble
+27BD definite.genus_theta_series:
+  hash: f0696246a2f4a1ea07b14c7207f66ee25504effbe0a80edbd49c737519ef4f1b
+  by: research preamble
+27BD definite.theta_series_cuspidal_component:
+  hash: b440339d0023afc694ba71093783dc8e8f25f4dab0dd9bc5d48be37113ddedb3
+  by: research preamble
+27BD derive:
+  hash: af7b02a1dee6adaf35e6e6de8c54a5e86718a5c4b0768c0481b7aafb81555041
+  by: research preamble
+27BD form.integer_valued:
+  hash: 2e70016f9e71b992d3cafa3069ac38755223875ac00284978ebf26a164321bd0
+  by: research preamble
+27BD integral.discriminant_form:
+  hash: 7d87c452313b77fc40694e03bbec2f63fc6cc397d6d6fb21cdf07d5054a665f0
+  by: research preamble
+27BD integral.discriminant_sequence:
+  hash: 4855a1f607157c4661412b8701bc9f6274dbb348cde4389c8fcd55d517c40ad5
+  by: research preamble
+27BD integral.elementary_primes:
+  hash: 028d8b389f5f80d65a1a46232226b5ef769c79dc4112eada5c1b9729316cd031
+  by: research preamble
+27BD integral.genus_class_count:
+  hash: 1821153c03cc94914af3bca6686803de85aa48ed4739ffa040143acbbdcc32e8
+  by: research preamble
+27BD integral.genus_symbol:
+  hash: 23545ac7a2bd6baff5d066e86d11acfd5db0464cac24096600a672dec8abcd19
+  by: research preamble
+27BD integral.hyperbolic_index:
+  hash: de9bdabe52f91a2db8bff813549daeaf37d59a11bdcc77cb4ef5cf733f8b595e
+  by: research preamble
+27BD integral.modular_scale:
+  hash: 11629ed10aef6d8cd76ffecfd00e043567ade95c83ff6bbbb4742cddbbd5d99f
+  by: research preamble
+27BD integral.overlattice_count:
+  hash: 4bcc206e801ecb35cc1aecddc27ab61751cdd7ff306acf1d3573c1bfd44dfe63
+  by: research preamble
+27BD integral.primitive_orbits:
+  hash: e1f669c03ff4752f7ef4615bc02e559d52601ea254fcd0bfc3c95ed493b4a09e
+  by: research preamble
+27BD integral.spinor_genera:
+  hash: 47130b418e21e27d254a0d45479edf7009195df33554e9e1dd25a9d5fbae23ec
+  by: research preamble
+27BD integral.spinor_genus_count:
+  hash: 1a6c0c569ada67890c4a81fc48a60b2e06fe575c0fde038e9906ff630910d455
   by: research preamble
 2MR7 definite.automorphism_group_generator_morphisms:
   hash: 8baf4cc2e93965d07aa449c0ae30ce09cc4748e99e06638915211f70d0d320fa
