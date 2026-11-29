@@ -19,6 +19,9 @@ certifications:
   automorphisms.automorphism_group_order: 9625ee84158623d24d7387f368563f80d6f2245d93be1a682a06e0caddf1e931
   integral.discriminant_orbits: 5c834f999c481700273a95ded9b82d89d5f987f2a7184c0ee9a19cbe8e741669
   integral.modular_scale: 9a45733194d72118d0c7d3a994865e3ac610fb35546fdfe322b2ba57c7003cbc
+  integral.anisotropic_primes: c4b98dff9a2dec0eae4609ae0f1e7117369dd1bd8e85656f0c08572e0fd72360
+  integral.local_representations: fb7c242eb4984cd2c97dff45c367f7fa2b232f9ac54a7a42d6d65b3fe1e1e982
+  integral.local_densities: b7fba1864dadc07cc423c3a5e26d198bae3e30c6a90c803143f2b40cb7fd5461
 rank: 5
 gram_tensor:
 - [0, 1, 0, 0, 0]
@@ -121,6 +124,28 @@ integral:
       z: [0, 1, 0, 2]
       w: [0, 1, 0, 3]
   anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 1
+    - representative: 6
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [0, 3/2, 0, 39/16, 0, 3/2, 0, 39/16]
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: ['O(L) generator 1 #2', 'O(L) generator 2 #2', 'O(L) generator 3 #2', 'O(L) generator 4 #2', O(L) generator 5, 'O(L) generator 6 #2', O(L) generator 9, O(L) generator 10, 'O(L) generator 9 #2', 'O(L) generator 10 #2', O(L) generator 16, O(L) generator 8, O(L) generator 17, O(L) generator 18, 'O(L) generator 15 #2', 'O(L) generator 16 #2', 'O(L) generator 17 #2', O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 3, 'O(L) generator 22 #2', 'O(L) generator 23 #2', 'O(L) generator 24 #2', 'O(L) generator 25 #2', O(L) generator 26]

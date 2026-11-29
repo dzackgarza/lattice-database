@@ -29527,6 +29527,9 @@
 3XNA form.integer_valued:
   hash: 29705d7e05a49496564fd82bebbc36ca7b2c5f95bd275f363ceccefe7c0a919c
   by: research preamble
+3XNA integral.anisotropic_primes:
+  hash: a7d6e8c1d8c27402a72c6d4b2f64b66058edf721ebb2748d292b375c3c378fac
+  by: research preamble
 3XNA integral.elementary_primes:
   hash: 644c73505b373da10a091cc69d207afab801b7dd9ea7c30814035b876f2b466b
   by: research preamble
@@ -29539,8 +29542,20 @@
 3XNA integral.hyperbolic_index:
   hash: 7f806f00df4a94a987feb98c5bd66d76eb3cecf56a148b0df7cb009c71290ec7
   by: research preamble
+3XNA integral.local_densities:
+  hash: 890caf61c4bc4efefcb0832af50edb383402b7332e180f1f0b88d1e3d5c48ed1
+  by: research preamble
+3XNA integral.local_representations:
+  hash: b92378cf0dc138b77623294757897d88f453502526c163a68ad094aef1fd07dc
+  by: research preamble
+3XNA integral.modular_scale:
+  hash: 09a5107e9559657f700e74ed38f47f780e8aa6a5786978d94c1eade2197b61ff
+  by: research preamble
 3XNA integral.overlattice_count:
   hash: 24a599d2fd8afb4a64f10bf1bb0071275d5b84e6e48651ff1c5f50fd6172c8e5
+  by: research preamble
+3XNA integral.primitive_orbits:
+  hash: 74696041a887ef92e1323f89d07504b4ee32c9cae0341d47ba24eea8ab986149
   by: research preamble
 3XNA integral.spinor_genera:
   hash: 30c1b5c304a86419872be32170393d7c1e4d39f18390dca28ca016698e7635e9

@@ -27841,11 +27841,20 @@
 5IAQ definite.automorphism_group_order:
   hash: f5951da7e19b90b12a432f07ad96c21a3f4a2fd1dc96abec5516a504425fb16f
   by: research preamble
+5IAQ definite.genus_theta_series:
+  hash: 146f4a511eee0a63a53394a38e5adc7a9f19f037abe40b6369586d2ba82395e1
+  by: research preamble
+5IAQ definite.theta_series_cuspidal_component:
+  hash: b071f262b3f7b67ef16fe84303f8e5e9d1ac8f8249e09fa1e89067608a8d7feb
+  by: research preamble
 5IAQ derive:
   hash: 4ba61d2b1473a9c4c1d17e8b0a6cd82e41d8aa9e1088114887bd7bb4d823dd68
   by: research preamble
 5IAQ form.integer_valued:
   hash: 296bd15493e8118e03cc6342ea668ffddb5dce97d9a236a358f78d6a60a55f51
+  by: research preamble
+5IAQ integral.anisotropic_primes:
+  hash: 04f07c4d7f16e4bae3f6cdaf0e3ebbb73c43107775a816a15745fcfce25c1b4c
   by: research preamble
 5IAQ integral.discriminant_sequence:
   hash: fea38426ba4d2577393fb3b41f2c564d72db17854bf3f3b649620c165c8c4632
@@ -27862,8 +27871,20 @@
 5IAQ integral.hyperbolic_index:
   hash: 3e43cafbb2daf82bb40767084cf569025a9d6c8e5833826495d4b526b5dbaa9c
   by: research preamble
+5IAQ integral.local_densities:
+  hash: 70576a1ba3545ad057a46c368354c83ec2f481f435743c3943503539abcfd19a
+  by: research preamble
+5IAQ integral.local_representations:
+  hash: 80ccb339607b2dc311fbcc6723ee39fd4d95fbf34f4f6abff37e7fea2f744fc3
+  by: research preamble
+5IAQ integral.modular_scale:
+  hash: be8d14199aa567cc84358d72f1abd6b5d0c92021827f7324ee40ad3d1618357a
+  by: research preamble
 5IAQ integral.overlattice_count:
   hash: c10204df3bb007f554cf536325fe3ff9cb7ee8cad1edfb787d532ff58b9dc98e
+  by: research preamble
+5IAQ integral.primitive_orbits:
+  hash: 455e0aae418137411c998c765a3aab35aea7234dc6d019984e08f8c2c7c227f9
   by: research preamble
 5IAQ integral.spinor_genera:
   hash: fe1ab1da7c8a95d04fa8bb4136e1cb4400aa0fa8bcf97c242abcfd18a63ca045

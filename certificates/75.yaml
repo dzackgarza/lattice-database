@@ -27133,11 +27133,23 @@
 5DJF definite.automorphism_group_order:
   hash: d1ca9c78b4b303d33ab3efa5768d4a3bc6ae880e4dead8c0868122978cf3b378
   by: research preamble
+5DJF definite.genus_theta_series:
+  hash: 427712a0cfe6f35c66021890f34893b411fc93c0919274a87cc75aceb0d89578
+  by: research preamble
+5DJF definite.siegel_eisenstein_coefficients:
+  hash: 6b9f9210632dc059b5f7bcdcc6b3422beaa98a52542918e9136cec277c8032c4
+  by: research preamble
+5DJF definite.theta_series_cuspidal_component:
+  hash: 84a1d089377a052f4d5c88193bd7ef619fd676dfba673e36c921fd3e5ad29d9d
+  by: research preamble
 5DJF derive:
   hash: c7dc8db0f0be58047a59be9082dd026059ad6b118413f226fbe02c68b1d91e47
   by: research preamble
 5DJF form.integer_valued:
   hash: ffd030a20f55ea72ac8edb980f2c952455d71802310218e3e1c048f60a2945e2
+  by: research preamble
+5DJF integral.anisotropic_primes:
+  hash: 0235e191e2f3b6669f8d550159063c513e77280ee29cea25fbaa37fe4945221a
   by: research preamble
 5DJF integral.discriminant_sequence:
   hash: 9344b5f8860a68b3ad7d9418d5e9c8ec5ebda60c81c275f7dbf35821723e0bc1
@@ -27154,8 +27166,20 @@
 5DJF integral.hyperbolic_index:
   hash: 730923b0d4e2206a6270a918c39656381cf130d9a829efff9c9b9eda07e1da12
   by: research preamble
+5DJF integral.local_densities:
+  hash: 4cdc92540ea7acbee0baee137015dd0c43551c03e5a5b703c369dbcaea36c6c1
+  by: research preamble
+5DJF integral.local_representations:
+  hash: c82c7dc6d314dc4a947b56209c55f1edd9974e3208264c751eb83e14509e15a3
+  by: research preamble
+5DJF integral.modular_scale:
+  hash: cd83521c1b0f0a6bd3a1e5bd4deb19242e22a5f5d660345a9729b44e7e1aa65f
+  by: research preamble
 5DJF integral.overlattice_count:
   hash: 9fe2fde40f4142668cce0c5b0aa3f15781273f56ff0ad57cf9313ac8f2665d63
+  by: research preamble
+5DJF integral.primitive_orbits:
+  hash: 67331edddb41ff6d8c27657d257876f206e0489e78b3d14f15cbc92303a3509e
   by: research preamble
 5DJF integral.spinor_genera:
   hash: 0df3bfcfa55db21f7968b6f0a950ad940c7c497391816bf8dccef56c78475dbf

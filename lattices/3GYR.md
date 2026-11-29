@@ -23,6 +23,7 @@ certifications:
   integral.anisotropic_primes: 9a974d34c5cc29de08321b55e7104e5f68859b96fe10bf7150ee25498d4726a0
   integral.local_representations: 6d65ae32bd734fb8a078938884d0381da1e0930eef2a62b98fa1e7b0382e2db7
   integral.local_densities: 6b4412989599e568e6931709d2525001aa982fbe256497763a64fa3bec776c5e
+  integral.discriminant_sequence: 77abec95efbf1d48a4a90f3f54cba06c4d69b877563c095e0f6881889d79143f
 rank: 5
 gram_tensor:
 - [1, 0, 0, 0, 0]
@@ -47,6 +48,30 @@ integral:
   level: 12
   modular_scale: false
   discriminant_group: [6]
+  discriminant_sequence:
+    discriminant_factors: [6]
+    discriminant_basis_lifts:
+    - ['0', '0', '0', -1/2, -1/3]
+    discriminant_quadratic_gram:
+    - [5/6]
+    discriminant_group_order: 2
+    discriminant_generators:
+    - - [5]
+    image_generators:
+    - - [1]
+    - - [1]
+    - - [1]
+    - - [1]
+    - - [5]
+    image_order: 2
+    kernel_order: 96
+    coset_representatives:
+    - - [1]
+    mm_trivial: true
+    image_normal: true
+    quotient_generator_cosets: [0]
+    quotient_multiplication:
+    - [0]
   overlattice_count: 1
   bad_reduction_primes: [2, 3]
   genus_symbol: 'I_{5,0} (2: [1^-4 2^1]_7; 3: 1^-4 3^1)'
