@@ -7644,6 +7644,82 @@
     database_revision: 14217be0b06293a263cc14a64e7b56183f0f56ab
     research_revision: 5a7ea9fbadef1e55d89ff044f2ddb2f9182571d8
   notes: []
+4VNE automorphisms.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 29e9ed542e3729fbc2c489e5b1670edeb5082c0aa23804d8f77db20e144e339c
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 4
+      - -6
+    - - 0
+      - 0
+      - 0
+      - -6
+      - 12
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19475.0
+    recorded_at: 2026-11-29 17:46:35.838859+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: 88b725d09b88a4e28fdcddc2e8b9d7c58bdc4516
+    research_revision: 698af3e872db243ea99c124fe4c7c4208462677e
+  notes: []
+4VNE automorphisms.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 463f52ec020417a487addf837c375452ab3a501183511908a1341db7f9740080
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 4
+      - -6
+    - - 0
+      - 0
+      - 0
+      - -6
+      - 12
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19499.0
+    recorded_at: 2026-11-29 17:47:00.091454+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: 88b725d09b88a4e28fdcddc2e8b9d7c58bdc4516
+    research_revision: 698af3e872db243ea99c124fe4c7c4208462677e
+  notes: []
 4VNE integral.hyperbolic_index:
   disposition: open
   attempts:
