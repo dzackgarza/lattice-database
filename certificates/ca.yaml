@@ -18763,11 +18763,23 @@
 2BX7 definite.automorphism_group_order:
   hash: 7ecaa5b1182b6b6a96dbbfe6cfdfaeb548ce2e616017441f87961416c8d7098e
   by: research preamble
+2BX7 definite.genus_theta_series:
+  hash: 2c48817e87459a8ad20a8e96cac8560f2b2d81aeab68e7d8f70b0b6de70f6b17
+  by: research preamble
+2BX7 definite.theta_series_cuspidal_component:
+  hash: 8afd04d2ef2a613951b249d7d7a943df8ef6ce9572ff612076db224c7768177d
+  by: research preamble
 2BX7 derive:
   hash: e335b1918c7baa02010c61b866ffef90093cf71c92a4e823e57c5d38b0b298e7
   by: research preamble
 2BX7 form.integer_valued:
   hash: 3832d6333e8804906b942d92e9c1bcc97064c6c189d577f159f167130543258b
+  by: research preamble
+2BX7 integral.discriminant_form:
+  hash: c684ec6366e0d8d2ef9e545ca750c9ab9ecfd37db8bf0d3bedf951384e0a5d1a
+  by: research preamble
+2BX7 integral.discriminant_sequence:
+  hash: bbb73669452a586bcce14a24fdcb85474fad12409fa8311d51b1c5c855a91cb3
   by: research preamble
 2BX7 integral.elementary_primes:
   hash: ae1d35653e98a1701e68df9cfefcbc4b1ec2bcbac904fc73dc91a16c320017e5
@@ -18781,8 +18793,14 @@
 2BX7 integral.hyperbolic_index:
   hash: 8c22adadfa7a0ae6d4f5c00429d5895fe62946fc01d5e8ecf34fda17295b23ec
   by: research preamble
+2BX7 integral.modular_scale:
+  hash: 06b3db72423a07169cd19e682d0b528f112096c524d1547912a8c71a5e845b6b
+  by: research preamble
 2BX7 integral.overlattice_count:
   hash: c472b9cdf519872ecea568274574beacd092df9742747e8c6e6b148cf8a0b7de
+  by: research preamble
+2BX7 integral.primitive_orbits:
+  hash: e6ff3b8f4de19b4dde534176a1df06aa90ac64fa4d876ceeb72a3f02fd06a1f1
   by: research preamble
 2BX7 integral.spinor_genera:
   hash: d27558a6c2a61653564edaffd86fda5baa8b1d855623d1ba69bb400a839b53b7
