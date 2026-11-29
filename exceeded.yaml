@@ -2792,20 +2792,6 @@
   killed_by: memory
   peak_bytes: 13714235392
   limit_bytes: 1675943116
-2AQY derive:
-  hash: fece23950d2e0c510031ef94e347f1e781ee57fb029e8f5ba69fcd7a44d70f2f
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13662384128
-  limit_bytes: 1675943116
-2ARV derive:
-  hash: 142fc0416170ddfe1b91ecbb52eef0486efda97154e92434d70b08e51a3ee9bf
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13754912768
-  limit_bytes: 1675943116
 2AS5 derive:
   hash: 7fa15cd1a4dd2d2d5efbb7847f82cd6cef272a42ea42a0c511ae65285cf7ac04
   seconds: 10
@@ -2820,48 +2806,6 @@
   lost: true
   killed_by: memory
   peak_bytes: 12718522368
-  limit_bytes: 1675943116
-2B0L derive:
-  hash: db26d3d81bdeb7a4c4cbe9201e1964b7369d2dabe75d12dd7f7840d87a73e6a9
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13870395392
-  limit_bytes: 1675943116
-2B10 derive:
-  hash: 7a0f5001b9a283c12e82d468e57344d974c9335df926e43487fd3c3ebd331256
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13770756096
-  limit_bytes: 1675943116
-2B1J derive:
-  hash: 0c618349677143d6dc19bc66813c7a5b205e9332b212e90e25a85fdd621f91fe
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13392670720
-  limit_bytes: 1675943116
-2B21 derive:
-  hash: 970f98878b1fe973ee2eff5f0c8aa7eb41e3028b6848a4fcb26360254860a859
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 13368836096
-  limit_bytes: 1675943116
-2B25 derive:
-  hash: 77ac414f73107ee537b979335f647213da662cf2a55a1fbb64263bcab9fd101c
-  seconds: 45
-  lost: true
-  killed_by: memory
-  peak_bytes: 13067345920
-  limit_bytes: 1675943116
-2B2N derive:
-  hash: e992fcff658783225439add9ec69a3bd42969b8ccc62b64202f064d5eb738cb1
-  seconds: 45
-  lost: true
-  killed_by: memory
-  peak_bytes: 13659189248
   limit_bytes: 1675943116
 2B3J derive:
   hash: d4ec830fe9e7c79386e102142b3ca7129d7a362e3b62a79544c1c3b0dfea0183
@@ -4227,11 +4171,11 @@
   lost: true
 3ICY root_span.norms:
   hash: 280b56fb25e5f3ea9dd5a424718d1a0882b87abeb0586db1862baac2154f4e79
-  seconds: 1502
+  seconds: 3305
   lost: true
 3ICY root_span.roots:
   hash: 9e8529ead666503aabc3279e1ba2035a2ba4bf8751729d51d22676a551f961c7
-  seconds: 1502
+  seconds: 3305
   lost: true
 3IEA integral.hyperbolic_index:
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
