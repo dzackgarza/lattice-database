@@ -31783,11 +31783,20 @@
 3I8Y integral.spinor_genus_count:
   hash: e6a3337317e95e87e8c3fca9a4830ec453ea1baab08d2a0ea37db0aa9542fac0
   by: research preamble
+3MZD automorphisms.automorphism_group_generator_morphisms:
+  hash: 447dd973632c659a9141014eed1409bd0f4bc968c28f2b96124c549447b25618
+  by: research preamble
+3MZD automorphisms.automorphism_group_order:
+  hash: 9eaa89da6c1df694e8d1dbcc90f075963d2fd18cdaccb5c40fa7911c75e09b8d
+  by: research preamble
 3MZD derive:
   hash: 9fd99a8e690393bb24b0f8b9ca2826a2bba496bdd3c8aa53f8ae0b6a56e07588
   by: research preamble
 3MZD form.integer_valued:
   hash: 6e86fc3a57d32bca0939973ea5bffdfc4a4ef41cbdf30994d1f75dd4feb25f12
+  by: research preamble
+3MZD integral.anisotropic_primes:
+  hash: ef428d7d51a96d88fce1f0b3874a35c4af089f5c669c916a70ce66709b6ba533
   by: research preamble
 3MZD integral.elementary_primes:
   hash: f5fb5525f36de834cf8ea38638d4899e178e82611b6dee285a89cf6a1c90e0c0
@@ -31798,8 +31807,20 @@
 3MZD integral.genus_symbol:
   hash: 5a98aeb0ae873e823b6f38645f4829411e7370ca082ffb0c10fa7cb217d1f07c
   by: research preamble
+3MZD integral.local_densities:
+  hash: 234c79f20d8166a8806cd290fb0c462969fcce32922d74dc8d8ef29b266950fe
+  by: research preamble
+3MZD integral.local_representations:
+  hash: ec2dc6caf8151c4313c6576979a41630f22c2ad32266d13a7da81b7bccb70ce1
+  by: research preamble
+3MZD integral.modular_scale:
+  hash: 8a67c39a3b9ec8efacec9dd4d5b832a4d9dd184ce4878147cdfbe484981b1e1c
+  by: research preamble
 3MZD integral.overlattice_count:
   hash: b39c73ac02faad0589f5d072a9bfa8f7d7d2c0df8777e6cd67b0f07370609e70
+  by: research preamble
+3MZD integral.primitive_orbits:
+  hash: 673b173f9409807a758ad3048c233a4ab844309565405310b93b68dea44b8a05
   by: research preamble
 3MZD integral.spinor_genera:
   hash: b94d0c3bca69beef80fa50dcd521c2d0ebfa409f2452a76e364d91259d8aa12a
@@ -31918,11 +31939,23 @@
 52GY definite.automorphism_group_order:
   hash: edd0d09c391e70cfc7abbff28bb4272a90227936c886d3db629acadbffa6bae8
   by: research preamble
+52GY definite.genus_theta_series:
+  hash: 14050fb1dfaf2070e83c4eb5fc14166911dc15ce61d3a6ca2ff63d400bca55d0
+  by: research preamble
+52GY definite.siegel_eisenstein_coefficients:
+  hash: 66fad8ec13ced3c6289bf9c47dcf09f5324b03fcfaa489870f4647b2db4c82d3
+  by: research preamble
+52GY definite.theta_series_cuspidal_component:
+  hash: e947986136e785e6ca1f29319744a223f1bc92bfcef13d8e5a2fffc489cfc492
+  by: research preamble
 52GY derive:
   hash: 85021c8a8c2beb2beff6780f8d1aec408c47c8958e0525244b946dfb84586687
   by: research preamble
 52GY form.integer_valued:
   hash: 54fc7d399197afa15c284e6facef816937fdbbd95f59af8eff70c05955eec885
+  by: research preamble
+52GY integral.anisotropic_primes:
+  hash: a75e751683e8d9faf733c6de969af8a73378ee9eae8dfeac9b42babea308960d
   by: research preamble
 52GY integral.discriminant_sequence:
   hash: d4f8728c18a2b24db1da0ed18cf68f1c7a0e1cc2a5f3a249e6ad4554f04623da
@@ -31939,8 +31972,20 @@
 52GY integral.hyperbolic_index:
   hash: 1bd65b3d7792a5c3ea3d71c9757d445fd865f26e0926386480106fab72d7e6b0
   by: research preamble
+52GY integral.local_densities:
+  hash: 7c9a0e225b97dc46ec121bdced7baefcb6ad6d84ea2b92ae061cd8d1d663cc07
+  by: research preamble
+52GY integral.local_representations:
+  hash: aacb6aacaff3508c00f6b560930ca011ffc26c145b12898999ad19d5bef6b799
+  by: research preamble
+52GY integral.modular_scale:
+  hash: ef370129dcd88a7a70dcc1c5034cb6e6ab98e557a228c42d934a3ccca2f5b940
+  by: research preamble
 52GY integral.overlattice_count:
   hash: 5724c839509dedfe7b9655e591d82b7fe8dfd8c51e866d2fa1ed4f5c1b46deab
+  by: research preamble
+52GY integral.primitive_orbits:
+  hash: 2eee11154196bf820dc8f05460754a5962c62cf8adead86dfc6b8b853b074429
   by: research preamble
 52GY integral.spinor_genera:
   hash: 183aed6372003ced324d30b41456173b9c6c2cb18f0ab9d5a937943664a4fa1d

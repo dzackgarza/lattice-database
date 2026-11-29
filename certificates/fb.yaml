@@ -28771,6 +28771,9 @@
 54ET form.integer_valued:
   hash: 81969cc0be3e03d90bd1c0f34230307a37a0812749e3d359ad7d5b0524458001
   by: research preamble
+54ET integral.anisotropic_primes:
+  hash: 47c282a8129c8d5b9f1ab406d566fd0d4712ab81d03dea5c4744e416dbef17f3
+  by: research preamble
 54ET integral.elementary_primes:
   hash: b7c3fe7a12e8da81b8cc26cd9db28a7fc488a418ac6647618dfc491af1c81952
   by: research preamble
@@ -28783,8 +28786,20 @@
 54ET integral.hyperbolic_index:
   hash: acd1c2fe0e3cbdeff2aad2f8f86e6f698b8e499dd45757647d57864cc0db4255
   by: research preamble
+54ET integral.local_densities:
+  hash: 24d72f0c3ea8b8b276b18d0f0426225111a7c795dc67e9657734907465f08ed4
+  by: research preamble
+54ET integral.local_representations:
+  hash: 158cfccf1921bc8c0b1e8418efdfa9cda21d6c291240368db14f153b47f9cc49
+  by: research preamble
+54ET integral.modular_scale:
+  hash: 696a3d114ab84b895e8b65ad15f64cfe1261be26c9ffba7de0217b2f9134bef4
+  by: research preamble
 54ET integral.overlattice_count:
   hash: 2f06dc800b30575ed6694305f43c2fb8cd1abac443514f16c502022890798927
+  by: research preamble
+54ET integral.primitive_orbits:
+  hash: f66d415463d89aaa1c76533d58de2199ca4f6c23c389098842e1b9a367e50169
   by: research preamble
 54ET integral.spinor_genera:
   hash: dece689e3e1c09b68005f0d47de9b4136c552be6e001c2921a03a4b4c614ba82

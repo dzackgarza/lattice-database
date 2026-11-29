@@ -30847,6 +30847,9 @@
 3GY9 integral.anisotropic_primes:
   hash: f1534ee68970afcf663500d0420cdac312126d985821f313203075712eb8c3ce
   by: research preamble
+3GY9 integral.discriminant_sequence:
+  hash: af012a3c6e5a38cf2e714af53d82378e2e8e334b42aba84539696ce795b1ea77
+  by: research preamble
 3GY9 integral.elementary_primes:
   hash: fcd5fd9d06924de7e32ed285ec44594edcb7bbd059b1328028ef349f82fb257d
   by: research preamble
@@ -31156,6 +31159,9 @@
 3TGN form.integer_valued:
   hash: bae95f9a00d72481252438689962b98cb457b347eab0115a3faab329f7472008
   by: research preamble
+3TGN integral.anisotropic_primes:
+  hash: 416705c8dbf065d59e5721eb217e57c8ae98ec65e7f20bb4cfb6aefb5d396b91
+  by: research preamble
 3TGN integral.elementary_primes:
   hash: 3c1c5f9f88e60ddc542af69465173079476f16c3638c444597e4676203e059a3
   by: research preamble
@@ -31168,8 +31174,20 @@
 3TGN integral.hyperbolic_index:
   hash: b7ed3e351349a55cf95bbd202acb5241152e48b7891cac77a468881d92a56a6b
   by: research preamble
+3TGN integral.local_densities:
+  hash: 4601b8a04e58d301ee259d3f077d7fc98d785f7eafa36e51b1fbe88ebd7e928e
+  by: research preamble
+3TGN integral.local_representations:
+  hash: 26feeede63335b60fb2a6d9c11ffe897cca3aafef2bc91032a9ddaab1d29b899
+  by: research preamble
+3TGN integral.modular_scale:
+  hash: c94fa62b2cd9bba47347be82d5205d55336cdb8dda41f11221b1def5d86ef7c4
+  by: research preamble
 3TGN integral.overlattice_count:
   hash: 75cf2ff51797c2d9eed90c624fd53568ce5be07f6384c41733cd9dc30fe31a89
+  by: research preamble
+3TGN integral.primitive_orbits:
+  hash: 7bccb1ada898e29c660d00c8c527e03d40e30edaca88a3ce68c909267213cb5b
   by: research preamble
 3TGN integral.spinor_genera:
   hash: e4830c7317c325bbcae0d3844d08fb493260d774c16e7138b7368c982d2a5f10

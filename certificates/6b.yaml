@@ -33235,6 +33235,9 @@
 44BD form.integer_valued:
   hash: ef03531295f52d8509b4dc906392fc98eacf4b44c9a25f72ba7b179b886149ed
   by: research preamble
+44BD integral.anisotropic_primes:
+  hash: 7fc3cd79e864000345b1072a3ecefce74caddb3d90c3ce910c34e78ccf6ffa5d
+  by: research preamble
 44BD integral.elementary_primes:
   hash: f8c491618edec4a3f209f2acf83a4460d2fd41a42bf0f9531f8c809804407b7c
   by: research preamble
@@ -33246,6 +33249,15 @@
   by: research preamble
 44BD integral.hyperbolic_index:
   hash: 244548da5730b344fc08071349ae872bf252be287e7c540beda71192de42dc7c
+  by: research preamble
+44BD integral.local_densities:
+  hash: dbb4bdcb0dddbf328da975635d4d88e80fdb62541cda4626d83e9962c6f89fa5
+  by: research preamble
+44BD integral.local_representations:
+  hash: 05930f987137548c0dba646afbedc360c92c6285ad3d223ebb33c153edfa7103
+  by: research preamble
+44BD integral.modular_scale:
+  hash: 605be56349c224a07200e40c69567d824fd8e8e0e636560f39124fb00c48444b
   by: research preamble
 44BD integral.overlattice_count:
   hash: 65ccae09b7ba64a5372fb50eec7193ca9cefc5ce75b7a611a8e652e1cf59f6d4
