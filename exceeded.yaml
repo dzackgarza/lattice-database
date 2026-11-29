@@ -3515,9 +3515,6 @@
 3GRU integral.discriminant_sequence:
   hash: 0873c77aea247747beee5f6503d4678ca0c393ad59c2a14ff0e34fd7c44871c6
   seconds: 18241
-3GSD integral.discriminant_sequence:
-  hash: a79688540da9c9da3eb48439579f78fc4aeac83e848eda6eb3369407baaa3948
-  seconds: 19462
 3GSR integral.discriminant_sequence:
   hash: a4768ee39d81678cf4d6e8bb88fa4a8380d184e12d1efdc12f5843601e91fc76
   seconds: 1662
@@ -3672,12 +3669,6 @@
   hash: 9b23c16e246c2344c6c4800e26ad852b6f5427c5e17211267b3f741506b3eebd
   seconds: 107
   lost: true
-4FMW automorphisms.automorphism_group_generator_morphisms:
-  hash: 17b6872c45f071ece7f5e1d36ca31c23231797468fa815c254f502209d5ab2e7
-  seconds: 17393
-4FMW automorphisms.automorphism_group_order:
-  hash: 7b15daf7d8061f15dee34c0831d72ab2477bfd4d1ff5f6e5a4fe33126513dec8
-  seconds: 17393
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
   seconds: 0
@@ -3695,12 +3686,6 @@
 4N33 integral.primitive_orbits[SO]:
   hash: 83da1c65ea3959731ab73298f31d65143afd335ece1f532c3163b39d4a24a2d8
   seconds: 19524
-4NT0 automorphisms.automorphism_group_generator_morphisms:
-  hash: 31c9ff646ed8646b0789c1816f2f67bd26a5bc87c43ff98bf193d59cbbd5ef21
-  seconds: 17182
-4NT0 automorphisms.automorphism_group_order:
-  hash: 4b66c83cc004314ec1583a780da41b7b850ff4b576a5e4790d8fa5199cb07180
-  seconds: 17182
 4OEZ automorphisms.automorphism_group_generator_morphisms:
   hash: 87718923f329d6330375f064530195bd21116f30fb49583d8c56092276cf780c
   seconds: 17936
@@ -3758,6 +3743,12 @@
 64DV definite.automorphism_group_order:
   hash: 1e28b7d8e75778a5868ccc158f6189c5df3422e6e73c663d139bb65d0fc8bcac
   seconds: 19345
+65SP definite.automorphism_group_generator_morphisms:
+  hash: 0afde1b941e2a109d0db182b26b19772799f2f546f8b0aff0066951a5b4c9912
+  seconds: 18101
+65SP definite.automorphism_group_order:
+  hash: fb476b3bab69a1561e0ff4321ea468659c91089d22535796717ef9477dcb6b6b
+  seconds: 18128
 66NC definite.automorphism_group_generator_morphisms:
   hash: d045b467b278d99a904875d1903c4d606ba03fa478a85f1dd2e6066c4341ad31
   seconds: 601
