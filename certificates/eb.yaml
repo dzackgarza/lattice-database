@@ -31057,6 +31057,9 @@
 43WF form.integer_valued:
   hash: abe060376eb588eed2b1649442c3e6e372e66f426cfb4f16e2ca4d515d6506ec
   by: research preamble
+43WF integral.anisotropic_primes:
+  hash: 6b7c515d8ca48fde42f403c351a074ec4c0ab09f4d7c477af81245883f1de95f
+  by: research preamble
 43WF integral.elementary_primes:
   hash: 2b160d1d6fc4578e2783c3fc878c07ea768c9d21032a622c831ee22c65858d68
   by: research preamble
@@ -31069,8 +31072,20 @@
 43WF integral.hyperbolic_index:
   hash: 006b5edf413bd124bb4cb9434ba7d23e9e94a904b93f41e4eaa129e44392d7a8
   by: research preamble
+43WF integral.local_densities:
+  hash: e8d1783ee250142b3cc4fc7da47e76bdc25364936591ba8f09d3ebe6081a6165
+  by: research preamble
+43WF integral.local_representations:
+  hash: a614158d305beab494f02dd4d36d565d01651d50667acbd451e702ee4ccfe215
+  by: research preamble
+43WF integral.modular_scale:
+  hash: 7ad2ca81aca3f37e08a9c83faf998dbc282f1307cd8688268e0b5f7494be041c
+  by: research preamble
 43WF integral.overlattice_count:
   hash: 93adb65e0afb85e7a7c524533062551613ca8f5b190048218b590b49031155e0
+  by: research preamble
+43WF integral.primitive_orbits:
+  hash: 03d7adeebe0ac46ca1bd742cc4d1319541b3ae683848cc934e07751059f03276
   by: research preamble
 43WF integral.spinor_genera:
   hash: 9f9e8fde5123e1a7377b291b2dcb115333ec037b62aaddd25a25278e8f0ee2bc
