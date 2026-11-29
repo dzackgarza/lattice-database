@@ -21310,6 +21310,12 @@
 29R3 definite.automorphism_group_order:
   hash: 6490b9971d9817a6b29abf154d3f3427faecc63cf3391ad78fa3c0d5640a1063
   by: research preamble
+29R3 definite.genus_theta_series:
+  hash: ccb5d7b846fc51909919daf29414843662f54d2ead43b79e8eaabf32dc962a77
+  by: research preamble
+29R3 definite.theta_series_cuspidal_component:
+  hash: 98b551ca9f377898774bcd74ef56bb0ad9c10bd16260c0a326148c80d86e8090
+  by: research preamble
 29R3 derive:
   hash: d38d3d439c1edb32dc04e8c7440c2c2181f26ede1e8c67ec633963b37496082c
   by: research preamble
@@ -21334,8 +21340,14 @@
 29R3 integral.hyperbolic_index:
   hash: 8fef95e1b4fec61cea2eb962c47bce168426b0df58b569f3d502889a75ce2fc7
   by: research preamble
+29R3 integral.modular_scale:
+  hash: 896b60d5a649a2dc73ce69df35771906c56b6dbc051001cfd0f148a175ec2473
+  by: research preamble
 29R3 integral.overlattice_count:
   hash: b52ce04f32aa64daab327baf81de4d03fa86647f0b80806960f2141d04dc9d04
+  by: research preamble
+29R3 integral.primitive_orbits:
+  hash: ae3c98340c90b64668e6e4fc373b29dc192e4926205e359f805df90b99d6c395
   by: research preamble
 29R3 integral.spinor_genera:
   hash: 98d03148be60169f992c44ac651504d6605f7a306dce0972451a2e9ccde27d9f
