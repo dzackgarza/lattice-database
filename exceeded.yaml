@@ -3453,10 +3453,6 @@
 2L9P derive:
   hash: 4ddcaf5951abfe350dd80a5dff0d293ee799869abf4e08e40c12f9c97c198a07
   seconds: 34
-2MG0 integral.overlattice_count:
-  hash: 5252c97c411825e1cc1f7dcd5bcb70c6f1ea763f61558fe3100869ec7b674b53
-  seconds: 205
-  lost: true
 2RSZ integral.discriminant_form:
   hash: 415a8ddad5836ec21252d54cdbed3fb4c6e964d8667e7f91a82ef04dc6dab27b
   seconds: 6
@@ -3882,6 +3878,10 @@
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
   seconds: 5305
+  lost: true
+3H5V integral.discriminant_sequence:
+  hash: b994814590f6fd6517bdb6f95c5c8093f0fb9f846dcdfd0cd31eb72366bc9382
+  seconds: 581
   lost: true
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
