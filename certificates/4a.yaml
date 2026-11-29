@@ -22060,11 +22060,29 @@
 2CUB integral.spinor_genus_count:
   hash: b735549ee166ab90712b7125e26c28bb5f946eb5dc47b4e9d8a7b6d28c6749a9
   by: research preamble
+2CUE definite.automorphism_group_generator_morphisms:
+  hash: 5701db97281002493c36a8274872cc0ec45c40d13126a8b06a9a6e0b69f62674
+  by: research preamble
+2CUE definite.automorphism_group_order:
+  hash: 8470267cf6f1bfdfac08cf95029435683a4692205b119db71c3b064d86310271
+  by: research preamble
+2CUE definite.genus_theta_series:
+  hash: f5f447a8ed3ec6ef935dedc893b0fe328295bc665153732773c362cbf8d1647b
+  by: research preamble
+2CUE definite.theta_series_cuspidal_component:
+  hash: 9ecd9b92a1938be3a5bb421b02d6110f266cad9218d3294d1b189ceb7a5b427c
+  by: research preamble
 2CUE derive:
   hash: 19fc453617145bed5d005829ca278a1fcd476d8e8af9cf1da17964e2e1f3098f
   by: research preamble
 2CUE form.integer_valued:
   hash: dfddcd04e68ae0880c3bc1158a9ebe0a044efbb74a0d5223e1bbefcc80b93ce8
+  by: research preamble
+2CUE integral.discriminant_form:
+  hash: 0299bc051c43b036c839463acbfddf11f0f03bbf2927ca88a075bebdd1af5fd2
+  by: research preamble
+2CUE integral.discriminant_sequence:
+  hash: 0d7db70f2b0cb5320cf5f5e283f1741a1a290b77bc377c1d2393965e854254fd
   by: research preamble
 2CUE integral.elementary_primes:
   hash: 6753305bb2fd0821182212df64848a17ba5c7fd359d19496187e59a8b02452d9
@@ -22074,6 +22092,24 @@
   by: research preamble
 2CUE integral.genus_symbol:
   hash: a24f393c9d303be1d9057b7f3295c78cbbadf1326ee3cd3f452c531e75022c16
+  by: research preamble
+2CUE integral.hyperbolic_index:
+  hash: 692c153324c7ff13f4d6a5d199b031a81508ae8e5ff0feedfa9bd5ff17134fa5
+  by: research preamble
+2CUE integral.modular_scale:
+  hash: 38b0ca32899efb3474abafb94e5ef44ae178727e3bb15183c81fe96cd7b8b2aa
+  by: research preamble
+2CUE integral.overlattice_count:
+  hash: f474a98bc308bd733d78c2fe2c561f2c632848e1c143f986db0fee7bdef354e3
+  by: research preamble
+2CUE integral.primitive_orbits:
+  hash: 5caa732d2586bebeefc87ece8217cd8781cc598402996f8481dbd945e7049853
+  by: research preamble
+2CUE integral.spinor_genera:
+  hash: 411988ac43da5f92f267d3bcfb301006872f5346ea51c85e46109611cbc55a34
+  by: research preamble
+2CUE integral.spinor_genus_count:
+  hash: 4c6db07ccc9dc2f34b180e612c2a6b45c4a5a89b123043547a00f3f052e64868
   by: research preamble
 2MO1 definite.automorphism_group_generator_morphisms:
   hash: 37141dda153eb97a61cc184e8f75b6d980fcf4e52d7185e1839e450d440d9f3c
