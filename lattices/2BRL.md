@@ -21,6 +21,9 @@ certifications:
   integral.modular_scale: dea5733705a80325e7f149de82cc869d3c027e3760f43a31dc36f49ce93883f0
   definite.genus_theta_series: a9ed6f2f119fe9944c562382c4b23b53cd143f9e51244b13b71c9ed189df2d81
   definite.theta_series_cuspidal_component: b8a215fc33c03d47e2cf6c081ca84189cbafb8696c0af2d314968b32e4917616
+  integral.anisotropic_primes: bd8dbb505669fb692c71f76351c6c516b34425f0493227ebb71d31047743dbee
+  integral.local_representations: 3f87b7269c8de950c23b72b61db1f6bc654b3171452f7f109b225e4ff95f95e3
+  integral.local_densities: 7ff8608df0d2766b23ba797d18f7ef020d237340c4ec5191dedeece12a1e57d4
 rank: 5
 gram_tensor:
 - [2, 1, 1, 1, 1]
@@ -159,6 +162,33 @@ integral:
     orthogonal_group_order: 16
     isotropic_classes: 2
     isotropic_orbits: 2
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 1
+    - representative: 6
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [0, 2, 0, 17/8, 0, 2, 0, 17/8]
+  - prime: 5
+    densities: [26/25, 26/25, 26/25, 26/25, 104/125, 26/25, 26/25, 26/25]
+  - prime: 11
+    densities: [122/121, 122/121, 122/121, 122/121, 122/121, 122/121, 122/121, 122/121]
 definite:
   minimum: 2
   kissing_number: 6
