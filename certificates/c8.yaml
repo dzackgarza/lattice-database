@@ -30769,11 +30769,23 @@
 3H56 definite.automorphism_group_order:
   hash: 7113f71ebd03d94f0296b5ec1da9ed47bc2ce50cf61df80065706db43dc9aa11
   by: research preamble
+3H56 definite.genus_theta_series:
+  hash: c34bb93ee89eb7abc854d64300542b01ce212b6e52f0f3966974af3fb2ca16fc
+  by: research preamble
+3H56 definite.siegel_eisenstein_coefficients:
+  hash: 4a075d9a61b3ce705b567b8980b6f7ac7907a83f66967f20442afb5f2016dc18
+  by: research preamble
+3H56 definite.theta_series_cuspidal_component:
+  hash: c235fb8ec96b8c2ba113f9794c43d4bcf7df386bc31a30796217a943894bbb07
+  by: research preamble
 3H56 derive:
   hash: 38dc78ce46c43397b1ac01a64e44b498c7bb5892750369f61d6efc6c939baca9
   by: research preamble
 3H56 form.integer_valued:
   hash: 2d2001d1a0423a9baff8d9257a1295d911b49756f5068e4a163caf8f9b95a88a
+  by: research preamble
+3H56 integral.anisotropic_primes:
+  hash: 56ed37416bc5c0d197805ae9a2b93dee0689d2c716f6fd5d795796973668a51f
   by: research preamble
 3H56 integral.elementary_primes:
   hash: 45d16ad482d7b66793c791aa24e45344e0797ecd7e4eddcc105b8f3fb25ae6bd
@@ -30787,8 +30799,20 @@
 3H56 integral.hyperbolic_index:
   hash: c3afcea9ff44064143dd5d87be7e6ad787e115ab1ad1055873c9bfbf4f07d54f
   by: research preamble
+3H56 integral.local_densities:
+  hash: 36463ad11746acf451e0ce145a3d034ee2acd12b152de143b6c3df9ec0f094bf
+  by: research preamble
+3H56 integral.local_representations:
+  hash: d0abdbf28dd778c1a24d30721aec0ea0b35e86a22b43e9622cb32d84e20221ed
+  by: research preamble
+3H56 integral.modular_scale:
+  hash: 8ee9db18cc856d385963bb191d74bd343f75ca1bdd2ce211532c0da56e49628c
+  by: research preamble
 3H56 integral.overlattice_count:
   hash: 0307349629abf61442fd5f3f564797dc823f7d7308605c815eb28235240c7001
+  by: research preamble
+3H56 integral.primitive_orbits:
+  hash: f78829884f41d8576f6770c5d9ad0bfbdd1359fa5747e339273b3f8aae6127ce
   by: research preamble
 3H56 integral.spinor_genera:
   hash: c6a535ff55c7991e8364cd38222da155c3728792b41d0ff6df255387b71697a7
