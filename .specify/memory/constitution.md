@@ -1,0 +1,3 @@
+# lattice-database constitution
+
+The existing repository governing sources are [AGENTS.md](../../AGENTS.md) and [README.md](../../README.md). Preserve their requirements, mathematical definitions, and acceptance criteria. Every authorized work unit follows the [shared native Spec Kit workflow](https://github.com/dzackgarza/ai/blob/main/spec-kit/workflows/README.md). The global policy supplies common constitution defaults and contribution alignment. The existing repository rules and owning issue retain substantive obligations, evidence and delivery. No local copy of Frontier or owner-sdd is required.
