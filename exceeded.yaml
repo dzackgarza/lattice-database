@@ -4035,6 +4035,9 @@
 3GOF integral.discriminant_sequence:
   hash: 089a415a1235b6d2dbc6925803a92f59c4d22905d95818f33f91f9b32badcbe7
   seconds: 19565
+3GP1 integral.discriminant_sequence:
+  hash: 947d2f904dbe7001f7fd0edb826b2bf4fbda32d046579407b0b11ce2c4b8ec5a
+  seconds: 19432
 3GP1 integral.overlattice_count:
   hash: dc927e7dffa463fb642e33538f94079ce2a08d4cff738b359d68d8d689fa7d5d
   seconds: 15
@@ -4084,6 +4087,10 @@
 3GRU integral.discriminant_sequence:
   hash: 0873c77aea247747beee5f6503d4678ca0c393ad59c2a14ff0e34fd7c44871c6
   seconds: 18241
+3GRV integral.discriminant_sequence:
+  hash: 9fadfd32c6a007db42dfbac25dc840f6f479aa3cb5c52e7111effda219bd0a7a
+  seconds: 12481
+  lost: true
 3GSR integral.discriminant_sequence:
   hash: a4768ee39d81678cf4d6e8bb88fa4a8380d184e12d1efdc12f5843601e91fc76
   seconds: 1662
@@ -4155,10 +4162,6 @@
 3GY6 integral.discriminant_sequence:
   hash: eb2ef6f7d13c3b8094b54382ecbc300217a306e104a8479eddfca97bb4545580
   seconds: 763
-  lost: true
-3H4J integral.discriminant_sequence:
-  hash: 450c2edc66e566c79c6de192377068521577015f8c962574e9d5096e3fc842aa
-  seconds: 10532
   lost: true
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
