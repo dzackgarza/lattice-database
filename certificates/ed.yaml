@@ -19876,6 +19876,9 @@
 27BH form.integer_valued:
   hash: 93e7eb693da8d67566779b0b19c2eb1974e30446bd9b3d3b8666bea32ad6b9b1
   by: research preamble
+27BH integral.anisotropic_primes:
+  hash: 5593b8b5c80b9493e198b8c646186065b8bd8a95a4931e792b396353b5f5afd5
+  by: research preamble
 27BH integral.discriminant_form:
   hash: af190c8996fda09dcc1557f9a16cb6ead749f086234f117c04e00f81011d150f
   by: research preamble
@@ -19893,6 +19896,12 @@
   by: research preamble
 27BH integral.hyperbolic_index:
   hash: 37e491233eec57556805f7ecac8691252e193108f0396e8d550179148ae8ea6e
+  by: research preamble
+27BH integral.local_densities:
+  hash: cce8a0a629b08fd58ae4ac4d2b316a3a0da1db640edf04e4702171558e10e009
+  by: research preamble
+27BH integral.local_representations:
+  hash: 617e5e47cf804fb2487f5c40788d7f162f35f08c8f225825d949d08bd9e00ec3
   by: research preamble
 27BH integral.modular_scale:
   hash: ff7a4ede2d50d8c45bbd67003297ea22af2a280def34e4ff6e97d1cc63bd838c
@@ -19927,6 +19936,9 @@
 27VZ form.integer_valued:
   hash: 804716b7fd14b775451b53fc1261b1aecf2929cf8cfe3ed2136930588a871260
   by: research preamble
+27VZ integral.anisotropic_primes:
+  hash: 7086138348ed1fbec8f025116313b85ba9dd791afd478170d5253bdbb6406f98
+  by: research preamble
 27VZ integral.discriminant_form:
   hash: e5d64323def0aea8eff651289a8d3d8edd99dd709ddbbe71bf838241090bf310
   by: research preamble
@@ -19944,6 +19956,12 @@
   by: research preamble
 27VZ integral.hyperbolic_index:
   hash: ea585bbbbae0b7cf5c22b6aea52fa5a1129663c7ec57e464d05574f64cd18f8d
+  by: research preamble
+27VZ integral.local_densities:
+  hash: 13ed795556f41e0381b575e11215f2e91e95e26b93f3620e832f5e1b6a89592a
+  by: research preamble
+27VZ integral.local_representations:
+  hash: 2a4fbf35f35e7a33eb300a88c813c93f5c7e09a1328b2e00881f275ce202efb2
   by: research preamble
 27VZ integral.modular_scale:
   hash: 20807dff081eac27fc77c578f9536fc7e0bc05dbfc454b87228b4f2f30e90853
@@ -19978,6 +19996,9 @@
 29M7 form.integer_valued:
   hash: fdbc293df42dd27ed2129d26eb86655498103543bddcf23bd5bf31cebdb9c132
   by: research preamble
+29M7 integral.anisotropic_primes:
+  hash: 28cc77b517744fcf03dce17d8380a22a5253fab0d176c25b25957a31061e58d5
+  by: research preamble
 29M7 integral.discriminant_form:
   hash: 294405f587694f299719d02e27e8660a1d252fd8642ae957e643bfb6d534f8ce
   by: research preamble
@@ -19995,6 +20016,12 @@
   by: research preamble
 29M7 integral.hyperbolic_index:
   hash: 435e9c405d7dce8c6054d80069c89c03b647e46803a16c487bead5dfe9858847
+  by: research preamble
+29M7 integral.local_densities:
+  hash: 3780a7fe89293441fb5d68070dfaf8ed30aa6c3f01d2367dbe3c66d9cfe6437e
+  by: research preamble
+29M7 integral.local_representations:
+  hash: 9b2edba368737858e827505bf00e821c1b901a0a837644e2adb235b8e2439741
   by: research preamble
 29M7 integral.modular_scale:
   hash: 3fd20d8f18200f24b85ab46374bbcc37f302d16bca72eacd49e9ceed38bfbf71
@@ -20029,6 +20056,9 @@
 29RD form.integer_valued:
   hash: 6dd70e760590d225785cb62f6ddfce8dbca0b80f53435bd93bd9b70c7da36e2c
   by: research preamble
+29RD integral.anisotropic_primes:
+  hash: 73c4ed7abec8822373fc65dcdca30c9474667cfe22b1c90ba6b7eb6eaaf7a33f
+  by: research preamble
 29RD integral.discriminant_form:
   hash: bc8d9423736eb371e0ea249ddcde4fe3b2f2891866b4e123c93c0970403c94bc
   by: research preamble
@@ -20046,6 +20076,12 @@
   by: research preamble
 29RD integral.hyperbolic_index:
   hash: 7ff7f74a7f567209079ee791c2809829e2aed49ccb20eadb1e437a9b73a44c9f
+  by: research preamble
+29RD integral.local_densities:
+  hash: cd93c1f57cb228c2809ed94b5b39a55c8f4bba7b00a33d2c70b2f1ed4e422710
+  by: research preamble
+29RD integral.local_representations:
+  hash: 7c29f48dc4767af6ff0fce6e68fc7876c3300581a527e90c958a1fcecfb377df
   by: research preamble
 29RD integral.modular_scale:
   hash: 7e4402087486871147a46034afd6c744c31fb0c683ba8e8cf997e24e7aedc376
