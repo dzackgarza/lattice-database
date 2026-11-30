@@ -31486,11 +31486,26 @@
 3H5V definite.automorphism_group_order:
   hash: ae003d155523799737d13b88709190d8d1a51083763a7347a6460775f24f3257
   by: research preamble
+3H5V definite.genus_theta_series:
+  hash: 6658a895cd3ce3cbcbb66b9fabfb56157375f595923169b4e8823d9147c34ff5
+  by: research preamble
+3H5V definite.siegel_eisenstein_coefficients:
+  hash: 8dc5477ad1154f04b8e25c83c597b013eed93e68a3f68304960147f162560fac
+  by: research preamble
+3H5V definite.theta_series_cuspidal_component:
+  hash: b605fa82311fdc236329a6427c212bda2fb9b3be5943e8d13acacd3e939268c1
+  by: research preamble
 3H5V derive:
   hash: 8d067cd62368ec0ca05721c42ca03e2b1ebf96deedde3971d71ce258ab515785
   by: research preamble
 3H5V form.integer_valued:
   hash: 4b631aa949d3010814b4228f76c4f65f95a5d09f76d67817a8b536582416ae52
+  by: research preamble
+3H5V integral.anisotropic_primes:
+  hash: 5afbdddd8527da3f4f4f4dfd6968154852bb4ef6853b082341ac48145d2d9d06
+  by: research preamble
+3H5V integral.discriminant_sequence:
+  hash: 31d83ad8e5f430275dca91ba18ad615f6359b003968cbddde855d4c176b976e7
   by: research preamble
 3H5V integral.elementary_primes:
   hash: 0f20ef6aa46428a395c5d2cb79da5a8396f7055e6ee5d32a0e9d981c4387b203
@@ -31504,8 +31519,20 @@
 3H5V integral.hyperbolic_index:
   hash: 19c8c49defdf0c7ed0d513c10e5e972c1602f1154e7bf912dbe1d3763ec7a9cb
   by: research preamble
+3H5V integral.local_densities:
+  hash: d800e430c07bf7faad331314161ecd0a656571c0de497986a2d2522212ab7793
+  by: research preamble
+3H5V integral.local_representations:
+  hash: 7f4fb9cf2330ff04d957fb5182a91a864ea7589dc8f058ecd51c105d577257a1
+  by: research preamble
+3H5V integral.modular_scale:
+  hash: 12ad379108dce35fb5069f1058fa7972ec8b0e4df1ed16c02120e51349506fca
+  by: research preamble
 3H5V integral.overlattice_count:
   hash: 082e78ae58fde296c1e2a50deb45f1bd0ab1ea8835d685d08d198f4abc3440bf
+  by: research preamble
+3H5V integral.primitive_orbits:
+  hash: 1bd202f985bdcb15a50dc067b2347462806583295f41d1ede384b93898b3d28b
   by: research preamble
 3H5V integral.spinor_genera:
   hash: d2e663ad9e2954c51e741c6f5472f979f8fda7936f6cda21d25dc4eb5ea97b17
