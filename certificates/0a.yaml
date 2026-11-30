@@ -19777,11 +19777,29 @@
 2EHO integral.spinor_genus_count:
   hash: e7d150e24f758439e6d6eeb36803dc28eac28fc3f48faf2205583d4d836f7a78
   by: research preamble
+2F5X definite.automorphism_group_generator_morphisms:
+  hash: d2bffaf58327679d2a7bcd6831ae6bdccfd6144e00599b1a9e09c29470132e3c
+  by: research preamble
+2F5X definite.automorphism_group_order:
+  hash: b27f45d83e2efbc4218b87a574878055e7815cfd23f942d39bfed8f61feee15a
+  by: research preamble
+2F5X definite.genus_theta_series:
+  hash: 7be63df705e373390f882b0cdac49dd2afb74ac965d4b55673146f23a768c03f
+  by: research preamble
+2F5X definite.theta_series_cuspidal_component:
+  hash: e076b468606c0c6f8d80435dd164202aa4573bfee5134cbd843c3b6adb81732f
+  by: research preamble
 2F5X derive:
   hash: e31a1aa1b238dc430177dde9f288d83565d3e8cd7f6b5e8b9122df42a97f7824
   by: research preamble
 2F5X form.integer_valued:
   hash: d9ef89a79c2c12991a1983c1062eb3e9618e104917b462f56ec4193c36c607af
+  by: research preamble
+2F5X integral.discriminant_form:
+  hash: 41b2c9056ca7d67446a27ccb2b20857bb9f6a0abc456fbe339edd9d04e78b6cb
+  by: research preamble
+2F5X integral.discriminant_sequence:
+  hash: 2dd1156756a46305aa450ed0ee748c5f5693158f7f534b120f4336540ab2859a
   by: research preamble
 2F5X integral.elementary_primes:
   hash: e7c4975d122906b7f4e1da9ecdcd6d940301494d776f10093cd1f58e75b70ae1
@@ -19791,6 +19809,24 @@
   by: research preamble
 2F5X integral.genus_symbol:
   hash: bcac97b4e715c6f412bf213f4c2f043c6c500d3beb979902c0426f8304b4e68f
+  by: research preamble
+2F5X integral.hyperbolic_index:
+  hash: e4b9ab82e31b60a423512afeceebd5d0be7bb5d3ca7f1a2f57c3c39cf914b5d8
+  by: research preamble
+2F5X integral.modular_scale:
+  hash: dd56cb8ee006ab6bc0e9087af3b90c0d65986176842f31852693bc4309ef6c8c
+  by: research preamble
+2F5X integral.overlattice_count:
+  hash: a705383c5a5b1450fde6d1a8d1b31b8f9885f0986f15c6b5026da8cae138499d
+  by: research preamble
+2F5X integral.primitive_orbits:
+  hash: c592d5a15186f876b7501e07e478fac743f25fd583619bff12bbccf1b212ebab
+  by: research preamble
+2F5X integral.spinor_genera:
+  hash: 5e25e016b16bfb98c2383b4ddb57f2f9470f9938686c96cf80bfc76161d52f1f
+  by: research preamble
+2F5X integral.spinor_genus_count:
+  hash: 21fe7ef5c4de61900a3f2ecf9255f7cb44ee15c95764a393a7c1f08ba485404e
   by: research preamble
 2N1V definite.automorphism_group_generator_morphisms:
   hash: c1a6d3446cf932a6ae493ac221dcfb753f9d15b70acd0513eb4568a24261709b
