@@ -19993,6 +19993,9 @@
 2MCU form.integer_valued:
   hash: 926f7bd4718fc64e2496759120b353bc5bc3ebeda5e330ea2d082e253777299e
   by: research preamble
+2MCU integral.anisotropic_primes:
+  hash: faebbc1e62ff9cba763fdb66ec010a8ec2b017f6271ef0902158b16f32cb27f3
+  by: research preamble
 2MCU integral.discriminant_form:
   hash: da4cf51f3110fdcd8ff4b798bac3c35fcf1fcbba4c39cea7e4f4b45ce34d057d
   by: research preamble
@@ -20010,6 +20013,12 @@
   by: research preamble
 2MCU integral.hyperbolic_index:
   hash: 76f06e778683214fca5d1e5a313962fdd9552091834f13319874404c6360e678
+  by: research preamble
+2MCU integral.local_densities:
+  hash: f39a34e04ac5d62d373e3b611989b5205889556a2f31df4e5c6a1b61ae206cf7
+  by: research preamble
+2MCU integral.local_representations:
+  hash: e32a57a87824dfcf6f24b6fcecac596d431fa75d417713143d47f0332b04d220
   by: research preamble
 2MCU integral.modular_scale:
   hash: 150102d82ecb8547a7cb3d43818f6b2eeac0e4e1195d4b2358e3c4852b7dc60f

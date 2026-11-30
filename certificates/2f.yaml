@@ -24433,6 +24433,9 @@
 2MEO form.integer_valued:
   hash: 97b458ed1eb73f49163cf84a25f65db40b697dbfcdb8ae13d2b48a36482cccec
   by: research preamble
+2MEO integral.anisotropic_primes:
+  hash: 646125c56bb6e40a80ebe88b5c7066ae016705749b228d8d77515af1f4756914
+  by: research preamble
 2MEO integral.discriminant_form:
   hash: 85c5861b38e08c9539f18122b00f21dc2a12d52fd02f28469329e07593d47ec6
   by: research preamble
@@ -24450,6 +24453,12 @@
   by: research preamble
 2MEO integral.hyperbolic_index:
   hash: 8772ab6be5aef1da032f17afbc73e8eb5d93f36323827d2a18c68505bfdbff82
+  by: research preamble
+2MEO integral.local_densities:
+  hash: 9993e16bd90f8368a09a0095f573e8d0cfd23e6e95172baa34d120d44343b683
+  by: research preamble
+2MEO integral.local_representations:
+  hash: a874fa2e4af7b71c5d238943db4b2a91a0b183b8a78f1be1d4b9b39e6dc2c0df
   by: research preamble
 2MEO integral.modular_scale:
   hash: ba9ec2f81d92dc42a0ba30568c1b620f4d1a5de30127f67698561b1344a47ce0

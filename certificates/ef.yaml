@@ -21013,6 +21013,9 @@
 2M5C form.integer_valued:
   hash: 309e228143b119014e4494b7ac91d94ebec73f9592a53fefe8a0d1da586b2208
   by: research preamble
+2M5C integral.anisotropic_primes:
+  hash: 3af273f37818e69f394bdcf8c64f9ef7cd4206e7a7f85dfe580433d366cf93af
+  by: research preamble
 2M5C integral.discriminant_form:
   hash: 0e8d615ad99a2decc65a8ba5d4694ea491e0f550d897dcf3cc5105e374d0d7fe
   by: research preamble
@@ -21030,6 +21033,12 @@
   by: research preamble
 2M5C integral.hyperbolic_index:
   hash: 0ab9977502267d86e1a65c7658074ffaf49f68c88bb41ff8a83b92ec3c9b8e20
+  by: research preamble
+2M5C integral.local_densities:
+  hash: 20925f033c72d12ded245535fa77d3b6f951f59768ab083fb1260e79983d44cb
+  by: research preamble
+2M5C integral.local_representations:
+  hash: fe98ec865b0451413047dbdfd820106ee245e41aafb4e0da957f49f689fcb3fb
   by: research preamble
 2M5C integral.modular_scale:
   hash: 53b1f6fee35e554cbe8481788aa19b81ebc7d49a54c291504d73f668a53e3a20
