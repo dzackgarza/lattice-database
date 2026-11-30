@@ -3779,6 +3779,10 @@
   killed_by: memory
   peak_bytes: 13491998720
   limit_bytes: 1675943116
+2MAK integral.overlattice_count:
+  hash: 024c0ca32382044fff1af96d75fa944e950ac1bdf9f4ba248c02ecddb04b6213
+  seconds: 0
+  lost: true
 2RSZ integral.discriminant_form:
   hash: 415a8ddad5836ec21252d54cdbed3fb4c6e964d8667e7f91a82ef04dc6dab27b
   seconds: 6
@@ -4286,7 +4290,7 @@
   lost: true
 3TE2 integral.discriminant_sequence:
   hash: 84ad54adef4ef7bf4649318333628207d3caaaa13e544910cf90b35d13c59ca1
-  seconds: 12356
+  seconds: 14160
   lost: true
 44LI automorphisms.automorphism_group_generator_morphisms:
   hash: 2d50e424fd70a09337d5b717025496a8199b71ce093d2f070fd801742d9c412f
