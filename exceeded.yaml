@@ -3795,7 +3795,7 @@
   seconds: 19565
 3GP1 integral.discriminant_sequence:
   hash: 947d2f904dbe7001f7fd0edb826b2bf4fbda32d046579407b0b11ce2c4b8ec5a
-  seconds: 1532
+  seconds: 3336
   lost: true
 3GP1 integral.overlattice_count:
   hash: dc927e7dffa463fb642e33538f94079ce2a08d4cff738b359d68d8d689fa7d5d
@@ -4129,14 +4129,6 @@
 66NC definite.automorphism_group_order:
   hash: 41e5867437833688acb060ec98a13d5ee87e59ea518b0cd41a1b1ea41d377095
   seconds: 601
-  lost: true
-6GYX definite.automorphism_group_generator_morphisms:
-  hash: a332067c3323acebab19412853cd6fe51d857eb7d422d8526cea9437a6c6e396
-  seconds: 2710
-  lost: true
-6GYX definite.automorphism_group_order:
-  hash: ac89d91a0ea23754ecbe0f1417e51343b0c47f30d0130c31e9b9b11709c3d499
-  seconds: 2710
   lost: true
 6JRR arithmetic-group.otilde-plus-t-co.index_in_orthogonal_group:
   hash: acad0e18f0c158ad5bda122e435bae4133bd93287223e2a8ce2c8b611148e2d3
