@@ -9816,6 +9816,120 @@
     database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
     research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
   notes: []
+2EKF derive:
+  disposition: open
+  attempts:
+  - hash: 800575d5aec66d9d968ae4e6e7b936e523f9492b6ba3c961c6730a21e8673171
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 1
+      - 1
+    - - 0
+      - 4
+      - 1
+      - 0
+      - 1
+    - - 0
+      - 1
+      - 4
+      - 2
+      - 1
+    - - 1
+      - 0
+      - 2
+      - 6
+      - 0
+    - - 1
+      - 1
+      - 1
+      - 0
+      - 8
+    reason: memory exhausted
+    stderr: ''
+    seconds: 40.539690293000604
+    recorded_at: 2026-11-30 21:59:57.841846+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
+    database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
+    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+  notes: []
+2EOO derive:
+  disposition: open
+  attempts:
+  - hash: 535c27e86cd63e99696d4a2663a0bbac6a72497972e2e0bd42f729fa262b5289
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 1
+      - 1
+    - - 0
+      - 4
+      - 2
+      - 1
+      - 0
+    - - 0
+      - 2
+      - 4
+      - 1
+      - 0
+    - - 1
+      - 1
+      - 1
+      - 6
+      - 0
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 8
+    reason: memory exhausted
+    stderr: ''
+    seconds: 45.50531877299909
+    recorded_at: 2026-11-30 22:10:26.828706+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
+    database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
+    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+  notes: []
+2ERV derive:
+  disposition: open
+  attempts:
+  - hash: ac8641610328568f48d27873b3d1d307f902c7c6502604c39f952f4f32fb9225
+    gram_tensor:
+    - - 4
+      - 1
+      - 2
+      - 1
+      - 0
+    - - 1
+      - 4
+      - 0
+      - 2
+      - 0
+    - - 2
+      - 0
+      - 6
+      - 3
+      - 3
+    - - 1
+      - 2
+      - 3
+      - 6
+      - 3
+    - - 0
+      - 0
+      - 3
+      - 3
+      - 6
+    reason: killed by signal 9
+    stderr: ''
+    seconds: 48.80045696900015
+    recorded_at: 2026-11-30 22:15:58.204134+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
+    database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
+    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+  notes: []
 2MZV integral.discriminant_form:
   disposition: open
   attempts:
