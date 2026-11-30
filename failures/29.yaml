@@ -11572,13 +11572,13 @@
       - 0
       - -3
       - 6
-    reason: certification budget exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 19536.0
-    recorded_at: 2026-11-29 23:26:52.356779+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
-    database_revision: 4593cb5bc61c2330c1b215d80ab0d90169ff326e
-    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+    seconds: 1653.0
+    recorded_at: 2026-11-29 19:08:55.341559+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46296854356/attempts/1
+    database_revision: bafb71bfe544f711b715cecae003cae4d47f1125
+    research_revision: 6bfc379b4aeeeee1c15ad1b95543e232b8859d35
   notes: []
 4HLG definite.siegel_eisenstein_coefficients:
   disposition: open
