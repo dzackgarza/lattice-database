@@ -10599,6 +10599,44 @@
     database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
     research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
   notes: []
+2DFW derive:
+  disposition: open
+  attempts:
+  - hash: 7af7919f49c5a80c05d42ce349e7a0fd32bc2c0f9b853f7429c513c4becb9531
+    gram_tensor:
+    - - 2
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 2
+      - 0
+      - 0
+      - 1
+    - - 1
+      - 0
+      - 4
+      - 2
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 6
+      - 1
+    - - 0
+      - 1
+      - 0
+      - 1
+      - 14
+    reason: killed by signal 9
+    stderr: ''
+    seconds: 41.92619724399992
+    recorded_at: 2026-11-30 20:16:41.740535+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
+    database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
+    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+  notes: []
 2MX6 integral.discriminant_form:
   disposition: open
   attempts:

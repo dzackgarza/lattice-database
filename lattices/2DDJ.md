@@ -16,6 +16,11 @@ certifications:
   definite.automorphism_group_order: 263630682cd7f1beb3bb920633a5c15da1b52427330ded22ede3ef2ceb57fbae
   definite.automorphism_group_generator_morphisms: eadc9dbf8d52e21ac646d0d6c79a2dfa5155dbbfcaf0a0ae14e5f63250e81ef9
   integral.discriminant_sequence: ad2e26a1163543780cf5279e5df00a0dc9e3f2799c3149830154b8b2034ca701
+  integral.discriminant_form: 6f8d2f7043f2c5821ad1e1ed21baf61e419636508a3f0fce7a32fc2c46ad1572
+  integral.primitive_orbits: aa500c2f65a177a95e813e339c3782a5a6dabe3d94273aa4ad05824585978381
+  integral.modular_scale: a09583ddbe5c1d3e5f55249c298293fd822670a4fffd1b757f21507263719783
+  definite.genus_theta_series: 97f190fb170cea0b9a5914179f92a85beed6659d06f14d47a68aef53992513ae
+  definite.theta_series_cuspidal_component: fb2c27d0b342885243ce9c756be9084eea309814dcc60c5401d1fcc12dc06c14
 rank: 5
 gram_tensor:
 - [4, 2, 0, 2, 2]
@@ -38,6 +43,7 @@ integral:
   elementary_primes: []
   parity: even
   level: 452
+  modular_scale: false
   discriminant_group: [2, 2, 226]
   discriminant_sequence:
     discriminant_factors: [2, 2, 226]
@@ -88,6 +94,43 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [35]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 0
+      z: [0, 0, 0, 2]
+      w: [0, 0, 0, 0]
+    SO:
+      constant: 0
+      z: [0, 0, 0, 3]
+      w: [0, 0, 0, 0]
+    Otilde:
+      constant: 0
+      z: [0, 0, 0, 8]
+      w: [0, 0, 0, 0]
+    SOtilde:
+      constant: 0
+      z: [0, 0, 0, 8]
+      w: [0, 0, 0, 0]
+    O+:
+      constant: 0
+      z: [0, 0, 0, 3]
+      w: [0, 0, 0, 0]
+    SO+:
+      constant: 0
+      z: [0, 0, 0, 3]
+      w: [0, 0, 0, 0]
+    Otilde+:
+      constant: 0
+      z: [0, 0, 0, 8]
+      w: [0, 0, 0, 0]
+    SOtilde+:
+      constant: 0
+      z: [0, 0, 0, 8]
+      w: [0, 0, 0, 0]
+  discriminant_form:
+    orthogonal_group_order: 12
+    isotropic_classes: 1
+    isotropic_orbits: 1
 definite:
   minimum: 4
   kissing_number: 8
@@ -104,6 +147,8 @@ definite:
   - [1, 0, 0, 0, 0]
   perfect: false
   theta_series: [1, 0, 0, 0, 8, 0, 12, 0, 24]
+  genus_theta_series: [1, 0, 11232/6385, 0, 58464/6385, 0, 94608/6385, 0, 94176/6385]
+  theta_series_cuspidal_component: [0, 0, -11232/6385, 0, -7384/6385, 0, -17988/6385, 0, 59064/6385]
   root_system: []
   roots:
   - type: A2
