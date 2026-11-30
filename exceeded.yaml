@@ -4065,6 +4065,10 @@
 4VNE automorphisms.automorphism_group_order:
   hash: 463f52ec020417a487addf837c375452ab3a501183511908a1341db7f9740080
   seconds: 19499
+4VNE integral.discriminant_sequence:
+  hash: 328d2aa91dd90de710c0e3ba1fca2b6ebb0bced4bfab709675f286e4132b6bcc
+  seconds: 8836
+  lost: true
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
