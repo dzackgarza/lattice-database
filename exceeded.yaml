@@ -3794,6 +3794,10 @@
   killed_by: memory
   peak_bytes: 13491998720
   limit_bytes: 1675943116
+2MAK integral.overlattice_count:
+  hash: 024c0ca32382044fff1af96d75fa944e950ac1bdf9f4ba248c02ecddb04b6213
+  seconds: 0
+  lost: true
 2RSZ integral.discriminant_form:
   hash: 415a8ddad5836ec21252d54cdbed3fb4c6e964d8667e7f91a82ef04dc6dab27b
   seconds: 6
@@ -4095,6 +4099,9 @@
 3GOF integral.discriminant_sequence:
   hash: 089a415a1235b6d2dbc6925803a92f59c4d22905d95818f33f91f9b32badcbe7
   seconds: 19565
+3GP1 integral.discriminant_sequence:
+  hash: 947d2f904dbe7001f7fd0edb826b2bf4fbda32d046579407b0b11ce2c4b8ec5a
+  seconds: 19432
 3GP1 integral.overlattice_count:
   hash: dc927e7dffa463fb642e33538f94079ce2a08d4cff738b359d68d8d689fa7d5d
   seconds: 15
@@ -4146,7 +4153,7 @@
   seconds: 18241
 3GRV integral.discriminant_sequence:
   hash: 9fadfd32c6a007db42dfbac25dc840f6f479aa3cb5c52e7111effda219bd0a7a
-  seconds: 1628
+  seconds: 3431
   lost: true
 3GSR integral.discriminant_sequence:
   hash: a4768ee39d81678cf4d6e8bb88fa4a8380d184e12d1efdc12f5843601e91fc76
@@ -4227,10 +4234,6 @@
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
   seconds: 1669
-  lost: true
-3H5V integral.discriminant_sequence:
-  hash: b994814590f6fd6517bdb6f95c5c8093f0fb9f846dcdfd0cd31eb72366bc9382
-  seconds: 3491
   lost: true
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
@@ -4430,6 +4433,12 @@
 64J3 definite.automorphism_group_order:
   hash: 2f2053fa728405e9ea3b6ca7be8b6684676a5000199a1326c9bcd2fc66a8c169
   seconds: 19385
+661W definite.automorphism_group_generator_morphisms:
+  hash: 258e3a64f6951faf88f921c6cd4207b37792dd431e23871d949f3ea938bd6fe2
+  seconds: 19539
+661W definite.automorphism_group_order:
+  hash: 72dcdca1e3b2d2b20d0f11a0d83c2f357eee40c45655905f3dbe09ab442c6b1a
+  seconds: 19559
 66NC definite.automorphism_group_generator_morphisms:
   hash: d045b467b278d99a904875d1903c4d606ba03fa478a85f1dd2e6066c4341ad31
   seconds: 601
