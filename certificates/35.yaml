@@ -30001,6 +30001,15 @@
 6BUP form.integer_valued:
   hash: 8910ffde0da54567ef226b31ff7cde5f5a42f99ac6f49eb7c3b726e01d7f3a89
   by: research preamble
+6BUP integral.anisotropic_primes:
+  hash: 9c1d5209da569c297257ac7a172c990eec50f691b4ea194e082552a670647a49
+  by: research preamble
+6BUP integral.discriminant_form:
+  hash: 092d9d4639245dcbbd3dee1e53ad7949d69adeb875c442448ce7615fa40c4eca
+  by: research preamble
+6BUP integral.discriminant_orbits:
+  hash: c0680674a264adcbaef0115f4fb412223c75564f1cd6d6e06c9e9e4bb7cce1cf
+  by: research preamble
 6BUP integral.elementary_primes:
   hash: b1e3c5c3e3a48345cb172a51a1e2b4be38392aca24b6afb076a6a1db8a120748
   by: research preamble
@@ -30013,8 +30022,20 @@
 6BUP integral.hyperbolic_index:
   hash: 5ac51c2a90c0d31314904cbe149348e800e28d12f0f506d432613fd710fa6719
   by: research preamble
+6BUP integral.local_densities:
+  hash: d1aadfa37a3ec4a84e68bd19781ea574b0cf5c3d5dfec5892dfca1e57f837176
+  by: research preamble
+6BUP integral.local_representations:
+  hash: 1e167088b5aeef10c19bdb1b841373d208b5862523f29b5c55b7f67b79d4a120
+  by: research preamble
+6BUP integral.modular_scale:
+  hash: 063d105db7cdc19bb824efc27df2707a78dd8929ea4f3cff25c28dde1513358f
+  by: research preamble
 6BUP integral.overlattice_count:
   hash: cd181450404d9a413b48b226f48eaf4767c93072dd9eafc7df902635e8672825
+  by: research preamble
+6BUP integral.primitive_orbits:
+  hash: 50e6f8add8adad572760ae30d4796e20119752445c0cd6fc43e791085bb86511
   by: research preamble
 6BUP integral.spinor_genera:
   hash: 3dcac896833ad6bb7c96211122f59a140285a0f70daeee5005264595553bc4f4
