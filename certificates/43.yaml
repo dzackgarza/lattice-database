@@ -33481,6 +33481,30 @@
 3IEW integral.spinor_genus_count:
   hash: 0a08236617c69aabf72bcd23754d8e0c124248ec553725599845184dc668cbdc
   by: research preamble
+40ZX derive:
+  hash: 57e90665bc21e7b290cee25a88bcf4d1e7c9c71d2e56c460369b30f4c6a7c165
+  by: research preamble
+40ZX form.integer_valued:
+  hash: c3de5a23733f71b2f98577853b594416e02045b68d5c430d36f12acb2a213758
+  by: research preamble
+40ZX integral.elementary_primes:
+  hash: fbde6eee23bac2195e8377e996bcd944ef1ec455ef1aa590fda5b73da0a852e7
+  by: research preamble
+40ZX integral.genus_class_count:
+  hash: 43aeb6067cd5f542be8f8964f8a410214135aa3824858dc5d1f6a79074c9d988
+  by: research preamble
+40ZX integral.genus_symbol:
+  hash: d0c646b80b22a085d9422942e698f11cc44e12c4c28e54644ae668d42d9931fb
+  by: research preamble
+40ZX integral.overlattice_count:
+  hash: c6ed68f4b9231712817874f569a6ae1f686f6f775326d0907ccbcfdc40d891ab
+  by: research preamble
+40ZX integral.spinor_genera:
+  hash: 4cf89d735288915e196aceb8a4c555c8b163d1dc21d377c33244ad966cf19362
+  by: research preamble
+40ZX integral.spinor_genus_count:
+  hash: 35e5886c6f720a0260527b84f1763373d204432dec3e2ae7a7d8bc8a82777c5e
+  by: research preamble
 6DPL automorphisms.automorphism_group_generator_morphisms:
   hash: 3280b1d30378c5462d67c5f0b98ff24c9690e0bb64635a23b30572c8b71ac672
   by: research preamble
