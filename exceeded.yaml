@@ -5166,10 +5166,6 @@
   hash: 48aa334f2d9f40e33f4c82184162b27835a64157869028cb97fa8bc38a1740e3
   seconds: 1653
   lost: true
-48J9 integral.hyperbolic_index:
-  hash: 025a1ea3263f95158ecace53b64dde2d6fc4791470435194b511e0bff13cd004
-  seconds: 0
-  lost: true
 48YN integral.primitive_orbits[SOtilde]:
   hash: 9e1c166422b378d94310bb7b61abeb33d8e2cd6ec2a08cf2b0a62e00dcdedc04
   seconds: 15073
@@ -5239,6 +5235,10 @@
 52HJ integral.hyperbolic_index:
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
+  lost: true
+56GR integral.hyperbolic_index:
+  hash: 729aa6160bdccfd4664a431b33bab5488a24931482d6ddd001e2fed597297c23
+  seconds: 60
   lost: true
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
