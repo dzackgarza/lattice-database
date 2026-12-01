@@ -4800,6 +4800,9 @@
   hash: d3151164a8670fd1bcb27738b45638f5b60aa566980abce2d97000b9fb46a813
   seconds: 1532
   lost: true
+3TE2 integral.discriminant_sequence:
+  hash: 84ad54adef4ef7bf4649318333628207d3caaaa13e544910cf90b35d13c59ca1
+  seconds: 19331
 44LI automorphisms.automorphism_group_generator_morphisms:
   hash: 2d50e424fd70a09337d5b717025496a8199b71ce093d2f070fd801742d9c412f
   seconds: 1082
@@ -4816,9 +4819,6 @@
   hash: 942884c9e5f20daa0f4719571338a60c01010b88f30ac8995a4ed58664dd2071
   seconds: 1662
   lost: true
-44LI integral.primitive_orbits[SO+]:
-  hash: d025f89c00b115d23db7e069c7ef420a7ea4b29d026d5a36c389c9f8fc9d1396
-  seconds: 19532
 44LI integral.primitive_orbits[SO]:
   hash: 48aa334f2d9f40e33f4c82184162b27835a64157869028cb97fa8bc38a1740e3
   seconds: 1653
