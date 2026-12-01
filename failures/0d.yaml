@@ -10786,13 +10786,13 @@
       - 2
       - 2
       - 12
-    reason: memory exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 50.70209220099969
-    recorded_at: 2026-11-30 23:23:11.871671+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
-    database_revision: 27747df3e76b7acb43d85f817620e528645a11ee
-    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+    seconds: 0.0
+    recorded_at: 2026-11-30 23:55:24.445862+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46536595288/attempts/1
+    database_revision: 40192812c7c3001c40bf3a3a53dfabe16939f4bb
+    research_revision: c46b4614e51c7b94fb9222b2e6a8284e891a1e96
   notes: []
 2BWO derive:
   disposition: open
@@ -10980,44 +10980,6 @@
       Algebraic Real 56/25 to Integer\n"
     seconds: 0.7522231130005821
     recorded_at: 2026-11-30 23:47:36.428558+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
-    database_revision: 27747df3e76b7acb43d85f817620e528645a11ee
-    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
-  notes: []
-2CBW derive:
-  disposition: open
-  attempts:
-  - hash: ce3b26377fbc6219e0a6b5985cc3214967845ab43e9e793c006d632f8510bc57
-    gram_tensor:
-    - - 2
-      - 0
-      - 1
-      - 0
-      - 1
-    - - 0
-      - 2
-      - 0
-      - 1
-      - 0
-    - - 1
-      - 0
-      - 6
-      - 2
-      - 0
-    - - 0
-      - 1
-      - 2
-      - 8
-      - 3
-    - - 1
-      - 0
-      - 0
-      - 3
-      - 8
-    reason: memory exhausted
-    stderr: ''
-    seconds: 60.79697185199984
-    recorded_at: 2026-12-01 00:36:09.204231+00:00
     run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
     database_revision: 27747df3e76b7acb43d85f817620e528645a11ee
     research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
