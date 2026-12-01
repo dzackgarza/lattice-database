@@ -12050,13 +12050,14 @@
       - 2
       - -3
       - 8
-    reason: memory exhausted
+    reason: memory exhausted at 11.4 GiB while the run kept 1.5 GiB free (recovered
+      from exceeded.yaml)
     stderr: ''
-    seconds: 45.48412840200035
-    recorded_at: 2026-11-30 23:17:55.468459+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
-    database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
-    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+    seconds: 45.0
+    recorded_at: 2026-11-30 23:56:04.891288+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46536595288/attempts/1
+    database_revision: 40192812c7c3001c40bf3a3a53dfabe16939f4bb
+    research_revision: c46b4614e51c7b94fb9222b2e6a8284e891a1e96
   notes: []
 2FL8 definite.siegel_eisenstein_coefficients:
   disposition: open
@@ -12133,6 +12134,44 @@
     run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
     database_revision: 14f7c5366e7773c44ab89f5f47c489b85a7ad77a
     research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+  notes: []
+2FL8 integral.overlattice_count:
+  disposition: open
+  attempts:
+  - hash: 7df34b2a8223d9d50e5e8a300fc4cb2035dd7c654fa51a38f90e33165fbdd82c
+    gram_tensor:
+    - - 2
+      - 1
+      - 1
+      - 0
+      - 0
+    - - 1
+      - 2
+      - 0
+      - 1
+      - 0
+    - - 1
+      - 0
+      - 6
+      - 1
+      - 2
+    - - 0
+      - 1
+      - 1
+      - 8
+      - -2
+    - - 0
+      - 0
+      - 2
+      - -2
+      - 10
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 0.0
+    recorded_at: 2026-11-30 23:56:19.267651+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46536595288/attempts/1
+    database_revision: 40192812c7c3001c40bf3a3a53dfabe16939f4bb
+    research_revision: c46b4614e51c7b94fb9222b2e6a8284e891a1e96
   notes: []
 2FMY definite.siegel_eisenstein_coefficients:
   disposition: open

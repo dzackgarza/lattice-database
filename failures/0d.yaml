@@ -10786,13 +10786,13 @@
       - 2
       - 2
       - 12
-    reason: memory exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 50.70209220099969
-    recorded_at: 2026-11-30 23:23:11.871671+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46433165589/attempts/1
-    database_revision: 27747df3e76b7acb43d85f817620e528645a11ee
-    research_revision: 39801a346306d60c78d445fbe71f8ac2385fc683
+    seconds: 0.0
+    recorded_at: 2026-11-30 23:55:24.445862+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46536595288/attempts/1
+    database_revision: 40192812c7c3001c40bf3a3a53dfabe16939f4bb
+    research_revision: c46b4614e51c7b94fb9222b2e6a8284e891a1e96
   notes: []
 2BWO derive:
   disposition: open
