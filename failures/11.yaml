@@ -12069,6 +12069,44 @@
     database_revision: 3ccf865c9fcb3b7dae2d6c3a9aaaac4b6e146333
     research_revision: 98aab0a3f6b592ff5cf93e213b62b6bee08a3920
   notes: []
+4NT0 integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - -2
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19500.0
+    recorded_at: 2026-12-02 03:03:48.499465+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46748422635/attempts/1
+    database_revision: c028b44ecd425d49849a892a03c912e9021e8036
+    research_revision: c1c3b751340fe2922735b2405d55a522eef8802f
+  notes: []
 4NT0 integral.hyperbolic_index:
   disposition: open
   attempts:
