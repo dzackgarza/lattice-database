@@ -374,11 +374,12 @@ def test_an_indefinite_card_requests_its_orbit_rows_and_its_automorphism_generat
     source = frontmatter.load(str(REPOSITORY / "lattices" / "0016.md"))
     metadata = corpus.front_matter(source)
     held = derived()
-    without("0016", "indefinite", metadata, held, "integral.primitive_orbits", "automorphisms.automorphism_group_generator_morphisms")
+    without("0016", "indefinite", metadata, held, "integral.primitive_orbits", "integral.discriminant_sequence", "automorphisms.automorphism_group_generator_morphisms", "automorphisms.automorphism_group_order")
     (tmp_path / "lattices" / "0016.md").write_text(records.record_text(metadata, source.content))
     requested = [field for request in genus.requests(corpus.load(tmp_path), held, {}, ()) for field in request["fields"]]
     assert "derive" not in requested, "a current derivation selects this card's fields, so the queue is the one a run works"
     assert "automorphism_group_generator_morphisms" in requested
+    assert "discriminant_sequence" in requested
     assert "automorphism_group_order" in requested, "O(U) is finite, and the order is a field of this card"
     assert {field for field in requested if field.startswith("primitive_orbits[")} == {
         genus.orbit_row("primitive_orbits", subgroup) for subgroup in STANDARD_SUBGROUPS
@@ -494,8 +495,8 @@ def test_a_definite_binary_lattice_requests_spinor_and_discriminant_orbit_fields
 
 
 @pytest.mark.parametrize("field", ["spinor_genus_count", "spinor_genera", "spinor_regular", "discriminant_orbits"])
-def test_binary_owner_refusal_is_persisted(tmp_path: Path, field: str) -> None:
-    """#8: a real owner refusal is reported, persisted and quarantined without a certificate."""
+def test_binary_owner_result_or_refusal_is_persisted(tmp_path: Path, field: str) -> None:
+    """#8: the owner now answers discriminant orbits on A2, and refuses the three spinor fields."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
@@ -509,15 +510,26 @@ def test_binary_owner_refusal_is_persisted(tmp_path: Path, field: str) -> None:
     loaded = corpus.load(tmp_path)
     computation = genus.name("0012", field, "definite")
     assert field in {f for request in genus.requests(loaded, held, {}, ("0012",)) for f in request["fields"]}
-    with pytest.raises(ChildProcessError, match="0012"):
+    if field == "discriminant_orbits":
         genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
-    failure = failures.load(tmp_path)[computation]
-    assert failure.disposition == "open"
-    assert failure.attempts[-1].stderr
-    assert computation not in certificates.load(tmp_path)
-    assert field not in corpus.front_matter(corpus.read_card(path))[block]
-    genus.certify(tmp_path, corpus.load(tmp_path), held, ("0012",), time.time() + 60, fields=(field,))
-    assert len(failures.load(tmp_path)[computation].attempts) == 1
+        stored = corpus.front_matter(corpus.read_card(path))
+        value = stored[block][field]
+        row = {"constant": 1, "z": [0, 1, 0, 1], "w": [0, 1, 0, 1]}
+        assert genus.certified_value(field, value) == {group: row for group in STANDARD_SUBGROUPS}
+        certificate = certificates.load(tmp_path)[computation]
+        assert certificate.hash == certificates.certification_hash(computation, Lattice.model_validate(stored), genus.certified_value(field, value))
+        assert stored["certifications"][f"{block}.{field}"] == certificate.hash
+        assert computation not in failures.load(tmp_path)
+    else:
+        with pytest.raises(ChildProcessError, match="0012"):
+            genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
+        failure = failures.load(tmp_path)[computation]
+        assert failure.disposition == "open"
+        assert "rank at least three" in failure.attempts[-1].stderr
+        assert computation not in certificates.load(tmp_path)
+        assert field not in corpus.front_matter(corpus.read_card(path))[block]
+        genus.certify(tmp_path, corpus.load(tmp_path), held, ("0012",), time.time() + 60, fields=(field,))
+        assert len(failures.load(tmp_path)[computation].attempts) == 1
 
 
 def test_a_definite_binary_lattice_requests_its_genus_series_siegel_product_and_local_conditions(
