@@ -118,7 +118,6 @@ because a flag count is stored with the two counts it joins.
 def certified_value(field: str, value: Yaml, lattice: Lattice | None = None) -> Yaml:
     """The stored value committed to by one completed preamble computation."""
     if field == "automorphism_group_generator_morphisms" or (field.startswith(ARITHMETIC_PREFIX) and field.endswith(".generator_morphisms")):
-        # The names a card lists are its own choice; the commitment is to the matrices they name.
         if lattice is None or not isinstance(value, list):
             return value
         by_name = {morphism.name: morphism for morphism in lattice.morphisms if morphism.target == lattice.tag and morphism.scale == 1}
@@ -166,19 +165,11 @@ def applies(field: str, lattice: Lattice) -> bool:
       (`generators_are_certified_complete` is `False`; sage-extensions#603 is the owner's issue for
       that family, #312 having supplied the image and its membership test), so a run of it
       counts identifications and not orbits, and no preamble operation states the count.
-
-    Two rules below read the owner's domain off the card's own data, and they are exceptions because
-    that refusal does not survive: a field whose computation raises ends its worker, and `certify`
-    raises `ChildProcessError` once the queue is done, so a card asked for a field the owner does not
-    define for it makes the run red. Every other field is still asked on every card that can store
-    it, and an owner that refuses one of those is recorded by `failures.record` and reported once.
     """
     if field in {"cusp_form_coordinates", "polarization_counts", "cusp_chambers", "cusp_root_orbits"}:
         return False
     block_name, _model = stored_in(field, lattice.definiteness)
     match block_name:
-        # The block gate only rejects: a field it admits is requested, whatever the operation's
-        # own domain turns out to be, and the owner's raise is what answers for that domain.
         case "definite" if lattice.definite is None:
             return False
         case "indefinite" if lattice.indefinite is None:
@@ -190,25 +181,6 @@ def applies(field: str, lattice: Lattice) -> bool:
     match field:
         case "roots" | "norms":
             return lattice.definite is None
-        case "spinor_regular" | "spinor_genus_count" | "spinor_genera":
-            # The owner defines the spinor fields in rank at least three and states the rank in its
-            # own refusal: `spinor_genus_count` raises "the spinor-genus count of Genus of even
-            # integral lattices of signature (2, 0) and determinant 3 is taken here in rank at least
-            # three, and the rank is 2", and `spinor_genus_class_numbers` — which `spinor_genera`
-            # and `is_spinor_regular` both reach — raises "spinor genera of Integral lattice of rank
-            # 2 and signature (2, 0) require a nondegenerate lattice of finite rank at least three".
-            # The rank is the card's own datum, so the threshold is read from the card and not
-            # copied from the owner's code, and a card of rank three or more is asked as before.
-            return lattice.rank is not None and lattice.rank >= 3
-        case "discriminant_orbits":
-            # `theory/orbits.md` gives the two orbit series to two kinds of card: $F_{L,\Gamma}$ is
-            # enumerated from a definite card's vectors and stored in `integral.primitive_orbits`,
-            # while $F_{A_L,\Gamma}$ is the series on the discriminant group of an even lattice whose
-            # hyperbolic index is at least two, and it is stored in `integral.discriminant_orbits`.
-            # No definite card carries the second series — the corpus's only two, 0040 and 0283, are
-            # indefinite — and asking one leaves an uncertified `integral.discriminant_orbits` in the
-            # queue of every run over A2.
-            return lattice.integral is not None and lattice.definite is None
         case _:
             return True
 
@@ -300,7 +272,6 @@ def stored_in(field: str, definiteness: str | None = None) -> tuple[str, type[Ba
         case ("automorphism_group_order" | "automorphism_group_generator_morphisms", "indefinite"):
             return AUTOMORPHISMS, Automorphisms
         case ("polarization_counts", _):
-            # Outside BLOCKS: the preamble does not compute it, and a cited count is never requested.
             return "integral", IntegralData
         case _:
             return BLOCKS[field]
@@ -382,13 +353,10 @@ def arithmetic_requests(
             field = f"{ARITHMETIC_PREFIX}{slug}.{short}"
             computation = name(lattice.tag, field, lattice.definiteness)
             stored = getattr(card.data, short)
-            # The group card states the generator names as a tuple; its commitment is the matrices.
             value = list(stored) if isinstance(stored, tuple) else stored
             expected_hash = certificates.certification_hash(computation, lattice, certified_value(field, value, lattice))
             if stored is None or certificates.is_pending(held, computation, lattice.certifications.get(field), expected_hash):
                 chosen.append((field, {"slug": slug, "standard_name": card.standard_name}))
-        # A named count takes the counts the schema makes it depend on, and no others; a run that
-        # names its cards and no computation asks for all three, since nothing else ever asks.
         named_counts = {
             short
             for short in ARITHMETIC_ORBIT_FIELDS
@@ -522,13 +490,10 @@ def requests(
         if needs_derive and failures.blocked(triage, derive_name, lattice):
             continue
         if not needs_derive and lattice.rank is None:
-            # A timed-out derivation cannot supply missing hypotheses for later operations.
             continue
         if lattice.determinant == 0:
             applicable = ["integer_valued"]
         else:
-            # Before derivation the card lacks the hypotheses that select its fields, so all
-            # are requested and the worker keeps those that apply to the derived card.
             applicable = list(BLOCKS) if lattice.rank is None or needs_derive else [field for field in BLOCKS if applies(field, lattice)]
         fields = []
         for field in applicable:
@@ -541,25 +506,16 @@ def requests(
             expected_hash = certificates.certification_hash(computation, lattice, certified_value(field, stored_value, lattice))
             pending = stored_value is None or certificates.is_pending(held, computation, cited.get(f"{block_name}.{field}"), expected_hash)
             if field == "primitive_orbits" and lattice.definiteness == "indefinite":
-                # The eight rows are eight computations: one subgroup that does not return costs its
-                # own row, and the rows that do return are stored and certified without it (#7).
                 rows = orbit_rows_to_ask(lattice, field, stored_value, triage, log)
                 if not rows and pending:
-                    # Every row is stored and the certificate is stale: one row re-mints it over the
-                    # rows the card states, rather than the whole series being asked again.
                     rows = orbit_rows_to_ask(lattice, field, stored_value, triage, log, only_missing=False)[:1]
                 fields.extend(rows)
-                # The plane count of a row is its own computation: a run asks for it by name, or
-                # for the cards it named rather than for a shard.
                 fields.extend(orbit_plane_rows_to_ask(lattice, field, stored_value, triage, log, wanted, named=bool(tags)))
                 continue
             if pending:
                 fields.append(field)
         if needs_derive:
             fields.insert(0, "derive")
-        # The arithmetic-group cards of this lattice state values computed from this card's Gram
-        # tensor, so they are requested with it, after its own fields — unless an earlier run of that
-        # computation is quarantined in triage, or outran a whole job.
         arithmetic = [
             (field, group)
             for field, group in arithmetic_requests(lattice, loaded, held, wanted, named=bool(tags))
@@ -570,7 +526,6 @@ def requests(
         ] if lattice.determinant else []
         fields = [*fields, *(field for field, _group in arithmetic)]
         if needs_derive and exceeded.was_lost(log, derive_name, lattice):
-            # Without its derivation the card has no hypotheses for its other fields.
             lost_fields, fields = fields, []
         else:
             lost_fields = [field for field in fields if exceeded.was_lost(log, name(lattice.tag, field, lattice.definiteness), lattice)]
@@ -599,7 +554,6 @@ def requests(
                 request["arithmetic_groups"] = [group for field, group in arithmetic if field in fields]
             if needs_derive:
                 request["record"] = metadata
-                # Derivation supplies the hypotheses even when another field was interrupted.
                 request["fields"] = ["derive", *[field for field in fields if field != "derive"]]
             if request["fields"]:
                 if set(interrupted) - SEMI_DECISIONS:
@@ -607,14 +561,9 @@ def requests(
                 else:
                     chosen.append(request)
             if semi:
-                # A card that needs derivation carries its record, which selects the searches that apply.
-                # The request is marked, so a run can take one phase or the other.
                 (resumed_searches if set(interrupted) & SEMI_DECISIONS else searches).append({**request, "fields": semi, "searches": True})
             sizes[lattice.tag] = (len(gram), abs(lattice.determinant or Fraction(0)))
 
-    # Smaller cards finish sooner, so each job certifies as many values as it can. A
-    # semi-decision can hold its worker for the rest of the job, so the searches of
-    # every card follow the fields that every procedure finishes.
     def by_size(request: Request) -> tuple[int, Fraction]:
         return sizes[request["tag"]]
 
@@ -645,7 +594,7 @@ def _resident_bytes(group: int) -> int:
         try:
             fields = stat.read_text().rsplit(")", 1)[1].split()
         except OSError:
-            continue  # The process exited after the listing.
+            continue
         if int(fields[2]) == group:
             total += int(fields[21]) * os.sysconf("SC_PAGE_SIZE")
     return total
@@ -675,8 +624,6 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
     holding: dict[subprocess.Popen[bytes], Request] = {}
 
     def next_request() -> Request:
-        # Resumed computations may outrun the job again; while other requests wait, one
-        # worker is kept available for the other requests.
         if workers > 1 and sum(1 for request in holding.values() if request.get("resumed")) >= workers - 1:
             for index, request in enumerate(queue):
                 if not request.get("resumed"):
@@ -746,7 +693,6 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
                     return
                 if time.monotonic() - checkpointed >= 30:
                     checkpointed = time.monotonic()
-                    # The job log records memory and disk, so a runner lost to either is diagnosed from CI.
                     if holding:
                         largest = max(holding, key=lambda process: _resident_bytes(process.pid))
                         print(
@@ -757,8 +703,6 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
                     yield {"checkpoint": True}
                 candidates = [process for process in holding if started[process] and process not in exhausted]
                 if candidates and _meminfo("MemAvailable") < reserve:
-                    # The kill costs that card and not the runner, so its cost is measured here:
-                    # this is the only moment the memory the worker holds can be observed (#46).
                     resident = {process: _resident_bytes(process.pid) for process in candidates}
                     largest = max(candidates, key=resident.__getitem__)
                     exhausted.add(largest)
@@ -784,8 +728,6 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
                                 reason = "memory exhausted"
                                 kill = {"by": "memory", "peak": peaks[process], "limit": reserve}
                             elif signal_number is not None:
-                                # No traceback to read: the signal is all that ended it, and a
-                                # container out-of-memory kill arrives here as signal 9.
                                 reason = f"killed by signal {signal_number}"
                                 kill = {"by": f"signal {signal_number}"}
                             else:
@@ -795,7 +737,6 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
                         errors.pop(process).close()
                         exhausted.discard(process)
                         peaks.pop(process, None)
-                        # A worker that ends before starting a computation would end its successor alike.
                         if queue and (request is None or begun):
                             spawn()
                         continue
@@ -921,7 +862,6 @@ def store(path: Path, values: dict[str, Yaml]) -> None:
         elif field not in computed:
             computed[field] = value
     if "roots" in computed:
-        # Computed roots generate L, so L = ZPhi(L) and the block has no summands or embedding.
         metadata["root_span"] = {}
     for field, value in computed.items():
         block_name, model = stored_in(field, metadata.get("definiteness"))
@@ -929,7 +869,6 @@ def store(path: Path, values: dict[str, Yaml]) -> None:
             assert isinstance(value, list)
             generator_names, morphisms = _generator_morphisms(path.stem, morphisms, value)
             value = [name for name in generator_names]
-        # The hyperbolic block holds only computed fields, so the first computed value creates it.
         match metadata.setdefault(block_name, {}):
             case dict() as block:
                 if field in {"primitive_orbits", "discriminant_orbits"} and isinstance(value, dict):
@@ -1012,7 +951,6 @@ def store_arithmetic_group(
         return stored
     model = ArithmeticGroup.model_validate({**group_metadata, "data": data})
     computed_data = model.data.model_dump(exclude_none=True, mode="json")
-    # The card keeps the order it states its fields in; a computed field it did not state is appended.
     written = {**group_metadata, "data": {**{key: computed_data[key] for key in data if key in computed_data}, **{key: value for key, value in computed_data.items() if key not in data}}}
     text = card_serialization.catalogue_text(written, group_document.content)
     if text != group_path.read_text():
@@ -1093,9 +1031,6 @@ def certify(
         exceeded.save(root, log)
     running: dict[str, float] = {}
     worker_failures: list[str] = []
-    # Certificates are saved at each checkpoint, in the groups of the cards that changed,
-    # rather than with each value. A card whose certificate a hard kill lost cites a hash
-    # that `certificates/` lacks, so it is recomputed.
     unsaved: set[str] = set()
 
     def checkpoint(final: bool = False) -> None:
@@ -1104,7 +1039,6 @@ def certify(
             unsaved.clear()
         if running:
             for computation, started_at in running.items():
-                # Until the final checkpoint, a pushed entry is lost if the runner dies.
                 log[computation] = exceeded.Interruption(hash=log[computation].hash, seconds=int(time.monotonic() - started_at), lost=not final)
                 if final and log[computation].seconds >= exceeded.WINDOW_SECONDS:
                     tag = computation.split(" ", 1)[0]
@@ -1114,10 +1048,6 @@ def certify(
     try:
         chosen = requests(loaded, held, log, tags, shard, failed=failed, wanted=fields)
         if fields:
-            # A filter names a computation, and a field's name takes its rows with it. A row's
-            # plane count is asked for only by its own name, so it is named and not inherited. An
-            # arithmetic-group orbit count is one of three the run asks together, so naming one
-            # keeps the three.
             wanted = set(fields)
             narrowed: list[Request] = []
             for request in chosen:
@@ -1150,12 +1080,8 @@ def certify(
                         elapsed = time.monotonic() - started_at if started_at is not None else 0.0
                         failed[computation] = failures.record(root, computation, lattice, str(values["failed"]), str(values.get("stderr", "")), elapsed)
                         if kill is None:
-                            # A failure is a defect to repair, not a computation that outran its job.
                             log.pop(computation, None)
                             continue
-                        # The run ended this worker, so what it cost is recorded, not raised: the
-                        # entry's key names the card and the stage, and the values are what the
-                        # run observed of the kill (#46).
                         peak, limit = kill.get("peak"), kill.get("limit")
                         log[computation] = exceeded.Interruption(
                             hash=exceeded.input_hash(computation, lattice),
@@ -1227,9 +1153,6 @@ def certify(
                     held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
                     if computation in failed:
                         failures.resolve(root, computation, stored_lattice)
-                # A row of an orbit series certifies the field it belongs to, over the rows the card
-                # now stores: the certificate commits to what the card states, and a row that did
-                # not return is not part of it (#7).
                 certified_fields = [*BLOCKS, *(base for base in dict.fromkeys(orbit_row_of(row)[0] for row in row_fields) if base not in BLOCKS)]
                 for field in certified_fields:
                     block_name = stored_in(field, stored_lattice.definiteness)[0]
@@ -1246,7 +1169,6 @@ def certify(
                     held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
                     if computation in failed:
                         failures.resolve(root, computation, stored_lattice)
-                # A row that returned resolves the failure its own earlier attempt recorded.
                 for row_field in row_fields:
                     row_computation = name(entry.lattice.tag, row_field, stored_lattice.definiteness)
                     if row_computation in failed:
