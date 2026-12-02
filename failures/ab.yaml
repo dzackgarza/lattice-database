@@ -10312,6 +10312,88 @@
     database_revision: 52136bbee22cb77088abfd5c841111e09acfbe5c
     research_revision: 4ba7b9d10b8828834ad5df0ce776a7490ce0354b
   notes: []
+3GOD integral.discriminant_form:
+  disposition: open
+  attempts:
+  - hash: a1f57b36e6a43144089f29c8fb1e7fdbb5b70c80a19b90feffa78171599741ee
+    gram_tensor:
+    - - 4
+      - 2
+      - 2
+      - 2
+    - - 2
+      - 7
+      - 3
+      - 3
+    - - 2
+      - 3
+      - 23
+      - -9
+    - - 2
+      - 3
+      - -9
+      - 23
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 364, in <lambda>\n    \"discriminant_form\": lambda lattice: _discriminant_form(lattice),\n
+      \                                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 381, in _discriminant_form\n    form = lattice.discriminant_quadratic_form()\n
+      \ File \"sage/misc/cachefunc.pyx\", line 2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n
+      \   self.cache = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 9025, in discriminant_quadratic_form\n    raise ValueError(\n        f\"{self!r}
+      has no discriminant quadratic form: q_L: A_L -> Q/2Z is defined only for an
+      even lattice, and {self!r} is odd; use discriminant_bilinear_form\"\n    )\nValueError:
+      Integral lattice of rank 4 and signature (4, 0) has no discriminant quadratic
+      form: q_L: A_L -> Q/2Z is defined only for an even lattice, and Integral lattice
+      of rank 4 and signature (4, 0) is odd; use discriminant_bilinear_form\n"
+    seconds: 0.3259551520000059
+    recorded_at: 2026-11-27 18:33:18.499452+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46000443211/attempts/1
+    database_revision: 0689ef3e239a30c17aecf340025623bbbe4248cd
+    research_revision: ac057001e18c827e6eddac665d7bc3df71cef551
+  notes: []
+3GOD integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: c8971b85ce105eb0fd5cfce9597846219dccb40ab86ee416006e529fd235058b
+    gram_tensor:
+    - - 4
+      - 2
+      - 2
+      - 2
+    - - 2
+      - 7
+      - 3
+      - 3
+    - - 2
+      - 3
+      - 23
+      - -9
+    - - 2
+      - 3
+      - -9
+      - 23
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19572.0
+    recorded_at: 2026-11-27 00:06:15.479453+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/45822826690/attempts/1
+    database_revision: eb2c98eeec10d38b07d293f4ecd75834675d0dab
+    research_revision: 5a7ea9fbadef1e55d89ff044f2ddb2f9182571d8
+  notes: []
 3I3D integral.discriminant_form:
   disposition: open
   attempts:
@@ -10490,6 +10572,662 @@
     database_revision: ea07f8a4b00aae2dd09cc48123e49958597b45af
     research_revision: 3fd2ddb52d64fcb8c37a7074c9b668b7a436009d
   notes: []
+3MZD integral.discriminant_form:
+  disposition: open
+  attempts:
+  - hash: 9447bf218d89041d308e8f987106dbe30b9f17a131e130f91f8ea9717d54d47b
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 364, in <lambda>\n    \"discriminant_form\": lambda lattice: _discriminant_form(lattice),\n
+      \                                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 381, in _discriminant_form\n    form = lattice.discriminant_quadratic_form()\n
+      \ File \"sage/misc/cachefunc.pyx\", line 2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n
+      \   self.cache = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 9025, in discriminant_quadratic_form\n    raise ValueError(\n        f\"{self!r}
+      has no discriminant quadratic form: q_L: A_L -> Q/2Z is defined only for an
+      even lattice, and {self!r} is odd; use discriminant_bilinear_form\"\n    )\nValueError:
+      Integral lattice of rank 5 and signature (4, 1) has no discriminant quadratic
+      form: q_L: A_L -> Q/2Z is defined only for an even lattice, and Integral lattice
+      of rank 5 and signature (4, 1) is odd; use discriminant_bilinear_form\n"
+    seconds: 0.3374123260000488
+    recorded_at: 2026-11-29 18:33:40.856877+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: ed021abdd904b008dcd5bcad9cf9efb459fcf349
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+  notes: []
+3MZD integral.discriminant_orbits:
+  disposition: open
+  attempts:
+  - hash: 4ca54ff1e16eab325e8186acc7bb0397e236bab31812d5e6746b384de3dc0fd4
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 365, in <lambda>\n    \"discriminant_orbits\": lambda lattice: _orbit_series(lattice.discriminant_orbit_series()),\n
+      \                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 5261, in discriminant_orbit_series\n    return discriminant_orbit_series(self,
+      bound=bound)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_orbit_invariants.py\",
+      line 273, in discriminant_orbit_series\n    raise ValueError(f\"discriminant
+      orbit series requires an even lattice, not {lattice}\")\nValueError: discriminant
+      orbit series requires an even lattice, not Integral lattice of rank 5 and signature
+      (4, 1)\n"
+    seconds: 0.6952020759999868
+    recorded_at: 2026-11-29 18:34:42.246720+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: ed021abdd904b008dcd5bcad9cf9efb459fcf349
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+  notes: []
+3MZD integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: a273b4a4f07154d86c8265bd57b2a294233edc9fc0e0eab8fa8f343803784be2
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 450, in _run\n    _emit(tag, values)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 439, in _emit\n    print(json.dumps({\"tag\": tag, \"by\": \"research preamble\",
+      **values}), flush=True)\n          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/__init__.py\",
+      line 235, in dumps\n    return _default_encoder.encode(obj)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n
+      \ File \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py\",
+      line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File
+      \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py\",
+      line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py\",
+      line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__}
+      '\n                    f'is not JSON serializable')\nTypeError: Object of type
+      Cardinalities.parent_class is not JSON serializable\nwhen serializing dict item
+      'kernel_order'\nwhen serializing dict item 'discriminant_sequence'\n"
+    seconds: 0.6113205309998193
+    recorded_at: 2026-11-29 18:33:14.782570+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: ed021abdd904b008dcd5bcad9cf9efb459fcf349
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+  notes: []
+3MZD integral.hyperbolic_index:
+  disposition: open
+  attempts:
+  - hash: d9d1a2506995651d37da57b21e0fd835415cee47e11361c624672e97b4c73160
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 361, in <lambda>\n    \"hyperbolic_index\": lambda lattice: int(lattice.integral_hyperbolic_index()),\n
+      \                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7434, in integral_hyperbolic_index\n    return self.hyperbolic_index()\n
+      \          ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"sage/misc/cachefunc.pyx\", line
+      2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n    self.cache
+      = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7574, in hyperbolic_index\n    empty = embeddings.is_empty()\n  File \"/repos/sage-extensions/src/sage_extensions/categories/sets/set_categories.py\",
+      line 2471, in is_empty\n    match self._emptiness_decision():\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_morphisms.py\",
+      line 2975, in _emptiness_decision\n    target_embedding_data = self._target_primitive_embedding_data()\n
+      \ File \"sage/misc/cachefunc.pyx\", line 2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n
+      \   self.cache = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_morphisms.py\",
+      line 2553, in _target_primitive_embedding_data\n    return lattice_engines._oscar_lattices.target_primitive_embedding(\n
+      \          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        source.gram_tensor(),\n
+      \       ^^^^^^^^^^^^^^^^^^^^^\n        target.gram_tensor(),\n        ^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_engines.py\",
+      line 1504, in target_primitive_embedding\n    result = self._bridge().call(\n
+      \       \"DzackResearchOscarLatticeAdapter.target_primitive_embedding\",\n        _integer_engine_matrix(source_gram),\n
+      \       _integer_engine_matrix(target_gram),\n    )\n  File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 582, in call\n    return self._call(\"call\", function, args, kwds)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 595, in _call\n    response = self._request(op, payload)\n  File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 345, in _request\n    return self._request_unlocked(op, payload)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n
+      \ File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 383, in _request_unlocked\n    raise error_class(\n    ...<4 lines>...\n
+      \   )\nsage_julia_bridge.errors.JuliaError: AssertionError: modulus_quadratic_form(A)
+      == modulus_quadratic_form(B)\nStacktrace:\n  [1] __direct_sum(A::Hecke.TorQuadModule,
+      B::Hecke.TorQuadModule, same_ambient::Bool)\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:18\n
+      \ [2] _direct_sum_with_embeddings_orthogonal_groups(A::Hecke.TorQuadModule,
+      B::Hecke.TorQuadModule; same_ambient::Bool)\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:81\n
+      \ [3] _direct_sum_with_embeddings_orthogonal_groups\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:76
+      [inlined]\n  [4] _glue_stabilizers(L::Oscar.ZZLatWithIsom, M::Oscar.ZZLatWithIsom,
+      N::Oscar.ZZLatWithIsom; right_action::Nothing, right_discriminant_action::Oscar.AutomorphismGroup{Hecke.TorQuadModule},
+      left_action::Nothing, left_discriminant_action::Nothing, subM::Bool, subN::Bool)\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2430\n
+      \ [5] _glue_stabilizers\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2390
+      [inlined]\n  [6] _glue_stabilizers(L::Hecke.ZZLat, M::Hecke.ZZLat, N::Hecke.ZZLat;
+      kwargs::@Kwargs{right_discriminant_action::Oscar.AutomorphismGroup{Hecke.TorQuadModule}})\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2464\n
+      \ [7] _glue_stabilizers\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2455
+      [inlined]\n  [8] primitive_embeddings(G::Hecke.ZZGenus, M::Hecke.ZZLat; right_action::Nothing,
+      right_discriminant_action::Nothing, classification::Symbol, first::Bool, exist_only::Bool)\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1567\n
+      \ [9] primitive_embeddings\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1420
+      [inlined]\n [10] primitive_embeddings(L::Hecke.ZZLat, M::Hecke.ZZLat; check::Bool,
+      kwargs::@Kwargs{classification::Symbol})\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1639\n
+      [11] primitive_embeddings\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1632
+      [inlined]\n [12] target_primitive_embedding(source_gram_entries::Matrix{Int64},
+      target_gram_entries::Matrix{Int64})\n    @ Main.DzackResearchOscarLatticeAdapter
+      ./sage_julia_bridge:144\n [13] (::Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\")()\n
+      \   @ Main.SageJuliaBridgeKernel /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:514\n
+      [14] (::Main.SageJuliaBridgeKernel.var\"#capture##0#capture##1\"{Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\",
+      Pipe, Pipe})()\n    @ Main.SageJuliaBridgeKernel /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:360\n
+      [15] redirect_stdio(f::Main.SageJuliaBridgeKernel.var\"#capture##0#capture##1\"{Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\",
+      Pipe, Pipe}; stdin::Nothing, stderr::Pipe, stdout::Pipe)\n    @ Base ./stream.jl:1448\n
+      [16] redirect_stdio\n    @ ./stream.jl:1411 [inlined]\n [17] capture\n    @
+      /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:358
+      [inlined]\n [18] handle_request(op::String, payload::String)\n    @ Main.SageJuliaBridgeKernel
+      /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:514\n
+      [19] top-level scope\n    @ /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:609\n
+      [20] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n [21] top-level
+      scope\n    @ /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_worker.jl:1\n
+      [22] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n [23] exec_options(opts::Base.JLOptions)\n
+      \   @ Base ./client.jl:317\n [24] _start()\n    @ Base ./client.jl:550\n"
+    seconds: 147.10517546100004
+    recorded_at: 2026-11-27 18:42:15.191203+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46000443211/attempts/1
+    database_revision: 0689ef3e239a30c17aecf340025623bbbe4248cd
+    research_revision: ac057001e18c827e6eddac665d7bc3df71cef551
+  notes: []
+3MZD integral.primitive_orbits[SO+]:
+  disposition: open
+  attempts:
+  - hash: 249564d083e46288c7fd94bb69834468c1622026c77bfa09bcdb959272ebc1a6
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 514, in _compute\n    _run(tag, [field], lambda row=row, field=field, compute=compute:
+      {field: compute(lattice, row)})\n    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 514, in <lambda>\n    _run(tag, [field], lambda row=row, field=field, compute=compute:
+      {field: compute(lattice, row)})\n                                                                             ~~~~~~~^^^^^^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 125, in _primitive_isotropic_line_row\n    constant = subgroup.isotropic_orbit_representatives(1).cardinality()\n
+      \              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/group/predicate_subgroups.py\",
+      line 605, in isotropic_orbit_representatives\n    return _subgroup_isotropic_orbit_representatives(\n
+      \       self, rank, flag=flag\n    )\n  File \"/repos/sage-extensions/src/sage_extensions/timing.py\",
+      line 509, in timed\n    return function(*arguments, **keywords)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/orthogonal_quotients.py\",
+      line 5055, in _subgroup_isotropic_orbit_representatives\n    tuple(_yield_subgroup_isotropic_orbit_representatives(subgroup,
+      rank, flag=flag))\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/orthogonal_quotients.py\",
+      line 4982, in _yield_subgroup_isotropic_orbit_representatives\n    quotient.isotropic_line_stabilizer_image(representative)\n
+      \   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/orthogonal_quotients.py\",
+      line 1778, in isotropic_line_stabilizer_image\n    if general_image_certificate(self,
+      representative) != 1:\n       ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/orthogonal_quotients.py\",
+      line 4274, in general_image_certificate\n    raise ArithmeticError(\n    ...<3
+      lines>...\n    )\nArithmeticError: the sign image of the stabilizer of Integral
+      lattice of rank 1 and signature (0, 0) has order 4, which does not divide the
+      ambient sign image's order 2; the stabilizer's image must lie in it\n"
+    seconds: 2.223144525999942
+    recorded_at: 2026-11-29 18:34:08.443675+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: ed021abdd904b008dcd5bcad9cf9efb459fcf349
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+  notes: []
+46K0 integral.discriminant_form:
+  disposition: open
+  attempts:
+  - hash: 95fdcda72b4dd7bc4f9f7bd9b86721e421109b7ba3f98adf78156f62ddb4caf6
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 364, in <lambda>\n    \"discriminant_form\": lambda lattice: _discriminant_form(lattice),\n
+      \                                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 381, in _discriminant_form\n    form = lattice.discriminant_quadratic_form()\n
+      \ File \"sage/misc/cachefunc.pyx\", line 2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n
+      \   self.cache = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 9025, in discriminant_quadratic_form\n    raise ValueError(\n        f\"{self!r}
+      has no discriminant quadratic form: q_L: A_L -> Q/2Z is defined only for an
+      even lattice, and {self!r} is odd; use discriminant_bilinear_form\"\n    )\nValueError:
+      Integral lattice of rank 5 and signature (3, 2) has no discriminant quadratic
+      form: q_L: A_L -> Q/2Z is defined only for an even lattice, and Integral lattice
+      of rank 5 and signature (3, 2) is odd; use discriminant_bilinear_form\n"
+    seconds: 0.3691033189998052
+    recorded_at: 2026-11-29 18:25:36.834565+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: ed021abdd904b008dcd5bcad9cf9efb459fcf349
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+  notes: []
+46K0 integral.discriminant_orbits:
+  disposition: open
+  attempts:
+  - hash: c110a69320c1c1f30cbc9664291cc1f4b00f65665ea645f4fb2562da5f6feb93
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 365, in <lambda>\n    \"discriminant_orbits\": lambda lattice: _orbit_series(lattice.discriminant_orbit_series()),\n
+      \                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 5261, in discriminant_orbit_series\n    return discriminant_orbit_series(self,
+      bound=bound)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_orbit_invariants.py\",
+      line 273, in discriminant_orbit_series\n    raise ValueError(f\"discriminant
+      orbit series requires an even lattice, not {lattice}\")\nValueError: discriminant
+      orbit series requires an even lattice, not Integral lattice of rank 5 and signature
+      (3, 2)\n"
+    seconds: 0.9426420239997242
+    recorded_at: 2026-11-29 18:26:18.858273+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: ed021abdd904b008dcd5bcad9cf9efb459fcf349
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+  notes: []
+46K0 integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: 6e1eccdf537e4a3475c5632a2e0d7c6550288952b29841ab79f0bf8ed8a757f0
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 450, in _run\n    _emit(tag, values)\n    ~~~~~^^^^^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 439, in _emit\n    print(json.dumps({\"tag\": tag, \"by\": \"research preamble\",
+      **values}), flush=True)\n          ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/__init__.py\",
+      line 235, in dumps\n    return _default_encoder.encode(obj)\n           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^\n
+      \ File \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py\",
+      line 202, in encode\n    chunks = self.iterencode(o, _one_shot=True)\n  File
+      \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py\",
+      line 263, in iterencode\n    return _iterencode(o, 0)\n  File \"/opt/uv-python/cpython-3.14.10-linux-x86_64-gnu/lib/python3.14/json/encoder.py\",
+      line 182, in default\n    raise TypeError(f'Object of type {o.__class__.__name__}
+      '\n                    f'is not JSON serializable')\nTypeError: Object of type
+      Cardinalities.parent_class is not JSON serializable\nwhen serializing dict item
+      'kernel_order'\nwhen serializing dict item 'discriminant_sequence'\n"
+    seconds: 0.9282237410002381
+    recorded_at: 2026-11-29 18:25:11.927165+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46260541805/attempts/1
+    database_revision: ed021abdd904b008dcd5bcad9cf9efb459fcf349
+    research_revision: 25aa0e7082b825f0e67580397b63e95a3ef85668
+  notes: []
+46K0 integral.hyperbolic_index:
+  disposition: open
+  attempts:
+  - hash: 2c0335c5d2a7973a5e169851ea08804c3255aceeecfbbf36c743459ebd169f6d
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 361, in <lambda>\n    \"hyperbolic_index\": lambda lattice: int(lattice.integral_hyperbolic_index()),\n
+      \                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7434, in integral_hyperbolic_index\n    return self.hyperbolic_index()\n
+      \          ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"sage/misc/cachefunc.pyx\", line
+      2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n    self.cache
+      = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7574, in hyperbolic_index\n    empty = embeddings.is_empty()\n  File \"/repos/sage-extensions/src/sage_extensions/categories/sets/set_categories.py\",
+      line 2471, in is_empty\n    match self._emptiness_decision():\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_morphisms.py\",
+      line 2975, in _emptiness_decision\n    target_embedding_data = self._target_primitive_embedding_data()\n
+      \ File \"sage/misc/cachefunc.pyx\", line 2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n
+      \   self.cache = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_morphisms.py\",
+      line 2553, in _target_primitive_embedding_data\n    return lattice_engines._oscar_lattices.target_primitive_embedding(\n
+      \          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        source.gram_tensor(),\n
+      \       ^^^^^^^^^^^^^^^^^^^^^\n        target.gram_tensor(),\n        ^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_engines.py\",
+      line 1504, in target_primitive_embedding\n    result = self._bridge().call(\n
+      \       \"DzackResearchOscarLatticeAdapter.target_primitive_embedding\",\n        _integer_engine_matrix(source_gram),\n
+      \       _integer_engine_matrix(target_gram),\n    )\n  File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 582, in call\n    return self._call(\"call\", function, args, kwds)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 595, in _call\n    response = self._request(op, payload)\n  File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 345, in _request\n    return self._request_unlocked(op, payload)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n
+      \ File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 383, in _request_unlocked\n    raise error_class(\n    ...<4 lines>...\n
+      \   )\nsage_julia_bridge.errors.JuliaError: AssertionError: modulus_quadratic_form(A)
+      == modulus_quadratic_form(B)\nStacktrace:\n  [1] __direct_sum(A::Hecke.TorQuadModule,
+      B::Hecke.TorQuadModule, same_ambient::Bool)\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:18\n
+      \ [2] _direct_sum_with_embeddings_orthogonal_groups(A::Hecke.TorQuadModule,
+      B::Hecke.TorQuadModule; same_ambient::Bool)\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:81\n
+      \ [3] _direct_sum_with_embeddings_orthogonal_groups\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:76
+      [inlined]\n  [4] _glue_stabilizers(L::Oscar.ZZLatWithIsom, M::Oscar.ZZLatWithIsom,
+      N::Oscar.ZZLatWithIsom; right_action::Nothing, right_discriminant_action::Oscar.AutomorphismGroup{Hecke.TorQuadModule},
+      left_action::Nothing, left_discriminant_action::Nothing, subM::Bool, subN::Bool)\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2430\n
+      \ [5] _glue_stabilizers\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2390
+      [inlined]\n  [6] _glue_stabilizers(L::Hecke.ZZLat, M::Hecke.ZZLat, N::Hecke.ZZLat;
+      kwargs::@Kwargs{right_discriminant_action::Oscar.AutomorphismGroup{Hecke.TorQuadModule}})\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2464\n
+      \ [7] _glue_stabilizers\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2455
+      [inlined]\n  [8] primitive_embeddings(G::Hecke.ZZGenus, M::Hecke.ZZLat; right_action::Nothing,
+      right_discriminant_action::Nothing, classification::Symbol, first::Bool, exist_only::Bool)\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1567\n
+      \ [9] primitive_embeddings\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1420
+      [inlined]\n [10] primitive_embeddings(L::Hecke.ZZLat, M::Hecke.ZZLat; check::Bool,
+      kwargs::@Kwargs{classification::Symbol})\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1639\n
+      [11] primitive_embeddings\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1632
+      [inlined]\n [12] target_primitive_embedding(source_gram_entries::Matrix{Int64},
+      target_gram_entries::Matrix{Int64})\n    @ Main.DzackResearchOscarLatticeAdapter
+      ./sage_julia_bridge:144\n [13] (::Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\")()\n
+      \   @ Main.SageJuliaBridgeKernel /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:514\n
+      [14] (::Main.SageJuliaBridgeKernel.var\"#capture##0#capture##1\"{Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\",
+      Pipe, Pipe})()\n    @ Main.SageJuliaBridgeKernel /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:360\n
+      [15] redirect_stdio(f::Main.SageJuliaBridgeKernel.var\"#capture##0#capture##1\"{Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\",
+      Pipe, Pipe}; stdin::Nothing, stderr::Pipe, stdout::Pipe)\n    @ Base ./stream.jl:1448\n
+      [16] redirect_stdio\n    @ ./stream.jl:1411 [inlined]\n [17] capture\n    @
+      /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:358
+      [inlined]\n [18] handle_request(op::String, payload::String)\n    @ Main.SageJuliaBridgeKernel
+      /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:514\n
+      [19] top-level scope\n    @ /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:609\n
+      [20] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n [21] top-level
+      scope\n    @ /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_worker.jl:1\n
+      [22] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n [23] exec_options(opts::Base.JLOptions)\n
+      \   @ Base ./client.jl:317\n [24] _start()\n    @ Base ./client.jl:550\n"
+    seconds: 154.069743969
+    recorded_at: 2026-11-27 18:46:16.188333+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46000443211/attempts/1
+    database_revision: 0689ef3e239a30c17aecf340025623bbbe4248cd
+    research_revision: ac057001e18c827e6eddac665d7bc3df71cef551
+  notes: []
 4R9Y integral.discriminant_form:
   disposition: open
   attempts:
@@ -10542,4 +11280,181 @@
     run_url: https://github.com/dzackgarza/lattice-database/actions/runs/45180138881/attempts/1
     database_revision: 52136bbee22cb77088abfd5c841111e09acfbe5c
     research_revision: 4ba7b9d10b8828834ad5df0ce776a7490ce0354b
+  notes: []
+52GY integral.discriminant_form:
+  disposition: open
+  attempts:
+  - hash: 780c3d605f0b47169918a15df74158d224e989da2d6cf5b1381c335d64924bbe
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 1
+      - 0
+    - - 0
+      - 0
+      - 1
+      - -2
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - -2
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 364, in <lambda>\n    \"discriminant_form\": lambda lattice: _discriminant_form(lattice),\n
+      \                                        ~~~~~~~~~~~~~~~~~~^^^^^^^^^\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 381, in _discriminant_form\n    form = lattice.discriminant_quadratic_form()\n
+      \ File \"sage/misc/cachefunc.pyx\", line 2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n
+      \   self.cache = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 9025, in discriminant_quadratic_form\n    raise ValueError(\n        f\"{self!r}
+      has no discriminant quadratic form: q_L: A_L -> Q/2Z is defined only for an
+      even lattice, and {self!r} is odd; use discriminant_bilinear_form\"\n    )\nValueError:
+      Integral lattice of rank 5 and signature (0, 5) has no discriminant quadratic
+      form: q_L: A_L -> Q/2Z is defined only for an even lattice, and Integral lattice
+      of rank 5 and signature (0, 5) is odd; use discriminant_bilinear_form\n"
+    seconds: 0.7014282290001574
+    recorded_at: 2026-11-27 19:08:20.823052+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46000443211/attempts/1
+    database_revision: 0689ef3e239a30c17aecf340025623bbbe4248cd
+    research_revision: ac057001e18c827e6eddac665d7bc3df71cef551
+  notes: []
+5GJR integral.hyperbolic_index:
+  disposition: open
+  attempts:
+  - hash: 1283fa733d6899accf2adb826ffad0ddd145497809981864c00464ff82a3e057
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 1
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 4
+      - -2
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 4
+    reason: exit status 1
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 361, in <lambda>\n    \"hyperbolic_index\": lambda lattice: int(lattice.integral_hyperbolic_index()),\n
+      \                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7434, in integral_hyperbolic_index\n    return self.hyperbolic_index()\n
+      \          ~~~~~~~~~~~~~~~~~~~~~^^\n  File \"sage/misc/cachefunc.pyx\", line
+      2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n    self.cache
+      = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7574, in hyperbolic_index\n    empty = embeddings.is_empty()\n  File \"/repos/sage-extensions/src/sage_extensions/categories/sets/set_categories.py\",
+      line 2471, in is_empty\n    match self._emptiness_decision():\n          ~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_morphisms.py\",
+      line 2975, in _emptiness_decision\n    target_embedding_data = self._target_primitive_embedding_data()\n
+      \ File \"sage/misc/cachefunc.pyx\", line 2328, in sage.misc.cachefunc.CachedMethodCallerNoArgs.__call__\n
+      \   self.cache = f(self._instance)\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_morphisms.py\",
+      line 2553, in _target_primitive_embedding_data\n    return lattice_engines._oscar_lattices.target_primitive_embedding(\n
+      \          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^\n        source.gram_tensor(),\n
+      \       ^^^^^^^^^^^^^^^^^^^^^\n        target.gram_tensor(),\n        ^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattice_engines.py\",
+      line 1504, in target_primitive_embedding\n    result = self._bridge().call(\n
+      \       \"DzackResearchOscarLatticeAdapter.target_primitive_embedding\",\n        _integer_engine_matrix(source_gram),\n
+      \       _integer_engine_matrix(target_gram),\n    )\n  File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 582, in call\n    return self._call(\"call\", function, args, kwds)\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \ File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 595, in _call\n    response = self._request(op, payload)\n  File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 345, in _request\n    return self._request_unlocked(op, payload)\n           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n
+      \ File \"/sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/interface.py\",
+      line 383, in _request_unlocked\n    raise error_class(\n    ...<4 lines>...\n
+      \   )\nsage_julia_bridge.errors.JuliaError: AssertionError: modulus_quadratic_form(A)
+      == modulus_quadratic_form(B)\nStacktrace:\n  [1] __direct_sum(A::Hecke.TorQuadModule,
+      B::Hecke.TorQuadModule, same_ambient::Bool)\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:18\n
+      \ [2] _direct_sum_with_embeddings_orthogonal_groups(A::Hecke.TorQuadModule,
+      B::Hecke.TorQuadModule; same_ambient::Bool)\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:81\n
+      \ [3] _direct_sum_with_embeddings_orthogonal_groups\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:76
+      [inlined]\n  [4] _glue_stabilizers(L::Oscar.ZZLatWithIsom, M::Oscar.ZZLatWithIsom,
+      N::Oscar.ZZLatWithIsom; right_action::Nothing, right_discriminant_action::Oscar.AutomorphismGroup{Hecke.TorQuadModule},
+      left_action::Nothing, left_discriminant_action::Nothing, subM::Bool, subN::Bool)\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2430\n
+      \ [5] _glue_stabilizers\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2390
+      [inlined]\n  [6] _glue_stabilizers(L::Hecke.ZZLat, M::Hecke.ZZLat, N::Hecke.ZZLat;
+      kwargs::@Kwargs{right_discriminant_action::Oscar.AutomorphismGroup{Hecke.TorQuadModule}})\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2464\n
+      \ [7] _glue_stabilizers\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:2455
+      [inlined]\n  [8] primitive_embeddings(G::Hecke.ZZGenus, M::Hecke.ZZLat; right_action::Nothing,
+      right_discriminant_action::Nothing, classification::Symbol, first::Bool, exist_only::Bool)\n
+      \   @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1567\n
+      \ [9] primitive_embeddings\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1420
+      [inlined]\n [10] primitive_embeddings(L::Hecke.ZZLat, M::Hecke.ZZLat; check::Bool,
+      kwargs::@Kwargs{classification::Symbol})\n    @ Oscar /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1639\n
+      [11] primitive_embeddings\n    @ /opt/julia-depot/packages/Oscar/clzsb/src/NumberTheory/QuadFormAndIsom/embeddings.jl:1632
+      [inlined]\n [12] target_primitive_embedding(source_gram_entries::Matrix{Int64},
+      target_gram_entries::Matrix{Int64})\n    @ Main.DzackResearchOscarLatticeAdapter
+      ./sage_julia_bridge:144\n [13] (::Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\")()\n
+      \   @ Main.SageJuliaBridgeKernel /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:514\n
+      [14] (::Main.SageJuliaBridgeKernel.var\"#capture##0#capture##1\"{Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\",
+      Pipe, Pipe})()\n    @ Main.SageJuliaBridgeKernel /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:360\n
+      [15] redirect_stdio(f::Main.SageJuliaBridgeKernel.var\"#capture##0#capture##1\"{Main.SageJuliaBridgeKernel.var\"#handle_request##2#handle_request##3\",
+      Pipe, Pipe}; stdin::Nothing, stderr::Pipe, stdout::Pipe)\n    @ Base ./stream.jl:1448\n
+      [16] redirect_stdio\n    @ ./stream.jl:1411 [inlined]\n [17] capture\n    @
+      /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:358
+      [inlined]\n [18] handle_request(op::String, payload::String)\n    @ Main.SageJuliaBridgeKernel
+      /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:514\n
+      [19] top-level scope\n    @ /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_bridge.jl:609\n
+      [20] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n [21] top-level
+      scope\n    @ /sage/.venv/lib/python3.14/site-packages/sage_julia_bridge/julia_worker.jl:1\n
+      [22] include(mod::Module, _path::String)\n    @ Base ./Base.jl:306\n [23] exec_options(opts::Base.JLOptions)\n
+      \   @ Base ./client.jl:317\n [24] _start()\n    @ Base ./client.jl:550\n"
+    seconds: 161.462640834
+    recorded_at: 2026-11-27 19:15:12.652335+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46000443211/attempts/1
+    database_revision: 0689ef3e239a30c17aecf340025623bbbe4248cd
+    research_revision: ac057001e18c827e6eddac665d7bc3df71cef551
   notes: []

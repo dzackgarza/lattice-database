@@ -3,6 +3,24 @@ tag: 2HDO
 name: nipp tbl.480.html:7297
 latex: nipp tbl.480.html:7297
 aliases: []
+certifications:
+  derive: d26351e62ec52daaf48a93dd441e03f6650c7f7de019e97baf7879cd31cb65f5
+  form.integer_valued: 7f1c890fa0b08962534ce06acdf48fbed8d5b3037fcd34660e6453b5ea1ab238
+  integral.elementary_primes: f067ef0bde508b3b6872a06d39030508e41eb28f408aad09218387af6b1d0eec
+  integral.genus_symbol: 6a32b5c1728352529378d6e77b1811686dad78a2f98c72a3af7eacb54c44492c
+  integral.genus_class_count: d5c5f01ccbaf27a3bf43a554ff1331b8e3ffb40ebdc67ae2aeaffc3351381228
+  integral.overlattice_count: 28623872957c0146fa8fcd4837156d45d01796fbbca19af12f31d312ace0e36b
+  integral.spinor_genus_count: 127f27f301ccc0dc049711e19e43425d7a0687e9ba0c3abca5c434fe9b294067
+  integral.spinor_genera: 7238c11d24c1bc9fd6ef4847289bae67e858707200da11f5fd7a0c703a79a596
+  integral.hyperbolic_index: 12c88751bc6d5ced2cb573f7993855918723528da052b16b5597cd74a9bac14a
+  definite.automorphism_group_order: 06377531bb0ecb5ad14aeadfc6128b083452b88ca86dbed2e1c22425c61a8c8a
+  definite.automorphism_group_generator_morphisms: aeb9cb3c1c22d48b7633c7e0943a8fe2989a8eab3d882ac601fcb7d8519c86f3
+  integral.discriminant_sequence: 6887e0d555ae9fef0c34d2a1527ecc7b41805e575ffa409218f27756a9e259dd
+  integral.discriminant_form: c954de1afe2f7f84def8ed815c0a524ee6384831441a3cc9636daf17f52792a6
+  integral.primitive_orbits: 7ad6caf1c571e9543e45ed3d668c8780c53e289a9ca244838b566c580a815bf5
+  integral.modular_scale: f9076aee5c9af730302ff9cd8f1583901fd647cade7b9efae4d1239d123fd2a9
+  definite.genus_theta_series: bc2fb1942fce06c370a1c0ceb4bad700f722821dd6d47bf1662e7f77c7b646ad
+  definite.theta_series_cuspidal_component: 86137c81fbd20163284c07be7f00595f2745c71e4710335aaf632e6258652dfd
 rank: 5
 gram_tensor:
 - [2, 0, 0, 0, 1]
@@ -13,6 +31,201 @@ gram_tensor:
 signature: [5, 0]
 determinant: 960
 definiteness: positive_definite
+dual_gram_tensor:
+- [8/15, 1/30, 1/30, 0, -1/15]
+- [1/30, 83/240, 23/240, -1/8, -1/15]
+- [1/30, 23/240, 83/240, -1/8, -1/15]
+- [0, -1/8, -1/8, 1/4, 0]
+- [-1/15, -1/15, -1/15, 0, 2/15]
+form:
+  integer_valued: true
+integral:
+  elementary_primes: []
+  parity: even
+  level: 480
+  modular_scale: false
+  discriminant_group: [2, 2, 240]
+  discriminant_sequence:
+    discriminant_factors: [2, 2, 240]
+    discriminant_basis_lifts:
+    - ['-2', -3/2, '0', 1/2, '0']
+    - ['-58', '-1', '0', 1/2, '7']
+    - [463/30, 59/240, -1/240, -1/8, -28/15]
+    discriminant_quadratic_gram:
+    - [3/2, '0', 1/2]
+    - ['0', 3/2, '0']
+    - [1/2, '0', 227/240]
+    discriminant_group_order: 64
+    discriminant_generators:
+    - - [0, 1, 0]
+      - [1, 0, 120]
+      - [0, 1, 221]
+    - - [1, 0, 120]
+      - [0, 1, 0]
+      - [1, 0, 229]
+    - - [1, 0, 120]
+      - [0, 1, 120]
+      - [1, 1, 161]
+    - - [1, 0, 120]
+      - [0, 1, 120]
+      - [1, 1, 191]
+    - - [1, 0, 120]
+      - [0, 1, 120]
+      - [1, 1, 239]
+    image_generators:
+    - - [1, 0, 0]
+      - [0, 1, 0]
+      - [0, 0, 239]
+    - - [1, 0, 120]
+      - [0, 1, 0]
+      - [1, 0, 181]
+    - - [0, 1, 120]
+      - [1, 0, 120]
+      - [0, 0, 31]
+    - - [1, 0, 120]
+      - [0, 1, 120]
+      - [1, 1, 31]
+    - - [1, 0, 0]
+      - [0, 1, 0]
+      - [0, 0, 209]
+    image_order: 32
+    kernel_order: 2
+    coset_representatives:
+    - - [1, 0, 0]
+      - [0, 1, 0]
+      - [0, 0, 1]
+    - - [0, 1, 0]
+      - [1, 0, 0]
+      - [1, 1, 49]
+    mm_trivial: false
+    image_normal: true
+    quotient_generator_cosets: [1, 1, 1, 1, 0]
+    quotient_multiplication:
+    - [0, 1]
+    - [1, 0]
+  overlattice_count: 8
+  bad_reduction_primes: [2, 3, 5]
+  genus_symbol: 'II_{5,0} (2: 1^-2 [2^2]_6:[16^-1]_5; 3: 1^-4 3^1; 5: 1^-4 5^1)'
+  genus_class_count: 15
+  spinor_genus_count: 1
+  spinor_genera: [15]
+  hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 0
+      z: [0, 1, 0, 1]
+      w: [0, 0, 0, 0]
+    SO:
+      constant: 0
+      z: [0, 1, 0, 1]
+      w: [0, 0, 0, 0]
+    Otilde:
+      constant: 0
+      z: [0, 1, 0, 4]
+      w: [0, 0, 0, 0]
+    SOtilde:
+      constant: 0
+      z: [0, 2, 0, 4]
+      w: [0, 0, 0, 0]
+    O+:
+      constant: 0
+      z: [0, 1, 0, 1]
+      w: [0, 0, 0, 0]
+    SO+:
+      constant: 0
+      z: [0, 1, 0, 1]
+      w: [0, 0, 0, 0]
+    Otilde+:
+      constant: 0
+      z: [0, 2, 0, 4]
+      w: [0, 0, 0, 0]
+    SOtilde+:
+      constant: 0
+      z: [0, 2, 0, 4]
+      w: [0, 0, 0, 0]
+  discriminant_form:
+    orthogonal_group_order: 64
+    isotropic_classes: 4
+    isotropic_orbits: 3
+definite:
+  minimum: 2
+  kissing_number: 2
+  automorphism_group_order: 64
+  automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5]
+  minimal_vectors:
+  - [-1, 0, 0, 0, 0]
+  - [1, 0, 0, 0, 0]
+  perfect: false
+  theta_series: [1, 0, 2, 0, 4, 0, 16, 0, 22]
+  genus_theta_series: [1, 0, 17/8, 0, 9, 0, 35/3, 0, 68/3]
+  theta_series_cuspidal_component: [0, 0, -1/8, 0, -5, 0, 13/3, 0, -2/3]
+  root_system: [A1]
+  roots:
+  - type: B2
+    scale: 2
+    simple_roots:
+    - [0, 0, 1, 0, 0]
+    - [0, 1, -1, 0, 0]
+  - type: A1
+    scale: 8
+    simple_roots:
+    - [0, 1, 1, -2, 0]
+  - type: A1
+    scale: 1
+    simple_roots:
+    - [1, 0, 0, 0, 0]
+  - type: A1
+    scale: 15
+    simple_roots:
+    - [1, 1, 1, 0, -2]
+root_sublattice:
+  invariant_factors: [1, 1, 1, 2, 2]
+morphisms:
+- target: 2HDO
+  name: O(L) generator 1
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, -1, 0, 0, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
+- target: 2HDO
+  name: O(L) generator 2
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 2HDO
+  name: O(L) generator 3
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, -1, 0, 0, -1]
+  - [0, 0, 1, 1, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 2HDO
+  name: O(L) generator 4
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 1, 0]
+  - [0, 0, 1, 1, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 2HDO
+  name: O(L) generator 5
+  matrix:
+  - [1, 0, 0, 0, 1]
+  - [0, 1, 0, 0, 1]
+  - [0, 0, 1, 0, 1]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
 families: []
 related: []
 references:
