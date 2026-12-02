@@ -10310,13 +10310,13 @@
       - 0
       - 3
       - -6
-    reason: certification budget exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 19589.0
-    recorded_at: 2026-12-02 08:44:13.792725+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46748422635/attempts/1
-    database_revision: 2ae7d098b37e4b86ad0b881b83c71a1889f46422
-    research_revision: 2d367f67133e2e9a54488ffe188e34df152812a0
+    seconds: 16083.0
+    recorded_at: 2026-12-02 08:32:24.911000+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46837716243/attempts/1
+    database_revision: f0429cc5bc2f09b7cfb90d6047e55f2d9e57921f
+    research_revision: aeae4bcba91bb35bdbdd98fda8022d9570223bf8
   notes: []
 4ONP automorphisms.automorphism_group_order:
   disposition: open
@@ -10348,13 +10348,13 @@
       - 0
       - 3
       - -6
-    reason: certification budget exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 19608.0
-    recorded_at: 2026-12-02 08:44:32.860570+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46748422635/attempts/1
-    database_revision: 2ae7d098b37e4b86ad0b881b83c71a1889f46422
-    research_revision: 2d367f67133e2e9a54488ffe188e34df152812a0
+    seconds: 16083.0
+    recorded_at: 2026-12-02 08:32:39.974077+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46837716243/attempts/1
+    database_revision: f0429cc5bc2f09b7cfb90d6047e55f2d9e57921f
+    research_revision: aeae4bcba91bb35bdbdd98fda8022d9570223bf8
   notes: []
 4ONP integral.hyperbolic_index:
   disposition: open
