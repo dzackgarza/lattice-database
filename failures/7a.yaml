@@ -12347,6 +12347,82 @@
     database_revision: f164101259589a9b8b279d26f53da1c81e629f7c
     research_revision: 2d367f67133e2e9a54488ffe188e34df152812a0
   notes: []
+2KMH derive:
+  disposition: open
+  attempts:
+  - hash: 828429ef92c134c420778706949f56cf4baea3fe13a498053fcab9e3f1a385cd
+    gram_tensor:
+    - - 2
+      - 0
+      - 1
+      - 1
+      - 0
+    - - 0
+      - 2
+      - 0
+      - 0
+      - 1
+    - - 1
+      - 0
+      - 4
+      - 0
+      - 2
+    - - 1
+      - 0
+      - 0
+      - 8
+      - 2
+    - - 0
+      - 1
+      - 2
+      - 2
+      - 12
+    reason: memory exhausted
+    stderr: ''
+    seconds: 41.08600946599836
+    recorded_at: 2026-12-02 08:23:57.140459+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46748422635/attempts/1
+    database_revision: f164101259589a9b8b279d26f53da1c81e629f7c
+    research_revision: 2d367f67133e2e9a54488ffe188e34df152812a0
+  notes: []
+2KNU derive:
+  disposition: open
+  attempts:
+  - hash: 21d2bb00dde4cd6bfb538a525057e05d58b375a7e2361a56dfd6320ea0bf8007
+    gram_tensor:
+    - - 4
+      - 1
+      - 1
+      - 0
+      - 0
+    - - 1
+      - 4
+      - 0
+      - 1
+      - 2
+    - - 1
+      - 0
+      - 4
+      - 2
+      - -1
+    - - 0
+      - 1
+      - 2
+      - 6
+      - 2
+    - - 0
+      - 2
+      - -1
+      - 2
+      - 6
+    reason: memory exhausted
+    stderr: ''
+    seconds: 41.075137563999306
+    recorded_at: 2026-12-02 08:26:04.627394+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/46748422635/attempts/1
+    database_revision: f164101259589a9b8b279d26f53da1c81e629f7c
+    research_revision: 2d367f67133e2e9a54488ffe188e34df152812a0
+  notes: []
 2MWO integral.discriminant_form:
   disposition: open
   attempts:
