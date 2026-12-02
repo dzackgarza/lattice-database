@@ -3425,48 +3425,6 @@
   killed_by: memory
   peak_bytes: 0
   limit_bytes: 1646338867
-2CYP derive:
-  hash: 4635d2660ee0397fc8f05dca2b28977f8acc50f5bf66b067e9e1a83334bce243
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 14096044032
-  limit_bytes: 1675943116
-2CYR derive:
-  hash: 13f336b076aba175d22df42d9f907c84fc51217fc245ce875f0da16867b634fa
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13072904192
-  limit_bytes: 1675943116
-2CZD derive:
-  hash: 3a0f3759afc7b5a61e8370eafcfc81815b39dcecc5f631f2209e4b55d6090b66
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 14024343552
-  limit_bytes: 1675943116
-2CZJ derive:
-  hash: fa639c2441df2312b6a00bd82a57e66f9a754c9c12ff3e775bf46c1b20f375fc
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13999169536
-  limit_bytes: 1675943116
-2D0D derive:
-  hash: 388857beee11a70f6c1e8d82619e54989437ea8de90c57590f1bea8233d39358
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13381517312
-  limit_bytes: 1675943116
-2D12 derive:
-  hash: 40df75f6cda850ea9bfca78b3e67ed803c48db7d6070042762aeb7861b1a3be5
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 13929705472
-  limit_bytes: 1675943116
 2D2K derive:
   hash: 560a233bbde60a3edee4caf047190a139bc2e9a59680564566e5c5e9f1f77a1c
   seconds: 46
@@ -3474,13 +3432,6 @@
   killed_by: memory
   peak_bytes: 13053075456
   limit_bytes: 1646338867
-2D2Q derive:
-  hash: d79792597a6044476bc9c4f9dd1da62c096c53b8e09a28205269eb7395ca2ea1
-  seconds: 60
-  lost: true
-  killed_by: memory
-  peak_bytes: 14085840896
-  limit_bytes: 1675943116
 2D48 derive:
   hash: 63851ce38f02e4243c12c589c991802a5f2908e65a0f1c3c8f21d606bca349bb
   seconds: 61
@@ -5402,6 +5353,10 @@
 3TE2 integral.discriminant_sequence:
   hash: 84ad54adef4ef7bf4649318333628207d3caaaa13e544910cf90b35d13c59ca1
   seconds: 12356
+  lost: true
+3TE2 integral.primitive_orbits[O]:
+  hash: 32452734a5c60b82c860c56c677a361bf3da14c1f062d27ab829559c4222db8f
+  seconds: 5084
   lost: true
 44LI automorphisms.automorphism_group_generator_morphisms:
   hash: 2d50e424fd70a09337d5b717025496a8199b71ce093d2f070fd801742d9c412f
