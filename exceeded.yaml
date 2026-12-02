@@ -5421,11 +5421,11 @@
   seconds: 19422
 4ONP automorphisms.automorphism_group_generator_morphisms:
   hash: 39aaf73f73ec8ec1063a7c0feb476abeab4431750a674ad78e0334e2c389189e
-  seconds: 1622
+  seconds: 3457
   lost: true
 4ONP automorphisms.automorphism_group_order:
   hash: a7bb6662d2901a76b96eb4e6777726691c3bef3c7cea09050305e0d38b187857
-  seconds: 1622
+  seconds: 3457
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
@@ -5456,12 +5456,6 @@
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
   lost: true
-5F31 automorphisms.automorphism_group_generator_morphisms:
-  hash: 842de9208642f57eb988952c2e8bd75a4279d3a191b7b3865617946dcff34a06
-  seconds: 18329
-5F31 automorphisms.automorphism_group_order:
-  hash: 99437ac17a7d0d1f5f34415ee3393c7d354784667d75925b7d1446e491259aac
-  seconds: 18355
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
@@ -5491,6 +5485,12 @@
   hash: a7e8c28a297e772d52198d47a41ec2c894efe14084ebeea87c6863c23695344f
   seconds: 1652
   lost: true
+5ZNM definite.automorphism_group_generator_morphisms:
+  hash: 4ad0f80e7f3698b206ebb22695b334dd307cbe14d05e4d1b8e856460e5204782
+  seconds: 12940
+5ZNM definite.automorphism_group_order:
+  hash: 2fc90414343b1d5a8f67df1b8e09047354a8f6cd33372352f53ca6f2c2de90b0
+  seconds: 12940
 64DV definite.automorphism_group_generator_morphisms:
   hash: 6ada46a17fde59af6d6251a9c7d168b44dcef8de60a435bb69ce8b1f6d3aad12
   seconds: 19319
@@ -5517,12 +5517,6 @@
 6GYX definite.automorphism_group_order:
   hash: ac89d91a0ea23754ecbe0f1417e51343b0c47f30d0130c31e9b9b11709c3d499
   seconds: 18778
-6HMS definite.automorphism_group_generator_morphisms:
-  hash: 4880d41dbaec69693095626ac7d45bb09f25533a9130e78626ca1ff43b5d19b9
-  seconds: 19204
-6HMS definite.automorphism_group_order:
-  hash: 163e38aba2c51d986c20ee30f4aa336c9aaa3856add582f563f2047372aaeddf
-  seconds: 19229
 6JRR arithmetic-group.otilde-plus-t-co.index_in_orthogonal_group:
   hash: acad0e18f0c158ad5bda122e435bae4133bd93287223e2a8ce2c8b611148e2d3
   seconds: 19628
