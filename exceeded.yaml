@@ -5209,6 +5209,14 @@
 4OEZ integral.primitive_orbits[SO]:
   hash: e4c89af5b994b87bc936b8870c4172936ac0e59a90fc11a8378fa860ed2510f0
   seconds: 19422
+4ONP automorphisms.automorphism_group_generator_morphisms:
+  hash: 39aaf73f73ec8ec1063a7c0feb476abeab4431750a674ad78e0334e2c389189e
+  seconds: 1622
+  lost: true
+4ONP automorphisms.automorphism_group_order:
+  hash: a7bb6662d2901a76b96eb4e6777726691c3bef3c7cea09050305e0d38b187857
+  seconds: 1622
+  lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
   seconds: 182
