@@ -5587,10 +5587,6 @@
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
   seconds: 1669
   lost: true
-3H5Z integral.discriminant_sequence:
-  hash: 2712b281102c21b364293fd2eb48d53d2135b45e31acbc6419dfc813000c4e7c
-  seconds: 12507
-  lost: true
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
   seconds: 655
@@ -5696,6 +5692,14 @@
 4AQJ integral.hyperbolic_index:
   hash: 9b23c16e246c2344c6c4800e26ad852b6f5427c5e17211267b3f741506b3eebd
   seconds: 107
+  lost: true
+4DYW definite.automorphism_group_generator_morphisms:
+  hash: fff2e5ef6fc0eaab02a5c5b59aa2cc6369facc778a0e5efdee2a9d3273bd1c2f
+  seconds: 11276
+  lost: true
+4DYW definite.automorphism_group_order:
+  hash: 3ee91377efd9fa649a9a46afaead354ef37dd38fc0ac671e82c8e709d3d447de
+  seconds: 11276
   lost: true
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
