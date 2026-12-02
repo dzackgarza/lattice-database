@@ -3801,13 +3801,6 @@
   killed_by: memory
   peak_bytes: 13529542656
   limit_bytes: 1675943116
-2DNV derive:
-  hash: 0251bd655d4f704744049caa8472a18bebe804f5cc86c309a4cae716b4824f95
-  seconds: 56
-  lost: true
-  killed_by: memory
-  peak_bytes: 13521862656
-  limit_bytes: 1675943116
 2DNY derive:
   hash: 0717e6c9d57f9328f8443117c5f98284728df4149cf84682ab01ee8d23f4dc50
   seconds: 40
@@ -5619,11 +5612,11 @@
   seconds: 19422
 4ONP automorphisms.automorphism_group_generator_morphisms:
   hash: 39aaf73f73ec8ec1063a7c0feb476abeab4431750a674ad78e0334e2c389189e
-  seconds: 8867
+  seconds: 10671
   lost: true
 4ONP automorphisms.automorphism_group_order:
   hash: a7bb6662d2901a76b96eb4e6777726691c3bef3c7cea09050305e0d38b187857
-  seconds: 8867
+  seconds: 10671
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
