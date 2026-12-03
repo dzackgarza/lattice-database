@@ -19828,6 +19828,21 @@
 2FQY integral.spinor_genus_count:
   hash: efd46b2f3059e8b4b4bff101995a81689edf7949595dc761e7bc48631be894cf
   by: research preamble
+2HLK derive:
+  hash: 388ca80cdb855fbf01b1daa4a70522b5f620396427f8231d03861919bf85f27e
+  by: research preamble
+2HLK form.integer_valued:
+  hash: e6c38272a2db3db5490b2283323e4fb7e0b66faed71a4f905fb397bc145a078a
+  by: research preamble
+2HLK integral.elementary_primes:
+  hash: 27590068a91e9847daaec810fca47e825094ad3263d4209e2fd0c98c62c9efde
+  by: research preamble
+2HLK integral.genus_class_count:
+  hash: 4c9680198f0c721532e4406223392c7be8fd996753ce1d99499de65bf3b08711
+  by: research preamble
+2HLK integral.genus_symbol:
+  hash: cbc60c491c0c4f999a2df724f61f732af559c7bd4a6d4e1fdc2689357d9f9de2
+  by: research preamble
 2MR7 definite.automorphism_group_generator_morphisms:
   hash: 8baf4cc2e93965d07aa449c0ae30ce09cc4748e99e06638915211f70d0d320fa
   by: research preamble
