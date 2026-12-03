@@ -6283,7 +6283,7 @@
   seconds: 17936
 4OEZ integral.primitive_orbits[Otilde]:
   hash: ad52069eaad57589e1763b0c0f108d728bb8683ec59890621896cabd4df4455a
-  seconds: 1685
+  seconds: 3488
   lost: true
 4OEZ integral.primitive_orbits[SO]:
   hash: e4c89af5b994b87bc936b8870c4172936ac0e59a90fc11a8378fa860ed2510f0
@@ -6328,10 +6328,6 @@
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
-  lost: true
-5F31 integral.discriminant_sequence:
-  hash: ee765fabffd9d0d47ca3201d52c65b37b9fa8ec996c97dcfec717ea69eb24798
-  seconds: 3488
   lost: true
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
