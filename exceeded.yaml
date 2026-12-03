@@ -6294,9 +6294,6 @@
 4VNE automorphisms.automorphism_group_order:
   hash: 463f52ec020417a487addf837c375452ab3a501183511908a1341db7f9740080
   seconds: 19499
-4VNE integral.primitive_orbits[O+]:
-  hash: fcef95229ebfb6331d11ea0156add9ab9c72b792b2d46093d18e8d56280de98e
-  seconds: 19399
 4VNE integral.primitive_orbits[O]:
   hash: fa7ed735d548ba3ee9e2514f815ab1a652dbea67ada93867c8cb5cb9e88b2e60
   seconds: 19385
@@ -6367,12 +6364,12 @@
 6GYX definite.automorphism_group_order:
   hash: ac89d91a0ea23754ecbe0f1417e51343b0c47f30d0130c31e9b9b11709c3d499
   seconds: 18778
-6IVU definite.automorphism_group_generator_morphisms:
-  hash: a2ce7314d6489fed7f2eddd5eacb1ef7a123d824f0fbcc2042c5c1afd09a7364
-  seconds: 18649
-6IVU definite.automorphism_group_order:
-  hash: 98a9d02bb159d7c75a67e321d0f97fcd66b5f0e21828cea65bba64b7d92597b9
-  seconds: 18666
+6J3M definite.automorphism_group_generator_morphisms:
+  hash: 39886437c21108f6248c8fe1d5823fd6d706eb9bcee364617fd4e3fe67ee2842
+  seconds: 19489
+6J3M definite.automorphism_group_order:
+  hash: 2d5ba6be0b20150ab9b415ec0f6fa515fd2475e11afbb2d36a84b5d0628ca265
+  seconds: 19509
 6JRR arithmetic-group.otilde-plus-t-co.index_in_orthogonal_group:
   hash: acad0e18f0c158ad5bda122e435bae4133bd93287223e2a8ce2c8b611148e2d3
   seconds: 19628
