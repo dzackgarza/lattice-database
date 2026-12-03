@@ -18807,6 +18807,9 @@
 2D52 form.integer_valued:
   hash: 408434fb89008584772a8646b3d951d874cc82f968464fcef2fcba638a95779a
   by: research preamble
+2D52 integral.anisotropic_primes:
+  hash: 9fd2691be06fd75ee227e2cdc4dfb46c797f6e95e88105049ba80d75b58a6ff1
+  by: research preamble
 2D52 integral.discriminant_form:
   hash: 963d261beb6f70771bb3b20e9738205c0e9dffa3c6b0c7e7c70044e8b60df9de
   by: research preamble
@@ -18824,6 +18827,12 @@
   by: research preamble
 2D52 integral.hyperbolic_index:
   hash: b4100573622fe29c105a15d6bc63199e65436e494e5460d47d684de5d07f7156
+  by: research preamble
+2D52 integral.local_densities:
+  hash: addb1afd3e8ecc031321e0b481917976b447a364629be810753cdf0c761f8ab7
+  by: research preamble
+2D52 integral.local_representations:
+  hash: 1df6781103fdf83e35825ed21f9332c1df2de8b320a7cd09bace6d186eb65f4b
   by: research preamble
 2D52 integral.modular_scale:
   hash: df82afdbd93408def746d516da5bfe25d62d5974173fc3be89398a4424ea590d
