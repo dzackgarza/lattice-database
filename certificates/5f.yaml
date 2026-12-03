@@ -32701,11 +32701,23 @@
 3H5Z definite.automorphism_group_order:
   hash: 8468c086c32603839a1e5c414711ed47ea2547a82ab076eccd951dbbb90aef7e
   by: research preamble
+3H5Z definite.genus_theta_series:
+  hash: 0b92dbe60b385af6b563a09a24c3e9e14391747707ff9d8b54e08459d2f8e752
+  by: research preamble
+3H5Z definite.siegel_eisenstein_coefficients:
+  hash: 3f42298c32d1fc58610b1678b6491c054e21330e790934c29c9fbd01f47cecd5
+  by: research preamble
+3H5Z definite.theta_series_cuspidal_component:
+  hash: 3f4fb8431a853dbd4640111226a83a97c9656aaa5f023d138f42680ed26ee2aa
+  by: research preamble
 3H5Z derive:
   hash: 3925bc9a29c4328d2251553ad4750f7ce48f56d6568688371b380e7e8b3f80ce
   by: research preamble
 3H5Z form.integer_valued:
   hash: ab5147b26eaa1d8041fc4a16f2716a351d7ddea26ea37ce564511878094440ea
+  by: research preamble
+3H5Z integral.anisotropic_primes:
+  hash: f355c2f3aea6f63284eb15d5b1b44440080c0aa9bd80ef05b35f3a71d29f0ed0
   by: research preamble
 3H5Z integral.elementary_primes:
   hash: 6ce824a3e2b07afc3bb28ef788651464178b2a8e9c0a998c29e025cc6909c21c
@@ -32719,8 +32731,20 @@
 3H5Z integral.hyperbolic_index:
   hash: b028ccbd2304fe28df7c2488cafb605abc765bb5ba72ee6ba7e45a4cd53bf972
   by: research preamble
+3H5Z integral.local_densities:
+  hash: c04051339f2bf1e7f09eaac7e52d07ede22a41237a1a5081930d0dc33e89eeb0
+  by: research preamble
+3H5Z integral.local_representations:
+  hash: 53b58cb93dc3945561c488e0d7817b7849f0696260d80e3d1ade48342ecfad21
+  by: research preamble
+3H5Z integral.modular_scale:
+  hash: d0fd5f749ce40d1814074aee1c47c344b63632c893ed25a4ab97ee09d39b4d91
+  by: research preamble
 3H5Z integral.overlattice_count:
   hash: 63b8f6c05fdf0908ced26bde083cf64193439fbe26cb2a40653a990137155d6b
+  by: research preamble
+3H5Z integral.primitive_orbits:
+  hash: f6611c7a27e1410c828aaaa31b6df6c24dc1783025701feb36c9807af47564ac
   by: research preamble
 3H5Z integral.spinor_genera:
   hash: 305a4b2130c3cad00a2eaf6f765b7aaedc4b80d3cc73603eca97b442ac42fc8b
