@@ -475,7 +475,6 @@ class CuspRootOrbitRow(Record):
         classes = [vector for orbit in self.orbits for vector in orbit.classes]
         if any(len(vector) != len(self.cusp) for vector in classes):
             raise ValueError("the cusp and every class have one coordinate per basis vector")
-        # A lift that is a multiple of the cusp is the zero class of K_J, which is isotropic and not a root.
         if any(_multiple_of(vector, self.cusp) is not None for vector in classes):
             raise ValueError("a root class of K_J is no multiple of the cusp that defines it")
         for index, vector in enumerate(classes):
@@ -902,7 +901,7 @@ class IntegralData(Record):
         description=(
             "For a group $\\Gamma \\subseteq O(L)$, the series whose coefficient $c_\\Gamma(n)$ is the number of $\\Gamma$-orbits on the elements $\\alpha \\in A_L$ with "
             "$q_L(\\alpha) = n / \\operatorname{ord}(\\alpha)^2$, keyed by the same eight groups. This is a function of the discriminant form $(A_L, q_L)$, not of $L$: it is "
-            "computed by `latticedb certify` from $(A_L, q_L)$ for an even lattice of hyperbolic index at least 2. It equals $F_{L,\\Gamma}$ for an even "
+            "requested by `latticedb certify` on every card with an `integral` block and computed by the preamble from $(A_L, q_L)$. It equals $F_{L,\\Gamma}$ for an even "
             "$L$ containing two orthogonal hyperbolic planes (Eichler; theory/orbits.md), and it is defined for every nondegenerate $L$."
         ),
     )

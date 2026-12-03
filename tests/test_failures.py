@@ -34,8 +34,6 @@ def specimen(root: Path) -> corpus.Corpus:
 
 def test_worker_startup_failure_is_persisted_and_requires_explicit_retry(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     loaded = specimen(tmp_path)
-    # A missing worker module is a real subprocess startup failure, before any
-    # mathematical operation starts. Its stderr must survive outside the CI log.
     monkeypatch.setattr(genus, "WORKER", [sys.executable, "-m", "latticedb.unavailable_worker"])
     monkeypatch.setenv("LATTICEDB_RUN_URL", "https://github.com/dzackgarza/lattice-database/actions/runs/39753434335")
     with pytest.raises(ChildProcessError):
@@ -48,7 +46,6 @@ def test_worker_startup_failure_is_persisted_and_requires_explicit_retry(tmp_pat
     assert "latticedb.unavailable_worker" in queued.attempts[-1].stderr
     assert queued.attempts[-1].run_url.endswith("/39753434335")
     assert queued.attempts[-1].gram_tensor == [[2, -1], [-1, 2]]
-    # A second nightly run must leave the failed input alone.
     genus.certify(tmp_path, loaded, {}, (), time.time() + 30)
     assert len(failures.load(tmp_path)["0012 worker"].attempts) == 1
     failures.retry(tmp_path, "0012 worker", "Reproduce the startup error after repairing the worker environment.")
@@ -71,8 +68,6 @@ def test_the_certify_command_takes_one_named_card_and_queues_its_worker_failure(
         shutil.copy(REPOSITORY / "lattices" / f"{tag}.md", tmp_path / "lattices" / f"{tag}.md")
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    # No preamble computation: the worker module is missing, so this exercises the command's
-    # per-card path and its failure route without calling Sage for a value.
     monkeypatch.setattr(genus, "WORKER", [sys.executable, "-m", "latticedb.unavailable_worker"])
     with pytest.raises(ChildProcessError, match="0012"):
         cli.app(["certify", "--tag", "0012", "--minutes", "1", "--root", str(tmp_path)])
@@ -91,8 +86,6 @@ def test_a_worker_that_ended_before_reading_its_request_is_queued_not_raised(
     started = genus.subprocess.Popen
 
     def started_and_ended(*arguments: object, **keywords: object) -> Any:
-        # The worker a startup failure leaves: it has already ended when the parent writes
-        # its first request, so the write loses the race with the module's import error.
         process = started(*arguments, **keywords)
         process.wait(timeout=60)
         return process
@@ -136,6 +129,7 @@ def test_failed_operation_is_quarantined_by_input_without_blocking_other_work(tm
 
 
 def test_successful_retry_computes_and_resolves_its_failure(tmp_path: Path) -> None:
+    """Retry the named computation independently of other newly applicable fields (#8)."""
 
     loaded = specimen(tmp_path)
     lattice = loaded.entries[0].lattice
@@ -144,7 +138,7 @@ def test_successful_retry_computes_and_resolves_its_failure(tmp_path: Path) -> N
     held.pop(computation)
     failures.record(tmp_path, computation, lattice, "exit status 1", "Previous worker environment failed.", 1)
     failures.retry(tmp_path, computation, "Run the real preamble operation in the repaired environment.")
-    genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 30)
+    genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=("integer_valued",))
     entry = failures.load(tmp_path)[computation]
     assert entry.disposition == "resolved"
     assert len(entry.attempts) == 1
@@ -165,7 +159,6 @@ def test_previous_timeouts_and_lost_workers_enter_manual_triage(tmp_path: Path) 
         timeout: exceeded.Interruption(hash=exceeded.input_hash(timeout, lattice), seconds=18241),
         lost: exceeded.Interruption(hash=exceeded.input_hash(lost, lattice), seconds=30, lost=True),
     })
-    # No process needs to run to recover an already committed interruption.
     genus.certify(tmp_path, loaded, {}, (), time.time())
     queued = failures.load(tmp_path)
     assert set(queued) == {timeout, lost}
@@ -180,7 +173,6 @@ def test_a_later_completed_certificate_resolves_recovered_failure(tmp_path: Path
     lattice = loaded.entries[0].lattice
     computation = genus.name("0012", "integer_valued")
     failures.record(tmp_path, computation, lattice, "worker or runner lost", "", 60)
-    # Another runner may finish before the triage-ledger repair is deployed.
     genus.certify(tmp_path, loaded, specimen_certificates(), ("0012",), time.time())
     assert failures.load(tmp_path)[computation].disposition == "resolved"
 
@@ -205,9 +197,6 @@ def test_a_ledger_entry_must_be_in_the_shard_of_its_own_tag(tmp_path: Path) -> N
     with pytest.raises(ValueError, match="belongs to the shard"):
         failures.load(tmp_path)
 
-    # The lawful pair must not live beside the misplaced copy left by the rejection above: that stray
-    # shard correctly still raises. Drop that file and assert the two distinct computations share the
-    # proper shard, then restore the misplaced entry for its own separate rejection.
     misplaced = tmp_path / failures.DIRECTORY / f"{other}.yaml"
     rejected = misplaced.read_bytes()
     misplaced.unlink()
@@ -218,8 +207,6 @@ def test_a_ledger_entry_must_be_in_the_shard_of_its_own_tag(tmp_path: Path) -> N
         "two different computations of one card are both in its own shard"
     )
     (tmp_path / failures.DIRECTORY / f"{other}.yaml").write_text(yaml.safe_dump({"0012 integral.genus_symbol": entry}))
-    # Duplicate occurrence, not just a wrong owner: the misplaced entry still has to be refused as
-    # long as its correct copy sits in the other shard too.
     misplaced.write_bytes(rejected)
     with pytest.raises(ValueError, match="belongs to the shard"):
         failures.load(tmp_path)
