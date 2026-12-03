@@ -12344,6 +12344,44 @@
     database_revision: 207d56969536396d5a395d39e64ae1b496b67f1a
     research_revision: b2045c67a01579643ff80f5d32d2bc44850d68c0
   notes: []
+2LM5 derive:
+  disposition: open
+  attempts:
+  - hash: f5f4f7b8d620cf2aa9f583afeaf5b71b546c052eaa2478ce95c7c0a9338b8cbe
+    gram_tensor:
+    - - 2
+      - 0
+      - 1
+      - 1
+      - 0
+    - - 0
+      - 2
+      - 1
+      - 0
+      - 0
+    - - 1
+      - 1
+      - 6
+      - 0
+      - 2
+    - - 1
+      - 0
+      - 0
+      - 6
+      - 3
+    - - 0
+      - 0
+      - 2
+      - 3
+      - 12
+    reason: memory exhausted
+    stderr: ''
+    seconds: 46.221342193000055
+    recorded_at: 2026-12-03 09:43:50.654272+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47020655026/attempts/1
+    database_revision: 207d56969536396d5a395d39e64ae1b496b67f1a
+    research_revision: b2045c67a01579643ff80f5d32d2bc44850d68c0
+  notes: []
 2MVF integral.discriminant_form:
   disposition: open
   attempts:
