@@ -6258,7 +6258,7 @@
   lost: true
 3H2G integral.discriminant_sequence:
   hash: c646d3b9baf9c6c4f50e57763b73a25876bc10d8dc3f6313c9e3d39422c8b213
-  seconds: 1014
+  seconds: 2818
   lost: true
 3H3F integral.overlattice_count:
   hash: a6b4a211b60b253a2c96025a87fbde2d2ebebdd2f271ee06337013a5e1f91c12
@@ -6338,10 +6338,6 @@
 3TE2 integral.discriminant_sequence:
   hash: 84ad54adef4ef7bf4649318333628207d3caaaa13e544910cf90b35d13c59ca1
   seconds: 12356
-  lost: true
-3TE2 integral.primitive_orbits[O+]:
-  hash: dd40714485b43d34d9773a7b0a1b2cde2bb19c4894f9e977ed0f954185b9c4d3
-  seconds: 3279
   lost: true
 44LI automorphisms.automorphism_group_generator_morphisms:
   hash: 2d50e424fd70a09337d5b717025496a8199b71ce093d2f070fd801742d9c412f
