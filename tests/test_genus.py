@@ -143,17 +143,12 @@ def test_an_indefinite_card_requests_and_stores_the_eight_primitive_orbit_rows(
     shutil.copy(REPOSITORY / "lattices" / "0016.md", path)
     document = frontmatter.load(str(path))
     metadata = corpus.front_matter(document)
-    # U = I_{1,1}: indefinite, even and unimodular, so its eight groups are one group. The corpus
-    # certifies this field, so the test makes it missing in its own copy.
     assert metadata["definiteness"] == "indefinite"
     without("0016", "indefinite", metadata, certificates.Certificates(), "integral.primitive_orbits")
     path.write_text(records.record_text(metadata, document.content))
     assert "primitive_orbits" not in corpus.front_matter(corpus.read_card(path))["integral"]
-    # A sharded nightly names no card, which is the run whose queue this is.
     fields = [field for request in genus.requests(corpus.load(tmp_path), derived(), {}, ()) for field in request["fields"]]
-    # The field is asked as its eight rows, one computation each (#7).
     assert [field for field in fields if genus.orbit_row_of(field) is not None] == [genus.orbit_row("primitive_orbits", row) for row in genus.STANDARD_SUBGROUPS]
-    # One orbit of primitive isotropic vectors, e + f; U is even, so no vector of norm +-1.
     series = {"constant": 1, "z": [0, 0, 0, 0], "w": [0, 0, 0, 0]}
     genus.store(path, {"primitive_orbits": {group: series for group in ("O", "SO", "O+", "SO+", "Otilde", "SOtilde", "Otilde+", "SOtilde+")}})
     integral = corpus.load(tmp_path).entries[0].lattice.integral
@@ -181,7 +176,6 @@ def test_an_indefinite_card_asks_for_each_orbit_row_alone(tmp_path: Path) -> Non
     asked = [field for request in genus.requests(corpus.load(tmp_path), derived(), {}, ()) for field in request["fields"]]
     assert [field for field in asked if genus.orbit_row_of(field) is not None] == [genus.orbit_row("primitive_orbits", row) for row in genus.STANDARD_SUBGROUPS]
 
-    # The rows that returned are the field's rows; the ones that did not are simply not there.
     genus.store(path, {"primitive_orbits[O]": {"O": {"constant": 1, "z": [], "w": []}}})
     genus.store(path, {"primitive_orbits[SO]": {"SO": {"constant": 1, "z": [], "w": []}}})
     assert corpus.front_matter(corpus.read_card(path))["integral"]["primitive_orbits"] == {
@@ -189,7 +183,6 @@ def test_an_indefinite_card_asks_for_each_orbit_row_alone(tmp_path: Path) -> Non
         "SO": {"constant": 1, "z": [], "w": []},
     }
 
-    # A quarantined row is not asked; the rows that returned are not asked again either.
     blocked = genus.orbit_row("primitive_orbits", "SOtilde+")
     failures.record(tmp_path, genus.name("0016", blocked, "indefinite"), lattice, "did not return", "", 510.0)
     remaining = genus.orbit_rows_to_ask(lattice, "primitive_orbits", corpus.front_matter(corpus.read_card(path))["integral"]["primitive_orbits"], failures.load(tmp_path), {})
@@ -223,7 +216,6 @@ def test_a_row_names_its_parts_and_a_plane_count_reaches_a_named_run(tmp_path: P
     metadata = corpus.front_matter(document)
     without("0016", "indefinite", metadata, certificates.Certificates(), "integral.primitive_orbits")
     path.write_text(records.record_text(metadata, document.content))
-    # The store states the row without its plane count, so the part is what a run can still ask for.
     genus.store(path, {"primitive_orbits[O]": {"O": {"constant": 1, "z": [], "w": []}}})
     loaded = corpus.load(tmp_path)
     def parts_named_by(**request) -> set[str]:
@@ -312,8 +304,6 @@ def test_a_group_card_orbit_count_takes_only_the_counts_the_schema_makes_it_depe
     none of them.
     """
     root = coble_corpus(tmp_path)
-    # The corpus certifies what it stores, so the test makes the counts missing in its own copy: a
-    # count the card states is one a run does not ask, which is the other half of this contract.
     for slug in ("otilde-t-co", "otilde-plus-t-co"):
         path = root / "arithmetic-groups" / f"{slug}.md"
         document = frontmatter.load(str(path))
@@ -358,8 +348,6 @@ def test_the_three_orbit_counts_of_a_subgroup_are_stored_together(tmp_path: Path
     assert [field for field, _value in stored] == list(genus.ARITHMETIC_ORBIT_FIELDS)
     card = ArithmeticGroup.model_validate(corpus.front_matter(corpus.read_card(root / "arithmetic-groups" / "otilde-t-co.md")))
     assert (card.data.line_orbits, card.data.plane_orbits, card.data.flag_orbits) == (527, 189720, 569160)
-    # The refusal is of a flag count stored on a card without the two counts it joins; the repository's card of
-    # this group now states all three, so the fixture's copy is stripped of them first.
     path = root / "arithmetic-groups" / "otilde-plus-t-co.md"
     document = frontmatter.load(str(path))
     document.metadata["data"] = {
@@ -386,33 +374,21 @@ def test_an_indefinite_card_requests_its_orbit_rows_and_its_automorphism_generat
     source = frontmatter.load(str(REPOSITORY / "lattices" / "0016.md"))
     metadata = corpus.front_matter(source)
     held = derived()
-    without("0016", "indefinite", metadata, held, "integral.primitive_orbits", "automorphisms.automorphism_group_generator_morphisms")
+    without("0016", "indefinite", metadata, held, "integral.primitive_orbits", "integral.discriminant_sequence", "automorphisms.automorphism_group_generator_morphisms", "automorphisms.automorphism_group_order")
     (tmp_path / "lattices" / "0016.md").write_text(records.record_text(metadata, source.content))
     requested = [field for request in genus.requests(corpus.load(tmp_path), held, {}, ()) for field in request["fields"]]
     assert "derive" not in requested, "a current derivation selects this card's fields, so the queue is the one a run works"
     assert "automorphism_group_generator_morphisms" in requested
+    assert "discriminant_sequence" in requested
     assert "automorphism_group_order" in requested, "O(U) is finite, and the order is a field of this card"
     assert {field for field in requested if field.startswith("primitive_orbits[")} == {
         genus.orbit_row("primitive_orbits", subgroup) for subgroup in STANDARD_SUBGROUPS
     }
-    # `regular` is still withheld from this card, by the schema rather than by an owner limit: an
-    # indefinite card has no `definite` block.
     assert "regular" not in requested
 
 
-def test_a_field_is_withheld_by_its_block_and_by_the_two_domains_the_board_states() -> None:
-    """#8, #29: the block a card cannot carry withholds a field, and so do two domains the board states.
-
-    A2 is definite, even, rank 2; U is indefinite, even, rank 2 with hyperbolic index 1. The owner's
-    domains — the discriminant sequence of a definite even card, the Eichler hypothesis of the
-    discriminant orbits, the class count of a discriminant form — no longer withhold a request: an
-    operation that refuses the card raises, `failures.record` quarantines that input, and the next run
-    does not ask it again. Two rules do withhold. The spinor fields, because the refusal there is not
-    survivable: the owner's own check ends the worker and then the run on a rank-2 card (#29), so the
-    card is not asked outside that rank. And the discriminant-orbit series, because `theory/orbits.md`
-    gives a definite card the other series: its orbits of primitive vectors are what `primitive_orbits`
-    enumerates, and `discriminant_orbits` is asked of an indefinite card.
-    """
+def test_a_field_is_withheld_only_when_the_card_cannot_store_it() -> None:
+    """#8: the card's schema selects storage; the owner decides the domain of its operation."""
     definite = Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "0012.md")).metadata)
     indefinite = Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "0016.md")).metadata)
     for field in (
@@ -423,21 +399,14 @@ def test_a_field_is_withheld_by_its_block_and_by_the_two_domains_the_board_state
         "discriminant_form",
     ):
         assert genus.applies(field, definite), field
-    for field in ("spinor_regular", "spinor_genus_count", "spinor_genera"):
-        assert not genus.applies(field, definite), f"{field} is defined at rank at least 3, and 0012 has rank 2"
-    assert not genus.applies("discriminant_orbits", definite), (
-        "a definite card's orbits are the primitive vectors `primitive_orbits` enumerates, and the "
-        "discriminant group's series is the indefinite card's"
-    )
+    for field in ("spinor_regular", "spinor_genus_count", "spinor_genera", "discriminant_orbits"):
+        assert genus.applies(field, definite), field
     assert genus.applies("discriminant_sequence", indefinite), "the owner refuses a definite-only operation by raising"
     assert genus.applies("discriminant_orbits", indefinite), "hyperbolic index 1 is the owner's to refuse"
     assert genus.applies("discriminant_form", indefinite), "the hyperbolic plane's discriminant group is trivial"
     assert genus.applies("discriminant_form", Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "3F4F.md")).metadata)), "|A_L| = 4323 is a cost of the call, not a block the card lacks"
     assert genus.applies("discriminant_form", Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "6JRX.md")).metadata)), "the corrected period lattice of degree 2 has |A_L| = 2"
 
-    # The database's own facts still withhold: a block this card cannot carry, a field the owner
-    # does not present, and the two orbit fields whose generators are not certified to generate a
-    # cusp stabilizer.
     assert not genus.applies("roots", definite), "a definite card states its roots in `definite.roots`"
     assert not genus.applies("regular", indefinite), "an indefinite card has no `definite` block"
     for field in ("cusp_form_coordinates", "cusp_chambers", "cusp_root_orbits", "polarization_counts"):
@@ -512,24 +481,55 @@ def test_a_certified_value_is_not_requested(tmp_path: Path) -> None:
     assert "genus_class_count" in genus.requests(loaded, held, {}, ("0012",))[0]["fields"]
 
 
-def test_a_definite_binary_lattice_requests_regularity_and_no_spinor_field(
+def test_a_definite_binary_lattice_requests_spinor_and_discriminant_orbit_fields(
     tmp_path: Path,
 ) -> None:
-    """#29: a rank-2 definite card is asked for `regular`, and for no spinor field.
-
-    The owner defines the spinor fields at rank at least three and raises on this card, and that
-    raise ends the worker and then the run, so the rank the card states is what withholds them and
-    the card's other searches are asked as they were.
-    """
+    """#8: the owner, not the request queue, determines whether these operations can answer."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     shutil.copy(REPOSITORY / "lattices" / "0012.md", tmp_path / "lattices")
     fields = [field for request in genus.requests(corpus.load(tmp_path), derived(), {}, ()) for field in request["fields"]]
     assert "regular" in fields
-    assert not {"spinor_regular", "spinor_genus_count", "spinor_genera"} & set(fields), (
-        "the spinor fields are defined at rank at least three, and this card has rank 2"
-    )
+    assert {"spinor_regular", "spinor_genus_count", "spinor_genera", "discriminant_orbits"} <= set(fields)
+
+
+@pytest.mark.parametrize("field", ["spinor_genus_count", "spinor_genera", "spinor_regular", "discriminant_orbits"])
+def test_binary_owner_result_or_refusal_is_persisted(tmp_path: Path, field: str) -> None:
+    """#8: the owner now answers discriminant orbits on A2, and refuses the three spinor fields."""
+    (tmp_path / "lattices").mkdir()
+    shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
+    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
+    source = frontmatter.load(str(REPOSITORY / "lattices" / "0012.md"))
+    metadata = corpus.front_matter(source)
+    held = derived()
+    block, _ = genus.stored_in(field, "definite")
+    without("0012", "definite", metadata, held, f"{block}.{field}")
+    path = tmp_path / "lattices" / "0012.md"
+    path.write_text(records.record_text(metadata, source.content))
+    loaded = corpus.load(tmp_path)
+    computation = genus.name("0012", field, "definite")
+    assert field in {f for request in genus.requests(loaded, held, {}, ("0012",)) for f in request["fields"]}
+    if field == "discriminant_orbits":
+        genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
+        stored = corpus.front_matter(corpus.read_card(path))
+        value = stored[block][field]
+        row = {"constant": 1, "z": [0, 1, 0, 1], "w": [0, 1, 0, 1]}
+        assert genus.certified_value(field, value) == {group: row for group in STANDARD_SUBGROUPS}
+        certificate = certificates.load(tmp_path)[computation]
+        assert certificate.hash == certificates.certification_hash(computation, Lattice.model_validate(stored), genus.certified_value(field, value))
+        assert stored["certifications"][f"{block}.{field}"] == certificate.hash
+        assert computation not in failures.load(tmp_path)
+    else:
+        with pytest.raises(ChildProcessError, match="0012"):
+            genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
+        failure = failures.load(tmp_path)[computation]
+        assert failure.disposition == "open"
+        assert "rank at least three" in failure.attempts[-1].stderr
+        assert computation not in certificates.load(tmp_path)
+        assert field not in corpus.front_matter(corpus.read_card(path))[block]
+        genus.certify(tmp_path, corpus.load(tmp_path), held, ("0012",), time.time() + 60, fields=(field,))
+        assert len(failures.load(tmp_path)[computation].attempts) == 1
 
 
 def test_a_definite_binary_lattice_requests_its_genus_series_siegel_product_and_local_conditions(
@@ -595,7 +595,6 @@ def test_a_cut_search_resumes_first_among_the_searches_not_before_the_other_fiel
     computation = genus.name("0012", "regular")
     log = {computation: exceeded.Interruption(hash=exceeded.input_hash(computation, a2), seconds=60)}
     requested = genus.requests(loaded, derived(), log, ())
-    # Both cards' finishing fields come first by size; A2's cut search leads the searches.
     assert [request["tag"] for request in requested] == ["0016", "0012", "0012", "0016"]
     assert not any(request.get("resumed") for request in requested)
     assert requested[2]["fields"][0] == "regular"
@@ -626,7 +625,6 @@ def test_resumed_requests_leave_one_worker_to_the_rest(tmp_path: Path, monkeypat
         made: genus.Request = {"tag": tag, "gram": [[2]], "integral": True, "fields": [field], "series_bound": 1}
         return {**made, "resumed": True} if resumed else made
 
-    # Two resumed computations that never finish lead the queue of two workers.
     queue = [request("0001", "grows", True), request("0002", "grows", True), request("0003", "genus_symbol", False)]
     stream = genus.computed(queue, time.time() + 10, 2)
     finished = [values for values in stream if "checkpoint" not in values and "started" not in values and "deadline" not in values]
@@ -646,11 +644,8 @@ def test_smaller_cards_come_first_and_every_card_precedes_the_searches(tmp_path:
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     for tag in ("0012", "0016", "0026"):
         shutil.copy(REPOSITORY / "lattices" / f"{tag}.md", tmp_path / "lattices")
-    # U and A2 are derived; II_{1,2} is held underived, so its search request carries
-    # its record, from which the worker selects the searches that apply.
     held = {computation: certificate for computation, certificate in derived().items() if computation != "0026 derive"}
     requested = genus.requests(corpus.load(tmp_path), held, {}, ())
-    # U has determinant -1 and A2 determinant 3, both of rank 2; II_{1,2} has rank 3.
     assert [request["tag"] for request in requested] == ["0016", "0012", "0026"] * 2
     finishing, searches = requested[:3], requested[3:]
     assert not any(set(request["fields"]) & genus.SEMI_DECISIONS for request in finishing)
@@ -696,11 +691,9 @@ def test_a_card_continues_on_a_new_worker_after_one_computation_fails(tmp_path: 
 
 def test_the_largest_worker_is_killed_when_memory_runs_low(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(genus, "WORKER", [sys.executable, str(tmp_path / "worker.py")])
-    # A reserve above the machine's memory is never available, so the worker is killed at once.
     monkeypatch.setattr(genus, "MEMORY_RESERVE", 2.0)
     [values] = _pool(tmp_path, ["grows"])
     assert values["tag"] == "0012" and values["failed"] == "memory exhausted"
-    # A killed worker is reported with what the run observed of the kill, not as an error (#46).
     killed = values["killed"]
     assert isinstance(killed, dict) and killed["by"] == "memory"
     assert killed["limit"] == int(2.0 * genus._meminfo("MemTotal"))
@@ -725,7 +718,6 @@ def test_an_underived_seeded_card_requests_its_invariants_with_its_derivation(tm
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     shutil.copy(REPOSITORY / "lattices" / "3999.md", tmp_path / "lattices")
-    # A seeded card states its rank but none of the hypotheses that derivation supplies.
     requested = genus.requests(corpus.load(tmp_path), {}, {}, ())
     assert requested[0]["fields"][0] == "derive"
     assert "genus_symbol" in requested[0]["fields"]
@@ -750,17 +742,15 @@ class Printed:
 def test_a_rational_is_serialized_from_its_numerator_and_denominator_never_its_text() -> None:
     """#4: the owner prints a localized rational as `(3)/(2)`, and the card stores the value `3/2`."""
     with pytest.raises(ValueError):
-        # The printed form is not a number: reading it was the defect.
         Fraction(str(Printed(3, 2)))
     assert sage_genus._rational(Printed(3, 2)) == "3/2"
     assert sage_genus._rational(Printed(6, 3)) == 2
     assert sage_genus._rational(Printed(-9, 6)) == "-3/2"
-    # The value classes the adapter receives keep the pair they were given, so the reduction happens here.
     assert sage_genus._rational(Printed(0, 5)) == 0
 
 
 def test_certification_stores_the_exact_two_adic_densities_of_the_sum_of_three_squares(tmp_path: Path) -> None:
-    # The preamble prints a local density as `(3)/(2)`; the card stores the rational `3/2`.
+    """Oracle: count solutions modulo 2**6 and divide by 2**12; the count stabilizes from exponent 5."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
@@ -773,11 +763,8 @@ def test_certification_stores_the_exact_two_adic_densities_of_the_sum_of_three_s
     held = {name: certificates.Certificate.model_validate(value) for name, value in stored.items() if name.startswith("0022 ")}
     del held["0022 integral.local_densities"]
     loaded = corpus.load(tmp_path)
-    # The queue carries every field of an odd ternary card; this test's subject is the density.
     assert "local_densities" in genus.requests(loaded, held, {}, ("0022",))[0]["fields"]
     genus.certify(tmp_path, loaded, held, ("0022",), time.time() + 120, fields=("local_densities",))
-    # Oracle: the density of t at 2 for x^2 + y^2 + z^2 is #{x in (Z/2^k)^3 : x.x = t mod 2^k} / 2^(2k),
-    # counted for k = 6; the count is constant from k = 5 on.
     expected = ["3/2", "3/2", 1, "3/4", "3/2", "3/2", 0, "3/4", "3/2", "3/2", 1, "1/2"]
     assert frontmatter.load(str(path)).metadata["integral"]["local_densities"] == [{"prime": 2, "densities": expected}]
     assert genus.name("0022", "local_densities") in certificates.load(tmp_path)
@@ -790,16 +777,12 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0016.md"
     document = frontmatter.load(str(REPOSITORY / "lattices" / "0016.md"))
-    # The orbit series of U: one orbit of primitive isotropic vectors, e + f, and no vector of
-    # norm +-1 because U is even.
     series = {"constant": 1, "z": [0, 0, 0, 0], "w": [0, 0, 0, 0]}
     metadata = corpus.front_matter(document)
     metadata["integral"] = {**metadata["integral"], "primitive_orbits": {group: dict(series) for group in ("O", "SO", "O+", "SO+", "Otilde", "SOtilde", "Otilde+", "SOtilde+")}}
     lattice = Lattice.model_validate(metadata)
     stored = yaml.load((REPOSITORY / "certificates" / f"{certificates.group('0016')}.yaml").read_text(), Loader=yaml.CSafeLoader)
     held = {name: certificates.Certificate.model_validate(value) for name, value in stored.items() if name.startswith("0016 ")}
-    # Every value already on the card carries its certificate, so the generators are the only field
-    # this card is asked for.
     citations = dict(metadata["certifications"])
     for field in genus.BLOCKS:
         block_name = genus.stored_in(field, "indefinite")[0]
@@ -812,8 +795,6 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
         held[computation] = certificates.Certificate(hash=digest, by="test")
         citations[f"{block_name}.{field}"] = digest
     metadata["certifications"] = citations
-    # The corpus certifies both fields this test is about, so the test removes them from its own copy:
-    # the generators and the discriminant form are the two it asks certify to compute.
     without(
         "0016",
         "indefinite",
@@ -821,13 +802,10 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
         held,
         "integral.discriminant_form",
         "automorphisms.automorphism_group_generator_morphisms",
-        # `8474ec98` certified the order on card 0016, so the test creates the missing value it asks for.
         "automorphisms.automorphism_group_order",
     )
     path.write_text(records.record_text(metadata, document.content))
     loaded = corpus.load(tmp_path)
-    # U is even and unimodular, so its discriminant form is trivial but stated: |O(q)| = 1, one
-    # isotropic class and one orbit. The card does not state it, so certify asks for it.
     assert {
         "automorphism_group_order",
         "automorphism_group_generator_morphisms",
@@ -842,7 +820,6 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
         fields=("automorphism_group_order", "automorphism_group_generator_morphisms", "discriminant_form"),
     )
     card = corpus.front_matter(corpus.read_card(path))
-    # The group is stated in `automorphisms`: its order, which is finite for U, and its generators.
     assert "definite" not in card
     certified = Lattice.model_validate(card)
     assert certified.automorphisms is not None
@@ -850,9 +827,6 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
     assert names is not None and len(names) == 2
     stored_morphisms = {morphism.name: morphism.matrix for morphism in certified.morphisms if morphism.target == "0016" and morphism.scale == 1}
     matrices = [stored_morphisms[name] for name in names]
-    # A generating set is not canonical, so the test states the contract and not a chosen set:
-    # every stored matrix is an isometry of the card's Gram tensor, and the group they generate
-    # is O(U), of order 4.
     gram = [[0, 1], [1, 0]]
 
     def product(left: list[list[int]], right: list[list[int]]) -> list[list[int]]:
@@ -875,14 +849,12 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
                 generated.add(key)
                 frontier.append(image)
     assert len(generated) == 4, f"the stored generators span a group of order {len(generated)}, not |O(U)| = 4"
-    # The order the owner states is the order those generators span, and it is certified with them.
     assert card["automorphisms"]["automorphism_group_order"] == 4
     assert genus.name("0016", "automorphism_group_order", "indefinite") in certificates.load(tmp_path)
     assert genus.name("0016", "automorphism_group_generator_morphisms", "indefinite") in certificates.load(tmp_path)
 
 
 def test_certification_keeps_a_root_lattice_integer_valued(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # A2 has Gram tensor [[2, -1], [-1, 2]]: every entry is an integer, so its form is integer-valued.
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
     (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
@@ -891,12 +863,9 @@ def test_certification_keeps_a_root_lattice_integer_valued(tmp_path: Path, monke
     stored = yaml.load((REPOSITORY / "certificates" / f"{certificates.group('0012')}.yaml").read_text(), Loader=yaml.CSafeLoader)
     held = {name: certificates.Certificate.model_validate(value) for name, value in stored.items() if name.startswith("0012 ")}
     del held[genus.name("0012", "integer_valued")]
-    # Both fields this test names are missing in its own copy: A_2's discriminant form is certified on
-    # the corpus's own card, so the test removes it and its held certificate here.
     without("0012", "definite", document.metadata, held, "form.integer_valued", "integral.discriminant_form")
     path.write_text(records.record_text(corpus.front_matter(document), document.content))
     loaded = corpus.load(tmp_path)
-    # A_2 is even with three classes, so its discriminant form's three invariants are asked too.
     assert {"integer_valued", "discriminant_form"} <= set(genus.requests(loaded, held, {}, ("0012",))[0]["fields"])
     genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 120, fields=("integer_valued", "discriminant_form"))
     assert frontmatter.load(str(path)).metadata["form"]["integer_valued"] is True
@@ -1027,7 +996,6 @@ def test_a_cusp_chamber_row_is_added_without_dropping_or_contradicting_a_stored_
     )
     assert lattice.certifications["integral.cusp_chambers"] == digest == held[computation].hash, "the one hash commits to both rows"
 
-    # (4.3.9) as Fig. 12 is read now, and the same row as it read before its fourteenth wall was found.
     full = next(row for row in rows if row["statement"] == "4.3.9")
     short = read_further(full, "\\alpha_8")
     assert short["wall_count"] == full["wall_count"] - 1
@@ -1127,7 +1095,6 @@ def test_a_derivation_keeps_a_result_another_computation_wrote(tmp_path: Path) -
     """
     path = _regularity_card(tmp_path)
     stored = corpus.front_matter(corpus.read_card(path))
-    # the derivation as a stale run produces it: the blocks rebuilt, without the regularity results
     derived = dict(stored)
     derived["definite"] = {"minimum": 1, "kissing_number": 6}
     derived["certifications"] = {"derive": "cc" * 32}
@@ -1238,7 +1205,6 @@ def certify_index(root: Path, slug: str, index: int) -> certificates.Certificate
 
 
 def requested_fields(root: Path, held: certificates.Certificates) -> set[str]:
-    # `corpus.cards` is what `latticedb certify --tag 6JRR` loads, so the request is built from it.
     return {field for request in genus.requests(corpus.cards(root, ("6JRR",)), held, {}, ("6JRR",)) for field in request["fields"]}
 
 
@@ -1288,15 +1254,12 @@ def test_a_computed_generator_is_stored_once_as_a_self_isometry_of_the_lattice(t
     stored = genus.store_arithmetic_group(root, "6JRR", "otilde-plus-t-co", {"index_in_orthogonal_group": 93997183795200, "generator_morphisms": [matrix]})
     lattice = Lattice.model_validate(corpus.front_matter(corpus.read_card(root / "lattices" / "6JRR.md")))
     self_isometries = [morphism for morphism in lattice.morphisms if morphism.target == "6JRR" and morphism.scale == 1]
-    # The card already states the 126 generators of O(L) that CI certified, so the test counts the
-    # matrix it stored once among them rather than the whole `morphisms` list.
     stored_once = [morphism for morphism in self_isometries if morphism.matrix == tuple(tuple(row) for row in matrix)]
     assert len(stored_once) == 1
     group = ArithmeticGroup.model_validate(corpus.front_matter(corpus.read_card(root / "arithmetic-groups" / "otilde-plus-t-co.md")))
     assert group.data.generator_morphisms == (stored_once[0].name,)
     assert group.data.index_in_orthogonal_group == 93997183795200
     assert dict(stored) == {"generator_morphisms": [matrix], "index_in_orthogonal_group": 93997183795200}
-    # The name is what the certificate commits to indirectly: it commits to the matrix.
     assert genus.certified_value("arithmetic-group.otilde-plus-t-co.generator_morphisms", list(group.data.generator_morphisms or ()), lattice) == [matrix]
 
 
@@ -1306,9 +1269,6 @@ def test_a_stated_arithmetic_group_value_without_its_computation_is_a_verificati
     path = root / "arithmetic-groups" / "otilde-t-co.md"
     document = frontmatter.load(str(path))
     data = dict(document.metadata.get("data") or {})
-    # This test isolates the index certificate.  The fixture's real card also
-    # carries generator_morphisms, whose independent certificate is deliberately
-    # not copied into this temporary corpus.
     data.pop("generator_morphisms", None)
     data["index_in_orthogonal_group"] = 46998591897600
     document.metadata["data"] = data
@@ -1322,8 +1282,6 @@ def test_a_stated_arithmetic_group_value_without_its_computation_is_a_verificati
     problems = checks.records.problems(corpus.load(root), {}, frozenset({"6JRR"}))
     assert any("arithmetic group otilde-t-co: the stated index_in_orthogonal_group" in problem for problem in problems), problems
     held = certify_index(root, "otilde-t-co", 46998591897600)
-    # The fixture copies the card and its group cards but none of the certificate shard, so every other certified
-    # field of the card is unreported here by construction; the index is what this test certifies.
     remaining = checks.records.problems(corpus.load(root), held, frozenset({"6JRR"}))
     assert not any("arithmetic group otilde-t-co: the stated index_in_orthogonal_group" in problem for problem in remaining), remaining
 
