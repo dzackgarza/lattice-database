@@ -5967,6 +5967,83 @@
   killed_by: memory
   peak_bytes: 13160529920
   limit_bytes: 1675943116
+2LJ8 derive:
+  hash: baf507f8be20426fa029a46b573c07e6c79676c13f8f3ca9eb3cfbd6a89d0b70
+  seconds: 55
+  lost: true
+  killed_by: memory
+  peak_bytes: 13346590720
+  limit_bytes: 1675943116
+2LJD derive:
+  hash: cf559edf142381b4ec4256cf1ccab9bc7ac85effee1b31c0cbc02e02491e2f94
+  seconds: 56
+  lost: true
+  killed_by: memory
+  peak_bytes: 13472972800
+  limit_bytes: 1675943116
+2LM2 derive:
+  hash: f565d820c16ab0f8dd8b7149dab097f7223c021b517154d3ffdefe398edfe153
+  seconds: 45
+  lost: true
+  killed_by: memory
+  peak_bytes: 12813406208
+  limit_bytes: 1675943116
+2LM5 derive:
+  hash: f5f4f7b8d620cf2aa9f583afeaf5b71b546c052eaa2478ce95c7c0a9338b8cbe
+  seconds: 46
+  lost: true
+  killed_by: memory
+  peak_bytes: 12816289792
+  limit_bytes: 1675943116
+2LMC derive:
+  hash: b0e6794582e0b56e03b703f275ff62a2f3f8e249f22f545ba30684f4ce24b516
+  seconds: 50
+  lost: true
+  killed_by: memory
+  peak_bytes: 13815492608
+  limit_bytes: 1675943116
+2LMM derive:
+  hash: efb7560ec77cc4ea47046cc713d32045a85702c1384415a25ddd27128f717a77
+  seconds: 51
+  lost: true
+  killed_by: memory
+  peak_bytes: 13919846400
+  limit_bytes: 1675943116
+2LP4 derive:
+  hash: b366f27875f38503bf0a5cf3138cd415ecd8d89ca593274529b2071329c7676c
+  seconds: 46
+  lost: true
+  killed_by: memory
+  peak_bytes: 12955746304
+  limit_bytes: 1675943116
+2LPY derive:
+  hash: e691fa13c30c514cd03431e7a6c236ae1bbd62778ff188acf01cb3df7b7606ed
+  seconds: 45
+  lost: true
+  killed_by: memory
+  peak_bytes: 12871499776
+  limit_bytes: 1675943116
+2LQ0 derive:
+  hash: 0c2e1015f5e591119c1c69c686c5df97eb9d24f1d2cd8701f82acef11eb099e4
+  seconds: 51
+  lost: true
+  killed_by: memory
+  peak_bytes: 14176600064
+  limit_bytes: 1675943116
+2LQ8 derive:
+  hash: 6d614ee1db5857276540d9e4fb7f4c281c92e6bcf363fa9a43d60f6202b02745
+  seconds: 46
+  lost: true
+  killed_by: memory
+  peak_bytes: 12945731584
+  limit_bytes: 1675943116
+2LQS derive:
+  hash: e157466801e77a6991c33c1c26389ea2a7d6b7ae9b4f49f7dcf8f0e1b4cd4bf4
+  seconds: 51
+  lost: true
+  killed_by: memory
+  peak_bytes: 13721989120
+  limit_bytes: 1675943116
 2M02 derive:
   hash: b2c6f5edbbf7814b2a163d64592369da8b0d8caf47d9f60b6510f3d33ff0b9a0
   seconds: 71
@@ -6221,8 +6298,18 @@
   limit_bytes: 1675943116
 2M93 derive:
   hash: 13b65f5e8567107441440c94d7ecbe0be24746efcfc162e71e4cd2784c070fde
-  seconds: 30
+  seconds: 51
   lost: true
+  killed_by: memory
+  peak_bytes: 13717123072
+  limit_bytes: 1675943116
+2M97 derive:
+  hash: a051cd94706cecaf38e81e11bb1db610b7397ef570e388bc358d72183931757f
+  seconds: 45
+  lost: true
+  killed_by: memory
+  peak_bytes: 13130272768
+  limit_bytes: 1675943116
 2RSZ integral.discriminant_form:
   hash: 415a8ddad5836ec21252d54cdbed3fb4c6e964d8667e7f91a82ef04dc6dab27b
   seconds: 6
@@ -6652,6 +6739,10 @@
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
   seconds: 1669
   lost: true
+3H6F integral.discriminant_sequence:
+  hash: 26898c0415036932580495872e4f4d8ad600e176f81697a2c33f8974189a3eca
+  seconds: 20
+  lost: true
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
   seconds: 655
@@ -6789,9 +6880,6 @@
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
   seconds: 19500
-4NT0 integral.primitive_orbits[O]:
-  hash: de1ac40f62e3a1baa11d8bb8ae042793528a4fb1dcf8362772873169e232219f
-  seconds: 19475
 4OEZ automorphisms.automorphism_group_generator_morphisms:
   hash: 87718923f329d6330375f064530195bd21116f30fb49583d8c56092276cf780c
   seconds: 17936
@@ -6808,10 +6896,6 @@
 4ONP automorphisms.automorphism_group_order:
   hash: a7bb6662d2901a76b96eb4e6777726691c3bef3c7cea09050305e0d38b187857
   seconds: 16083
-  lost: true
-4ONP integral.discriminant_sequence:
-  hash: e6df7a333cd34b2fd41c81c88cc5aadc662bb30bff37e9dcf0c6454f4de52da3
-  seconds: 10621
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
