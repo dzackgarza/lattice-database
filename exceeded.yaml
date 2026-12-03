@@ -6516,7 +6516,7 @@
   lost: true
 3TE2 integral.primitive_orbits[O+]:
   hash: dd40714485b43d34d9773a7b0a1b2cde2bb19c4894f9e977ed0f954185b9c4d3
-  seconds: 5084
+  seconds: 6890
   lost: true
 44LI automorphisms.automorphism_group_generator_morphisms:
   hash: 2d50e424fd70a09337d5b717025496a8199b71ce093d2f070fd801742d9c412f
@@ -6533,10 +6533,6 @@
 44LI integral.primitive_orbits[O]:
   hash: 942884c9e5f20daa0f4719571338a60c01010b88f30ac8995a4ed58664dd2071
   seconds: 1662
-  lost: true
-44LI integral.primitive_orbits[Otilde+]:
-  hash: 601d2d3e830320543a9461fbf1f228a2a2c75a6cdca15f2746c4c22c36d2eeb3
-  seconds: 7071
   lost: true
 44LI integral.primitive_orbits[Otilde]:
   hash: 2af881ad831d90e48d2bda6532f09f74d383db0f313e5e8988bc54da23ed79b5
