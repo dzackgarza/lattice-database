@@ -6671,6 +6671,10 @@
   killed_by: memory
   peak_bytes: 13585256448
   limit_bytes: 1675943116
+2Q2R integral.discriminant_orbits:
+  hash: 00052d56868ba5f9c6a6146b7dd1151b6bb83ad7d6d02694babda5825bedea6e
+  seconds: 0
+  lost: true
 2RSZ integral.discriminant_form:
   hash: 415a8ddad5836ec21252d54cdbed3fb4c6e964d8667e7f91a82ef04dc6dab27b
   seconds: 6
