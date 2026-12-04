@@ -942,10 +942,6 @@
   hash: 6c6a09434f37e4c930476f5f9a27e1a7327c278278c894534876d89a6705c56e
   seconds: 0
   lost: true
-0K6Q integral.discriminant_orbits:
-  hash: b791686377bd32fdbe8feafb5364ebd2e71c1ec9304477ca21f81c33f66d6e2c
-  seconds: 0
-  lost: true
 0L0A integral.discriminant_form:
   hash: 1f84a79387cdfe51e3f96d179218f497df832fa5b0fdd34c872f095be61e21cb
   seconds: 0
@@ -1053,10 +1049,6 @@
   hash: 96e3f18e7259ad61f0c4a2c1c217071e35487d2bc8b41c9380de6910a22e9dd2
   seconds: 0
   lost: true
-1011 integral.discriminant_orbits:
-  hash: e3f525468ce6ba30f5675d8cfd2da2b925762c934f984f87ff5555ea514196ca
-  seconds: 0
-  lost: true
 10Y2 integral.discriminant_form:
   hash: 4e9e13d3bcda132930d6333b9cec96a09347515a5ed8bd165164eb9cfb22b3b4
   seconds: 0
@@ -1108,6 +1100,10 @@
   seconds: 3
 16KU integral.genus_class_count:
   hash: 182a020bd256d7b9ee689e48b8cca285744e6713bd4e5c7b3dce7727fe1a7743
+  seconds: 0
+  lost: true
+17A3 integral.discriminant_orbits:
+  hash: 25e1283ad55313c665aa3038e481bb731f8b6506bb061c474ba0b97eb241a599
   seconds: 0
   lost: true
 17G7 definite.genus_theta_series:
@@ -7242,9 +7238,6 @@
   hash: 3ee91377efd9fa649a9a46afaead354ef37dd38fc0ac671e82c8e709d3d447de
   seconds: 14916
   lost: true
-4FMW integral.primitive_orbits[O+]:
-  hash: 676852ebc0b3baeac206ef7363fc1f25312b9ca626ec31417abc48e6cd06a2af
-  seconds: 3811
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
   seconds: 0
