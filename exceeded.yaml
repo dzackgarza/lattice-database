@@ -6834,6 +6834,10 @@
   hash: 6fd1378dcf60d5f28b15a64c357b5c12dbc11d7975c05710899e712fd22868ff
   seconds: 0
   lost: true
+3F4Y integral.spinor_genus_count:
+  hash: 015445018a9dcfa590a539b5e79a5d19e4bafc0200854f0633708e7326bca094
+  seconds: 0
+  lost: true
 3F9Q integral.overlattice_count:
   hash: c5f530c5933b2f8155ff85d53c9efdebc3ee7d36aed05b5044677883143bdfec
   seconds: 13
@@ -6881,10 +6885,6 @@
 3FQ9 integral.overlattice_count:
   hash: 713868d4d89831b73b6548d82c96c6c9ac8ea7d3773b093a672225295c5fa075
   seconds: 26
-  lost: true
-3FTZ integral.discriminant_orbits:
-  hash: 0e272ccd3ba1c90b819ba2ce7e10d7ada864bfd56ff130dcbc1f2a8848d9c4dc
-  seconds: 0
   lost: true
 3G18 integral.overlattice_count:
   hash: 2db418f17fe06a4467cff018e78b69eed7c9c9c8387f6e9de60c4a616ca6fc1c
