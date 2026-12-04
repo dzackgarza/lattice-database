@@ -24651,27 +24651,13 @@
   by: research preamble
 2QVO definite.regular:
   hash: 6782873ef1af52d37258cdc4a49dee2217fb2c654659df0e3e29035c038b8c09
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 694, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341.'
+  by: research preamble
 2QVO definite.siegel_eisenstein_coefficients:
   hash: 12e4d52146547a3c0a9489227dc050cdf5b6d26d862fc685c491b42931e5a324
   by: research preamble
 2QVO definite.spinor_regular:
   hash: 260afb05f9d0641b845b47b80c626c840b826cd8dca2a6a879e5d9ce156df541
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 694, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular,
-    since a form is spinor regular if it represents all the positive integers represented
-    by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of
-    spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and
-    the spinor genus lies in the genus.'
+  by: research preamble
 2QVO definite.theta_series_cuspidal_component:
   hash: 48eb36857881842b2aa87376835b412fa53c49a42f9f63802fd3933c8a99c4ce
   by: research preamble
@@ -24686,6 +24672,9 @@
   by: research preamble
 2QVO integral.discriminant_form:
   hash: 3bd5467bc162cf50c9878766d05ce53d900b7ed799b5912574b69440c2a21c62
+  by: research preamble
+2QVO integral.discriminant_orbits:
+  hash: 1d4d1a305814bd53ea8371b72f368eeb779f59b299139453cc1c70440fee9b80
   by: research preamble
 2QVO integral.discriminant_sequence:
   hash: d7d1b9f0fa8712f10db22ddd9355b1dc849835065089f57594e54bc458ad0f58
@@ -32426,6 +32415,9 @@
   by: research preamble
 3EW8 integral.discriminant_form:
   hash: 24c5729bd6db16b1bac4744b688cd325751407f10bd69072049d557f0d4d8c78
+  by: research preamble
+3EW8 integral.discriminant_orbits:
+  hash: 43250fb29d3c56105721fb86cbbb7f27c85e49172a033073454b9bb2c2c821ca
   by: research preamble
 3EW8 integral.discriminant_sequence:
   hash: 618b2465f43c00ac9e36b9523ed9fb9fc29cbce81ed3c32f4c85308261f11745
