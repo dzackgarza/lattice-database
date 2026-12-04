@@ -21381,27 +21381,13 @@
   by: research preamble
 2QYX definite.regular:
   hash: fddb8239592b8cdd121b7adc288872e7c007c36ce7bbd1eabee481a9f61fe306
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 724, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341.'
+  by: research preamble
 2QYX definite.siegel_eisenstein_coefficients:
   hash: f9d09abc01cf2ec3a3e8bfd9baaee276617147fff32ec3a2f62dfb5102b1faa3
   by: research preamble
 2QYX definite.spinor_regular:
   hash: 507fbe32dc9c688d972ca42aa6cbaa861156eaaa46393e333b1a9337b3c2cb19
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 724, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular,
-    since a form is spinor regular if it represents all the positive integers represented
-    by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of
-    spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and
-    the spinor genus lies in the genus.'
+  by: research preamble
 2QYX definite.theta_series_cuspidal_component:
   hash: e44911722ff935f4a8d471fd1d88addab35b39b14884313709e9f282fe9a8f0c
   by: research preamble
@@ -21416,6 +21402,9 @@
   by: research preamble
 2QYX integral.discriminant_form:
   hash: af41bcfc1cae82b3cfe793da484c38fc1891234f95f90ea6764b96179dad13dc
+  by: research preamble
+2QYX integral.discriminant_orbits:
+  hash: cff2328fbe0d4b278d7c925e63222a72497cb30aa90afbe63af9e0948323bb5b
   by: research preamble
 2QYX integral.discriminant_sequence:
   hash: f2007635a2cce3e4f9f5295b90ce22bfb34260e7a82a18018903b23243683b1b
