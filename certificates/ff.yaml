@@ -21789,27 +21789,13 @@
   by: research preamble
 2QWU definite.regular:
   hash: d1f99abee02487fe30a0c75a6be6b737301faeadd828c2908dad271074442650
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 707, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341.'
+  by: research preamble
 2QWU definite.siegel_eisenstein_coefficients:
   hash: 363f3cee2addc5f7100d4f61682e81ce3911f2a731bf0f87f7d8fd79a860e7e3
   by: research preamble
 2QWU definite.spinor_regular:
   hash: 66f9786c9c81c65fa06e6241d046c49c00de2c1c7b0d13b0548d122d6e253a64
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 707, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular,
-    since a form is spinor regular if it represents all the positive integers represented
-    by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of
-    spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and
-    the spinor genus lies in the genus.'
+  by: research preamble
 2QWU definite.theta_series_cuspidal_component:
   hash: 117577593ff580025f0d6831071956749f236683a37e639d72af62d1bea69988
   by: research preamble
@@ -21824,6 +21810,9 @@
   by: research preamble
 2QWU integral.discriminant_form:
   hash: 06c9fc51c45843b4aa2a8a9f734db9dd68f83af904ff1560bad60246ae467685
+  by: research preamble
+2QWU integral.discriminant_orbits:
+  hash: af56abddf69dc74fc9aff8233372570da0ccc8b901ac8a29d149d9456b7b6d0c
   by: research preamble
 2QWU integral.discriminant_sequence:
   hash: 5cabec524134d2514a550e3317038566b034eb654f0dd94968b20fa24111ad1a
