@@ -974,10 +974,6 @@
   hash: e75904bde8ae71175b947e54e046fc2e518c21d801f3a97a4a74324f0bf14e5a
   seconds: 0
   lost: true
-0PWI integral.discriminant_orbits:
-  hash: b7816fa6ca4f2147efbeffb5772b09067f14f325313f765fe3dcf4f715712378
-  seconds: 0
-  lost: true
 0PX0 integral.discriminant_form:
   hash: b20ecf7fa09d193c1af34acf58c700e8f67f22f95d517791d57a104469741652
   seconds: 0
@@ -1045,10 +1041,6 @@
   hash: 96e3f18e7259ad61f0c4a2c1c217071e35487d2bc8b41c9380de6910a22e9dd2
   seconds: 0
   lost: true
-10TP integral.discriminant_orbits:
-  hash: c58da206f8df10cba17ffa7ad7c12a23a5939a8731ae4e3d22468abd04b55a1b
-  seconds: 0
-  lost: true
 10Y2 integral.discriminant_form:
   hash: 4e9e13d3bcda132930d6333b9cec96a09347515a5ed8bd165164eb9cfb22b3b4
   seconds: 0
@@ -1061,10 +1053,6 @@
   seconds: 2
 135Y integral.genus_class_count:
   hash: 689494ca5adb8488fc95a4f406d1751e6e84acc6252b85cb91dbc6cd8b4d2b92
-  seconds: 0
-  lost: true
-14E3 integral.discriminant_orbits:
-  hash: a8daf4be580fc60c09a14c0d65a2e87ca7638ad6dd585c041d8965dd04519613
   seconds: 0
   lost: true
 14GP integral.genus_class_count:
@@ -1106,6 +1094,10 @@
   hash: 182a020bd256d7b9ee689e48b8cca285744e6713bd4e5c7b3dce7727fe1a7743
   seconds: 0
   lost: true
+179O integral.discriminant_orbits:
+  hash: 173eb810135f9c0e0bb3f96773a436cf20c8e8c3efcca077478dbb23ac2c8ebf
+  seconds: 0
+  lost: true
 17G7 definite.genus_theta_series:
   hash: 1c18a16c88690648f868735bc840b2ded6a493875cc708a03cf84d33976bed01
   seconds: 11
@@ -1129,10 +1121,6 @@
   killed_by: memory
   peak_bytes: 13133455360
   limit_bytes: 1675943936
-1A9W integral.discriminant_orbits:
-  hash: 7e2fff56eca1ebe89729eadc2c3c2c1e28d4c7f48f37eb1995b316b266013cc3
-  seconds: 0
-  lost: true
 1CZ4 integral.discriminant_form:
   hash: d9ace81ff310c9f2d93545001a6c2ebae53abd4735fbdf0278f88049ec4bcdb9
   seconds: 4
