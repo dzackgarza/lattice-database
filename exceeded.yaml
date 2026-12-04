@@ -7246,6 +7246,10 @@
 4OEZ automorphisms.automorphism_group_order:
   hash: 05e21b5572e15ae05b50c67115f204939eaf2ebccd73f35c307153af55c5f985
   seconds: 17936
+4OEZ integral.primitive_orbits[Otilde+]:
+  hash: 736e3f2f596320890f329d7376da369bc98eb61fc642af8ac78bd5d78149df65
+  seconds: 6031
+  lost: true
 4OEZ integral.primitive_orbits[SO]:
   hash: e4c89af5b994b87bc936b8870c4172936ac0e59a90fc11a8378fa860ed2510f0
   seconds: 19422
