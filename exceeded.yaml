@@ -6862,13 +6862,13 @@
   hash: ab37867b5589db0dec799d09c2f601ff6c6e178a7b0257e006ebdbf42cc1ee75
   seconds: 10
   lost: true
-3FDV integral.spinor_genus_count:
-  hash: 7f89212581bede0debb8054b09431cbfc10cb74c3ddb9436f17dccb8f2a888ee
-  seconds: 0
-  lost: true
 3FMP integral.overlattice_count:
   hash: 93eff831ad0264a91d19a54c9e0288e80a41d054f0582f6a37d6e9a608ed2262
   seconds: 27
+  lost: true
+3FNS integral.discriminant_orbits:
+  hash: 362ca86548a7bdefbc1f44643db6c53b72c5fc0d1b2f6038ec34c9fc0fbbfc19
+  seconds: 0
   lost: true
 3FQ6 integral.local_representations:
   hash: 5e1524f064f89e85c2d1ebe4dcc40361b75c2ff9359d509340908cfa233ad461
