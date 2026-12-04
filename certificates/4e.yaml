@@ -23703,27 +23703,13 @@
   by: research preamble
 2R9U definite.regular:
   hash: d70dd45fe392fbf4da846b6e2351b052f01c729e3d0748890b63f72fe2f5f5eb
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 752, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341.'
+  by: research preamble
 2R9U definite.siegel_eisenstein_coefficients:
   hash: b498f9f26d9cecb4d62d05e05f343a18e657eac0ce055df8c019a6d9dddfa496
   by: research preamble
 2R9U definite.spinor_regular:
   hash: 33aeb056264ef94a01fd36778424e2cee7457faedb3b4c608608ad005bda5d8b
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 752, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular,
-    since a form is spinor regular if it represents all the positive integers represented
-    by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of
-    spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and
-    the spinor genus lies in the genus.'
+  by: research preamble
 2R9U definite.theta_series_cuspidal_component:
   hash: 74537e00d26939cd333f7f441153caa42e948bcab02ffad1c777ea9240407acb
   by: research preamble
@@ -23738,6 +23724,9 @@
   by: research preamble
 2R9U integral.discriminant_form:
   hash: 59ddec10adf4dc8a6e19359ea6f8c5d8fa0d8175d10408e499d5aad8c27e3d32
+  by: research preamble
+2R9U integral.discriminant_orbits:
+  hash: 0cd790a313de6085b3eaa88f1ed92d3bc043b82d1bde01e9b99ec8a0f45fd331
   by: research preamble
 2R9U integral.discriminant_sequence:
   hash: f4c74876fa1a43e785d23c2192548ef76f3ebcad241d258e067aa060b7cc9239
@@ -30449,6 +30438,9 @@
   by: research preamble
 3GCB integral.discriminant_form:
   hash: 4200935740731e191ecffaa8569ef93e5c5ec42ac359a93b1da9a946c8079c5f
+  by: research preamble
+3GCB integral.discriminant_orbits:
+  hash: 39c80aba1d955cf581d557acb68e7312c2fdc3ab4c3781518b1e40012f74e83c
   by: research preamble
 3GCB integral.discriminant_sequence:
   hash: c4f1f7be79cbea2717a4651a9e814a351671a1a42a572d2f21cd56825dc10bbf
