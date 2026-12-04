@@ -942,10 +942,6 @@
   hash: 6c6a09434f37e4c930476f5f9a27e1a7327c278278c894534876d89a6705c56e
   seconds: 0
   lost: true
-0FP0 integral.discriminant_orbits:
-  hash: ec16efc8c1942128c3fceeb000d5af882f026a81f700f9470e3542fce505a0e3
-  seconds: 0
-  lost: true
 0IBS integral.discriminant_orbits:
   hash: 6d3ef1bcca7b939532abee685c3ccc653039a9bd5f3a6f9091b40de76acf5a2b
   seconds: 0
@@ -1055,6 +1051,10 @@
   lost: true
 0ZPQ integral.discriminant_form:
   hash: 96e3f18e7259ad61f0c4a2c1c217071e35487d2bc8b41c9380de6910a22e9dd2
+  seconds: 0
+  lost: true
+10TP integral.discriminant_orbits:
+  hash: c58da206f8df10cba17ffa7ad7c12a23a5939a8731ae4e3d22468abd04b55a1b
   seconds: 0
   lost: true
 10Y2 integral.discriminant_form:
