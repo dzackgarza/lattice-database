@@ -21841,6 +21841,9 @@
 2R3R integral.discriminant_form:
   hash: c3ee7f29d1ec2882b31ad55edc103dba99d4a95323a177ce51103cf53b551e8c
   by: research preamble
+2R3R integral.discriminant_orbits:
+  hash: c1745abd34ce4ba71a2c086d30a006e8468dccb3d7e35e922acad88766255830
+  by: research preamble
 2R3R integral.discriminant_sequence:
   hash: aad64bc116a9e25006c5e29825d0c45ec652477fba489ea1843025a24c37af93
   by: research preamble
@@ -21888,27 +21891,13 @@
   by: research preamble
 2R5I definite.regular:
   hash: 420d715f16ea7755c57be2c5798d5e6a7bef0356b1e574407d70c5441091eefa
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 741, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341.'
+  by: research preamble
 2R5I definite.siegel_eisenstein_coefficients:
   hash: e9726d9c15c502b1af95e870a8442ccc8cff452a3c775cd7d98fd6f747db1f63
   by: research preamble
 2R5I definite.spinor_regular:
   hash: 188fd41d7dd8c653b6f1f482f8028d173d4b815a7a4779f2ad1c2be412717e6f
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 741, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular,
-    since a form is spinor regular if it represents all the positive integers represented
-    by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of
-    spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and
-    the spinor genus lies in the genus.'
+  by: research preamble
 2R5I definite.theta_series_cuspidal_component:
   hash: 9861046c6af1413f1f1e0789018cbb21851550bedc67de8ffcc41522f531bddb
   by: research preamble
@@ -21923,6 +21912,9 @@
   by: research preamble
 2R5I integral.discriminant_form:
   hash: ca4f1050192d856c1738164410555a9aca47499e84fede36bec1030cde37a896
+  by: research preamble
+2R5I integral.discriminant_orbits:
+  hash: e5edc68d5f50dc2efcbfd1bbbb578a454a15aadafb9126e017b3fc887a6d8bb1
   by: research preamble
 2R5I integral.discriminant_sequence:
   hash: 6511210b603edd178999f557d3acce745d5ecb1b9a4aaeaa81b2ac25f4c1f159
