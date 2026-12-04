@@ -1037,10 +1037,6 @@
   hash: e9a35b7da91dcd00dd2193b061e2e0619539524bab6b5805ec303e0514afa883
   seconds: 0
   lost: true
-0Z7S integral.discriminant_orbits:
-  hash: 1af7f31167aabd7fcc2f9fac64a8fc8a63ec655c09036cf213119d4e10deb313
-  seconds: 0
-  lost: true
 0ZPQ integral.discriminant_form:
   hash: 96e3f18e7259ad61f0c4a2c1c217071e35487d2bc8b41c9380de6910a22e9dd2
   seconds: 0
@@ -6731,9 +6727,6 @@
   hash: 6fd7495732abdd539e182a1c0e0588d087fc236a37ccfa45b73193fddf019aa7
   seconds: 37
   lost: true
-2XMT integral.discriminant_orbits:
-  hash: 51ea69106970d94ffd31f2625ac948d65b46db92f3998c34763adcf8bb8deb4c
-  seconds: 1
 2XYD integral.discriminant_form:
   hash: 669c94455518391c1401e15a7805218ac554cf1cf71ded29f31756ec2cf22517
   seconds: 13
@@ -7256,6 +7249,9 @@
 4OEZ automorphisms.automorphism_group_order:
   hash: 05e21b5572e15ae05b50c67115f204939eaf2ebccd73f35c307153af55c5f985
   seconds: 17936
+4OEZ integral.primitive_orbits[Otilde+]:
+  hash: 736e3f2f596320890f329d7376da369bc98eb61fc642af8ac78bd5d78149df65
+  seconds: 10010
 4OEZ integral.primitive_orbits[SO]:
   hash: e4c89af5b994b87bc936b8870c4172936ac0e59a90fc11a8378fa860ed2510f0
   seconds: 19422
@@ -7267,9 +7263,6 @@
   hash: a7bb6662d2901a76b96eb4e6777726691c3bef3c7cea09050305e0d38b187857
   seconds: 16083
   lost: true
-4ONP integral.primitive_orbits[O]:
-  hash: 20f01d6a53aa019dd999c060850f95f1c051784a020c3347dca9e960f9ac04d4
-  seconds: 9373
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
   seconds: 182
@@ -7363,12 +7356,6 @@
 6J3M definite.automorphism_group_order:
   hash: 2d5ba6be0b20150ab9b415ec0f6fa515fd2475e11afbb2d36a84b5d0628ca265
   seconds: 19509
-6J99 definite.automorphism_group_generator_morphisms:
-  hash: 1802722cf2d554568cb32a65ea932181358b8afa0e86090ecec604ffb6d7dc71
-  seconds: 8414
-6J99 definite.automorphism_group_order:
-  hash: 98e6bfe4f631e58ca37e563aed8a73ae8a4c22a24e010d0f6c79a16228370a2b
-  seconds: 8414
 6JRR arithmetic-group.otilde-plus-t-co.index_in_orthogonal_group:
   hash: acad0e18f0c158ad5bda122e435bae4133bd93287223e2a8ce2c8b611148e2d3
   seconds: 19628
