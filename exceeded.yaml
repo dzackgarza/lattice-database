@@ -1063,10 +1063,6 @@
   hash: 689494ca5adb8488fc95a4f406d1751e6e84acc6252b85cb91dbc6cd8b4d2b92
   seconds: 0
   lost: true
-147E integral.discriminant_orbits:
-  hash: 82ceee062a664beb7dcf18c3f2775b0269c910d86a0d5b81d10f5e0175738ae2
-  seconds: 0
-  lost: true
 14GP integral.genus_class_count:
   hash: ebbbead04771d1bd8cfebc45efa2ad3838a8aefdb3f2e0d9f3b23c7571dbc8d6
   seconds: 0
@@ -1109,10 +1105,6 @@
 17G7 definite.genus_theta_series:
   hash: 1c18a16c88690648f868735bc840b2ded6a493875cc708a03cf84d33976bed01
   seconds: 11
-  lost: true
-184A integral.discriminant_orbits:
-  hash: 98af9f8b26591e703ea7f1443c660cd80ade194147ffdbcf29e21ca0b6cfd16b
-  seconds: 0
   lost: true
 18TJ integral.discriminant_sequence:
   hash: 85ce9c836f2df8b9f9faf8ba5f38041ee9f9d52c2168f83014abc0f89fd4302a
@@ -7294,6 +7286,10 @@
 4VNE integral.primitive_orbits[O]:
   hash: fa7ed735d548ba3ee9e2514f815ab1a652dbea67ada93867c8cb5cb9e88b2e60
   seconds: 19385
+4VNE integral.primitive_orbits[SO]:
+  hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
+  seconds: 727
+  lost: true
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
