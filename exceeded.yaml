@@ -1052,10 +1052,6 @@
 11TK integral.discriminant_form:
   hash: 08b1484e514eeb4a4581806c9bb58b5e1ff436fd1bb21e589980beb8e834f185
   seconds: 3
-11YY integral.discriminant_orbits:
-  hash: 80bf3d1f20248ddd44c3f3d6c2d5711977b1d1f71bde1b0e34622376abdf10d6
-  seconds: 0
-  lost: true
 124R integral.discriminant_form:
   hash: a201d7474bd27c640852bd514ae0cbf2530f1030e6c70ebd0123b788c9dec385
   seconds: 2
@@ -1145,6 +1141,10 @@
   seconds: 5
 1GRN integral.overlattice_count:
   hash: 2d69994bb46caf54ef5fc24bfc85749b4e47e08c0890c0841e7baa197fa96e52
+  seconds: 0
+  lost: true
+1GSI integral.discriminant_orbits:
+  hash: f11c625230f7a04e54e916d28598143ff70646e309f732911fce7c348883629e
   seconds: 0
   lost: true
 1H0O definite.genus_theta_series:
