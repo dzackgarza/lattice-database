@@ -10410,6 +10410,40 @@
     database_revision: e147b73a86b09bddb7bc9aecca2baaf587136fd8
     research_revision: 3fd2ddb52d64fcb8c37a7074c9b668b7a436009d
   notes: []
+3IDW root_span.norms:
+  disposition: open
+  attempts:
+  - hash: f7c3e0b4bea2cf77bd99284f25191322488442a9c40551bf62bbb5917c83aa49
+    gram_tensor:
+    - - -1
+      - 0
+    - - 0
+      - 2
+    reason: memory exhausted
+    stderr: ''
+    seconds: 0.08009500300067884
+    recorded_at: 2026-12-04 23:00:43.282099+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47405637641/attempts/1
+    database_revision: 2ac0ca829a95e0dd6a06adeac6853f8c570f971f
+    research_revision: 2f7a51a0bab37d7748fc6c6dd716f6977ab4b5c9
+  notes: []
+3IDW root_span.roots:
+  disposition: open
+  attempts:
+  - hash: 1ea7ada06c16562b45fdcac02d07a23a07432f4eecee1b45afb41dbd0c70fd2d
+    gram_tensor:
+    - - -1
+      - 0
+    - - 0
+      - 2
+    reason: memory exhausted
+    stderr: ''
+    seconds: 19.597851197000637
+    recorded_at: 2026-12-04 23:01:31.349450+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47405637641/attempts/1
+    database_revision: 2ac0ca829a95e0dd6a06adeac6853f8c570f971f
+    research_revision: 2f7a51a0bab37d7748fc6c6dd716f6977ab4b5c9
+  notes: []
 4NBT integral.hyperbolic_index:
   disposition: open
   attempts:
