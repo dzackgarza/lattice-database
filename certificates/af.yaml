@@ -21579,27 +21579,13 @@
   by: research preamble
 2R7O definite.regular:
   hash: 98d299d74f9264542830008e422c330921b771e87a671125990910070aa528a3
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 744, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341.'
+  by: research preamble
 2R7O definite.siegel_eisenstein_coefficients:
   hash: 6559c74f031fed50ba464241ca70152b05242816137c8b9b68e579dfc1600709
   by: research preamble
 2R7O definite.spinor_regular:
   hash: e9cf7b3a0482b5bf1774631ca23cb1b8d91cef6bbdebeea69a32d1325a0041d3
-  by: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms,
-    Mathematika 44 (1997), 332-341, form 744, as tabulated in A. G. Doyle, B. Muskat,
-    K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive
-    positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45,
-    Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are
-    913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular,
-    since a form is spinor regular if it represents all the positive integers represented
-    by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of
-    spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and
-    the spinor genus lies in the genus.'
+  by: research preamble
 2R7O definite.theta_series_cuspidal_component:
   hash: 4a3f3001912fe100e28d3d860026b203176d380713346b908fd5626bc47b0ba6
   by: research preamble
@@ -21614,6 +21600,9 @@
   by: research preamble
 2R7O integral.discriminant_form:
   hash: 0b1a1aa10623c2df4d9cd289ae8c9bbd64b3869adc08327725ec0425700ca3a3
+  by: research preamble
+2R7O integral.discriminant_orbits:
+  hash: 04f2de574eb503be6c31305b228f84eaef747f3740ff1446856512b17c52d210
   by: research preamble
 2R7O integral.discriminant_sequence:
   hash: 2b73165ba9d8ce33ba0387aac37c81aba33e8d9ebbe58b65b3ae98efaa331307
