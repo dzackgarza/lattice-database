@@ -5840,6 +5840,10 @@
   killed_by: memory
   peak_bytes: 13390368768
   limit_bytes: 1675943116
+2HLK integral.discriminant_sequence:
+  hash: d42e929bee09d99aff4ad3116adfaa2c5869470e1d3f1c0660caa3aa502f1b53
+  seconds: 0
+  lost: true
 2HQ8 derive:
   hash: 4f41b4851908f5ccb09b40ab83fb4616ea646371556525e795fb8faddc1e1371
   seconds: 41
@@ -6671,8 +6675,8 @@
   hash: 3c6048d70043147336ac69c07820d1f7f1a9f2f7710f2769ec3c08bae3c9d11d
   seconds: 0
   lost: true
-2NAD integral.discriminant_orbits:
-  hash: e731023ddaeed5942693fb55851d450ba16916a7ab26a8387cdd89ce4d098f47
+2ODP integral.discriminant_orbits:
+  hash: 6f2723c56bc56241cb4f08b1a7249bb6147bf5a82378215663b8cc66df6c183d
   seconds: 0
   lost: true
 2RSZ integral.discriminant_form:
