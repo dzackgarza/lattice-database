@@ -998,10 +998,6 @@
   hash: cb939d159aaf605902244332c73fc9bcf7b4c086ee6bee50447c0de01a87cbfa
   seconds: 0
   lost: true
-0UWX integral.discriminant_orbits:
-  hash: c6e505ca65ba39f0b611a51f7c86f86056c5b95b0e7d1e9e287828c5ac8feaaf
-  seconds: 0
-  lost: true
 0WAI integral.overlattice_count:
   hash: b1a20c42bfab9c464f1297da7432cf2dfbc92a87b9773ea5af3e743a59f3ab7c
   seconds: 0
@@ -1101,6 +1097,10 @@
 17G7 definite.genus_theta_series:
   hash: 1c18a16c88690648f868735bc840b2ded6a493875cc708a03cf84d33976bed01
   seconds: 11
+  lost: true
+18S9 integral.discriminant_orbits:
+  hash: 23568f209358cc7cc9ae6750b91ae03c5ebf942a8129027130129a4f6e606f14
+  seconds: 0
   lost: true
 18TJ integral.discriminant_sequence:
   hash: 85ce9c836f2df8b9f9faf8ba5f38041ee9f9d52c2168f83014abc0f89fd4302a
