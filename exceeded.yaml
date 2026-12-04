@@ -7108,6 +7108,10 @@
   hash: 9e7e6473ccc742f46485e747869ec541c9099dbb888fbd47b8f244d8d05bf0fc
   seconds: 937
   lost: true
+3H0S integral.overlattice_count:
+  hash: 43b4cbba0c69f8ceb940e6ff03da849e8f09d053e07eb13f246b5ce2c792dcc6
+  seconds: 5976
+  lost: true
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
   seconds: 1669
@@ -7370,6 +7374,12 @@
 6J3M definite.automorphism_group_order:
   hash: 2d5ba6be0b20150ab9b415ec0f6fa515fd2475e11afbb2d36a84b5d0628ca265
   seconds: 19509
+6J99 definite.automorphism_group_generator_morphisms:
+  hash: 1802722cf2d554568cb32a65ea932181358b8afa0e86090ecec604ffb6d7dc71
+  seconds: 8414
+6J99 definite.automorphism_group_order:
+  hash: 98e6bfe4f631e58ca37e563aed8a73ae8a4c22a24e010d0f6c79a16228370a2b
+  seconds: 8414
 6JRR arithmetic-group.otilde-plus-t-co.index_in_orthogonal_group:
   hash: acad0e18f0c158ad5bda122e435bae4133bd93287223e2a8ce2c8b611148e2d3
   seconds: 19628
