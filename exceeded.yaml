@@ -934,10 +934,6 @@
   killed_by: memory
   peak_bytes: 511635456
   limit_bytes: 1646338867
-0B3H integral.discriminant_orbits:
-  hash: 8b1c5e5faf1e481886b6a7748e8bb71e17101e1d698528f927ac8ddb4e096696
-  seconds: 0
-  lost: true
 0EXT integral.primitive_orbits:
   hash: 6c6a09434f37e4c930476f5f9a27e1a7327c278278c894534876d89a6705c56e
   seconds: 0
@@ -1000,6 +996,10 @@
   lost: true
 0TVL integral.genus_class_count:
   hash: cb939d159aaf605902244332c73fc9bcf7b4c086ee6bee50447c0de01a87cbfa
+  seconds: 0
+  lost: true
+0UWX integral.discriminant_orbits:
+  hash: c6e505ca65ba39f0b611a51f7c86f86056c5b95b0e7d1e9e287828c5ac8feaaf
   seconds: 0
   lost: true
 0WAI integral.overlattice_count:
@@ -1133,10 +1133,6 @@
   killed_by: memory
   peak_bytes: 13133455360
   limit_bytes: 1675943936
-1A14 integral.discriminant_orbits:
-  hash: 94608eac32f627831ca7b440bbd39a8fd98fc1df324e6db06317124e45072f45
-  seconds: 0
-  lost: true
 1CZ4 integral.discriminant_form:
   hash: d9ace81ff310c9f2d93545001a6c2ebae53abd4735fbdf0278f88049ec4bcdb9
   seconds: 4
