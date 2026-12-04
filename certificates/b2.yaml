@@ -151,6 +151,9 @@
 02SR integral.discriminant_form:
   hash: 5230d2502685b54404acc895154785c711bd869eac524fb6b540cf6009972f4d
   by: research preamble
+02SR integral.discriminant_orbits:
+  hash: edb5d571c5142a9dd7b8bd02897e9969f0cb1bd1f4c4b780f7ee8d412c7b3a7a
+  by: research preamble
 02SR integral.discriminant_sequence:
   hash: 1e779dcdff1a7857ee9722ab4bc963d0a5f567edc6090e9b041d6b0fd258d4f4
   by: research preamble
@@ -213,6 +216,9 @@
   by: research preamble
 02SX integral.discriminant_form:
   hash: 966c9e88256e4e1e38231b6b5c39f3a017910cb05e32d9cdb17ebb7eae0c9eee
+  by: research preamble
+02SX integral.discriminant_orbits:
+  hash: e4e85aa14894cb161e6e0e9eeaaad505853a7c34456bef1fb72a1b3208e07713
   by: research preamble
 02SX integral.discriminant_sequence:
   hash: b816303556097d4904ed745c44237e81c0da55e0b8273d2fb01187a52753840a
@@ -277,6 +283,9 @@
 030N integral.discriminant_form:
   hash: 38736dca6db053228710faf919d7d2baca7bc762b3572422d290c7a049f720ea
   by: research preamble
+030N integral.discriminant_orbits:
+  hash: 7af6584fd08e41e889f5d174204bbb94274cfa26c6fa1bb9a0b85fe9245c1227
+  by: research preamble
 030N integral.discriminant_sequence:
   hash: f049bbfa97fb7716144a746509e07ff8a36ffae42152e48dbabdc5e88f659155
   by: research preamble
@@ -339,6 +348,9 @@
   by: research preamble
 032A integral.discriminant_form:
   hash: a86c49f7373e2b5d4e61adf1a6946c2c18b032ab112e84065ff6cb094ecbd9c6
+  by: research preamble
+032A integral.discriminant_orbits:
+  hash: 051eecb7d278bfedaca60261d8376929007fd5bae60c9aed4d5b4b0995df7b05
   by: research preamble
 032A integral.discriminant_sequence:
   hash: 25e3d87cc469e5746a8a95d9f93571ee7201ac818c8ced0e98af8de3eae0d418
@@ -403,6 +415,9 @@
 03FG integral.discriminant_form:
   hash: 1f72cdadc901e221cbcf247d1517fb5d2c21b35fe7f5f1c1474c25a385ae794e
   by: research preamble
+03FG integral.discriminant_orbits:
+  hash: 764baf1dcd1d72444f447b47a1910ea8ffab616097e55a6fea4232407dc008d1
+  by: research preamble
 03FG integral.discriminant_sequence:
   hash: 114e54d24c33b771dacd27d73ba84143c75eae95d2d6dfc8ae510f8d38efa7de
   by: research preamble
@@ -465,6 +480,9 @@
   by: research preamble
 03PV integral.discriminant_form:
   hash: 8b7904db698fba18e4e8796f5b0b3dfe93696a1b317374c4bb34f9d305282e9c
+  by: research preamble
+03PV integral.discriminant_orbits:
+  hash: e2bbda827d2e07980f2827ace9b5e3fb26de943923bcb79f79598cbeff7bc80b
   by: research preamble
 03PV integral.discriminant_sequence:
   hash: acdb291a5f6be9c1ec531df9bf20f9cd00b48ea83c6945f6f33b69c8c982a09f
@@ -595,6 +613,9 @@
 044Y integral.discriminant_form:
   hash: 96dd3517eb89b7afa15043ea19f059836581f3c873ce6dbf3fbe97cee940ed76
   by: research preamble
+044Y integral.discriminant_orbits:
+  hash: 13d2a601ed5748939d19fc9c6b7e9a36aafa492966218fd519c105c20776c41e
+  by: research preamble
 044Y integral.discriminant_sequence:
   hash: f8d4685e5fb5a664ca6ec839a1141d9dc48460be3fce8b8eae8e3c7f3c3a6675
   by: research preamble
@@ -657,6 +678,9 @@
   by: research preamble
 04CC integral.discriminant_form:
   hash: bd226ea6536c4b1ce2310f049fa11a307961176586bef3902b0e4e7ea1f96ecf
+  by: research preamble
+04CC integral.discriminant_orbits:
+  hash: d99377a7e3120475598c10852f89e5af961bdaf208cba2fda8207a74d4fa14f3
   by: research preamble
 04CC integral.discriminant_sequence:
   hash: 6e99df5523149bf389326aeecbfd5568888daa7892e95a176ed75a69f25e66fc
@@ -721,6 +745,9 @@
 04QL integral.discriminant_form:
   hash: 55602a541eedee3fdd546ace9714f1437c792e1adeb657f942fa45403b2f1bd4
   by: research preamble
+04QL integral.discriminant_orbits:
+  hash: 88de05a2fbd02cc6230c735584b5f9d3579b6e38899c280137c3a760215962cd
+  by: research preamble
 04QL integral.discriminant_sequence:
   hash: 5ebfaa90cf7d40608274f1aabbae2a2962d162af7864a1d9cdf8537ba54cbf67
   by: research preamble
@@ -783,6 +810,9 @@
   by: research preamble
 05MA integral.discriminant_form:
   hash: 06044c26314947a9483645a67cd36ce73b42a0d5cb31dff517dd4c93581b9ec8
+  by: research preamble
+05MA integral.discriminant_orbits:
+  hash: 8ed8f8cc3bc3f24490b9c0a54612e40126195c65bf006113b1e2775ecffebb8d
   by: research preamble
 05MA integral.discriminant_sequence:
   hash: ffd0f086d54f0b6bf9e921adb9acff93e7a998af6075f409e2412abce5c013c0
@@ -847,6 +877,9 @@
 06P0 integral.discriminant_form:
   hash: e975864ba3b574a5f678d857003bb2603bd30515bfa9fe2112b28d1ee5d2c2fc
   by: research preamble
+06P0 integral.discriminant_orbits:
+  hash: 654883ce840f8e42d042dafb229a62bb8eb9334b911ad106f2dfce71f9229265
+  by: research preamble
 06P0 integral.discriminant_sequence:
   hash: 0444ac8d427ddbc3eedeb990c8f08f61af41ca5c1cf0f2c5def4506222ab8579
   by: research preamble
@@ -909,6 +942,9 @@
   by: research preamble
 06QP integral.discriminant_form:
   hash: e8fa448c4a5040271c5a9c678137547c9bd649a182bef7ff99617f94aeb088b6
+  by: research preamble
+06QP integral.discriminant_orbits:
+  hash: 68e3c504b4af2e2357fad9cc481f721f62d1e220c209513036bba7e6be870021
   by: research preamble
 06QP integral.discriminant_sequence:
   hash: 230e7272a43444cb413b5327ef30ca98cf5364f426033da85256a14927b4afea
@@ -973,6 +1009,9 @@
 06W4 integral.discriminant_form:
   hash: dfd53d3c49671eeb40eba5fcbf6081dbbff6603afc8e9c034d7e1cdbfe5aecb9
   by: research preamble
+06W4 integral.discriminant_orbits:
+  hash: c81d19c935d154d2929401f361b2416d2d9abeca8fadca3f6dd8f44ee9de10e9
+  by: research preamble
 06W4 integral.discriminant_sequence:
   hash: eb2ff291eb96630bf2c90fe6847d316742800fcc546b2b3ecfe898f2f0a8ed36
   by: research preamble
@@ -1035,6 +1074,9 @@
   by: research preamble
 07H9 integral.discriminant_form:
   hash: 62a12842d70d763f22e81bfa70b72aec8bc8455718764141b0bebcf7fb481081
+  by: research preamble
+07H9 integral.discriminant_orbits:
+  hash: fc338ad8aacfac5469021c399365b7f41226809c875858df49630e13ab3c8514
   by: research preamble
 07H9 integral.discriminant_sequence:
   hash: 9a98b7ff0c2f8e46fd81a7c0c14a8ccb9c178c43c40a86b3b4f93aa8af1bafd2
@@ -1099,6 +1141,9 @@
 07I4 integral.discriminant_form:
   hash: 8dba2e593b2a7d9187d08c3dfad68fb5ab4b28c165084b965f743aa70e8bb84f
   by: research preamble
+07I4 integral.discriminant_orbits:
+  hash: ae2c27ee6f93f0a708d3e1a48e2bc5b981a10b0f0a197d587945a5b4b4690f76
+  by: research preamble
 07I4 integral.discriminant_sequence:
   hash: 82aa0f25c7c7002521bd29dfcb05256e7f5a3f994f35d20049eabeed0c0be959
   by: research preamble
@@ -1161,6 +1206,9 @@
   by: research preamble
 07O4 integral.discriminant_form:
   hash: 608d2fab0f16955b9f5c53b7b28853a843cb2ce341ba02df224c17d71524947c
+  by: research preamble
+07O4 integral.discriminant_orbits:
+  hash: 769671406344ff180bb2076e61206ea66b42a01d22f78e8c3f4c07845a37b0c2
   by: research preamble
 07O4 integral.discriminant_sequence:
   hash: 81db3b2560eea98a1994cbe98967afdb1318a3ca9e872ccd1a61c8ae9efcf8c9
@@ -1225,6 +1273,9 @@
 07RY integral.discriminant_form:
   hash: 18254780acd30a93803a6441c9c5c54152dd4912650af3b7e0a403c4e8d0e2fc
   by: research preamble
+07RY integral.discriminant_orbits:
+  hash: c4a77482e3ad179c1b20fdf7a657ec34d1d9e5a96863ec7e0f932699b54bba8c
+  by: research preamble
 07RY integral.discriminant_sequence:
   hash: 44a6a7385ef49ec741d030e47a44860ba6ddde14bc3f9c96ff6bbd3759622206
   by: research preamble
@@ -1287,6 +1338,9 @@
   by: research preamble
 07SE integral.discriminant_form:
   hash: a14d9bd81694cfaec053b7245554142f745e6307cd3059e5d5988ade705ccfda
+  by: research preamble
+07SE integral.discriminant_orbits:
+  hash: 330a229e2c11c76408cd238f8d8c7c5ec117c25294efd2e639668019b4f0baa4
   by: research preamble
 07SE integral.discriminant_sequence:
   hash: 68bd74e1a90ea1bcd56f9beb348a7335a5ba2673dfcb8b1e04c30900eb583404
@@ -1351,6 +1405,9 @@
 07WF integral.discriminant_form:
   hash: aa590017b5d6c6debc956a24d2c7b640f340228aee0fe899a5321b9497557e8c
   by: research preamble
+07WF integral.discriminant_orbits:
+  hash: 20b7c09b13c0bbda23621d14dbacf12b3ae9d5ccd5d10a564c1b497bdbb913aa
+  by: research preamble
 07WF integral.discriminant_sequence:
   hash: 8137e32f974ee3e839a93afa40e7806415c16310a336310b7eb36e4edae6b973
   by: research preamble
@@ -1413,6 +1470,9 @@
   by: research preamble
 08JJ integral.discriminant_form:
   hash: 7fb41bc5ceab8d45d1df3094be6c62c7afe2f7d7f22ee174c6689fcb1066719e
+  by: research preamble
+08JJ integral.discriminant_orbits:
+  hash: 13aec0a6b7580c5947604934a678cf9a68157141b6a83a8ad032d37c26888eaa
   by: research preamble
 08JJ integral.discriminant_sequence:
   hash: 6249cb25809175bf339c5da4c06de7ffcb64b1e67d1df6a800a190a648911c27
@@ -1477,6 +1537,9 @@
 08LH integral.discriminant_form:
   hash: 9790a5080795d5276a09836caa270bf75d673e63a0a4f78f8c3b216e34763998
   by: research preamble
+08LH integral.discriminant_orbits:
+  hash: 047c8ad8e865c5adc11ec72300811b43635c6f185db254c081bcb23cc162807d
+  by: research preamble
 08LH integral.discriminant_sequence:
   hash: 20806b69db6a8f9fc4e016cbf42dcd9c0eb8c2ded0bc643320c47d35d20b1eff
   by: research preamble
@@ -1539,6 +1602,9 @@
   by: research preamble
 08OO integral.discriminant_form:
   hash: b91cbbdac7b3c3e24393542d0316016318ca746c16c68ae822e865f409d553ab
+  by: research preamble
+08OO integral.discriminant_orbits:
+  hash: 95da3c011cc51fb2655bbd0c9b63600061864b1d9e4abe9c3b200eed098671b6
   by: research preamble
 08OO integral.discriminant_sequence:
   hash: f5c276c05543e3abb8fabfb1903e1cc587bb8cceca32b3d5d3da0bcce0ececdd
@@ -1603,6 +1669,9 @@
 090Q integral.discriminant_form:
   hash: 35aee096bb488112e50eebe2181f5e97b4b5660f653ff85fd5c586c8db9b9903
   by: research preamble
+090Q integral.discriminant_orbits:
+  hash: fd21fcef0bd8d22b78e8412e576076792fc119b90d0a5f043743558f1c9dff07
+  by: research preamble
 090Q integral.discriminant_sequence:
   hash: 858f1bac69e43325f9a2bdb425c8bb1dbcd6ec8de5442a57c6e7d57dd8d89444
   by: research preamble
@@ -1665,6 +1734,9 @@
   by: research preamble
 0968 integral.discriminant_form:
   hash: ecbd770d6e732512bf3addfc4dc82e92f3a89a1b35e2507c5a286b78d179fa84
+  by: research preamble
+0968 integral.discriminant_orbits:
+  hash: e99509d549715aededbb9b98ed5f5ed1e07f2d7af867aa06657263c1f5ac5336
   by: research preamble
 0968 integral.discriminant_sequence:
   hash: 4b6c20582db64a15d12169cc1a39fc59d4b46e81d04f9b320b8a00bf54e48747
@@ -1729,6 +1801,9 @@
 0992 integral.discriminant_form:
   hash: 9eb3feca003cbd13e8f27c81ec6f51a758140378074e8acc0d57a02e4300aede
   by: research preamble
+0992 integral.discriminant_orbits:
+  hash: 058b848d09e55c85a283a5c6aad6abd2a0131b8d1cbac185a0d0d2249a1d0e61
+  by: research preamble
 0992 integral.discriminant_sequence:
   hash: 4710adb9a737f49e70861a77f939b1417a828b9c95b78d2281f7f96aeb1352bf
   by: research preamble
@@ -1791,6 +1866,9 @@
   by: research preamble
 09AN integral.discriminant_form:
   hash: 46e72c84f5e1cfcd741bbe6043d7ed5c228f930ba5534e697ba3efb95c7e22b0
+  by: research preamble
+09AN integral.discriminant_orbits:
+  hash: b4971647d16a5483d7b7a98a6ca6f2b34c9aa5d8ebf9552e32150d908a2d2323
   by: research preamble
 09AN integral.discriminant_sequence:
   hash: 2617894b7aa049ff01d3ce983308e9e1e90f022d0fe3b3ee7c606fc4a0c2e230
@@ -1855,6 +1933,9 @@
 09E7 integral.discriminant_form:
   hash: 7f0fe671a6c7f5b82b0743e92cbecfb1e0d069ee24ba5e18315f28aeed9f1cce
   by: research preamble
+09E7 integral.discriminant_orbits:
+  hash: b31be0c57c98e7532581004d8402bf91055e3f4027baa45116c6a391e3917893
+  by: research preamble
 09E7 integral.discriminant_sequence:
   hash: 53bb13146df3115275821f26591035ab50c054cbc8a7ea45183cc53cbbd6003f
   by: research preamble
@@ -1917,6 +1998,9 @@
   by: research preamble
 09H2 integral.discriminant_form:
   hash: deffc38d4e04d581ce9b99983ff9955a0a34649e2f3ca4298a85ce5f3514b7a2
+  by: research preamble
+09H2 integral.discriminant_orbits:
+  hash: 2595d9c34821c10810cc54e405d1e90595a9d05c696a48603cac1605ee18e928
   by: research preamble
 09H2 integral.discriminant_sequence:
   hash: f2f1416ead0025b52ed489a5b91ab1fbf2c297c3105cce9c7e35e2f5be286629
@@ -1981,6 +2065,9 @@
 09P2 integral.discriminant_form:
   hash: 661dda74d4553b088c8ec46137873a2a5b85d2f9862595dc67e6936f89ec520b
   by: research preamble
+09P2 integral.discriminant_orbits:
+  hash: 6ce3441f831a0616a12f2893b400cc746ca5f1ff96a87ef6bf48eac100297357
+  by: research preamble
 09P2 integral.discriminant_sequence:
   hash: 2cb0b2fc8343d29125f59c8157a56d54cecb51e9af5142b483155d643d555a35
   by: research preamble
@@ -2043,6 +2130,9 @@
   by: research preamble
 09PW integral.discriminant_form:
   hash: 1daa96ef45d778a9455f62bb6944f56bcb0e14a381374d44b39363cab74dc68f
+  by: research preamble
+09PW integral.discriminant_orbits:
+  hash: 7cea28df09ccc712d76446edb39a81f1f6f37a8ac8132af1f4feae663c58f3ab
   by: research preamble
 09PW integral.discriminant_sequence:
   hash: 452c9b611c7934b9c4dfef994ba6468a0688bc18c36d9c3038ea2eafb3835753
@@ -2107,6 +2197,9 @@
 09UX integral.discriminant_form:
   hash: 2d02cc246b6d593fa9af4285ccfc1335af299b93a7447ab6e22d658587d35ea2
   by: research preamble
+09UX integral.discriminant_orbits:
+  hash: f3abc5d0b13685b065506b7432b714339ba38ce4b155fc13be7eee078e2f3f0f
+  by: research preamble
 09UX integral.discriminant_sequence:
   hash: ef7e6a534222ed04aa8ea26b2dafd2af80b267b29b3eff6f9cfc98c717c1fd4f
   by: research preamble
@@ -2170,6 +2263,9 @@
 09WX integral.discriminant_form:
   hash: a2143d92ca7b5827aafd6851c29ea47a355efad15d1b1340e5c3915397d41560
   by: research preamble
+09WX integral.discriminant_orbits:
+  hash: e17a5b2cbceae218c54b3a7d7da61e6732764ac18eae9c03ab28d08e03c86b5b
+  by: research preamble
 09WX integral.discriminant_sequence:
   hash: 864b9f54f5ee111fc3874237862184d7d8799eed0f6b1918e2a9a9ddfaf8cc8c
   by: research preamble
@@ -2232,6 +2328,9 @@
   by: research preamble
 09XZ integral.discriminant_form:
   hash: 1cf9f249f1463f9f353119a68e1d11a2e2268a52c8b6cf3459c6da9b054262ec
+  by: research preamble
+09XZ integral.discriminant_orbits:
+  hash: a1076df4ec7855db54e086dfb74f747c1e97b1d980aca4f829f46c258f095ff1
   by: research preamble
 09XZ integral.discriminant_sequence:
   hash: 8dfafb377fa8b91c795e38673d702e32f553a3556b4ac03cd8dd6df4b8e98adc
