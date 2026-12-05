@@ -22951,11 +22951,23 @@
 2J0B definite.automorphism_group_order:
   hash: 1eab3532934588ba7059772092ba751f5e5fe7c40af25cdec4f19b89fa943e25
   by: research preamble
+2J0B definite.genus_theta_series:
+  hash: 866c5a5bf15482736022cc2bb4245dec5a730f320ab76ac909e01550c6d83471
+  by: research preamble
+2J0B definite.theta_series_cuspidal_component:
+  hash: 72d7175ca04cbe70949253a19507eb0bcf719772b84dd07432f906a74a804e9b
+  by: research preamble
 2J0B derive:
   hash: aa02aca19c9b2fe692cb4035bc24785b4e1ff54cbaaca81e92fdee0d7654654f
   by: research preamble
 2J0B form.integer_valued:
   hash: a630e4f9b3829d1ccfde8cd77c752640d028c304485eb154eb4c720a9ccab140
+  by: research preamble
+2J0B integral.discriminant_form:
+  hash: 842f97b4eb4a82e2e89916cbd51eda27b7e55f79657a777a9b887bd7a058d3dd
+  by: research preamble
+2J0B integral.discriminant_orbits:
+  hash: 997f9eaf561c7958f19d998c8aa9b264efed82d70f7f5eb8d408d9332cb2ae2e
   by: research preamble
 2J0B integral.discriminant_sequence:
   hash: f724db82228c08f5821e381197d7634321649c2d8c6664ac524fd77cd6ea5158
@@ -22972,8 +22984,14 @@
 2J0B integral.hyperbolic_index:
   hash: 7fce7fe017196b1c041a5e1cc10db1ff7e50500c437965971c308f20c7348466
   by: research preamble
+2J0B integral.modular_scale:
+  hash: 3c418c7025218b58b2984c558c48787e94831437d7e08eda9d5a9b4e08f48ffb
+  by: research preamble
 2J0B integral.overlattice_count:
   hash: cd3408f5e9be4b58ca78864e8086a71e0d1a0b254adf7398a7e9298de714148d
+  by: research preamble
+2J0B integral.primitive_orbits:
+  hash: a85c41668345bfd05ef4e95dbe8acfc6d5df2ec5bf823cf4239aee7f015e0e02
   by: research preamble
 2J0B integral.spinor_genera:
   hash: 3444957b43f600062187b336cf1c439e28b3672f61eaeafebf6abddffe03b122
