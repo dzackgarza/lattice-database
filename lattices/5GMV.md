@@ -13,6 +13,10 @@ certifications:
   integral.spinor_genera: f72fcacfc522b95ab6032bdf161b51c96af687fa2a4af0070792732123eb6ea8
   automorphisms.automorphism_group_order: 1b6adf87fb0ceefa19cabd2e49d687ad54f9390dafffd53c738b52f1c6e31cee
   automorphisms.automorphism_group_generator_morphisms: 29b116249b64a8ff3607cdfb7b63c07d4fbc05c0fb2bc1be0edd3b678f103661
+  integral.modular_scale: 0db38f5eabcddd19c34f96d2892efa20d57e834706a615182d919b2f57a2a50b
+  integral.anisotropic_primes: ca4cff7ae68d63c66575768d67a6f3d8940e756a16b495887e6e034d887c22da
+  integral.local_representations: d81d504ee1417880580052512e573dae0cc7173924739a56fbd11c351eafa853
+  integral.local_densities: 7d99c58b9a9ac6d69bcc8ed3772fd6b6b3470b888eb87d4836066585f494d4a2
 rank: 5
 gram_tensor:
 - [-1, 0, 0, 0, 0]
@@ -35,6 +39,7 @@ integral:
   elementary_primes: [3]
   parity: odd
   level: 6
+  modular_scale: false
   discriminant_group: [3, 3]
   overlattice_count: 3
   bad_reduction_primes: [2, 3]
@@ -42,6 +47,13 @@ integral:
   genus_class_count: 1
   spinor_genus_count: 1
   spinor_genera: [1]
+  anisotropic_primes: []
+  local_representations: []
+  local_densities:
+  - prime: 2
+    densities: [3/4, 3/4, 9/8, 39/32, 3/4, 3/4, 11/8, 39/32]
+  - prime: 3
+    densities: [2/3, 4/3, 26/27, 2/3, 4/3, 26/27, 2/3, 4/3]
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10, O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 14, O(L) generator 15, O(L) generator 16, O(L) generator 17, O(L) generator 18, O(L) generator 19, O(L) generator 20, O(L) generator 21, O(L) generator 22, O(L) generator 23, O(L) generator 24, O(L) generator 25, O(L) generator 26, O(L) generator 27, O(L) generator 28, O(L) generator 29, O(L) generator 30, O(L) generator 31, O(L) generator 32, O(L) generator 33, O(L) generator 34]

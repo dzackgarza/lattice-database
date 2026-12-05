@@ -34473,6 +34473,9 @@
 3THL form.integer_valued:
   hash: e3c71448e207681bd738727920bec95a3c690ffc1cf37396e7f2d66ce84d3df2
   by: research preamble
+3THL integral.anisotropic_primes:
+  hash: 4d1773db3c9f94f4d2029954ec921d883e5926e84406d7f28e1c43cbb81d1d1e
+  by: research preamble
 3THL integral.elementary_primes:
   hash: 03c57f565ae771130b03360ce1d144f89cd0a7e0b20880d6ab8c766ad4449677
   by: research preamble
@@ -34485,8 +34488,20 @@
 3THL integral.hyperbolic_index:
   hash: c0e55933b4b1a9cb8e52100b57c93bd26f29012bd06df0272bcc3ec913cc9af7
   by: research preamble
+3THL integral.local_densities:
+  hash: de9ce8d376d4302e78e271b6d1ed6c6cde4959b39a910d9ba4d557dc5192077b
+  by: research preamble
+3THL integral.local_representations:
+  hash: 4260b516243f9fb6014431b3946ad59021150a6a67d88145878376886230e2c5
+  by: research preamble
+3THL integral.modular_scale:
+  hash: 5049e45fcf255a161889a56b78c45018074c5fb41f9237100a0548a7f6942925
+  by: research preamble
 3THL integral.overlattice_count:
   hash: e16611b0e20e09da389707a13a4e642a8a3a6934a2fce84086aba0096d6e63f3
+  by: research preamble
+3THL integral.primitive_orbits:
+  hash: a7c05337565a72fea5ac69e08534b4f46bc0c28475f3cbacbc368d2227b644ee
   by: research preamble
 3THL integral.spinor_genera:
   hash: c89c8c9d66aa30eb206ce755b8fbcc0b7b852bc893b81d16df6db2bb772120be
