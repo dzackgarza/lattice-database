@@ -33190,6 +33190,9 @@
 3XFU form.integer_valued:
   hash: d7e572d26c577bf6ecfb947d8a0babce119adbd703f29f1bb01dac9b059cb8e5
   by: research preamble
+3XFU integral.anisotropic_primes:
+  hash: a98de7eea1cf5ba4ddebd3d144de72c8499af510eb4e0972663c37847a15b94b
+  by: research preamble
 3XFU integral.elementary_primes:
   hash: 73af86808c42aefb6f53d34bd7d98c0c92c03806ee028686a00b1def11ae4255
   by: research preamble
@@ -33202,8 +33205,20 @@
 3XFU integral.hyperbolic_index:
   hash: 20a1d1deaabbac948a8f7cf5b77acf52d08c24f3bca357fcd22e63439c271970
   by: research preamble
+3XFU integral.local_densities:
+  hash: c567f2b7ab1cef88d04a445c65185f309955e3a5967589d9c46e6e6bff67198f
+  by: research preamble
+3XFU integral.local_representations:
+  hash: 452580816a4900992a814a57f1cc39be1a8d00e511e05efbf35e0940f611f0ba
+  by: research preamble
+3XFU integral.modular_scale:
+  hash: dff71859bff0675cb4bd06d0457db2b0a2d143a43bc9400e30c77962f36e9930
+  by: research preamble
 3XFU integral.overlattice_count:
   hash: 6da8e1e45d3aca3b6fc86b809849ae9dc5a15eec9fb9e12d6b271a1d0305675b
+  by: research preamble
+3XFU integral.primitive_orbits:
+  hash: a2f5dbdf784cd5f16746cea56ef857087344395dd82b52a5470c3a21deb33b2a
   by: research preamble
 3XFU integral.spinor_genera:
   hash: ed56dd1f862762574feb29425b3f6434c74d4cad71b5bd305ca23513375ccc73
@@ -33352,6 +33367,15 @@
 633O form.integer_valued:
   hash: 31a4a7320143322743517538c959c256d32ab7be205882de9005a0fb0d19d671
   by: research preamble
+633O integral.anisotropic_primes:
+  hash: 5bb40f284b55921ab3e92651ce0d8548efc5856f65ccddfce2ef674c572e5cde
+  by: research preamble
+633O integral.discriminant_form:
+  hash: c1dae990c0297b03f049180b9a2d3253e0c99cd8ac9165740591d9d318b0ed70
+  by: research preamble
+633O integral.discriminant_orbits:
+  hash: 2fba8624a6415ee5e3dd44ea4d62589b75dcc84bf1db6a150e8ab03c1eb59d88
+  by: research preamble
 633O integral.elementary_primes:
   hash: 5b8766445758346c885a6067500ca133d6ac60b5a72cc67485e57eade1e867b2
   by: research preamble
@@ -33364,8 +33388,20 @@
 633O integral.hyperbolic_index:
   hash: a49cec096199e1f935181b5727e490a14f8d021987acf8ecae24ed593d87d88e
   by: research preamble
+633O integral.local_densities:
+  hash: eeb1e1bf0b67bbfd80c6a3d0ca0bf112d546265c59df19e9c21854cdd4914f74
+  by: research preamble
+633O integral.local_representations:
+  hash: 42f926a117cfc3bbda9d57980182d315150b44bbf2f7132537b2078c9e8e3e96
+  by: research preamble
+633O integral.modular_scale:
+  hash: 8aa6a8ec77dbe9997f80a6f142f942ff36aea08b32c3c68aca2ca5347fc6a5fc
+  by: research preamble
 633O integral.overlattice_count:
   hash: 9613501b9880516355434ee16f0dd4b100f43991e0b9642df5b71039a603fe8e
+  by: research preamble
+633O integral.primitive_orbits:
+  hash: 02096da6d5c0e3f0fa5b99a10f2940c4b1f3090402997b31521252fb4f6a2a4f
   by: research preamble
 633O integral.spinor_genera:
   hash: e3e4e1c25563784bf627ed29c2270556fe56d85ba4c096a756ee3d92eab2fc83

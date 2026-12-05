@@ -22,6 +22,9 @@
 0049 integral.anisotropic_primes:
   hash: e43380b3f021a3dfa723bb46ed4d7b7e1bc64adb394649b101ca3dab45727058
   by: research preamble
+0049 integral.discriminant_sequence:
+  hash: 6aef8d88998d37390de24ddda22273307a23cb4757855e153f96925bab3c88dd
+  by: research preamble
 0049 integral.elementary_primes:
   hash: 68c8f811fb96061a2790dd31a688344c0409379af7468e5f893d464a668cfa2e
   by: research preamble
@@ -31689,6 +31692,12 @@
   by: research preamble
 4JUC integral.spinor_genus_count:
   hash: ff03adb4ec3b9116a207517a3a11f0de7a87892fe0675278ca605000c6bcaabf
+  by: research preamble
+5GMV automorphisms.automorphism_group_generator_morphisms:
+  hash: 29b116249b64a8ff3607cdfb7b63c07d4fbc05c0fb2bc1be0edd3b678f103661
+  by: research preamble
+5GMV automorphisms.automorphism_group_order:
+  hash: 1b6adf87fb0ceefa19cabd2e49d687ad54f9390dafffd53c738b52f1c6e31cee
   by: research preamble
 5GMV derive:
   hash: aefca6c4b3c7404511d3de729245fd5d6dae906d9ad3911161b781ba94fbd4d0

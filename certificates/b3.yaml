@@ -30427,6 +30427,9 @@
 3GYN integral.anisotropic_primes:
   hash: 2e22f5623cdad25b502b6a871c9666e39ca93ba29f9016680dc9876410aef77b
   by: research preamble
+3GYN integral.discriminant_sequence:
+  hash: a7c1cadceeabfabc720d47bcb521e6c8fe2d3618b3e8baf86dd78e90a0b0e9a4
+  by: research preamble
 3GYN integral.elementary_primes:
   hash: 86ec14dfc96d3a316c0f549b30b722fae68ba34117852d81a71d251dc468dfe4
   by: research preamble
@@ -30571,11 +30574,20 @@
 3IDU integral.spinor_genus_count:
   hash: 9875eda8352f549f1f465fc2700d07950b3916c10020bd02eeff633700ad3ceb
   by: research preamble
+3WY7 automorphisms.automorphism_group_generator_morphisms:
+  hash: 1e7e8d0fe6c361d7f558332a86eb1877db4e4f808ab34bf188017367b5f362b7
+  by: research preamble
+3WY7 automorphisms.automorphism_group_order:
+  hash: 63dae5175b149b2a3cc6fd748212b2b42ba4e270c74eeb50d2a83dcd37590f74
+  by: research preamble
 3WY7 derive:
   hash: ea7188bbdeafe7ae5ed602f3fdf1bee02b783d39db7509f0ddf5de81c49504a3
   by: research preamble
 3WY7 form.integer_valued:
   hash: ac46a2d20e5ff70a943d57135a76603949ee61563cf4a245443a672ee2fdc722
+  by: research preamble
+3WY7 integral.anisotropic_primes:
+  hash: a1abc9032fcf69599e1105ba34ee24e5d73a69b5bfc33c8db5940ec34e4fba7b
   by: research preamble
 3WY7 integral.elementary_primes:
   hash: cc274e814bc89869b39349ac21c95e1c3cf48a520fdc97c84cd492734a7303a8
@@ -30586,8 +30598,20 @@
 3WY7 integral.genus_symbol:
   hash: d348767d5094c0d38a4e99d37533f0b2148f6a5b70f6945738c79974e57c964a
   by: research preamble
+3WY7 integral.local_densities:
+  hash: 2223bdd54bf61ccb9b67f7e143b9255381fd8146be392555406e30114abb6f14
+  by: research preamble
+3WY7 integral.local_representations:
+  hash: 57ad79a6d2427b1e8e01893f8b893e7208e1e7dcfabb46ca8f33273257a6358e
+  by: research preamble
+3WY7 integral.modular_scale:
+  hash: fce234eef00506228ae68720c1e9cfb11244ed47ac21e2cae4d6cece21c7ab56
+  by: research preamble
 3WY7 integral.overlattice_count:
   hash: 38e91b05e0407255d063204666fc952f628687ec6170c8a47883db4c45cf6df8
+  by: research preamble
+3WY7 integral.primitive_orbits:
+  hash: 78308ab9b3c1e14745064618506fbff990fd7bcb04e19ea238542e6e7df61ac3
   by: research preamble
 3WY7 integral.spinor_genera:
   hash: 82f212f4ece2bfb7082fecee23bda9993c2ca4b8f540ddd4ae9f6d3acd3dfe46
