@@ -91,9 +91,6 @@
 02C6 integral.discriminant_form:
   hash: 9435845c2859ce36f183f45708da21702cfb5d5f66a921086cb6dbbb11688ed4
   by: research preamble
-02C6 integral.discriminant_orbits:
-  hash: 1ed5dc9b1b2819dbafd0994d0089f9d22ebc90c970f9529aa41c743ad69606ce
-  by: research preamble
 02C6 integral.discriminant_sequence:
   hash: e4ca035a83199a0f2194e32b9d56607c1e7ef3d9cd3493acfc3348b7c8dfed9b
   by: research preamble
@@ -27082,6 +27079,9 @@
 3F03 definite.genus_theta_series:
   hash: b457cc21e610d8e43530444c535cf4561b0f3bc4ed65a02ca009c22f3674450b
   by: research preamble
+3F03 definite.regular:
+  hash: f7b08cca14131dd445d8fd2d12dd4d38bee986d6dde7e8e1b953f44e55168ddd
+  by: research preamble
 3F03 definite.siegel_eisenstein_coefficients:
   hash: 896d24fe2b920e5bec6566e6c9036904a1ba7627b8da535ade3ac235d223d021
   by: research preamble
@@ -27849,9 +27849,6 @@
   by: research preamble
 5Y8K integral.discriminant_form:
   hash: 7beff1ce023bc1ab870f8dc42b88323473748b167d7e7e78158a0557ffa4c4d9
-  by: research preamble
-5Y8K integral.discriminant_orbits:
-  hash: 49373e20b6c84305698afa901695312255cb363869d17fc90911c646876dcae7
   by: research preamble
 5Y8K integral.discriminant_sequence:
   hash: 882d714c637a9741558f86388b2b377ad197b318c59758b2d52f7927133606a5
