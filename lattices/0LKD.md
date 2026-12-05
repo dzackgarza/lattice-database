@@ -25,6 +25,7 @@ certifications:
   integral.local_representations: 84caff6b69d10033622351ba558b2e896413b994b2f685a68a01868f2f78be35
   integral.local_densities: 18e299ee4cbbd131103e21c57b8ac2d52c0bf6c27649190499de7e0402b3f0bc
   integral.discriminant_form: 96f9bb3897ac479ef314da6e390bcb7e5b3bfbc5221c231e9816a126636f57c8
+  integral.discriminant_orbits: 4a15414a4d6e00f0ecd87af4a1d9b51c98437ee8978a10cfd5bfb0585d2278ed
 rank: 4
 gram_tensor:
 - [4, 1, 2, 1]
@@ -117,6 +118,39 @@ integral:
     orthogonal_group_order: 8
     isotropic_classes: 1
     isotropic_orbits: 1
+  discriminant_orbits:
+    Otilde:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
+    SOtilde:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
+    Otilde+:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
+    SOtilde+:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
+    O:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
+    SO:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
+    O+:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
+    SO+:
+      constant: 1
+      z: [0, 1, 0, 1]
+      w: [0, 1, 0, 1]
   anisotropic_primes: []
   local_representations:
   - prime: 2
