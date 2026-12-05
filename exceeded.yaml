@@ -1173,10 +1173,6 @@
   killed_by: memory
   peak_bytes: 13133455360
   limit_bytes: 1675943936
-1BZS integral.discriminant_orbits:
-  hash: 2583d6dbfd4fe11e6a116af35b07da94026c1cf34efd7f1fcdd1a739adbde29d
-  seconds: 0
-  lost: true
 1CZ4 integral.discriminant_form:
   hash: d9ace81ff310c9f2d93545001a6c2ebae53abd4735fbdf0278f88049ec4bcdb9
   seconds: 4
@@ -8338,6 +8334,10 @@
 3GP1 integral.overlattice_count:
   hash: dc927e7dffa463fb642e33538f94079ce2a08d4cff738b359d68d8d689fa7d5d
   seconds: 15
+  lost: true
+3GP2 integral.discriminant_orbits:
+  hash: 930dd629726ddfcd582e6e30c2ec53c47185f02103277c0f7f207fa86f6563ee
+  seconds: 0
   lost: true
 3GPB integral.discriminant_sequence:
   hash: 460c7770d41c5c7c67d04de7226b0c1c61ec51ac300b5f334c6755fe0c67a2c9
