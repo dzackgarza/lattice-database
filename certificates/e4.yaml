@@ -32899,6 +32899,9 @@
 3GVH integral.discriminant_form:
   hash: 4a0f908c1c35811af6d6e0215021767cbfa8b067e212587d60c398b50b8a925e
   by: research preamble
+3GVH integral.discriminant_orbits:
+  hash: 9325ae511aff22cb6691e47a66a2602f5cc6a059632f136f8aee4b82ec97ffb4
+  by: research preamble
 3GVH integral.discriminant_sequence:
   hash: afd5a95b5bebb35a87204e03cb81d47528201bbd662abe52008830e84698d03f
   by: research preamble
@@ -33001,11 +33004,23 @@
 3OWX definite.automorphism_group_order:
   hash: 47ec45d0611e57c643da52cd29f0963af243efce3f4786f04a269eb3078755e5
   by: research preamble
+3OWX definite.genus_theta_series:
+  hash: d013900bef06859ba82cb6acf32114ce9b6217ec39ce4355f798f3bb2d67dadc
+  by: research preamble
+3OWX definite.siegel_eisenstein_coefficients:
+  hash: ab739603a299504d0d0307a340fea3cb5ca8a95653290c08f0eb677803f6eccb
+  by: research preamble
+3OWX definite.theta_series_cuspidal_component:
+  hash: 9c191a3d33caf756c843dfe722762720b2c45790d2fad03c4a4cc050b9dc0286
+  by: research preamble
 3OWX derive:
   hash: 7889ccb793d270dd6bdd26aea58f9b7881c52a1606a7e17a2eb6acfb14d7a041
   by: research preamble
 3OWX form.integer_valued:
   hash: ced06705ed4f6ed3f5da4dbd796157c21c0245927ad15c103567073de7c4515c
+  by: research preamble
+3OWX integral.anisotropic_primes:
+  hash: 4a820cc7719f83fa03561e1e0104c24dea409a4942fc45b05ab8d013f5ba01dd
   by: research preamble
 3OWX integral.discriminant_sequence:
   hash: dcf9817a15c94c45a4fe0e3f1cc4ac4dbf81015de3009390e38316d320b1479b
@@ -33022,8 +33037,20 @@
 3OWX integral.hyperbolic_index:
   hash: 8d2f9db7ca770f57cb9dfe1a36624392bcab92a8cacbf03062d69716395a6aee
   by: research preamble
+3OWX integral.local_densities:
+  hash: b8387b82c9428188873ab259928af0fd326ddab73c3f8bc629a64c3bc5690862
+  by: research preamble
+3OWX integral.local_representations:
+  hash: 004baf6ad21057b6a738243b40065818519651beb30eb79c31c9d9cb988be161
+  by: research preamble
+3OWX integral.modular_scale:
+  hash: f1cce8bfafd71570cec0741629fecfc73d31222a1707c5f77eb9fd2bd7c5ebb1
+  by: research preamble
 3OWX integral.overlattice_count:
   hash: b03a0a17de822710ebc5f6a5302f3096fe181db2228f196d6d90ae88639c76d7
+  by: research preamble
+3OWX integral.primitive_orbits:
+  hash: 194bfe1ccf11f7749914a786a4db3d1ab2186cf1709eded7e96e5e5a8e8e0bb8
   by: research preamble
 3OWX integral.spinor_genera:
   hash: bb29ecba072719d500a1b37fa9bca849983f3f8a3927f4b85ed6513862cee88d
