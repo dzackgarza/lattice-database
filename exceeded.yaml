@@ -1269,10 +1269,6 @@
   hash: bbdf81859a7c83b1f25fef66b09c19c7fe6e0bf6a4e65c21fe5aad8eca91aef1
   seconds: 0
   lost: true
-1WQY integral.discriminant_orbits:
-  hash: 002e69c6e77b922715ef5d61d0c71c751760038df3f4340a39fb09b7e9f796ad
-  seconds: 0
-  lost: true
 1XEP integral.spinor_genera:
   hash: 31e6986fe026d98e42c61972796bc9a750739bec7e9e797354e0faf70396d9de
   seconds: 0
@@ -8467,6 +8463,10 @@
 3GZ3 integral.discriminant_sequence:
   hash: 9e7e6473ccc742f46485e747869ec541c9099dbb888fbd47b8f244d8d05bf0fc
   seconds: 937
+  lost: true
+3H4I integral.overlattice_count:
+  hash: 86c42b4c115b64cd1481933dda37a3663d3ca590d5bd996fa35e816137099acb
+  seconds: 1365
   lost: true
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3

@@ -21,6 +21,10 @@ certifications:
   integral.modular_scale: 4448999c5878d9f7aa888f1d87ab3bef5dab8348418a8217e78c2dfa06b2d63c
   definite.genus_theta_series: 14298dbb6cde0675b2e84c59aefa6bb99acab640ec238d8bd686ff82effc9d31
   definite.theta_series_cuspidal_component: f6e8080dd427c67dce97a9aab99c9115afe20392c395a2f6971e22ccf0332bd2
+  integral.discriminant_orbits: 80d5fba8930739861fa660ad1a42d5e442e7d0529ee6eb771f8ab4e2a36ed0a4
+  integral.anisotropic_primes: e84143bf4fba2e6ebcca5d3e0508e3180490b3411414b52578338957e512bb4c
+  integral.local_representations: df86d5642b23e4dde8a192135af08218efe05308f6df2e0fa969c2a72ad9e035
+  integral.local_densities: 36e47e6278b2b3b615128a92b367d05f725f301d5fea72c6acf103c005dd9f2d
 rank: 5
 gram_tensor:
 - [2, 0, 0, 0, 0]
@@ -333,6 +337,62 @@ integral:
     orthogonal_group_order: 768
     isotropic_classes: 32
     isotropic_orbits: 7
+  discriminant_orbits:
+    Otilde:
+      constant: 32
+      z: [0, 9, 0, 17]
+      w: [0, 9, 0, 33]
+    SOtilde:
+      constant: 32
+      z: [0, 9, 0, 17]
+      w: [0, 9, 0, 33]
+    Otilde+:
+      constant: 32
+      z: [0, 9, 0, 17]
+      w: [0, 9, 0, 33]
+    SOtilde+:
+      constant: 32
+      z: [0, 9, 0, 17]
+      w: [0, 9, 0, 33]
+    O:
+      constant: 7
+      z: [0, 3, 0, 4]
+      w: [0, 3, 0, 4]
+    SO:
+      constant: 7
+      z: [0, 3, 0, 4]
+      w: [0, 3, 0, 4]
+    O+:
+      constant: 7
+      z: [0, 3, 0, 4]
+      w: [0, 3, 0, 4]
+    SO+:
+      constant: 7
+      z: [0, 3, 0, 4]
+      w: [0, 3, 0, 4]
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 1
+    - representative: 6
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [0, 5/2, 0, 7/4, 0, 5/2, 0, 2]
 definite:
   minimum: 2
   kissing_number: 6

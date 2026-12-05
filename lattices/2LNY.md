@@ -21,6 +21,10 @@ certifications:
   integral.modular_scale: 72520be9975358879c9882caf4d7123f34e90444a89e623abde199ad8224511d
   definite.genus_theta_series: d8b92d81d6987c9d9b161b2d1b164a5c35357ef64f054ab475c59a4743867ba5
   definite.theta_series_cuspidal_component: b670a27c439d08dfc7c880660127047e47d90720eb318ffb781618d725a6d632
+  integral.discriminant_orbits: 774dfb346ecc7d6c5b69803d5f5b7d99da5b4e330a5e73a012ef04992912bec0
+  integral.anisotropic_primes: cf98b13506b0da683a6d0f7be9f329b23063c8aa52113a7c79bf67f78d0f899d
+  integral.local_representations: d331db23e2943cab21db09cf6a53faed61b80944eecf4e5944c9ff267341fd3c
+  integral.local_densities: 57a8e4ccc9d4bfecf24421b49a15dfdfce6bd8f9996ac38e7dab9ac3d1b812c3
 rank: 5
 gram_tensor:
 - [2, 1, 1, 1, 0]
@@ -129,6 +133,64 @@ integral:
     orthogonal_group_order: 4
     isotropic_classes: 3
     isotropic_orbits: 2
+  discriminant_orbits:
+    Otilde:
+      constant: 3
+      z: [0, 2, 0, 2]
+      w: [0, 4, 0, 2]
+    SOtilde:
+      constant: 3
+      z: [0, 2, 0, 2]
+      w: [0, 4, 0, 2]
+    Otilde+:
+      constant: 3
+      z: [0, 2, 0, 2]
+      w: [0, 4, 0, 2]
+    SOtilde+:
+      constant: 3
+      z: [0, 2, 0, 2]
+      w: [0, 4, 0, 2]
+    O:
+      constant: 2
+      z: [0, 2, 0, 2]
+      w: [0, 3, 0, 2]
+    SO:
+      constant: 2
+      z: [0, 2, 0, 2]
+      w: [0, 3, 0, 2]
+    O+:
+      constant: 2
+      z: [0, 2, 0, 2]
+      w: [0, 3, 0, 2]
+    SO+:
+      constant: 2
+      z: [0, 2, 0, 2]
+      w: [0, 3, 0, 2]
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 1
+    - representative: 6
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [0, 7/4, 0, 7/4, 0, 17/8, 0, 71/32]
+  - prime: 127
+    densities: [16130/16129, 16130/16129, 16130/16129, 16130/16129, 16130/16129, 16130/16129, 16130/16129, 16130/16129]
 definite:
   minimum: 2
   kissing_number: 6
