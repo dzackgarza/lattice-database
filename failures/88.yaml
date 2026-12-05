@@ -15100,12 +15100,12 @@
       - 1
       - -1
       - 17
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 1656.0
-    recorded_at: 2026-12-05 19:22:10.608494+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47555846689/attempts/1
-    database_revision: 24a42766583b1ebde7a3f1659c185c2ee9e39342
+    seconds: 19298.0
+    recorded_at: 2026-12-05 23:29:59.251786+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47518166684/attempts/1
+    database_revision: bb69b62435b6a1ad98b268a3dc361763eecfa12a
     research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
   notes: []
 47A9 automorphisms.automorphism_group_generator_morphisms:
