@@ -11270,6 +11270,44 @@
     database_revision: 099d13f9daaf0e1533b2c92ca9e72c15528a2580
     research_revision: 2d367f67133e2e9a54488ffe188e34df152812a0
   notes: []
+3TE2 integral.primitive_orbits[SO]:
+  disposition: open
+  attempts:
+  - hash: ad9dc4c65666f14e758e2fe7ecae1922458e2157316a8961f676f505b48f7e30
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 3
+    - - 0
+      - 0
+      - 0
+      - 3
+      - -6
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1474.0
+    recorded_at: 2026-12-05 19:22:31.170187+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47555846689/attempts/1
+    database_revision: 24a42766583b1ebde7a3f1659c185c2ee9e39342
+    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
+  notes: []
 66NC definite.automorphism_group_generator_morphisms:
   disposition: open
   attempts:
