@@ -21,6 +21,10 @@ certifications:
   integral.modular_scale: 84937a6145901f039101f424e32b07409dd39c6d7ff94fc002ae947a9572b941
   definite.genus_theta_series: aa9dc28e8333713450a674a88066860ce04b921a68331e5d0f305a48b5815988
   definite.theta_series_cuspidal_component: d1f94b6c7c7267fb0db5142c5c5b6667ed3aa3e49351ae1f66692944ebc264b6
+  integral.discriminant_orbits: 17ce66b0d3d088c20c209708d303ecb7a17efabe2e39a21758affb7b00cc26bb
+  integral.anisotropic_primes: 0f08b61a13fa503dfe8e8e5abc26f0ba2e76d268933858e61e9297dc01e66447
+  integral.local_representations: 73ee70df02a3cdcc480123f460cd4e30c8b1e8a085d8c6fa78b01fcf0e11b74c
+  integral.local_densities: f899cbaff61d9cc71d1e46037448905bbc5d5eea15173315ee936c13facdbb4d
 rank: 5
 gram_tensor:
 - [2, 0, 0, 1, 0]
@@ -140,6 +144,66 @@ integral:
     orthogonal_group_order: 24
     isotropic_classes: 1
     isotropic_orbits: 1
+  discriminant_orbits:
+    Otilde:
+      constant: 1
+      z: [0, 4, 0, 4]
+      w: [0, 2, 0, 4]
+    SOtilde:
+      constant: 1
+      z: [0, 4, 0, 4]
+      w: [0, 2, 0, 4]
+    Otilde+:
+      constant: 1
+      z: [0, 4, 0, 4]
+      w: [0, 2, 0, 4]
+    SOtilde+:
+      constant: 1
+      z: [0, 4, 0, 4]
+      w: [0, 2, 0, 4]
+    O:
+      constant: 1
+      z: [0, 2, 0, 2]
+      w: [0, 2, 0, 2]
+    SO:
+      constant: 1
+      z: [0, 2, 0, 2]
+      w: [0, 2, 0, 2]
+    O+:
+      constant: 1
+      z: [0, 2, 0, 2]
+      w: [0, 2, 0, 2]
+    SO+:
+      constant: 1
+      z: [0, 2, 0, 2]
+      w: [0, 2, 0, 2]
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 1
+    - representative: 6
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [0, 9/4, 0, 9/4, 0, 15/8, 0, 57/32]
+  - prime: 7
+    densities: [50/49, 50/49, 50/49, 50/49, 50/49, 50/49, 302/343, 50/49]
+  - prime: 17
+    densities: [290/289, 290/289, 290/289, 290/289, 290/289, 290/289, 290/289, 290/289]
 definite:
   minimum: 2
   kissing_number: 6
