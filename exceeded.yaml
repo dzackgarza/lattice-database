@@ -1104,10 +1104,6 @@
 11TK integral.discriminant_form:
   hash: 08b1484e514eeb4a4581806c9bb58b5e1ff436fd1bb21e589980beb8e834f185
   seconds: 3
-120O integral.discriminant_orbits:
-  hash: 474d6d034258a8047a44948efffe112aac1f4c533408797b106cc8c986bc1d40
-  seconds: 0
-  lost: true
 124R integral.discriminant_form:
   hash: a201d7474bd27c640852bd514ae0cbf2530f1030e6c70ebd0123b788c9dec385
   seconds: 2
@@ -1239,6 +1235,10 @@
   lost: true
 1L3B integral.overlattice_count:
   hash: 5ec02122782c5210f413bb8d16db30dd35f3f8c8d17fdfa2b2f8245b12d1685c
+  seconds: 0
+  lost: true
+1L8R integral.discriminant_orbits:
+  hash: 9cda0edaf268fd0b6ffb1834190f3231dd285be6ea561821655c89920b41e2ce
   seconds: 0
   lost: true
 1L94 integral.genus_class_count:
