@@ -1054,10 +1054,6 @@
   hash: cb939d159aaf605902244332c73fc9bcf7b4c086ee6bee50447c0de01a87cbfa
   seconds: 0
   lost: true
-0VW7 integral.discriminant_orbits:
-  hash: 384485ea22e500eb3be196070fe9d74465526a243c8b559187997cea2ff8feae
-  seconds: 0
-  lost: true
 0VW8 integral.discriminant_orbits:
   hash: 6b55a809ad6914975323de7d8db8bda7a91427dbe38645549a14320bd41be779
   seconds: 0
@@ -1191,6 +1187,10 @@
 1E4M definite.genus_theta_series:
   hash: d7c64037632fee89953decdc013e161f16f25e3ddeb85d56b82be0231cf40d1f
   seconds: 27
+  lost: true
+1EBB integral.discriminant_orbits:
+  hash: 65c69695ed68b909caea6d8f1ce1d87107f5cca0cc888e484370ed5de632f087
+  seconds: 0
   lost: true
 1F6O integral.primitive_orbits:
   hash: aa9a82c8d21972721e8be9c08518da9a41ebe41fa9eafc96e77816086779ea31
@@ -8513,10 +8513,6 @@
 3GZ3 integral.discriminant_sequence:
   hash: 9e7e6473ccc742f46485e747869ec541c9099dbb888fbd47b8f244d8d05bf0fc
   seconds: 937
-  lost: true
-3H0S integral.discriminant_sequence:
-  hash: b890e305938647bc6f9a0c4625692f3ffe37e8524155ff6ba9f544e605b7afc6
-  seconds: 7076
   lost: true
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
