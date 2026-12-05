@@ -1245,10 +1245,6 @@
   hash: c2d56853c688ca548dd50df42dc26996cbe6f8a73e77d63b9dc95c2c53e7aeb5
   seconds: 0
   lost: true
-1M7P integral.discriminant_orbits:
-  hash: 32030e7f38633a78cfa8139198e6a4a854fa60c8de57d909b075b148fa9fc5bd
-  seconds: 0
-  lost: true
 1UJ2 derive:
   hash: 67d45b33429de41171f34effa19d2ece2d8e00962b8167d9e182f44fc0c1a8b9
   seconds: 0
@@ -9124,6 +9120,10 @@
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
   seconds: 182
+  lost: true
+4QQ7 derive:
+  hash: 0dfbf5a1bc20227f9ce4db41c67bd98f0f67c6b294cb8f6cf76d36bd3198f0d8
+  seconds: 0
   lost: true
 4VLA integral.primitive_orbits[O]:
   hash: 760c998e6b6b561e30479a316dca7a1133a2457d99cebcfec3afb26f1c831be2
