@@ -11978,7 +11978,7 @@
   lost: true
 4FMW integral.primitive_orbits[SO]:
   hash: 9c50893ee5fc660fb03c29a0905d7bc2ae2f57cfc63b60ac0c0e6143dd080592
-  seconds: 8833
+  seconds: 10644
   lost: true
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
@@ -12025,10 +12025,6 @@
 4OEZ integral.primitive_orbits[SO]:
   hash: e4c89af5b994b87bc936b8870c4172936ac0e59a90fc11a8378fa860ed2510f0
   seconds: 19422
-4OEZ integral.primitive_orbits[SOtilde]:
-  hash: cb62ab7c707f2f27494ba9c0d1e8b57c3420463b0e1016650a24e9482ed20dc2
-  seconds: 10646
-  lost: true
 4ONP automorphisms.automorphism_group_generator_morphisms:
   hash: 39aaf73f73ec8ec1063a7c0feb476abeab4431750a674ad78e0334e2c389189e
   seconds: 16083
