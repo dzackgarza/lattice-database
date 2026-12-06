@@ -31471,6 +31471,39 @@
 3I5N integral.spinor_genus_count:
   hash: f73feb047448d70c6772fa2021221f4612862a57326ea2467f577aec0dd750f7
   by: research preamble
+3R2C automorphisms.automorphism_group_generator_morphisms:
+  hash: 84a781609be217b3d77ea9047c1493ab782209347c0d358b359465dd4e5f8b1d
+  by: research preamble
+3R2C automorphisms.automorphism_group_order:
+  hash: d2847cb8ece8ff37b0e7c36a9ae6f6bb3218e5e99464daf6a0f2cb63005715bf
+  by: research preamble
+3R2C derive:
+  hash: 3ebae7a825093cd4890940b7f7cf30911c0b0046a3fb03dd17513a688f5530fd
+  by: research preamble
+3R2C form.integer_valued:
+  hash: a765f51245d2a9211460f6252c5e2c5f99a20bbaf57107e8db65e7ac919fe1fb
+  by: research preamble
+3R2C integral.elementary_primes:
+  hash: 4515a06bed3fa053776da816d781ad05a90933e0492ad7d8ff6ccd7cb15a4805
+  by: research preamble
+3R2C integral.genus_class_count:
+  hash: 11b9ec3893c02e2cc29233ed3581a9bcd3b4f139dd3e723eff1785c40aa3c567
+  by: research preamble
+3R2C integral.genus_symbol:
+  hash: ef7fbbe5cacbc13aec40e9c43a483ca70c07e8ea033e723c48679e6bb1673fc2
+  by: research preamble
+3R2C integral.hyperbolic_index:
+  hash: 7a9594f1ade7dd855493634c4b4a4bf3eb0a5fedcdeedbbbb1e8dbef3edc0187
+  by: research preamble
+3R2C integral.overlattice_count:
+  hash: b29d97517601ded5effdc9971ab2fac6796b58c1250119dd94863bffd5741afd
+  by: research preamble
+3R2C integral.spinor_genera:
+  hash: 80d951dddffc9d7d05ffacf88048b7d26044cc17c8e86c9018e9e45b2fc7f02f
+  by: research preamble
+3R2C integral.spinor_genus_count:
+  hash: 0a47f1041772884a76871ac24e83a5bf715eab32e3b85bab89c371c9b115accd
+  by: research preamble
 4JVR derive:
   hash: 326a654a47c6c53d86dd1758be022f7073e80a7abd85e259f2a7d399fbd6cd7f
   by: research preamble
