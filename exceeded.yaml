@@ -990,10 +990,6 @@
   killed_by: memory
   peak_bytes: 511635456
   limit_bytes: 1646338867
-0E4O integral.discriminant_orbits:
-  hash: 420b534e200265690c79ef0d3026b15c2c8690693c4bd76b8801e904a8c35e10
-  seconds: 0
-  lost: true
 0EXT integral.primitive_orbits:
   hash: 6c6a09434f37e4c930476f5f9a27e1a7327c278278c894534876d89a6705c56e
   seconds: 0
@@ -1188,6 +1184,10 @@
   hash: d7c64037632fee89953decdc013e161f16f25e3ddeb85d56b82be0231cf40d1f
   seconds: 27
   lost: true
+1E86 integral.discriminant_orbits:
+  hash: 9a364f1f5cb6fab98503b6524ea41ef1c3d0791db3a3de63e47eace9c6f875da
+  seconds: 0
+  lost: true
 1F6O integral.primitive_orbits:
   hash: aa9a82c8d21972721e8be9c08518da9a41ebe41fa9eafc96e77816086779ea31
   seconds: 0
@@ -1263,6 +1263,10 @@
   lost: true
 1VTN derive:
   hash: bbdf81859a7c83b1f25fef66b09c19c7fe6e0bf6a4e65c21fe5aad8eca91aef1
+  seconds: 0
+  lost: true
+1WQY integral.discriminant_orbits:
+  hash: 002e69c6e77b922715ef5d61d0c71c751760038df3f4340a39fb09b7e9f796ad
   seconds: 0
   lost: true
 1XEP integral.spinor_genera:
@@ -11768,10 +11772,6 @@
 3H0S integral.discriminant_sequence:
   hash: b890e305938647bc6f9a0c4625692f3ffe37e8524155ff6ba9f544e605b7afc6
   seconds: 1656
-  lost: true
-3H4I integral.discriminant_sequence:
-  hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
-  seconds: 3136
   lost: true
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
