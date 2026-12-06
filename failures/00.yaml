@@ -3970,6 +3970,23 @@
     database_revision: bf64742d7d28ac5afd4315192faca599b2ef747d
     research_revision: 2ce2ea12cb6cb7d31abd2454d4b13fb370264bdc
   notes: []
+3FU5 definite.spinor_regular:
+  disposition: open
+  attempts:
+  - hash: 513f5582b82f9cbe714dde3fc4d5ebaf22afa8a63576c575509f9c6db2509041
+    gram_tensor:
+    - - 9
+      - 3
+    - - 3
+      - 38
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 0.0
+    recorded_at: 2026-12-06 12:21:15.228643+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47647467433/attempts/1
+    database_revision: 7f4fe42fc42fac7628e7f76eb2281618fb50ea0a
+    research_revision: fb536297859953f19e3da008473a0638404baba9
+  notes: []
 3FU5 integral.discriminant_form:
   disposition: open
   attempts:
