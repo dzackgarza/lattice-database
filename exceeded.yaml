@@ -12000,10 +12000,6 @@
 4N33 integral.primitive_orbits[SO]:
   hash: 83da1c65ea3959731ab73298f31d65143afd335ece1f532c3163b39d4a24a2d8
   seconds: 19524
-4N33 integral.primitive_orbits[SOtilde+]:
-  hash: 854fe5b7ed661ea99ff8a7aed2e78108d68edc68eaff22d09d4a9023ad5628f7
-  seconds: 3376
-  lost: true
 4N33 integral.primitive_orbits[SOtilde]:
   hash: d02a2bafada56bfb3b5ac3ad444c66a6a3eea0eb121efb737a858c3b9cbad4b5
   seconds: 19342
@@ -12031,7 +12027,7 @@
   seconds: 19422
 4OEZ integral.primitive_orbits[SOtilde]:
   hash: cb62ab7c707f2f27494ba9c0d1e8b57c3420463b0e1016650a24e9482ed20dc2
-  seconds: 1628
+  seconds: 3408
   lost: true
 4ONP automorphisms.automorphism_group_generator_morphisms:
   hash: 39aaf73f73ec8ec1063a7c0feb476abeab4431750a674ad78e0334e2c389189e
