@@ -11939,15 +11939,11 @@
   lost: true
 3TE2 integral.primitive_orbits[SO+]:
   hash: 5b1e95e26a3437eb81cbe82de31902a1503d7a95bb1d98505d95079e65ccd442
-  seconds: 1446
+  seconds: 3256
   lost: true
 3TE2 integral.primitive_orbits[SO]:
   hash: ad9dc4c65666f14e758e2fe7ecae1922458e2157316a8961f676f505b48f7e30
   seconds: 1474
-  lost: true
-3YCV integral.hyperbolic_index:
-  hash: c4e6ea0bcf77488d5a614c3e19706ff8acabfadb5283e824d8a961b9118f5e62
-  seconds: 55
   lost: true
 44LI automorphisms.automorphism_group_generator_morphisms:
   hash: 2d50e424fd70a09337d5b717025496a8199b71ce093d2f070fd801742d9c412f
@@ -12041,6 +12037,9 @@
 4OEZ integral.primitive_orbits[SO]:
   hash: e4c89af5b994b87bc936b8870c4172936ac0e59a90fc11a8378fa860ed2510f0
   seconds: 19422
+4OEZ integral.primitive_orbits[SOtilde]:
+  hash: cb62ab7c707f2f27494ba9c0d1e8b57c3420463b0e1016650a24e9482ed20dc2
+  seconds: 19266
 4ONP automorphisms.automorphism_group_generator_morphisms:
   hash: 39aaf73f73ec8ec1063a7c0feb476abeab4431750a674ad78e0334e2c389189e
   seconds: 16083
@@ -12085,22 +12084,16 @@
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
   lost: true
-56GR automorphisms.automorphism_group_generator_morphisms:
-  hash: 9db5522682c7ad24ec9140567c17dec313481c9df48f2acc98b7c52a3273d561
-  seconds: 19345
-56GR automorphisms.automorphism_group_order:
-  hash: ff1f18fa7b3869f0bd4fb2171a3373c6c2ce29c180a5e918f4f064d0fe3af1db
-  seconds: 19375
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
   lost: true
 5E5O automorphisms.automorphism_group_generator_morphisms:
   hash: 9ddae87e380bd14744786095445fac41d87eb45c81a92aeb5ed12d6136535be4
-  seconds: 19381
+  seconds: 13011
 5E5O automorphisms.automorphism_group_order:
   hash: 16bf8ed63078d81f10704b1b4b90677f90b5c446eb2afeae3cbf87fcae19e3ab
-  seconds: 19409
+  seconds: 13011
 5F31 integral.primitive_orbits[O+]:
   hash: fa6b6efeb97ab3def7e11d3304b6a7f62677d27c27b504dd3a23b193e4a0f6fe
   seconds: 19456
