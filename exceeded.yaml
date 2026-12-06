@@ -11996,16 +11996,15 @@
 4N33 integral.primitive_orbits[SO]:
   hash: 83da1c65ea3959731ab73298f31d65143afd335ece1f532c3163b39d4a24a2d8
   seconds: 19524
+4N33 integral.primitive_orbits[SOtilde+]:
+  hash: 854fe5b7ed661ea99ff8a7aed2e78108d68edc68eaff22d09d4a9023ad5628f7
+  seconds: 19298
 4N33 integral.primitive_orbits[SOtilde]:
   hash: d02a2bafada56bfb3b5ac3ad444c66a6a3eea0eb121efb737a858c3b9cbad4b5
   seconds: 19342
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
   seconds: 19500
-4NT0 integral.primitive_orbits[O+]:
-  hash: a1f54803494131f7112472b0d0498567c6f9243f162749dc70a3efe435facc67
-  seconds: 17915
-  lost: true
 4NT0 integral.primitive_orbits[O]:
   hash: de1ac40f62e3a1baa11d8bb8ae042793528a4fb1dcf8362772873169e232219f
   seconds: 19475
