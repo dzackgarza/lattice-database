@@ -20863,6 +20863,9 @@
 2IUK form.integer_valued:
   hash: 4e8a1930163c4cc4aac0db4f4205e6ae0c31919c60e66e98e2dc2f6bbf7d61e4
   by: research preamble
+2IUK integral.anisotropic_primes:
+  hash: 0a0f5c0adfa5030d4f202c52bbbbf8a4b31b703b9912e279b97924de9d4622a4
+  by: research preamble
 2IUK integral.discriminant_form:
   hash: 0978ee22edb79240e27322bf34057f36ef3a72be05d3ab334c79f1d29e64884f
   by: research preamble
@@ -20883,6 +20886,12 @@
   by: research preamble
 2IUK integral.hyperbolic_index:
   hash: 753afe3ac6b322c8c8a1a1471c9c3f55b3a5e04978a96da064d8b796cb16ea2f
+  by: research preamble
+2IUK integral.local_densities:
+  hash: 32350b154e219b904d8051baecb66d3f53c7eeb28da07061706fc8507aee52fd
+  by: research preamble
+2IUK integral.local_representations:
+  hash: 2ec0f40ff7b7fa40aac9728ba413bd882252223c8ed6a2f33dd37c3098927d50
   by: research preamble
 2IUK integral.modular_scale:
   hash: af63cd9e73fbb3fb11972e0a199011a00479eb5a2e342345f67f3af479780d2d
