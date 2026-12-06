@@ -20257,6 +20257,9 @@
 2IKT form.integer_valued:
   hash: d5945367ddf75280637f7f2e03c70f323a6d7947258d185450c83dd0dc90773d
   by: research preamble
+2IKT integral.anisotropic_primes:
+  hash: defc946207d9a517360da7ca1a9f01a9f4d57e44972c122af5f76eb67a64b4e1
+  by: research preamble
 2IKT integral.discriminant_form:
   hash: 260aafe69e936f184afa3a9124a39f6030570a468507baf2412352d0f87dd904
   by: research preamble
@@ -20277,6 +20280,12 @@
   by: research preamble
 2IKT integral.hyperbolic_index:
   hash: a0fc00c69dd02941cf8d47de880027cff82524d57cac1fe1bf0d5d9566ecf515
+  by: research preamble
+2IKT integral.local_densities:
+  hash: 88bc2ee7f002275cacbb996a898443f94a588c5d50b32e2735c897b8b3448bdf
+  by: research preamble
+2IKT integral.local_representations:
+  hash: 46a0dbd76c2b35b394053fe1181645044259615071c656faed655eaa20bdc3b7
   by: research preamble
 2IKT integral.modular_scale:
   hash: b6a1ad3e1090965609e1bdd79239369f1765e3565e3e8cd87878fee73bd08969

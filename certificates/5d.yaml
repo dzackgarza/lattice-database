@@ -20977,6 +20977,9 @@
 2IGH form.integer_valued:
   hash: ff97d81e4b95632e94e5fd5c84bc5639246b1047569b96a4df0a5faf7e1e1d1f
   by: research preamble
+2IGH integral.anisotropic_primes:
+  hash: a167b994df90598d43037d85c32859c2bea480031de5ef231ee091ab65446008
+  by: research preamble
 2IGH integral.discriminant_form:
   hash: a4738ca0fd076c8733f1b1211cc56b5b82f09d45858fd7a86da3007bb56eed67
   by: research preamble
@@ -20997,6 +21000,12 @@
   by: research preamble
 2IGH integral.hyperbolic_index:
   hash: a4c1afc60f50b59af7fc2d4a4240ddc25f3d8960862f136bb494f06115998c09
+  by: research preamble
+2IGH integral.local_densities:
+  hash: 351bf984fcd0494269755d357c7a2e53f7f7ad8d057b9dd3d75bd926a6ae73c6
+  by: research preamble
+2IGH integral.local_representations:
+  hash: aed958f286b06df78690549830c3ad3e7acf0c6d987c27ab804051638539cbf3
   by: research preamble
 2IGH integral.modular_scale:
   hash: 77fb20994dfe98217379555676e5b8ec76c91465ccbcbba538ad26debe1e8448
