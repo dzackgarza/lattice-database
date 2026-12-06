@@ -14888,6 +14888,23 @@
     database_revision: 6309a32ea317923b5a896c666767b831c6503f62
     research_revision: 3fd2ddb52d64fcb8c37a7074c9b668b7a436009d
   notes: []
+3ERX definite.regular:
+  disposition: open
+  attempts:
+  - hash: f10dc0b3fb95168f572b27ba9ef41d4459702a9ae9af3e4f72e07fbe3da4293c
+    gram_tensor:
+    - - 7
+      - 0
+    - - 0
+      - 55
+    reason: memory exhausted
+    stderr: ''
+    seconds: 0.09894427499966696
+    recorded_at: 2026-12-06 20:29:06.535974+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47687158856/attempts/1
+    database_revision: 1b6cffabb5a61d1e053c9f22df24d8077482c70f
+    research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
+  notes: []
 3ERX integral.discriminant_form:
   disposition: open
   attempts:
