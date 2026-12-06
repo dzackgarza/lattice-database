@@ -11037,234 +11037,6 @@
     database_revision: 5a519c7e34dfe24d3c5c9622fb3911425b91bdbd
     research_revision: b2045c67a01579643ff80f5d32d2bc44850d68c0
   notes: []
-2IM1 derive:
-  disposition: open
-  attempts:
-  - hash: 70e982c3e26ebe2898bf3155fa85ce1713eae48cae86fc28c566331e54edaea2
-    gram_tensor:
-    - - 2
-      - 1
-      - 0
-      - 0
-      - 0
-    - - 1
-      - 4
-      - 2
-      - 0
-      - 2
-    - - 0
-      - 2
-      - 4
-      - 2
-      - 1
-    - - 0
-      - 0
-      - 2
-      - 8
-      - 3
-    - - 0
-      - 2
-      - 1
-      - 3
-      - 10
-    reason: memory exhausted
-    stderr: ''
-    seconds: 51.314748283999506
-    recorded_at: 2026-12-05 22:00:38.400972+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47518166684/attempts/1
-    database_revision: 1eeb79eb564621fe87557078ad3aeab93ae3d3dc
-    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
-  notes: []
-2J7P derive:
-  disposition: open
-  attempts:
-  - hash: 4e4093bb153b828abbdfc320dfb4c062427dde8f36aa54654470408f28014293
-    gram_tensor:
-    - - 2
-      - 1
-      - 0
-      - 1
-      - 0
-    - - 1
-      - 2
-      - 0
-      - 0
-      - 1
-    - - 0
-      - 0
-      - 2
-      - 0
-      - 0
-    - - 1
-      - 0
-      - 0
-      - 6
-      - -2
-    - - 0
-      - 1
-      - 0
-      - -2
-      - 32
-    reason: memory exhausted
-    stderr: ''
-    seconds: 46.17667740300021
-    recorded_at: 2026-12-05 23:06:15.548535+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47518166684/attempts/1
-    database_revision: 1eeb79eb564621fe87557078ad3aeab93ae3d3dc
-    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
-  notes: []
-2J8V derive:
-  disposition: open
-  attempts:
-  - hash: 1604eac17e0450dcdcbbe70f07b30092966c15e2956479113e80db34f1cec5e6
-    gram_tensor:
-    - - 2
-      - 1
-      - 0
-      - 0
-      - 0
-    - - 1
-      - 4
-      - 1
-      - -1
-      - 0
-    - - 0
-      - 1
-      - 4
-      - 1
-      - 1
-    - - 0
-      - -1
-      - 1
-      - 4
-      - 1
-    - - 0
-      - 0
-      - 1
-      - 1
-      - 12
-    reason: memory exhausted
-    stderr: ''
-    seconds: 46.04148467300183
-    recorded_at: 2026-12-05 23:08:49.497901+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47518166684/attempts/1
-    database_revision: 1eeb79eb564621fe87557078ad3aeab93ae3d3dc
-    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
-  notes: []
-2JAS derive:
-  disposition: open
-  attempts:
-  - hash: f95759ff91d8792d416bf2cfd687017d523d3dfd81cfddddfcb84717bd4768a6
-    gram_tensor:
-    - - 2
-      - 1
-      - 1
-      - 1
-      - 0
-    - - 1
-      - 2
-      - 0
-      - 1
-      - 1
-    - - 1
-      - 0
-      - 6
-      - 3
-      - 0
-    - - 1
-      - 1
-      - 3
-      - 8
-      - 3
-    - - 0
-      - 1
-      - 0
-      - 3
-      - 12
-    reason: memory exhausted
-    stderr: ''
-    seconds: 51.127340615999856
-    recorded_at: 2026-12-05 23:15:21.611104+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47518166684/attempts/1
-    database_revision: 1eeb79eb564621fe87557078ad3aeab93ae3d3dc
-    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
-  notes: []
-2JFW derive:
-  disposition: open
-  attempts:
-  - hash: d932b0c38e387516a8fa7a4543f39187060ffa3469a66b0a2961b7b7d79b7279
-    gram_tensor:
-    - - 2
-      - 1
-      - 0
-      - 0
-      - 0
-    - - 1
-      - 4
-      - 2
-      - 2
-      - 1
-    - - 0
-      - 2
-      - 4
-      - 1
-      - 2
-    - - 0
-      - 2
-      - 1
-      - 8
-      - 4
-    - - 0
-      - 1
-      - 2
-      - 4
-      - 10
-    reason: memory exhausted
-    stderr: ''
-    seconds: 51.06551735799803
-    recorded_at: 2026-12-05 23:27:43.795588+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47518166684/attempts/1
-    database_revision: 1eeb79eb564621fe87557078ad3aeab93ae3d3dc
-    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
-  notes: []
-2JG0 derive:
-  disposition: open
-  attempts:
-  - hash: c54504ec137a43aa82f7e8813705975ee2abf80282127c104930b8be9fe5f7fc
-    gram_tensor:
-    - - 4
-      - 2
-      - 1
-      - 0
-      - 1
-    - - 2
-      - 4
-      - 0
-      - 0
-      - 0
-    - - 1
-      - 0
-      - 4
-      - 2
-      - -1
-    - - 0
-      - 0
-      - 2
-      - 6
-      - 1
-    - - 1
-      - 0
-      - -1
-      - 1
-      - 6
-    reason: memory exhausted
-    stderr: ''
-    seconds: 51.093075933000364
-    recorded_at: 2026-12-05 23:29:10.108151+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47518166684/attempts/1
-    database_revision: 1eeb79eb564621fe87557078ad3aeab93ae3d3dc
-    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
-  notes: []
 2N4Y integral.discriminant_form:
   disposition: open
   attempts:
@@ -13407,6 +13179,60 @@
     run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47266873486/attempts/1
     database_revision: 5d9fef6a05f07ba9fb2f659f283f76d0883f0f04
     research_revision: 4d6d88f0637d91882839c8996f83dd80624490f8
+  notes: []
+3F8X definite.regular:
+  disposition: open
+  attempts:
+  - hash: 7662334487450f283e117194b3798104b77064002fa4a542def446d99d289f4a
+    gram_tensor:
+    - - 13
+      - 2
+    - - 2
+      - 17
+    reason: memory exhausted
+    stderr: ''
+    seconds: 0.09705442199992831
+    recorded_at: 2026-12-05 22:48:15.662005+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47555846689/attempts/1
+    database_revision: 24a42766583b1ebde7a3f1659c185c2ee9e39342
+    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
+  notes: []
+3F8X definite.spinor_regular:
+  disposition: open
+  attempts:
+  - hash: c6e9cd48e09542bdfa6b0ae77b370708522d064f56dc39b1fb7df57118845b05
+    gram_tensor:
+    - - 13
+      - 2
+    - - 2
+      - 17
+    reason: memory exhausted
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 282, in _spinor_regular\n    match lattice.is_spinor_regular():\n          ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 11067, in is_spinor_regular\n    count = int(self.spinor_genus_class_numbers()[0])\n
+      \               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7404, in spinor_genus_class_numbers\n    self.module_rank().is_finite()\n
+      \   and int(self.module_rank()) >= 3\n    and self.is_nondegenerate()\nAssertionError:
+      spinor genera of Integral lattice of rank 2 and signature (2, 0) require a nondegenerate
+      lattice of finite rank at least three\n"
+    seconds: 0.09882317900155613
+    recorded_at: 2026-12-05 22:48:37.912174+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47555846689/attempts/1
+    database_revision: 24a42766583b1ebde7a3f1659c185c2ee9e39342
+    research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
   notes: []
 3F8X integral.discriminant_form:
   disposition: open
