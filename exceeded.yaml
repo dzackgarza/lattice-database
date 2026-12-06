@@ -990,6 +990,10 @@
   killed_by: memory
   peak_bytes: 511635456
   limit_bytes: 1646338867
+0E4O integral.discriminant_orbits:
+  hash: 420b534e200265690c79ef0d3026b15c2c8690693c4bd76b8801e904a8c35e10
+  seconds: 0
+  lost: true
 0EXT integral.primitive_orbits:
   hash: 6c6a09434f37e4c930476f5f9a27e1a7327c278278c894534876d89a6705c56e
   seconds: 0
