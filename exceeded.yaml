@@ -6122,13 +6122,6 @@
   killed_by: memory
   peak_bytes: 13601230848
   limit_bytes: 1675942707
-2JSN derive:
-  hash: 2bade3a1f639927cae3caa5099899d334fbcf5d2f0d3ad967b8c3385a6a3e335
-  seconds: 56
-  lost: true
-  killed_by: memory
-  peak_bytes: 13528465408
-  limit_bytes: 1675943116
 2JSV derive:
   hash: bcba57fca1d7370e7a3fb1eff5749d0b2da66a31d52bf5e7b231f5ad4f390983
   seconds: 40
@@ -6375,27 +6368,6 @@
   hash: acd15b0ade4de3b1c874f94bf7a5e62f816c4f781d3cb9fb40337e357f3360f3
   seconds: 0
   lost: true
-2KYE derive:
-  hash: 0ecf4ed39987b7eb84ca27e444fb1943924548be4cf6c1c998def01e166d1e00
-  seconds: 66
-  lost: true
-  killed_by: memory
-  peak_bytes: 13451526144
-  limit_bytes: 1675943116
-2KZ8 derive:
-  hash: 2126abbafeaac089285d6ee0a5e568cb4f6411cc82409d4a2ba981af0d9f7330
-  seconds: 65
-  lost: true
-  killed_by: memory
-  peak_bytes: 13634027520
-  limit_bytes: 1675943116
-2KZG derive:
-  hash: fe43d2d6e181b2328c66d969f0448ccba756bf5e6bd20e7b36a1ed8cb751cf14
-  seconds: 66
-  lost: true
-  killed_by: memory
-  peak_bytes: 13576724480
-  limit_bytes: 1675943116
 2KZL derive:
   hash: 2b97fab31cb78a91904709809527aba1448b42b7d2d772949278312741c58043
   seconds: 66
@@ -15838,6 +15810,9 @@
   hash: 3ee91377efd9fa649a9a46afaead354ef37dd38fc0ac671e82c8e709d3d447de
   seconds: 14916
   lost: true
+4FMW integral.primitive_orbits[SO+]:
+  hash: e1cd2ab75ae0bdeebe8eba533770f9b27a70807282015dd337fe89ee0d525778
+  seconds: 19318
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
   seconds: 0
@@ -15863,11 +15838,11 @@
   seconds: 19342
 4NBT automorphisms.automorphism_group_generator_morphisms:
   hash: b32839f84bc9f0f5125872fa4efd094285e9fbf89a2032120dd8e3e88892f6aa
-  seconds: 12492
+  seconds: 14301
   lost: true
 4NBT automorphisms.automorphism_group_order:
   hash: 51dcb635534072712ec7fb48241701dcc58af8bdf363181911f1cbe3ffebf15c
-  seconds: 12492
+  seconds: 14301
   lost: true
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
