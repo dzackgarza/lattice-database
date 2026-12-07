@@ -34528,6 +34528,15 @@
 66GX form.integer_valued:
   hash: f39a1b7b02a64472dcc12132c8ecc7dcae337c554d60cc14b5a0f597126d1453
   by: research preamble
+66GX integral.anisotropic_primes:
+  hash: 3a23a264850b5915e5d9b0f8d0d04064ca2b1370e7c145a9f5bb2e317911fdaf
+  by: research preamble
+66GX integral.discriminant_form:
+  hash: 4a8be8cad5c90c8c469eee6d7b0b5cf0a587df055e9973bd360925d86e1b3207
+  by: research preamble
+66GX integral.discriminant_orbits:
+  hash: f5c93b3eaa84cc60b867423c3b949b4d957652a0aec6539ced62da57b554b1cd
+  by: research preamble
 66GX integral.elementary_primes:
   hash: e998c3420705d05b2c95f3cc9e36c03fc13dc33d351b2b72e88005bc688d1ad5
   by: research preamble
@@ -34540,8 +34549,20 @@
 66GX integral.hyperbolic_index:
   hash: 58cc63502e3724197db277cfbef07238d4d1427c1581d86573820c7f8aa23b07
   by: research preamble
+66GX integral.local_densities:
+  hash: 0f6c1b60c417abc7a560993ecb66f50b605357a0d639734800da5304b8962df1
+  by: research preamble
+66GX integral.local_representations:
+  hash: 522f2a173c817effb4723c7de935f0d518447b961d8e8e71f9f241aa9bf57f87
+  by: research preamble
+66GX integral.modular_scale:
+  hash: 8b6ce02d71fa3bd89bec59e8f8fe5b9d45d50f3e359bc01f4baa8a6f6d8ecf4b
+  by: research preamble
 66GX integral.overlattice_count:
   hash: e0ee5480e0762716d5de755bbcdb8948c9cd6957eb5c60fb494564d26e0e3421
+  by: research preamble
+66GX integral.primitive_orbits:
+  hash: 3c66eb311fe353d7966040fe38e15fbdf7699dda5af42e756a546322c838c983
   by: research preamble
 66GX integral.spinor_genera:
   hash: ec47bf10df04d3a7257e55f07c15573196f6fbebc371a4d2ef12b113fba97aa6
