@@ -6315,6 +6315,13 @@
   killed_by: memory
   peak_bytes: 13503832064
   limit_bytes: 1675943116
+2JSN derive:
+  hash: 2bade3a1f639927cae3caa5099899d334fbcf5d2f0d3ad967b8c3385a6a3e335
+  seconds: 56
+  lost: true
+  killed_by: memory
+  peak_bytes: 13528465408
+  limit_bytes: 1675943116
 2JSV derive:
   hash: bcba57fca1d7370e7a3fb1eff5749d0b2da66a31d52bf5e7b231f5ad4f390983
   seconds: 40
@@ -6573,10 +6580,31 @@
   limit_bytes: 1675943116
 2KRV derive:
   hash: 7f1e2a1a359167919a496a6b48ac3609c5b134ce0657936e5486d4af62d6f97f
-  seconds: 30
+  seconds: 56
   lost: true
+  killed_by: memory
+  peak_bytes: 13462552576
+  limit_bytes: 1675943116
 2KVD derive:
   hash: acd15b0ade4de3b1c874f94bf7a5e62f816c4f781d3cb9fb40337e357f3360f3
+  seconds: 0
+  lost: true
+2KYE derive:
+  hash: 0ecf4ed39987b7eb84ca27e444fb1943924548be4cf6c1c998def01e166d1e00
+  seconds: 66
+  lost: true
+  killed_by: memory
+  peak_bytes: 13451526144
+  limit_bytes: 1675943116
+2KZ8 derive:
+  hash: 2126abbafeaac089285d6ee0a5e568cb4f6411cc82409d4a2ba981af0d9f7330
+  seconds: 65
+  lost: true
+  killed_by: memory
+  peak_bytes: 13634027520
+  limit_bytes: 1675943116
+2KZG derive:
+  hash: fe43d2d6e181b2328c66d969f0448ccba756bf5e6bd20e7b36a1ed8cb751cf14
   seconds: 0
   lost: true
 2L5W derive:
@@ -15705,10 +15733,6 @@
   hash: b890e305938647bc6f9a0c4625692f3ffe37e8524155ff6ba9f544e605b7afc6
   seconds: 1656
   lost: true
-3H3F integral.discriminant_sequence:
-  hash: 6de9079ebfc53f978be82954237b73c5a734b5b4276321994f15a278b4b2fe8e
-  seconds: 8393
-  lost: true
 3H4I integral.discriminant_sequence:
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
   seconds: 1326
@@ -16013,9 +16037,6 @@
 4VNE integral.primitive_orbits[O]:
   hash: fa7ed735d548ba3ee9e2514f815ab1a652dbea67ada93867c8cb5cb9e88b2e60
   seconds: 19385
-4VNE integral.primitive_orbits[Otilde]:
-  hash: 2e246f97dbfb35f82bdb3869a0c891b757b56641059e9fe3f507ea94ef41f6d7
-  seconds: 19395
 4VNE integral.primitive_orbits[SO]:
   hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
   seconds: 19317
