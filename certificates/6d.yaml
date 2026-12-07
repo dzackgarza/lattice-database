@@ -21991,6 +21991,9 @@
 2JIO form.integer_valued:
   hash: a825a703bc0109c53f8800c9a5df9440cbdde580c479d5fbb055ecb55ac39395
   by: research preamble
+2JIO integral.anisotropic_primes:
+  hash: bdb6884b33bab2537f405383da22ebeede3c5fa7e65f2deabc2447af64fadf6b
+  by: research preamble
 2JIO integral.discriminant_form:
   hash: a3be581d420a4e8b9f4144f28676e76a8806be78eb7550b0238db139eafd99bd
   by: research preamble
@@ -22011,6 +22014,12 @@
   by: research preamble
 2JIO integral.hyperbolic_index:
   hash: 5fdf0ab10f6851f8debbce2c8b62146b47e998b8e40e4180e054ce0310068dba
+  by: research preamble
+2JIO integral.local_densities:
+  hash: 865c94dbcb9c7686691a415bdb906900d3869732cbb7055e0c7b03445a55977f
+  by: research preamble
+2JIO integral.local_representations:
+  hash: 97e3c77fb625257620054c27c6fb4d8af0e280980d5b10bf01865b1fa20a95f3
   by: research preamble
 2JIO integral.modular_scale:
   hash: 955d8573dcc6debff7dfa82c86765fce4a1a8897fced2830634901a509be5f3b

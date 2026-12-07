@@ -19921,6 +19921,9 @@
 2JGD form.integer_valued:
   hash: f29c0a5c12630f89751dfe0cc13710aa54304b613a035e2ae88d60ca5605ad92
   by: research preamble
+2JGD integral.anisotropic_primes:
+  hash: f27df18c5d7804b632cfe8056d195b357ef8102b45fde5ab33df744dfadab5c7
+  by: research preamble
 2JGD integral.discriminant_form:
   hash: faed786d2f84377b613f73305406aad35fcc38398eaa0d12df8bbe63a178b296
   by: research preamble
@@ -19941,6 +19944,12 @@
   by: research preamble
 2JGD integral.hyperbolic_index:
   hash: d198f3c5baedba7fcc4d1ccb80e561050114d3ea580ab8a7a59e7fce06b893ce
+  by: research preamble
+2JGD integral.local_densities:
+  hash: 7e0dcc96e3eee4484005dfe40c50ec142593c5b8e3425d94241ca007545a88b4
+  by: research preamble
+2JGD integral.local_representations:
+  hash: 3acda19fb81e563115147723ec8d100813b665fdbd1a5640edfb05187a29d6a1
   by: research preamble
 2JGD integral.modular_scale:
   hash: 7268b4ea439cc8808174aff0afb5300d1ed43a11d1492b36ae17627b25205559

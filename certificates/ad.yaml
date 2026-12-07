@@ -20101,6 +20101,9 @@
 2JGL form.integer_valued:
   hash: b476ff10abc2b19b8c04c8a3b4af67653c1311a2a6e68113c5edc967d038d013
   by: research preamble
+2JGL integral.anisotropic_primes:
+  hash: b78770203e5481a12e3067acd4e9e5c890d08ac81dd64d61bd08461f5e995992
+  by: research preamble
 2JGL integral.discriminant_form:
   hash: 3243c43f711b68b97cbbf2572bb715b7b6fcd203374ee30efd9f9051d7e457dd
   by: research preamble
@@ -20121,6 +20124,12 @@
   by: research preamble
 2JGL integral.hyperbolic_index:
   hash: c0b808dbf95b3e15ce8cbb63edd1a36299544da2cabed78f94e9e2136e08c328
+  by: research preamble
+2JGL integral.local_densities:
+  hash: 47706cff7f38acf5c858fea25e8e2bd3a705d28a041cb89e86e1c12023e2f3fd
+  by: research preamble
+2JGL integral.local_representations:
+  hash: 23eb723ccbd38b23fedae0ea9a73fd03c811d25a0cf8ae1406ac30fdc82be467
   by: research preamble
 2JGL integral.modular_scale:
   hash: e67f7245279ba51c42ad0dbb4fd066b2efa5a60b4fdaea73d873b23674b489fe
