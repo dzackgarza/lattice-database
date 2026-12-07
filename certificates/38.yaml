@@ -32227,6 +32227,9 @@
 3F5T definite.genus_theta_series:
   hash: 778ed3142c2071f29aa04e370e9750386ee89bedabbe1331aa330fd644b7b29f
   by: research preamble
+3F5T definite.regular:
+  hash: 185c4001715fbddcd64df6273ddf36b73dd892d954bb797133f78b4858e2b1eb
+  by: research preamble
 3F5T definite.siegel_eisenstein_coefficients:
   hash: 9d91475700c477f2726d1bce868f905d540815b42dc328262732f0f1a0dfcef1
   by: research preamble
@@ -33270,39 +33273,6 @@
   by: research preamble
 3NF2 integral.spinor_genus_count:
   hash: ec94182db043fab8c1035c270c3888679b36d702348eb0721dc00bdfea6fb40f
-  by: research preamble
-3YIH automorphisms.automorphism_group_generator_morphisms:
-  hash: 26ee94968f5ad59cda864cdcda2b70858448e26bf002957b70b42f8bac11a795
-  by: research preamble
-3YIH automorphisms.automorphism_group_order:
-  hash: fcfad210f0a5a2df6d0f4d04f39a02a745697bac729a9d35660d758f0ddfefe8
-  by: research preamble
-3YIH derive:
-  hash: 585c2210963d459086bab9f268a5db874f7eef793ccf9240630e33a8985ba8d4
-  by: research preamble
-3YIH form.integer_valued:
-  hash: 0b5f665e430d17678d5e8cd40e2cc85ce876fd173f0fbb357a350c03bce4ec1e
-  by: research preamble
-3YIH integral.elementary_primes:
-  hash: c90e42693de60c7177d21908b8f3a947bc2a575b4cf2e8bda718206392243ad4
-  by: research preamble
-3YIH integral.genus_class_count:
-  hash: 3f28cf89f99b66566cbfae16ec116cd3f93a5fe9be314625612a3b1ad5714cc9
-  by: research preamble
-3YIH integral.genus_symbol:
-  hash: def73a3dfc4f26a55550bfddaee5cb812e51f7b402c7c06ef799842f3b54e620
-  by: research preamble
-3YIH integral.hyperbolic_index:
-  hash: 12c4d8303dca02060dd3c9eeaae795dd101834d731640ea2eae07c1bb0def05b
-  by: research preamble
-3YIH integral.overlattice_count:
-  hash: de3b306242597aca8806f2bceaa139f7c1af6cf0d1c04b875d5062f493e1937f
-  by: research preamble
-3YIH integral.spinor_genera:
-  hash: ae2413769de1c8df49f4a3423925bced028fe75075f7561dd421976f60ccc2e6
-  by: research preamble
-3YIH integral.spinor_genus_count:
-  hash: f5f18c8183dd2b0baf0aafd5e2b3dd2d1714310ac49217681d71ad545f977fc0
   by: research preamble
 44NM automorphisms.automorphism_group_generator_morphisms:
   hash: 2b7fd400f9e22cc7ad33434f0233c1b46a7151f17a3844f52339173e7083a102
