@@ -15665,10 +15665,6 @@
 56GR automorphisms.automorphism_group_order:
   hash: ff1f18fa7b3869f0bd4fb2171a3373c6c2ce29c180a5e918f4f064d0fe3af1db
   seconds: 19375
-56GR integral.discriminant_sequence:
-  hash: 4f004f7326487ffa2f7b4af59ad9f056600ea941908af2ec461e3c0c38cbd151
-  seconds: 3382
-  lost: true
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
@@ -15691,11 +15687,11 @@
   lost: true
 5KW2 automorphisms.automorphism_group_generator_morphisms:
   hash: d5be676df89d04ce5ad891122a00b40413d2d4e442a4cfa845acc7002eb32504
-  seconds: 1418
+  seconds: 3225
   lost: true
 5KW2 automorphisms.automorphism_group_order:
   hash: d8ed411d936b5949b28e1bae8ab94d92478dbb18bb6334e2ac7eac3833bef053
-  seconds: 1418
+  seconds: 3225
   lost: true
 5MIY definite.automorphism_group_generator_morphisms:
   hash: 9fc47ef8d07d337a5dccd1d44b2dccf98e651ccb43cc6c5fc4852fc71fa4998a
