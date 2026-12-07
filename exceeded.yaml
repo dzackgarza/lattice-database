@@ -15667,7 +15667,7 @@
   seconds: 19375
 56GR integral.discriminant_sequence:
   hash: 4f004f7326487ffa2f7b4af59ad9f056600ea941908af2ec461e3c0c38cbd151
-  seconds: 8789
+  seconds: 10601
   lost: true
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
@@ -15685,10 +15685,6 @@
 5F31 integral.primitive_orbits[O]:
   hash: 2da2f07e08d1c0be03aff6031b115bca3e6279a12e9a101d40740746893ab2d3
   seconds: 6535
-5F31 integral.primitive_orbits[SO]:
-  hash: f1e4ea7d745df6683c530493b0d4b156d6047666a1718a205472fd4da29bf60c
-  seconds: 10628
-  lost: true
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
