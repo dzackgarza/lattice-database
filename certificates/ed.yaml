@@ -21883,6 +21883,9 @@
 2K8T form.integer_valued:
   hash: ea3e4f725281b1952b8fe980b39e26424b838d26b1cdd6206a98bf2933978827
   by: research preamble
+2K8T integral.anisotropic_primes:
+  hash: 35a82088a4be66954dab2514ddefb0ed1b074aada683426eea2445d7f580e532
+  by: research preamble
 2K8T integral.discriminant_form:
   hash: bfbf8fb1fb786dd3cadb1496c7d6ecaa0d2643b83b6c03b9019ea7aa11adfedb
   by: research preamble
@@ -21903,6 +21906,12 @@
   by: research preamble
 2K8T integral.hyperbolic_index:
   hash: 58964560ab96d95993c776259f6b34b46281f3a495aef64f0ee4bcee17445b2f
+  by: research preamble
+2K8T integral.local_densities:
+  hash: 357663e1de147790fcc998d6a76ccfb652c05a5aa454a8dba3026dc34b4074fa
+  by: research preamble
+2K8T integral.local_representations:
+  hash: 981829305d8800b4446c31fd2ad0e8f188fc6fc75bb5d2055c3bd21c1322e04b
   by: research preamble
 2K8T integral.modular_scale:
   hash: 970a23fe76c9c70e2cda83c9cc639be5b90e8a856a7f802c120226189744db7a

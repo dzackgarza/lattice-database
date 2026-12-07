@@ -21037,6 +21037,9 @@
 2K90 form.integer_valued:
   hash: a06b3696a58c7a1b114d31b228e25a19c01a895ce8dc4cc1d3057e557ae9ecc7
   by: research preamble
+2K90 integral.anisotropic_primes:
+  hash: e070fafbf7688727c4277d620e95021652b106c15df3fc08af5c73c929fe952a
+  by: research preamble
 2K90 integral.discriminant_form:
   hash: 0c946e34576d687ec6617dcec5e0a5951f826d0a3eb005aca7d86a4095eba436
   by: research preamble
@@ -21057,6 +21060,12 @@
   by: research preamble
 2K90 integral.hyperbolic_index:
   hash: 2162d6255ce9b3233c646f050117c4d941cb5ad1388ace47c6d6fbd503e44abe
+  by: research preamble
+2K90 integral.local_densities:
+  hash: 1217c2ea75674ee8d88b2f6ec869a569617c03ce34a03f13f15c6267ba2391c6
+  by: research preamble
+2K90 integral.local_representations:
+  hash: a2b462a89cbb8eeb589f965de4c70ff069631a9fa9d4ef665d7fb94de1b62c0f
   by: research preamble
 2K90 integral.modular_scale:
   hash: 2d3323e736717094466761a5d2970740898e2b6f18cc9653544314f455119018
