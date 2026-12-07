@@ -15632,6 +15632,9 @@
   hash: 3ee91377efd9fa649a9a46afaead354ef37dd38fc0ac671e82c8e709d3d447de
   seconds: 14916
   lost: true
+4FMW integral.primitive_orbits[SO+]:
+  hash: e1cd2ab75ae0bdeebe8eba533770f9b27a70807282015dd337fe89ee0d525778
+  seconds: 19318
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
   seconds: 0
@@ -15657,11 +15660,11 @@
   seconds: 19342
 4NBT automorphisms.automorphism_group_generator_morphisms:
   hash: b32839f84bc9f0f5125872fa4efd094285e9fbf89a2032120dd8e3e88892f6aa
-  seconds: 1638
+  seconds: 3477
   lost: true
 4NBT automorphisms.automorphism_group_order:
   hash: 51dcb635534072712ec7fb48241701dcc58af8bdf363181911f1cbe3ffebf15c
-  seconds: 1638
+  seconds: 3477
   lost: true
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
@@ -15669,9 +15672,6 @@
 4NT0 integral.primitive_orbits[O]:
   hash: de1ac40f62e3a1baa11d8bb8ae042793528a4fb1dcf8362772873169e232219f
   seconds: 19475
-4NT0 integral.primitive_orbits[SO]:
-  hash: 26873c2bf40cd7762f3a7f1e8a096e65ba47d680d76531550e1d24906b278147
-  seconds: 19483
 4OEZ automorphisms.automorphism_group_generator_morphisms:
   hash: 87718923f329d6330375f064530195bd21116f30fb49583d8c56092276cf780c
   seconds: 17936
@@ -15721,9 +15721,6 @@
 4VNE integral.primitive_orbits[O]:
   hash: fa7ed735d548ba3ee9e2514f815ab1a652dbea67ada93867c8cb5cb9e88b2e60
   seconds: 19385
-4VNE integral.primitive_orbits[Otilde]:
-  hash: 2e246f97dbfb35f82bdb3869a0c891b757b56641059e9fe3f507ea94ef41f6d7
-  seconds: 19395
 4VNE integral.primitive_orbits[SO]:
   hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
   seconds: 19317
@@ -15741,9 +15738,6 @@
 56GR automorphisms.automorphism_group_order:
   hash: ff1f18fa7b3869f0bd4fb2171a3373c6c2ce29c180a5e918f4f064d0fe3af1db
   seconds: 19375
-56GR integral.discriminant_sequence:
-  hash: 4f004f7326487ffa2f7b4af59ad9f056600ea941908af2ec461e3c0c38cbd151
-  seconds: 19051
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
