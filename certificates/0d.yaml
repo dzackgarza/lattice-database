@@ -22183,6 +22183,9 @@
 2KAT form.integer_valued:
   hash: f33560cdda32c356544249ba2bb581163b49f3b289f615669b04a7bc15833184
   by: research preamble
+2KAT integral.anisotropic_primes:
+  hash: fb0d8afdb34c26bc1cbfa8b8a6655c41613843ba3b2ccbcf99fde067e23a28f3
+  by: research preamble
 2KAT integral.discriminant_form:
   hash: 3ed0a6af547789e157d0991f183716dad51c2e2011ecc874e38ae9cf7bc558a5
   by: research preamble
@@ -22203,6 +22206,12 @@
   by: research preamble
 2KAT integral.hyperbolic_index:
   hash: f0d04d1af39f1c71e7b13b852e6eb5cb079bfa698a771d9145a2d985104fd0e4
+  by: research preamble
+2KAT integral.local_densities:
+  hash: 3d7656a5e95bd6244f49581e5ff152b6a68f807de6f610232d63bb1a5c852a80
+  by: research preamble
+2KAT integral.local_representations:
+  hash: 0b7219b7e320691da978bc98a18905572d691f533cff7f390963fd3732aef8eb
   by: research preamble
 2KAT integral.modular_scale:
   hash: 95afcba0c8745c23774421f09cbc44dd57b0ff67a36e3cc249fc319befc4ef09

@@ -22180,6 +22180,9 @@
 2KAU form.integer_valued:
   hash: fa47527b3704bb2fdb3ad5b587d496dbbd55b7811dbdf11229d438ea37661f08
   by: research preamble
+2KAU integral.anisotropic_primes:
+  hash: 94d451a9f1bf5a2eadd12baa57284e36db293b05b8ee4525963bc4c40407620b
+  by: research preamble
 2KAU integral.discriminant_form:
   hash: c508e89e193158adf2cdc3f7db21b955373079df226ce451a5b4b62137fae464
   by: research preamble
@@ -22200,6 +22203,12 @@
   by: research preamble
 2KAU integral.hyperbolic_index:
   hash: 7964c3a45374bf741f11eaa38232011a7c5eb1c5b73020a9b88d9855eb75c070
+  by: research preamble
+2KAU integral.local_densities:
+  hash: 902c9c4e5e8a043e728c8ba9a576fd065818389ca0de096f1381ed14f94fd761
+  by: research preamble
+2KAU integral.local_representations:
+  hash: bef6693c11df74182e8f6c0d674862394b236fe08d08f94185ae70188d0f2535
   by: research preamble
 2KAU integral.modular_scale:
   hash: b3018b8d9ee07ad4563e3669d1f4c839556cf53603a46bd65c857fbdd8d9c8c9
