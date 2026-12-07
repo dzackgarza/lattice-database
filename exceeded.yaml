@@ -15681,6 +15681,10 @@
 56GR automorphisms.automorphism_group_order:
   hash: ff1f18fa7b3869f0bd4fb2171a3373c6c2ce29c180a5e918f4f064d0fe3af1db
   seconds: 19375
+56GR integral.discriminant_sequence:
+  hash: 4f004f7326487ffa2f7b4af59ad9f056600ea941908af2ec461e3c0c38cbd151
+  seconds: 5193
+  lost: true
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
