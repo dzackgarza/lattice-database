@@ -35188,6 +35188,9 @@
 4N33 form.integer_valued:
   hash: 9725dcce41f7201681f83c1569dc0ecc0e8d15302a79ad1832da409c15ab1409
   by: research preamble
+4N33 integral.anisotropic_primes:
+  hash: 51c2bf5f64f2650b7d9a6f53879f7c9f774af5df4a891045366aa9080cfe74dd
+  by: research preamble
 4N33 integral.elementary_primes:
   hash: ee056ad6de4faee768323856e8db455e4cdb7f988d16a87fa5d876b2cb50e987
   by: research preamble
@@ -35196,6 +35199,15 @@
   by: research preamble
 4N33 integral.genus_symbol:
   hash: 334d6d3e9f9d6f875c38aa65d9fccebdbdce569d599385f056303525aa8445f1
+  by: research preamble
+4N33 integral.local_densities:
+  hash: c9b81e24d7fa4c0be599b6f71d0a11da4024b530e789d75b5a15b59559a734e4
+  by: research preamble
+4N33 integral.local_representations:
+  hash: b55c91deb905fa1114ecbe456320d93b30320afeba66c685752ae3a531615556
+  by: research preamble
+4N33 integral.modular_scale:
+  hash: 5a6ed0bc1ac2a9f756cdb321d9e26cc097f341608e7140e72a253c5754593516
   by: research preamble
 4N33 integral.overlattice_count:
   hash: d91752209cf73d35f76f487c1d06bc8663d33a28a20bef2d2b1e6927695cdf83
@@ -35281,6 +35293,9 @@
 6EZI form.integer_valued:
   hash: 2b85878477bfeb34b6392ab22ce1ff1e31a4ef0ba5bfe4aa4d902932dbda6e5a
   by: research preamble
+6EZI integral.discriminant_form:
+  hash: 98d3a4c6d6603c27a8cebad608ae7da5e3693168ea8e01af8cb7856d3f38f336
+  by: research preamble
 6EZI integral.elementary_primes:
   hash: 7e1606dfa2fb9cf8c6c547d9bc1d22420918b6ad286db5c80d919421578e0acf
   by: research preamble
@@ -35295,6 +35310,9 @@
   by: research preamble
 6EZI integral.overlattice_count:
   hash: 9ae3319aff0dc6ef09d9e16e209c48769161a09a8bfbffb7de87d5274d8aa6e4
+  by: research preamble
+6EZI integral.primitive_orbits:
+  hash: 41e8aecd0b6c5ef0473d58b18d203a807ac81211961bb71d753f8bf7b70b92e5
   by: research preamble
 6EZI integral.spinor_genera:
   hash: 3ce178f104e6c34de91a262f3e87ff56d3b2d0937e6b51f5337bc4a65be62246

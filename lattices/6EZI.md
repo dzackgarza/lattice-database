@@ -14,6 +14,8 @@ certifications:
   integral.hyperbolic_index: da0fd5353928f78555e9501e1422d2cb55e436b1847ca0e5c99bd41f54fa18ab
   automorphisms.automorphism_group_order: d74171e3f814eb62c45a618bbcb25e2f8d7ae920021c69931978c7227d623398
   automorphisms.automorphism_group_generator_morphisms: 4c1bca4db96cc4b5c3453e0f6c8c6a8f2349bb2915eecff2ddc56f71deceac24
+  integral.discriminant_form: 98d3a4c6d6603c27a8cebad608ae7da5e3693168ea8e01af8cb7856d3f38f336
+  integral.primitive_orbits: 41e8aecd0b6c5ef0473d58b18d203a807ac81211961bb71d753f8bf7b70b92e5
 rank: 5
 gram_tensor:
 - [0, -2, 0, 0, 0]
@@ -44,6 +46,15 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 1
+      z: []
+      w: []
+  discriminant_form:
+    orthogonal_group_order: 12
+    isotropic_classes: 4
+    isotropic_orbits: 2
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7]
