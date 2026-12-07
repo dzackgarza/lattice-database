@@ -29929,11 +29929,23 @@
 3H4I definite.automorphism_group_order:
   hash: f1da9e7f47e03902faa69f533ad0eda770e9ed955d57bd4bf6a1c59731b6e99f
   by: research preamble
+3H4I definite.genus_theta_series:
+  hash: 66fd27798d86f3fbb3efb77b9da5b1267af9f9336fd6eb0493f781babf2b2d51
+  by: research preamble
+3H4I definite.siegel_eisenstein_coefficients:
+  hash: a9db8fe35d0fb8e5394da2affddac0a8ea267a454f9f06bc517752f4deafb39e
+  by: research preamble
+3H4I definite.theta_series_cuspidal_component:
+  hash: 55545dab96d9d09fef38b1d34cc659e9d1d3d58943dd659eb8f0e61000237a21
+  by: research preamble
 3H4I derive:
   hash: 46fd14f7ce3a21fbd2409359fab65c250493ac08a178f074c89bcafb8bf9cd02
   by: research preamble
 3H4I form.integer_valued:
   hash: bd665ee24d4e95b179baa3f8f03830aa377891389348afa4201546f9e5f42002
+  by: research preamble
+3H4I integral.anisotropic_primes:
+  hash: 56ed453b57931a7d9e07ccfaca20995101083fe8003fc42c6d051027ed20b618
   by: research preamble
 3H4I integral.elementary_primes:
   hash: 9e6db827231118afb3fc11ccd72170df25995acc0adc4d859f48e0566c8066df
@@ -29947,8 +29959,20 @@
 3H4I integral.hyperbolic_index:
   hash: cdef19b439ef09ca6b17ba3480392ca260d6532433e7b06b2811b767cafa4555
   by: research preamble
+3H4I integral.local_densities:
+  hash: 5983d96d1c081391c301597a4cb719f14a1d1cd1f8903407098dae255a9ee7d6
+  by: research preamble
+3H4I integral.local_representations:
+  hash: 7ef39baecf0245d78e82c0a2105e9d3bd43077683afa35d1ca39cbbe61ec7488
+  by: research preamble
+3H4I integral.modular_scale:
+  hash: a1447a03526a4d6e74f7daa54952efda880659c18018a3e2bd110e28fb406378
+  by: research preamble
 3H4I integral.overlattice_count:
   hash: d4c3704eb390e47932ebd0f1137a5d6a60787fa4a79514fb4a96bba5835eb7f2
+  by: research preamble
+3H4I integral.primitive_orbits:
+  hash: c20400ad2f5e9ef0be1e0d016a2d801eded77c558df2487d36013991b74bc73e
   by: research preamble
 3H4I integral.spinor_genera:
   hash: c7ea85d6db8779ae0aba9a9ae1886f2c18ad1053e76da615d13675bad59aa007
