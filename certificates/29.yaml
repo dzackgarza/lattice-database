@@ -30842,6 +30842,9 @@
 44LI form.integer_valued:
   hash: 5c42d37fb911f8309573872f55f6c49b9df594fc86076c63812e67103ad8c24a
   by: research preamble
+44LI integral.anisotropic_primes:
+  hash: f76315b2ec2834117456948e8c8bbd2f5905db88fba781d7d00e1e865c81b6aa
+  by: research preamble
 44LI integral.elementary_primes:
   hash: 7d23d550d9e47564fdd137c4586c90c6a4321260d8038635ad04e0c7f7849e30
   by: research preamble
@@ -30850,6 +30853,15 @@
   by: research preamble
 44LI integral.genus_symbol:
   hash: ee974773c33b98fd70aec7573d3b9c3a48569061e1c1c62dfcaaa17619f7f342
+  by: research preamble
+44LI integral.local_densities:
+  hash: 6049ace46c574bc13ebaa690c804b56357cdeebae2a5143a0742bfed333df7b9
+  by: research preamble
+44LI integral.local_representations:
+  hash: 5500d3b81413833d8c977cd12fe452f5970de5901003d3a0cb50d1413bca1679
+  by: research preamble
+44LI integral.modular_scale:
+  hash: 7344a6b852f019cddb6676dd451f59e0200efbf8bca904c0519c5d63e7e0078e
   by: research preamble
 44LI integral.overlattice_count:
   hash: 24e842c4d2e80c4653f40346c2f7430c40a408136e75a50c4af4235223c575c8
