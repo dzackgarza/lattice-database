@@ -7261,13 +7261,6 @@
   killed_by: memory
   peak_bytes: 13165355008
   limit_bytes: 1675943116
-2LUB derive:
-  hash: 89e15b81676e3564437eb7567cb75545eeddb1f5fbc8e8ca97e19293bfd9d60b
-  seconds: 71
-  lost: true
-  killed_by: memory
-  peak_bytes: 12871081984
-  limit_bytes: 1675943116
 2LUU derive:
   hash: 401982d593b760e4ef78e9da7da69beeee50d546efead95d0d135e3ec2b9acef
   seconds: 71
@@ -19524,7 +19517,7 @@
   lost: true
 3H3F integral.discriminant_sequence:
   hash: 6de9079ebfc53f978be82954237b73c5a734b5b4276321994f15a278b4b2fe8e
-  seconds: 8854
+  seconds: 10666
   lost: true
 3H4I integral.discriminant_sequence:
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
@@ -19898,10 +19891,10 @@
   lost: true
 5KW2 automorphisms.automorphism_group_generator_morphisms:
   hash: d5be676df89d04ce5ad891122a00b40413d2d4e442a4cfa845acc7002eb32504
-  seconds: 17489
+  seconds: 19185
 5KW2 automorphisms.automorphism_group_order:
   hash: d8ed411d936b5949b28e1bae8ab94d92478dbb18bb6334e2ac7eac3833bef053
-  seconds: 17489
+  seconds: 19216
 5MIY definite.automorphism_group_generator_morphisms:
   hash: 9fc47ef8d07d337a5dccd1d44b2dccf98e651ccb43cc6c5fc4852fc71fa4998a
   seconds: 18360
