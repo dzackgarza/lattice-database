@@ -9934,6 +9934,25 @@
     database_revision: bf64742d7d28ac5afd4315192faca599b2ef747d
     research_revision: 9c346c4bd9ec4f5e8726241acd3d8cee47c2c939
   notes: []
+3ESH definite.spinor_regular:
+  disposition: open
+  attempts:
+  - hash: 6452c74d5d21dde443a45352b03f2bcf75bf027ad9457a77f16d5e49fab9309c
+    gram_tensor:
+    - - 2
+      - 1
+    - - 1
+      - 578
+    reason: memory exhausted
+    stderr: 'Traceback (most recent call last):
+
+      '
+    seconds: 0.11533139499988465
+    recorded_at: 2026-12-08 02:39:11.081531+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47948383560/attempts/1
+    database_revision: 03623c5661b11246bcbd76d50187f6c2344f2260
+    research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
+  notes: []
 3ESH integral.spinor_genera:
   disposition: open
   attempts:
