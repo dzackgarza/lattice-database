@@ -11569,3 +11569,79 @@
     database_revision: 0c56d6569ec230ee6cf27e57811f10d7f6ae5e76
     research_revision: 2d367f67133e2e9a54488ffe188e34df152812a0
   notes: []
+5XOR definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: f6e005f2a42a6de91da97121ee3b999bae501e62e8aab0c1f8c4db8281669355
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - -3
+      - 0
+      - 0
+    - - 0
+      - -3
+      - 6
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -4
+      - 6
+    - - 0
+      - 0
+      - 0
+      - 6
+      - -12
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19197.0
+    recorded_at: 2026-12-08 01:04:06.960499+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47833670643/attempts/1
+    database_revision: 2a83e828b0b5a6f09d3260eb936ca773aac088b1
+    research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
+  notes: []
+5XOR definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: f0285b284f13fdd651fc7f0203b68a2837dbc1381d96da295c21a934d8b50603
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - -3
+      - 0
+      - 0
+    - - 0
+      - -3
+      - 6
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -4
+      - 6
+    - - 0
+      - 0
+      - 0
+      - 6
+      - -12
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19221.0
+    recorded_at: 2026-12-08 01:04:31.389939+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47833670643/attempts/1
+    database_revision: 2a83e828b0b5a6f09d3260eb936ca773aac088b1
+    research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
+  notes: []
