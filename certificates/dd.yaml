@@ -22381,6 +22381,21 @@
 2LOD integral.spinor_genus_count:
   hash: 553dfcf09b1942241ef4ddcf1e9194ce075e48fd837e03ce6a078ef0a2942fe4
   by: research preamble
+2MC0 derive:
+  hash: 9b2c8d825742d7b19b4771cc2e7b48ac245fd0312a88700631ce4d249d421a5e
+  by: research preamble
+2MC0 form.integer_valued:
+  hash: 2a72c8d4c8f86c6b061dfbb8d054880fe6536a40f69eb3737767550d827514ed
+  by: research preamble
+2MC0 integral.elementary_primes:
+  hash: d95e1081593df506a44ef835746ea04b21e5d8cf8300c567a385591665ff1b44
+  by: research preamble
+2MC0 integral.genus_class_count:
+  hash: 78d8cd24351aee7173961a1f022b8a7a17da835957d629e63535b4a354716316
+  by: research preamble
+2MC0 integral.genus_symbol:
+  hash: 7741445504cf1e5e2337d2470bce216fb7a5e8914fa89564d428439c9a6af545
+  by: research preamble
 2MRU definite.automorphism_group_generator_morphisms:
   hash: 5b1bee665a74d438f9115e2f8a29425f46bd21a75dd825c84b840c436301aabc
   by: research preamble
