@@ -15469,12 +15469,12 @@
       - 0
       - 2
       - 10
-    reason: memory exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 63.48368033400038
-    recorded_at: 2026-12-07 23:40:20.176609+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47833670643/attempts/1
-    database_revision: 8c06e0841c5b0ecc5cfaa2fee1cb8f7173228af8
+    seconds: 62.0
+    recorded_at: 2026-12-08 00:26:11.480937+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47948383560/attempts/1
+    database_revision: 03623c5661b11246bcbd76d50187f6c2344f2260
     research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
   notes: []
 2LHO derive:

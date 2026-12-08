@@ -18132,6 +18132,44 @@
     database_revision: 7d472444482be8877744a3fc9689135fcfed1582
     research_revision: 4d6d88f0637d91882839c8996f83dd80624490f8
   notes: []
+3GZE integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: c23785fb2868e933073edd1d9beabb40a4a58bbe698ba25b46f03809cd96df7f
+    gram_tensor:
+    - - 2
+      - -1
+      - 1
+      - 0
+      - 0
+    - - -1
+      - 8
+      - -2
+      - -3
+      - 3
+    - - 1
+      - -2
+      - 8
+      - -3
+      - 3
+    - - 0
+      - -3
+      - -3
+      - 12
+      - -3
+    - - 0
+      - 3
+      - 3
+      - -3
+      - 12
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 12577.0
+    recorded_at: 2026-12-08 00:26:29.895750+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47948383560/attempts/1
+    database_revision: 03623c5661b11246bcbd76d50187f6c2344f2260
+    research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
+  notes: []
 3H0C derive:
   disposition: open
   attempts:
