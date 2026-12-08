@@ -15477,6 +15477,120 @@
     database_revision: 03623c5661b11246bcbd76d50187f6c2344f2260
     research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
   notes: []
+2LHO derive:
+  disposition: open
+  attempts:
+  - hash: 0fd97f2b8edc0cdacfe3b37b701d77a2076c0639f0ff33e8f1120eff54ab000b
+    gram_tensor:
+    - - 4
+      - 1
+      - 1
+      - 1
+      - 0
+    - - 1
+      - 4
+      - 0
+      - 0
+      - 1
+    - - 1
+      - 0
+      - 4
+      - -1
+      - 0
+    - - 1
+      - 0
+      - -1
+      - 4
+      - -1
+    - - 0
+      - 1
+      - 0
+      - -1
+      - 6
+    reason: memory exhausted
+    stderr: ''
+    seconds: 70.49389503099997
+    recorded_at: 2026-12-08 20:40:25.845262+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48083440563/attempts/1
+    database_revision: 7ed30f3a49b35d56df743db9936ca08e81ecd042
+    research_revision: 8ec8dc5624277b74eb208346c23357b108b4e58d
+  notes: []
+2LLE derive:
+  disposition: open
+  attempts:
+  - hash: c1f7ef170226cb82457a0a4ee1d0902d47eb03859d00b03f2f4e1ae36fbb6583
+    gram_tensor:
+    - - 2
+      - 1
+      - 0
+      - 1
+      - 0
+    - - 1
+      - 2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 1
+      - 1
+    - - 1
+      - 0
+      - 1
+      - 6
+      - 2
+    - - 0
+      - 0
+      - 1
+      - 2
+      - 36
+    reason: memory exhausted
+    stderr: ''
+    seconds: 56.345228446999954
+    recorded_at: 2026-12-08 20:46:21.357395+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48083440563/attempts/1
+    database_revision: 7ed30f3a49b35d56df743db9936ca08e81ecd042
+    research_revision: 8ec8dc5624277b74eb208346c23357b108b4e58d
+  notes: []
+2LT8 derive:
+  disposition: open
+  attempts:
+  - hash: 42e5f1395be3810daf6c4e7fbbd20d6de6cdf956bf8d60b1b90cc6fe0e5df6ee
+    gram_tensor:
+    - - 2
+      - 1
+      - 0
+      - 1
+      - 0
+    - - 1
+      - 4
+      - 0
+      - 0
+      - 1
+    - - 0
+      - 0
+      - 6
+      - 2
+      - -1
+    - - 1
+      - 0
+      - 2
+      - 6
+      - 1
+    - - 0
+      - 1
+      - -1
+      - 1
+      - 6
+    reason: memory exhausted
+    stderr: ''
+    seconds: 58.93880950000039
+    recorded_at: 2026-12-08 21:04:19.038396+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48083440563/attempts/1
+    database_revision: 7ed30f3a49b35d56df743db9936ca08e81ecd042
+    research_revision: 8ec8dc5624277b74eb208346c23357b108b4e58d
+  notes: []
 2MYJ integral.discriminant_form:
   disposition: open
   attempts:

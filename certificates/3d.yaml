@@ -23215,6 +23215,9 @@
 2LNO form.integer_valued:
   hash: 4db13af0f7cdec34634294322ba12a4341d86c1aab33d0d13467ed3bbb0d05ed
   by: research preamble
+2LNO integral.anisotropic_primes:
+  hash: cfa2a97222cee4b0859dfe0720766ce0f025d0ba30bc1ecad2e6e7948d1a1f4d
+  by: research preamble
 2LNO integral.discriminant_form:
   hash: 397cc3a51892189e0b8f6af71d8d68a9146a3962023d0016b848bf4d86c7c204
   by: research preamble
@@ -23235,6 +23238,12 @@
   by: research preamble
 2LNO integral.hyperbolic_index:
   hash: 5ef6e6263570b5b80e353333a7a6c26f0dba92a2b2e36f2fee5184231556f4cd
+  by: research preamble
+2LNO integral.local_densities:
+  hash: 12ecfc59ce0ae5daee11cc84ccbeb68812e8d6bd15c9e0600cbaf3fc1bb1970d
+  by: research preamble
+2LNO integral.local_representations:
+  hash: 58d793d864ac9feb63caf1b41a093a0f34dd64b2a2787736e09d3d728ad4b3ce
   by: research preamble
 2LNO integral.modular_scale:
   hash: 86089e78baf3e0d2bd4af991545ef5fc03d2f9cee460feeef06b8504957fd918
