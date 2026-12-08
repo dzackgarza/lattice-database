@@ -2945,6 +2945,23 @@
     database_revision: bf64742d7d28ac5afd4315192faca599b2ef747d
     research_revision: 2ce2ea12cb6cb7d31abd2454d4b13fb370264bdc
   notes: []
+3ETT definite.regular:
+  disposition: open
+  attempts:
+  - hash: 403377c4c986e5f78c26ac56cad99acab765786fcfeda7b58bed00233c647b87
+    gram_tensor:
+    - - 30
+      - 3
+    - - 3
+      - 38
+    reason: memory exhausted
+    stderr: ''
+    seconds: 0.11836186199980148
+    recorded_at: 2026-12-08 02:37:57.830336+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/47948383560/attempts/1
+    database_revision: 03623c5661b11246bcbd76d50187f6c2344f2260
+    research_revision: 4cc0b135a98e6207021e772fa8cf54f67a946270
+  notes: []
 3ETT integral.spinor_genera:
   disposition: open
   attempts:
