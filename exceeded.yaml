@@ -19596,6 +19596,10 @@
 5E5O automorphisms.automorphism_group_order:
   hash: 16bf8ed63078d81f10704b1b4b90677f90b5c446eb2afeae3cbf87fcae19e3ab
   seconds: 19409
+5E5O integral.primitive_orbits[O]:
+  hash: 299a4b8d3959660e77ce42fc8d0c006c76830f15a4ae8c70367c6ef8692f04a9
+  seconds: 12450
+  lost: true
 5F31 integral.primitive_orbits[O+]:
   hash: fa6b6efeb97ab3def7e11d3304b6a7f62677d27c27b504dd3a23b193e4a0f6fe
   seconds: 19456
