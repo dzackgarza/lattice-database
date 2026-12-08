@@ -7170,6 +7170,13 @@
   killed_by: memory
   peak_bytes: 13160529920
   limit_bytes: 1675943116
+2LUB derive:
+  hash: 89e15b81676e3564437eb7567cb75545eeddb1f5fbc8e8ca97e19293bfd9d60b
+  seconds: 71
+  lost: true
+  killed_by: memory
+  peak_bytes: 12871081984
+  limit_bytes: 1675943116
 2M02 derive:
   hash: b2c6f5edbbf7814b2a163d64592369da8b0d8caf47d9f60b6510f3d33ff0b9a0
   seconds: 71
@@ -7429,6 +7436,10 @@
   killed_by: memory
   peak_bytes: 13717123072
   limit_bytes: 1675943116
+2MFK integral.overlattice_count:
+  hash: 6d668eb51530a16e7d9552cdf67ecc1d1afd66f097df44488057acc1690bef07
+  seconds: 296
+  lost: true
 2MK9 derive:
   hash: 9bf1cfda736bed97883e61f1b21fa4cd9ec283759935df11b113a1f5cc9ee15f
   seconds: 55
