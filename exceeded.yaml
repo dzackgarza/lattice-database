@@ -19594,20 +19594,16 @@
 5F31 integral.primitive_orbits[O]:
   hash: 2da2f07e08d1c0be03aff6031b115bca3e6279a12e9a101d40740746893ab2d3
   seconds: 6535
-5F31 integral.primitive_orbits[SO+]:
-  hash: d30ac7042316467bb0d8b366427e7ada04027b0070c7f144abcb3752590aa839
-  seconds: 6955
-  lost: true
 5F31 integral.primitive_orbits[SO]:
   hash: f1e4ea7d745df6683c530493b0d4b156d6047666a1718a205472fd4da29bf60c
   seconds: 19189
 5FHK automorphisms.automorphism_group_generator_morphisms:
   hash: 19561b09fa501fa89f4343204563a154cb727259f829c0a82665abc6a93cf050
-  seconds: 5202
+  seconds: 7017
   lost: true
 5FHK automorphisms.automorphism_group_order:
   hash: bf7fb4a6e6ee37a4ee62b3a977f11249eeb5153909bc24c8e3449d638a88d6b0
-  seconds: 5202
+  seconds: 7017
   lost: true
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
