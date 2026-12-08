@@ -19552,10 +19552,6 @@
   hash: 84ad54adef4ef7bf4649318333628207d3caaaa13e544910cf90b35d13c59ca1
   seconds: 12356
   lost: true
-3TE2 integral.primitive_orbits[Otilde+]:
-  hash: ebebecb0273062fe3ffef26ac2d1eb6a1451a338bad106ddcdea065d5bb21117
-  seconds: 6863
-  lost: true
 3TE2 integral.primitive_orbits[SO+]:
   hash: 5b1e95e26a3437eb81cbe82de31902a1503d7a95bb1d98505d95079e65ccd442
   seconds: 1446
@@ -19619,9 +19615,6 @@
   hash: 3ee91377efd9fa649a9a46afaead354ef37dd38fc0ac671e82c8e709d3d447de
   seconds: 14916
   lost: true
-4FMW integral.primitive_orbits[Otilde]:
-  hash: dbce7e9286447fb21ee91e3b9fe5c619ce6b197e62d579808d4f8ccbbd0516ae
-  seconds: 19434
 4FMW integral.primitive_orbits[SO+]:
   hash: e1cd2ab75ae0bdeebe8eba533770f9b27a70807282015dd337fe89ee0d525778
   seconds: 19318
@@ -19695,7 +19688,7 @@
   lost: true
 4ONP integral.primitive_orbits[SO]:
   hash: 4254e2b08f1cf26056f718eb47dfe0b2ffcd3bf84567ba615e5aa5fe7166a61a
-  seconds: 5196
+  seconds: 7008
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
@@ -19734,6 +19727,9 @@
 56GR automorphisms.automorphism_group_order:
   hash: ff1f18fa7b3869f0bd4fb2171a3373c6c2ce29c180a5e918f4f064d0fe3af1db
   seconds: 19375
+56GR integral.primitive_orbits[O]:
+  hash: 2839198919b9df590a90578ce1fdee5d845762d7b6d2b0a69feb2b8d20c5c56c
+  seconds: 19221
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
@@ -19744,12 +19740,18 @@
 5E5O automorphisms.automorphism_group_order:
   hash: 16bf8ed63078d81f10704b1b4b90677f90b5c446eb2afeae3cbf87fcae19e3ab
   seconds: 19409
+5E5O integral.primitive_orbits[O]:
+  hash: 299a4b8d3959660e77ce42fc8d0c006c76830f15a4ae8c70367c6ef8692f04a9
+  seconds: 19256
 5F31 integral.primitive_orbits[O+]:
   hash: fa6b6efeb97ab3def7e11d3304b6a7f62677d27c27b504dd3a23b193e4a0f6fe
   seconds: 19456
 5F31 integral.primitive_orbits[O]:
   hash: 2da2f07e08d1c0be03aff6031b115bca3e6279a12e9a101d40740746893ab2d3
   seconds: 6535
+5F31 integral.primitive_orbits[SO+]:
+  hash: d30ac7042316467bb0d8b366427e7ada04027b0070c7f144abcb3752590aa839
+  seconds: 19078
 5F31 integral.primitive_orbits[SO]:
   hash: f1e4ea7d745df6683c530493b0d4b156d6047666a1718a205472fd4da29bf60c
   seconds: 19189
