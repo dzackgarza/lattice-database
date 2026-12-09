@@ -4345,6 +4345,44 @@
     database_revision: c4e4ec8555b9497c0e2a0f18e8ab24ed2a57d891
     research_revision: 5326ec0677a70c6f038a46a9debccab6a67589a8
   notes: []
+5F31 integral.primitive_orbits[Otilde]:
+  disposition: open
+  attempts:
+  - hash: 794066f428f9cabbcfc98fadf2a2208a37f4141701a0a386e37bcbb6bd2c2dd6
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19349.0
+    recorded_at: 2026-12-09 22:36:22.694548+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48355324835/attempts/1
+    database_revision: a6a8c79a91416b178ea5117046ba03f33e3ca98b
+    research_revision: ed9486091aea41784d2b9b85caeb86582b6a630d
+  notes: []
 5F31 integral.primitive_orbits[SO+]:
   disposition: open
   attempts:
