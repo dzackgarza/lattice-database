@@ -21568,6 +21568,9 @@
 2MLP form.integer_valued:
   hash: 65a01c59282d1192999a1c346f7f4b26c805acbba90b1eb0dc984fb5838421ef
   by: research preamble
+2MLP integral.anisotropic_primes:
+  hash: 7d588834317ca88b7fff83ee34ecec7492687bef23de34d69828cf536f303d74
+  by: research preamble
 2MLP integral.discriminant_form:
   hash: a03286e8a802987f93715ff260dc0d10ea1dc5d6b5a2d89dc9e786e00f5a3e21
   by: research preamble
@@ -21588,6 +21591,12 @@
   by: research preamble
 2MLP integral.hyperbolic_index:
   hash: 0819d57f02b8a58126ab3e312aca9e7ede89e2f487f84cab8998fafb46cc376b
+  by: research preamble
+2MLP integral.local_densities:
+  hash: 8c2753fbad28cf600224342b6ff31ee1aa5429e754122e8a4aa0ee1f5b9a80ce
+  by: research preamble
+2MLP integral.local_representations:
+  hash: 244bc16e7188be63560f0b22ec0297a24de24b1d91af0cf517a8d857d10cd035
   by: research preamble
 2MLP integral.modular_scale:
   hash: 4a2d1388c94d7520ba805af20e5528cf096c84fa874f442ab30bf15da12fc308

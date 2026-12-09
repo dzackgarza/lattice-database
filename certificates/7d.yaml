@@ -20299,6 +20299,9 @@
 2MMX form.integer_valued:
   hash: b5cba4f2a1c642837fa5cfb0605e2bcc6ba877fa7b5320426e3a152b92d9c9f6
   by: research preamble
+2MMX integral.anisotropic_primes:
+  hash: 48d5e347652707a64a63dd8971612e791a4be08fc6f57a6ce347b7fb4588dd2a
+  by: research preamble
 2MMX integral.discriminant_form:
   hash: c171b4608c654c7c956503d30e618c873cb5bb511a116d92c2b72b78651f517e
   by: research preamble
@@ -20319,6 +20322,12 @@
   by: research preamble
 2MMX integral.hyperbolic_index:
   hash: 0575ddfbff83659ffb437924cded6e5a4c21f139d18a2277a7b8999ec2049d28
+  by: research preamble
+2MMX integral.local_densities:
+  hash: eeb93f34507f5e3b402b7366c41b64c644ff827fff126e544560a7af5890b8ab
+  by: research preamble
+2MMX integral.local_representations:
+  hash: 7a26a81bb8ae241a26d5f3b7ac1fce76cdc979ca97c8c8e6edcbc4bae744917d
   by: research preamble
 2MMX integral.modular_scale:
   hash: 9f1127ee592916af2be45e268e64b4f81a715d738258cca0e9416d70f779224c
