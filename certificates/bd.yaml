@@ -21160,11 +21160,32 @@
 2MGB definite.automorphism_group_order:
   hash: fb655756222dbe70fbeecd8c71b5e6fb767be5c69c44ca34b6a1f3ba05208adf
   by: research preamble
+2MGB definite.genus_theta_series:
+  hash: 9c5bf969a6419b2f04de45ac2c0cda2b455cb59eed8e6219140c627ba4e9b8d0
+  by: research preamble
+2MGB definite.siegel_eisenstein_coefficients:
+  hash: e31c5ee3457cad91b12f7b4dadbf025d9e5252eaa9bed66b1ea464cfa30daae7
+  by: research preamble
+2MGB definite.theta_series_cuspidal_component:
+  hash: d0975e77c669cd69175688e1f4daa26b21e3efce4f9bd2d049107f797b00c509
+  by: research preamble
 2MGB derive:
   hash: 9414a7e9535f12af6c13135a2328f96451629ee727411ef4de4b759281324d85
   by: research preamble
 2MGB form.integer_valued:
   hash: dff8c8a9303b18c8134f76a9c91ea481e67b3a627ccbf7f603ca78329e6f8e4a
+  by: research preamble
+2MGB integral.anisotropic_primes:
+  hash: 70ddd49bd3f0c8e86e1905bcc51d5a4fac1e538ce12bdfc622d2254c2ac9d72b
+  by: research preamble
+2MGB integral.discriminant_form:
+  hash: 12f06a0835c7230a4b825ed2b27d3ac2efe44a591557b4f535a9dc69331dae93
+  by: research preamble
+2MGB integral.discriminant_orbits:
+  hash: 6194739e8b57dbc0f41bc2b975212e20012ee8c646deb74effb2662bc77a82e8
+  by: research preamble
+2MGB integral.discriminant_sequence:
+  hash: 1933e0a5ebcf560751dbd11de6b3a6e9fef22e7d3f9f862f11ba05627022a3d9
   by: research preamble
 2MGB integral.elementary_primes:
   hash: 82bace4798fa05158dd5f0e7698876f5323f43f08b6c37a4eab788c91cbeb20e
@@ -21178,8 +21199,20 @@
 2MGB integral.hyperbolic_index:
   hash: efcd91a0b5cde459f9d26fa8778a26c19c0bea8d3a22e9846e8a4d849f443946
   by: research preamble
+2MGB integral.local_densities:
+  hash: a1e1235a913eaee562d3379179e3b5b998514df30cdfc511b7efd7f8eb9aa64a
+  by: research preamble
+2MGB integral.local_representations:
+  hash: b631413cc1a441dbe7224f8c6265be7ae93ad9e2d0b0a559ea5eaf9ac176105b
+  by: research preamble
+2MGB integral.modular_scale:
+  hash: 50dbdb3eff0c5d3ce74d3797a8485fc4fe3f5cc1c3ce0dd97428d8c15b0d0839
+  by: research preamble
 2MGB integral.overlattice_count:
   hash: a379228e788a644f77c4abda4152bae3033b6f4a5a1dace5576a5a638faee657
+  by: research preamble
+2MGB integral.primitive_orbits:
+  hash: 09649abd8ba1f762805a0a529451c793700cee02f2a832be2b4759dc20519d00
   by: research preamble
 2MGB integral.spinor_genera:
   hash: a3a12ae85ecb1e74823e683217a46629a34394af81a5983c7fe93ad6ba738ca4
