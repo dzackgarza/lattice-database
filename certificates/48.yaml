@@ -32545,11 +32545,23 @@
 3H0X definite.automorphism_group_order:
   hash: 2f2606f1b419b8e59b667f9b127cb5692837630bc2c39386de16853fe8e9105f
   by: research preamble
+3H0X definite.genus_theta_series:
+  hash: 678b1dd8154a826974017f861ba73ea851418d694cb8e8eed6ddf8ec1f1643fe
+  by: research preamble
+3H0X definite.siegel_eisenstein_coefficients:
+  hash: 457e629e7d962bdc6c5a9866d214e3c6b2e337d01bb572a2f5b89cd5d6e71877
+  by: research preamble
+3H0X definite.theta_series_cuspidal_component:
+  hash: 3c8a701b107eaad3aeec9ba978837aa92659cf9dad224061a3d1ad965a7df198
+  by: research preamble
 3H0X derive:
   hash: 44a3ec2eef5de9697114972af59d02c7886df5dc538ce554fab4ef76360a3e1e
   by: research preamble
 3H0X form.integer_valued:
   hash: 2fa0e6179a8392d4c56fb97832ba691ea5001d7a4f08299c4f16d02437ec55b2
+  by: research preamble
+3H0X integral.anisotropic_primes:
+  hash: 980182946668e17f69ae7c47b7a23992162b28e331f8447724eac0fbee51e7de
   by: research preamble
 3H0X integral.elementary_primes:
   hash: 630946b0a97346f7161aeaed34740c1536a5b6bdf1f1ef97a1a0e11ba83eefc2
@@ -32562,6 +32574,18 @@
   by: research preamble
 3H0X integral.hyperbolic_index:
   hash: f7c6761fb587b95e6330468717af7f3317ec0db13fd3a5ac5f0155fe3b497753
+  by: research preamble
+3H0X integral.local_densities:
+  hash: 0f1148a5e3d7178cc4f035752cc45da259f4ec7220c1be1ec8688af9fbc35584
+  by: research preamble
+3H0X integral.local_representations:
+  hash: b6f41ef9c931af3e2f7938e3e7bde0131f1b9b166f35846f2bc0031aef463136
+  by: research preamble
+3H0X integral.modular_scale:
+  hash: 8631afec95a682ffe57c68571c55dfa525425e0bd5b8ec48c99cc10e859c7a9b
+  by: research preamble
+3H0X integral.primitive_orbits:
+  hash: 5c4c97a1939e92b9c6893a589b47cbbb90c9b20410b69d70b0c2eb6bf97c6b65
   by: research preamble
 3H0X integral.spinor_genera:
   hash: 51159c9168fffccf632100ebd24548c3ebcefa69ec6003ccd779537fb43d896b
