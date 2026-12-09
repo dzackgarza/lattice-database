@@ -35830,11 +35830,23 @@
 3H3F definite.automorphism_group_order:
   hash: b50a4c1041335a106a10ce560f241ff7c881286400cc95640d544ce882b9282c
   by: research preamble
+3H3F definite.genus_theta_series:
+  hash: 1f9d6966cfcf9085798a7d8683508d8c4f9b9795ed7cdecab2b3d7412d85b9cb
+  by: research preamble
+3H3F definite.siegel_eisenstein_coefficients:
+  hash: bb731a7b0f3f2f78835a7d821e44838f9acef202c5e767563747238723e66b8d
+  by: research preamble
+3H3F definite.theta_series_cuspidal_component:
+  hash: c70afd7f90261c93fa657665097092d99d7e4615d77d8efadef2322d57984446
+  by: research preamble
 3H3F derive:
   hash: 6da2b6698bc0543cc32f4861eded3b1d93e051399ec89e2be566abaeaedc565b
   by: research preamble
 3H3F form.integer_valued:
   hash: c8b74ef4fe170289a4d55d5a5d5b4ffa1560c609c1d6f0b89f879112e96c47ae
+  by: research preamble
+3H3F integral.anisotropic_primes:
+  hash: 2ee844618f28d9591c32d858b5a0644ee04707654b929e96d0ebf8d4735307e7
   by: research preamble
 3H3F integral.elementary_primes:
   hash: 9a2b8327d3280878f8f2b48247aa78253be77c610a19ccddec8a7a283df57f54
@@ -35848,8 +35860,20 @@
 3H3F integral.hyperbolic_index:
   hash: 0536138e5a7ea3a22bfd014b8967e6d9263503fb8304e65ea1493f45cec2d1d6
   by: research preamble
+3H3F integral.local_densities:
+  hash: cec40714df4c2cbea656b21a04c24a79e9d14f4de7a010ffa9aa52a3a325907b
+  by: research preamble
+3H3F integral.local_representations:
+  hash: 79d2c9cbcacd98ca71c15c304f208a5f2e2bd70e27595d6a6519cc53a2be0425
+  by: research preamble
+3H3F integral.modular_scale:
+  hash: ac302db213645117ba8924a9d2d36bd66f689352750524927c285ec17ce84a20
+  by: research preamble
 3H3F integral.overlattice_count:
   hash: d2c749c8a9c80e1dea518e8cd94472265857ce6518657890f0e76933154fc4c4
+  by: research preamble
+3H3F integral.primitive_orbits:
+  hash: 0f7c60d9fdbbe4f7c8d93b201ab690aec4cd7d356c0c4bc06167c3ac45457ae4
   by: research preamble
 3H3F integral.spinor_genera:
   hash: d4d8124613589330e1e4d31d4c730a1911149dd3524a6f6a877ac0af6817668f
