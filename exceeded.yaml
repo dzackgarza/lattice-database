@@ -22215,7 +22215,7 @@
   lost: true
 3H1P integral.discriminant_sequence:
   hash: 1e9f53757507c7670e6201eac07f7aa92c978a1fa46665f881d4069e1d205381
-  seconds: 8747
+  seconds: 10566
   lost: true
 3H1R integral.overlattice_count:
   hash: d378dc2afa19acac335d9165def87f619ce0965cafc2d82300dd6875e42d58a7
@@ -22644,14 +22644,6 @@
 5XTS integral.primitive_orbits[O+]:
   hash: a7e8c28a297e772d52198d47a41ec2c894efe14084ebeea87c6863c23695344f
   seconds: 1652
-  lost: true
-63RW definite.automorphism_group_generator_morphisms:
-  hash: 24f7db217304e403d658010f9b52b6727f8fd6bcec3cf62e7ae0d7a4adf76301
-  seconds: 10665
-  lost: true
-63RW definite.automorphism_group_order:
-  hash: 8a184aa92d13038522fe539128f5719485c911a8fc88bfc40e9e7af68349277a
-  seconds: 10665
   lost: true
 64DV definite.automorphism_group_generator_morphisms:
   hash: 6ada46a17fde59af6d6251a9c7d168b44dcef8de60a435bb69ce8b1f6d3aad12
