@@ -22217,6 +22217,10 @@
   hash: 1e9f53757507c7670e6201eac07f7aa92c978a1fa46665f881d4069e1d205381
   seconds: 8747
   lost: true
+3H1R integral.overlattice_count:
+  hash: d378dc2afa19acac335d9165def87f619ce0965cafc2d82300dd6875e42d58a7
+  seconds: 8840
+  lost: true
 3H4I integral.discriminant_sequence:
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
   seconds: 1326
@@ -22553,6 +22557,9 @@
 4VNE integral.primitive_orbits[SO]:
   hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
   seconds: 19317
+4VNE integral.primitive_orbits[SOtilde]:
+  hash: 188dfae6268dbb44342a5435e9812bca958c16c4aafce3c1e0d8e2111a946119
+  seconds: 19138
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
