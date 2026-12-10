@@ -27201,6 +27201,10 @@
 4FMW integral.primitive_orbits[SO+]:
   hash: e1cd2ab75ae0bdeebe8eba533770f9b27a70807282015dd337fe89ee0d525778
   seconds: 19318
+4FMW integral.primitive_orbits[SOtilde]:
+  hash: 645e89f1b4447900f427d017236daf22058a6d1e2d83907bf6c558099d1e282f
+  seconds: 16056
+  lost: true
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
   seconds: 0
