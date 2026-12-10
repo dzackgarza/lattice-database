@@ -7489,13 +7489,6 @@
   hash: 961ec731af38be33810badf4e28037e800771dfc371ddf799eacb8a67252eecc
   seconds: 30
   lost: true
-2M78 derive:
-  hash: 6dee74984f9e832a3457371cad5e3d5291d377ff528f4990b9fc82d1e0cb773c
-  seconds: 63
-  lost: true
-  killed_by: memory
-  peak_bytes: 14988251136
-  limit_bytes: 1675939840
 2M7D derive:
   hash: 5e41fcdd08c230a264eb92d21e886f9bdd40e799e202ecd83346f6597d162837
   seconds: 55
@@ -7524,13 +7517,6 @@
   killed_by: memory
   peak_bytes: 13159997440
   limit_bytes: 1675943116
-2M8G derive:
-  hash: 0fe71fb22429d357b45ab757d2ffc6b639def5e6505b97c3e348b07fe9266a4c
-  seconds: 51
-  lost: true
-  killed_by: memory
-  peak_bytes: 11944542208
-  limit_bytes: 1675939840
 2M8N derive:
   hash: 09e73f70b306a0c0f21b2120eef88a1cc93b1f8aa1e284547eaa4388c4119041
   seconds: 56
@@ -7559,34 +7545,6 @@
   killed_by: memory
   peak_bytes: 13717123072
   limit_bytes: 1675943116
-2MHD derive:
-  hash: 2fc3e4024f9d76f1c7801f09dc87fde0846523b10de0aff51454b319cc6cda69
-  seconds: 63
-  lost: true
-  killed_by: memory
-  peak_bytes: 12929744896
-  limit_bytes: 1675939840
-2MHK derive:
-  hash: 050865b6d012c45386bb03492735a4f134e2bc0ad417d6eb4aa505a3a21364b2
-  seconds: 63
-  lost: true
-  killed_by: memory
-  peak_bytes: 13039951872
-  limit_bytes: 1675939840
-2MHY derive:
-  hash: def2e5f4e6e10143d67e77a3d63e597abfeaba55503dfa89f1f00b632413a1d5
-  seconds: 63
-  lost: true
-  killed_by: memory
-  peak_bytes: 12990386176
-  limit_bytes: 1675939840
-2MI9 derive:
-  hash: 2f3262c9b07cbe46f89d0a8421e1a1ec3c482a3717710630499f0c3c2de33079
-  seconds: 66
-  lost: true
-  killed_by: memory
-  peak_bytes: 13230379008
-  limit_bytes: 1675939840
 2MK9 derive:
   hash: 9bf1cfda736bed97883e61f1b21fa4cd9ec283759935df11b113a1f5cc9ee15f
   seconds: 55
@@ -23339,7 +23297,7 @@
   lost: true
 4NBT integral.discriminant_sequence:
   hash: 9a68d3c60b93c65df3cd6d03e8ef7dda96b98776f7d31605eddaf1d74cf53af2
-  seconds: 16067
+  seconds: 17882
   lost: true
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
