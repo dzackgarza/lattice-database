@@ -27360,6 +27360,10 @@
 5KW2 automorphisms.automorphism_group_order:
   hash: d8ed411d936b5949b28e1bae8ab94d92478dbb18bb6334e2ac7eac3833bef053
   seconds: 17489
+5KW2 integral.primitive_orbits[O]:
+  hash: af29058542ff56bb867eeda5b70af656894afcecde256fee78b973646bc0f785
+  seconds: 12425
+  lost: true
 5MIY definite.automorphism_group_generator_morphisms:
   hash: 9fc47ef8d07d337a5dccd1d44b2dccf98e651ccb43cc6c5fc4852fc71fa4998a
   seconds: 18360
