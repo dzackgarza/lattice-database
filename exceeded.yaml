@@ -27334,6 +27334,10 @@
 5F31 integral.primitive_orbits[O]:
   hash: 2da2f07e08d1c0be03aff6031b115bca3e6279a12e9a101d40740746893ab2d3
   seconds: 6535
+5F31 integral.primitive_orbits[Otilde+]:
+  hash: 87f2cb1d4769176ed2c844833d49205385e8dc74b58dfc1b6abf47484b4ebed6
+  seconds: 1634
+  lost: true
 5F31 integral.primitive_orbits[SO+]:
   hash: d30ac7042316467bb0d8b366427e7ada04027b0070c7f144abcb3752590aa839
   seconds: 19078
