@@ -23248,10 +23248,6 @@
   hash: ad9dc4c65666f14e758e2fe7ecae1922458e2157316a8961f676f505b48f7e30
   seconds: 1474
   lost: true
-3TE2 integral.primitive_orbits[SOtilde]:
-  hash: 6e314e1c44305a8369ace63a0fd05bb3dd2cf119711e902f34816cb0046f0d61
-  seconds: 17758
-  lost: true
 3YCV integral.hyperbolic_index:
   hash: c4e6ea0bcf77488d5a614c3e19706ff8acabfadb5283e824d8a961b9118f5e62
   seconds: 55
@@ -23496,11 +23492,11 @@
   lost: true
 63RW definite.automorphism_group_generator_morphisms:
   hash: 24f7db217304e403d658010f9b52b6727f8fd6bcec3cf62e7ae0d7a4adf76301
-  seconds: 16070
+  seconds: 17883
   lost: true
 63RW definite.automorphism_group_order:
   hash: 8a184aa92d13038522fe539128f5719485c911a8fc88bfc40e9e7af68349277a
-  seconds: 16070
+  seconds: 17883
   lost: true
 64DV definite.automorphism_group_generator_morphisms:
   hash: 6ada46a17fde59af6d6251a9c7d168b44dcef8de60a435bb69ce8b1f6d3aad12
