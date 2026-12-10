@@ -9822,6 +9822,23 @@
     database_revision: bf64742d7d28ac5afd4315192faca599b2ef747d
     research_revision: 9c346c4bd9ec4f5e8726241acd3d8cee47c2c939
   notes: []
+3FMO definite.regular:
+  disposition: open
+  attempts:
+  - hash: 7d205d7c2c30c87361e74ed23141d3ea9c7c4f0ae02b9f5509b866f47ee4c34c
+    gram_tensor:
+    - - 136
+      - 48
+    - - 48
+      - 159
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 0.0
+    recorded_at: 2026-12-10 18:44:16.181905+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48616517639/attempts/1
+    database_revision: fbfbf1474bb0ceddb29984c1943a77aea56cb356
+    research_revision: 97acb15cacb859fdbbcca5b46a2d9407d9db70d5
+  notes: []
 3FMO integral.discriminant_form:
   disposition: open
   attempts:
