@@ -3653,6 +3653,60 @@
     database_revision: bf64742d7d28ac5afd4315192faca599b2ef747d
     research_revision: 2ce2ea12cb6cb7d31abd2454d4b13fb370264bdc
   notes: []
+3F0X definite.regular:
+  disposition: open
+  attempts:
+  - hash: 2dfc523c6d074f383c1531d12f94293af94ac631f21508b437475163dbbe129c
+    gram_tensor:
+    - - 42
+      - 3
+    - - 3
+      - 122
+    reason: memory exhausted
+    stderr: ''
+    seconds: 0.12041819300065981
+    recorded_at: 2026-12-10 03:19:31.102665+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48444126928/attempts/1
+    database_revision: 43562d90a6ec31dcf985a7324f461d715142b69b
+    research_revision: ed9486091aea41784d2b9b85caeb86582b6a630d
+  notes: []
+3F0X definite.spinor_regular:
+  disposition: open
+  attempts:
+  - hash: 1dce3b48e54ccd156c71673df761a81195f2d559fde4b87075c9a7dc9be5e596
+    gram_tensor:
+    - - 42
+      - 3
+    - - 3
+      - 122
+    reason: memory exhausted
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 282, in _spinor_regular\n    match lattice.is_spinor_regular():\n          ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 11196, in is_spinor_regular\n    count = int(self.spinor_genus_class_numbers()[0])\n
+      \               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7479, in spinor_genus_class_numbers\n    self.module_rank().is_finite()\n
+      \   and int(self.module_rank()) >= 3\n    and self.is_nondegenerate()\nAssertionError:
+      spinor genera of Integral lattice of rank 2 and signature (2, 0) require a nondegenerate
+      lattice of finite rank at least three\n"
+    seconds: 0.11695122699893545
+    recorded_at: 2026-12-10 03:19:46.134691+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48444126928/attempts/1
+    database_revision: 43562d90a6ec31dcf985a7324f461d715142b69b
+    research_revision: ed9486091aea41784d2b9b85caeb86582b6a630d
+  notes: []
 3F0X integral.spinor_genera:
   disposition: open
   attempts:
@@ -4523,6 +4577,60 @@
     run_url: https://github.com/dzackgarza/lattice-database/actions/runs/44298677709/attempts/1
     database_revision: bf64742d7d28ac5afd4315192faca599b2ef747d
     research_revision: 2ce2ea12cb6cb7d31abd2454d4b13fb370264bdc
+  notes: []
+3FM8 definite.regular:
+  disposition: open
+  attempts:
+  - hash: 5db010ae5db3d4e84c9d50dfb38da76926a2efa9d9939ecf0a17b9f0f905e6d7
+    gram_tensor:
+    - - 61
+      - -5
+    - - -5
+      - 85
+    reason: memory exhausted
+    stderr: ''
+    seconds: 0.13890776699918206
+    recorded_at: 2026-12-10 03:23:46.995864+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48444126928/attempts/1
+    database_revision: 43562d90a6ec31dcf985a7324f461d715142b69b
+    research_revision: ed9486091aea41784d2b9b85caeb86582b6a630d
+  notes: []
+3FM8 definite.spinor_regular:
+  disposition: open
+  attempts:
+  - hash: d28b2f40157c9f7ebbb902580eaf16b5d06ebde97d676e4fc95746efb24d4d92
+    gram_tensor:
+    - - 61
+      - -5
+    - - -5
+      - 85
+    reason: memory exhausted
+    stderr: "Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203,
+      in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File
+      \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 536, in <module>\n    main()\n    ~~~~^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 531, in main\n    _compute(request)\n    ~~~~~~~~^^^^^^^^^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 516, in _compute\n    _run(\n    ~~~~^\n        tag,\n        ^^^^\n        [field],\n
+      \       ^^^^^^^^\n        lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n
+      \   )\n    ^\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 449, in _run\n    values = compute()\n  File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 519, in <lambda>\n    lambda: {field: SERIES[field](lattice, request[\"series_bound\"])
+      if field in SERIES else VALUES[field](lattice)},\n                                                                                            ~~~~~~~~~~~~~^^^^^^^^^\n
+      \ File \"/home/runner/work/lattice-database/lattice-database/src/latticedb/sage_genus.py\",
+      line 282, in _spinor_regular\n    match lattice.is_spinor_regular():\n          ~~~~~~~~~~~~~~~~~~~~~~~~~^^\n
+      \ File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 11196, in is_spinor_regular\n    count = int(self.spinor_genus_class_numbers()[0])\n
+      \               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\n  File \"/repos/sage-extensions/src/sage_extensions/categories/lattices.py\",
+      line 7479, in spinor_genus_class_numbers\n    self.module_rank().is_finite()\n
+      \   and int(self.module_rank()) >= 3\n    and self.is_nondegenerate()\nAssertionError:
+      spinor genera of Integral lattice of rank 2 and signature (2, 0) require a nondegenerate
+      lattice of finite rank at least three\n"
+    seconds: 0.11299785200026236
+    recorded_at: 2026-12-10 03:24:02.058867+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48444126928/attempts/1
+    database_revision: 43562d90a6ec31dcf985a7324f461d715142b69b
+    research_revision: ed9486091aea41784d2b9b85caeb86582b6a630d
   notes: []
 3FM8 integral.discriminant_form:
   disposition: open
