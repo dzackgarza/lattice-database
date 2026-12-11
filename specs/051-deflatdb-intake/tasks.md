@@ -20,3 +20,17 @@ Paths: src/latticedb/deflatdb.py, src/latticedb/cli.py, lookup.sage, tests/sourc
 - [x] T005 [US4] Implement independent benchmark against source mass, class count, orders, genus and enumeration/isometry correspondence. Use ordinary card and certificate owners, distinguish source claims, reuse completed evidence, and report mismatches. Exercise the full determinant-10 genus, persist selected computed results and actual witnesses, and verify current site/corpus compatibility without expanding the source. Focused check for T004–T005: `just test-file tests/source_intake/test_deflatdb.py`. Run the real small-genus benchmark and retain its evidence. Deliver all original FR-001–010 and SC-001–005.
 
 Dependencies: T001 before T005; T002 before T003 and T004; T003 and T004 before T005. Units are ordered as written; no extra process or independent cache.
+
+## Phase 1: Convergence — independent contribution findings
+
+### Unit 4: T006, T007, T008, T009, T010, T011
+Paths: justfile, src/latticedb/deflatdb.py, lattices/6JSE.md, tests/source_intake/test_deflatdb.py
+
+- [x] T006 Mark the DefLatDB recipe private, retaining its direct invocation, per independent review F1 (justfile public/private discipline).
+- [x] T007 Remove exception-message matching in the source and scaled-lookup tests per F2 (POLICY.NO_EXACT_STRING_PROOF).
+- [x] T008 Exercise the public Sage-session helpers with exact source Gram tensors, signed rational scale and an absent genus per F3.
+- [x] T009 Exercise all metadata filters at the CLI and the valid, corrupt and missing supplied archive-directory branches of fetch per F4.
+- [x] T010 Author independently enumerated presentations with preamble provenance and explicit source-class isometry evidence; correct existing 6JSE attribution without changing its Gram or witness, per F5 and FR-005/009. Verify persistence and idempotence.
+- [x] T011 Remove the redundant ordinal assertion and unused representative in the scaled-lookup test per F6 (POLICY.NO_SMOKE_PROOF).
+
+Acceptance: the reviewer-stated corrections; `just test-file tests/source_intake/test_deflatdb.py`; real benchmark reuses the corrected permanent cards and persisted certificates, and the source and enumerated Gram presentations have distinct provenance.

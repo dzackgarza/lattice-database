@@ -208,6 +208,7 @@ test-file file case="":
     @just -f ~/ai-review-ci/justfiles/sage.just -d . test-file {{quote(file)}} {{quote(case)}}
 
 [doc("Query and collate the pinned DefLatDB definite genus census.")]
+[private]
 [positional-arguments]
 deflatdb *ARGS:
     just _latticedb deflatdb "$@"
