@@ -4,6 +4,9 @@
 02IB definite.automorphism_group_order:
   hash: e3359003c2425d9e8596c0298472a4f3729b988d115164c4ccdec9005cc7c791
   by: research preamble
+02IB definite.genus_mass:
+  hash: bff4b163ffe7aa7c7825b6df1e270a771a183d568474b57024e53a8c8675633a
+  by: research preamble
 02IB definite.genus_theta_series:
   hash: 2c31457dadf7b51dd9c80c8b312322d1b9c2029241ecb1e6d50430acf999bd42
   by: research preamble
@@ -69,6 +72,9 @@
   by: research preamble
 02ID definite.automorphism_group_order:
   hash: f30928579780248b17882070a4ad1e3b0fd74bc9ed0404d1ee6a3c978008bbc0
+  by: research preamble
+02ID definite.genus_mass:
+  hash: 1800fdbb08f44d7dcf8448cb1a11b26b31dfdc9ba220871b0755c6ff498a26ca
   by: research preamble
 02ID definite.genus_theta_series:
   hash: fe7120c77d52a8dc6b1fcd081f0a0c3a9b0b1cc09ad0ab8f4bae454ab38a2a30
@@ -136,6 +142,9 @@
 02MJ definite.automorphism_group_order:
   hash: 1819ae0354d9a3380faa246e5b9555cb4e34d95f5a9ee9e7b077022b130369d6
   by: research preamble
+02MJ definite.genus_mass:
+  hash: adb2431cda34718e51ab520febd5ce4c4e15c6b2de385c35f648c9cc93ef667c
+  by: research preamble
 02MJ definite.genus_theta_series:
   hash: e41a9cb941c1645555072bf457e9683aeac589edab007e44a97e88cd52f679be
   by: research preamble
@@ -201,6 +210,9 @@
   by: research preamble
 02RI definite.automorphism_group_order:
   hash: 0e2079b7da2bdc796fdbcec7355baa4e1988817f960d43274df98ca19195a4ac
+  by: research preamble
+02RI definite.genus_mass:
+  hash: 1bb041151be1b8691decd13fde54bc676b0b8f3e10fe9aa770ca254442f906e9
   by: research preamble
 02RI definite.genus_theta_series:
   hash: 90a7988a6c9991e04a2c41b76991d325fc383273eacb4a7017c011c3fe4eedb0
@@ -268,6 +280,9 @@
 031P definite.automorphism_group_order:
   hash: 028bf438946e057644cbe8986a73aaa9675ee61df5eccf71acf26299e052bdb0
   by: research preamble
+031P definite.genus_mass:
+  hash: 7b434e843d86f42aa61eb620b08b58a83f80da352f2ca69d433b990b57ce6d59
+  by: research preamble
 031P definite.genus_theta_series:
   hash: c2be47d7c5b549dfd5e4cfde4b0a4360e153823e4d85085fcc3dd831fb9797a2
   by: research preamble
@@ -333,6 +348,9 @@
   by: research preamble
 0324 definite.automorphism_group_order:
   hash: fc69666530643cf864c79673388838226b8d816379951eb13b8f89a828739ada
+  by: research preamble
+0324 definite.genus_mass:
+  hash: 25eb512d068620071c6c28fe6cecb38cc2384a256dcff0dc1a0335907a773bbc
   by: research preamble
 0324 definite.genus_theta_series:
   hash: 4e82ad751cc3b4d19677db0b0ee5f2878cf814907bc5d37b6f9eb7a1f5bc1d8d
@@ -400,6 +418,9 @@
 033J definite.automorphism_group_order:
   hash: 7d58b15d8fcd574430aa2aa48fffec87c3912d2483fdc7d6b2372ad1132dda88
   by: research preamble
+033J definite.genus_mass:
+  hash: 9a677a8e30278c0bfdf369c3ea3360fa98edcd702a6317de8d20d88cec811ef7
+  by: research preamble
 033J definite.genus_theta_series:
   hash: 4ebe1be3534f927bb760fd9b450f226edbeddfaede7b60c9748f284cd1e86d37
   by: research preamble
@@ -465,6 +486,9 @@
   by: research preamble
 039A definite.automorphism_group_order:
   hash: bb133ac455478653cf34ee64344e9cc2172d71a0aa8ce26f9740594bf55ade63
+  by: research preamble
+039A definite.genus_mass:
+  hash: af8d86aae9fe8d320769b4affcd36d189e8f39659fd4edf87d27c5db00c90ba9
   by: research preamble
 039A definite.genus_theta_series:
   hash: 81735d985f150a37622bb7b9ec628ce3a5b0d93684370b2a31eed6f6cf0adae4
@@ -532,6 +556,9 @@
 03FQ definite.automorphism_group_order:
   hash: cc63e7131e64136fcfbd6d8edea3abbbbf72a5d9abfdd9145c9e96ce3b0d171e
   by: research preamble
+03FQ definite.genus_mass:
+  hash: 51726091dbe129500e15c9e21c9401f01e782514d74f379aa58db21620d6fed8
+  by: research preamble
 03FQ definite.genus_theta_series:
   hash: 9762aa1aff7151d31e8b0b0e3d2fe31ed110d0d799f264ad5e90d6d30e3ac8db
   by: research preamble
@@ -597,6 +624,9 @@
   by: research preamble
 03R0 definite.automorphism_group_order:
   hash: a7985b149451e11db2783daf6a7d692840530dd86c78bd4b0f34e617137da7d4
+  by: research preamble
+03R0 definite.genus_mass:
+  hash: 8be8e3fd2ae05ccd58f199e711c976350ca13374ed9eb35ca6c9f3e4cec59002
   by: research preamble
 03R0 definite.genus_theta_series:
   hash: 88a3a845b8164fda93882eab8f3d75fb12ff63019902b0871df9d118c198c42e
@@ -664,6 +694,9 @@
 03UV definite.automorphism_group_order:
   hash: 4aecf9b1867eedd3a82e399e995e310bd9b1c4d8ae781378fb8a3390f8544400
   by: research preamble
+03UV definite.genus_mass:
+  hash: 66e427ad551490b8f6dabf4beb81eb25642efb814918e3240f96767b4853d42c
+  by: research preamble
 03UV definite.genus_theta_series:
   hash: 8e4c8f579cfae1aeb5cf0739c1ecb8dad3cb02b2586373ff481b6b0138037bc4
   by: research preamble
@@ -729,6 +762,9 @@
   by: research preamble
 03V7 definite.automorphism_group_order:
   hash: a9c1e581d1888889a230c9d4644e43b66bc6952f4e9e0f2f45651c12002e5522
+  by: research preamble
+03V7 definite.genus_mass:
+  hash: 8b544d99015a91d126130c1cc6f01f3390c4ebb364584dcc06c0869dfccdd306
   by: research preamble
 03V7 definite.genus_theta_series:
   hash: 6914edb401ae6f55145755c7416e7920944969ecc1bbfd49f7afab031d979815
@@ -796,6 +832,9 @@
 0414 definite.automorphism_group_order:
   hash: 20c656fa6ffe8b413285c48b7d0b654c5e27be2090197cbd2274ea17e587807a
   by: research preamble
+0414 definite.genus_mass:
+  hash: bf7d73511edaa37f33ba4ccd2b226fd33849a90014578f43dcca143d510ada57
+  by: research preamble
 0414 definite.genus_theta_series:
   hash: f76c918e7310ab7f70cd4603219691a79a4c0e7377b4e38ad74cd4546a10893c
   by: research preamble
@@ -861,6 +900,9 @@
   by: research preamble
 049K definite.automorphism_group_order:
   hash: 731fef1df69c2257241dd68f94cf80b486a5bc589bd92ed9b5412b769bb677f6
+  by: research preamble
+049K definite.genus_mass:
+  hash: cf125a447333f1b5a5b741f0ab6455f1bbec8c23857540b5c600818362e42c97
   by: research preamble
 049K definite.genus_theta_series:
   hash: ce92264c6e292a84376ccfc480acdff637e6fbe76974e2678cd94e020ab62608
@@ -928,6 +970,9 @@
 04CL definite.automorphism_group_order:
   hash: fc408eb61b0e8cf1b293d6b9a4d3f7cd66db28ed0a6c89f8df1cc167228deb05
   by: research preamble
+04CL definite.genus_mass:
+  hash: 93a843347aa081d7717a0f142505060c691453823bcda22c181f34512606ccda
+  by: research preamble
 04CL definite.genus_theta_series:
   hash: 03b9ca394fdafa627cd5191098e84883f304ee0ef93de7c9353b2c9b785251f7
   by: research preamble
@@ -993,6 +1038,9 @@
   by: research preamble
 04MJ definite.automorphism_group_order:
   hash: c5c0c60da0e0c9746d1d953ee90b6a52c71fc2faae5d96600aac758341f1aabe
+  by: research preamble
+04MJ definite.genus_mass:
+  hash: 0be83358963c77aab47551e5fe425c7a333a465609a98596af613867728ada6c
   by: research preamble
 04MJ definite.genus_theta_series:
   hash: eadf18b6080783448efc428abdf1f803d6aaacba15756427faf57731849bac33
@@ -1060,6 +1108,9 @@
 04VX definite.automorphism_group_order:
   hash: 9862317fc4b839d7b25266f9170f8671aa89c1a2986331427738d0fb10970359
   by: research preamble
+04VX definite.genus_mass:
+  hash: fdca1bf203c39aa8674b9fb5c604b48107c07c45b00baab05bc15e131e5fb899
+  by: research preamble
 04VX definite.genus_theta_series:
   hash: 0a0ae964ece78bdd817499380e7307e03eff63ffc3eabeb89e8786c6c6e16bcb
   by: research preamble
@@ -1125,6 +1176,9 @@
   by: research preamble
 05OE definite.automorphism_group_order:
   hash: fd0c25177a9cf3d7840f72f41dc0b47c81f61b89c081bc41219d03f24b2efb0a
+  by: research preamble
+05OE definite.genus_mass:
+  hash: 08b3abdaf99346a99630643a3a7dd5f0948a86b478d9c05777a518ba7860f076
   by: research preamble
 05OE definite.genus_theta_series:
   hash: 6693a0ccd72a3248b7e59df1e790648f8fe67175600a7c587d78e6df3df48316
@@ -1192,6 +1246,9 @@
 06XZ definite.automorphism_group_order:
   hash: 33bd8ddf66b2634ce93a146dec5d911d325a8be7f364cc73902d89abe25d0c4e
   by: research preamble
+06XZ definite.genus_mass:
+  hash: e167635b9df8c191950b635c1b391c723f0b2f704c43ecc14ca63ed5134631d2
+  by: research preamble
 06XZ definite.genus_theta_series:
   hash: 5f4756ecdfee0da3d2c1c312635f51ed8d734ed319a910becafe50871b59206c
   by: research preamble
@@ -1257,6 +1314,9 @@
   by: research preamble
 07AY definite.automorphism_group_order:
   hash: eee20313d3721243debad1cbb0262045389545caa87a660dda17240bbf4ec118
+  by: research preamble
+07AY definite.genus_mass:
+  hash: 2ec9ae2a3eef3c9c4fa2a1bf63be85dd9e37bfd4009ea20f5eb7b851a9326fd1
   by: research preamble
 07AY definite.genus_theta_series:
   hash: 6d00c51fbcc600578f4027701432e29fe2381f0f014311a28063c9095c3c81cc
@@ -1324,6 +1384,9 @@
 07R2 definite.automorphism_group_order:
   hash: edff6fd7d72fa85465f53866049149d9f8bec6e18d3b8da06e0b6b8314eabf9e
   by: research preamble
+07R2 definite.genus_mass:
+  hash: b11cb98b9a5a43e325845e1d5ad19826ba95a015b100eeb18de302944e869b7a
+  by: research preamble
 07R2 definite.genus_theta_series:
   hash: 30a0b30031f07d11c7cc5a42d1348c90078d26fe2b39f299027b685c9a9d8f43
   by: research preamble
@@ -1389,6 +1452,9 @@
   by: research preamble
 082F definite.automorphism_group_order:
   hash: cd991f504ecdc19b511c5d8c411d1315cd2a7d15e3d2faaf364feed0224904a1
+  by: research preamble
+082F definite.genus_mass:
+  hash: 3815b18de900351e45bd738688ba06faf89993ed7baa497b3733e75f96aa92d4
   by: research preamble
 082F definite.genus_theta_series:
   hash: 7917e84e3bbc4c6a5075b52afc9d42aa0eb5f7449892e7b51f0075ed58929a20
@@ -1456,6 +1522,9 @@
 082U definite.automorphism_group_order:
   hash: 476b6a8c2bf23d9aeb7482211737bc412ff4cad7d06bdc1b632f66d563dd0392
   by: research preamble
+082U definite.genus_mass:
+  hash: 26c644c1b38c7f6928e17f1c9ab1c3949970ae478b630a8e0da2beef87d74283
+  by: research preamble
 082U definite.genus_theta_series:
   hash: f9206270128341d7f5cbbbec4e6ee23aa39153229c59c3aebd4d371fd2597dec
   by: research preamble
@@ -1521,6 +1590,9 @@
   by: research preamble
 08DW definite.automorphism_group_order:
   hash: 4668be1df7d0981f74b8b40e14f6b3495071751972047fa4c0201859c7d15ae7
+  by: research preamble
+08DW definite.genus_mass:
+  hash: 9236472017d6053869a2d1db4030642330a8506e8002f7f1c72377deda97795a
   by: research preamble
 08DW definite.genus_theta_series:
   hash: 468a6a13fca9b5156d99f0d4bd929951366bcbd02f86c239565c056e58da6910
@@ -1588,6 +1660,9 @@
 08U8 definite.automorphism_group_order:
   hash: dd74a7b16cbfee977fc94a25043dd5ddca00d971eece1bc577a3babc444af61d
   by: research preamble
+08U8 definite.genus_mass:
+  hash: a8a0f9e0686e444952effdc7cb2c0a5bea7b75bbd43b0b3d9e30534cca29b215
+  by: research preamble
 08U8 definite.genus_theta_series:
   hash: 32549b7ce27c18797b87700a4154d4a5a29215af6168471f61e15b2eb1b1f36e
   by: research preamble
@@ -1647,6 +1722,9 @@
   by: research preamble
 08ZS definite.automorphism_group_order:
   hash: bb7aca3c53f7293853c5a4148255c74b70a4f570ae7dbf66bed312af3d52158c
+  by: research preamble
+08ZS definite.genus_mass:
+  hash: e219f81ae92d3e32719160347a22b6c6f163dba2aeaa0928e010bf79eb399957
   by: research preamble
 08ZS definite.genus_theta_series:
   hash: 8eb296be9b15f144c5d4bc0e197727f559b2af204ad457b7eac5d6ee7ae1c155
@@ -1714,6 +1792,9 @@
 092P definite.automorphism_group_order:
   hash: e8ca230eb4a08bd909f22223eb215e4c77c09927fd4169526dd0381b4335b843
   by: research preamble
+092P definite.genus_mass:
+  hash: 2ab2a140662b6b0929a14dd64fc12eeb8912d6cb9d01e35240e2c7157b5c8a21
+  by: research preamble
 092P definite.genus_theta_series:
   hash: 4c265f268cb4ef85fac7d3918135b5b925cdcde161c155ae6e45040903c01898
   by: research preamble
@@ -1779,6 +1860,9 @@
   by: research preamble
 09F9 definite.automorphism_group_order:
   hash: be1697ae866f5381c1ec6aa1702de129a737601c7ea80e1b23b766a2a7aa5097
+  by: research preamble
+09F9 definite.genus_mass:
+  hash: 062dd801effeb8a67c40c3e2807677805a62aabfa05e65f54fdb08c50ac36eba
   by: research preamble
 09F9 definite.genus_theta_series:
   hash: 94d87ef8cadcacbe4ddc656da2bfea845c6535326b582013a726d1cce4bea1f9
@@ -1846,6 +1930,9 @@
 09GM definite.automorphism_group_order:
   hash: e256c4ffb4d29328ba47116d802c08f9b3dc4384ee076eaaec44f9a4e6bce542
   by: research preamble
+09GM definite.genus_mass:
+  hash: 4c379f9b8685e3e3d20bdc4cc8130ee8c20c41da37d10e36df5c6f869fecfefc
+  by: research preamble
 09GM definite.genus_theta_series:
   hash: 3e4ce7491348a3ba55fcfcbae77fda1be3d380123b900c5cf14931cf6e0edecd
   by: research preamble
@@ -1911,6 +1998,9 @@
   by: research preamble
 09HR definite.automorphism_group_order:
   hash: 3a98e89c438bd1cf0c303c9ebbb243007d838389ba0dfdfca018554c457bd7fa
+  by: research preamble
+09HR definite.genus_mass:
+  hash: 1591648ee03dac2e1de63d3ed194c371fa1d73209850a500772ca3b85ceea972
   by: research preamble
 09HR definite.genus_theta_series:
   hash: eafe1559c933c2a21124490575c41f0123277c490f0c9f2f3de844cf08a3fca3
@@ -1978,6 +2068,9 @@
 09LL definite.automorphism_group_order:
   hash: e1a0c344296f57be9a67d18316c9f8b59a7ef9b3d6557ef2a7480f5ddb179f1e
   by: research preamble
+09LL definite.genus_mass:
+  hash: a0086cc21a1b5a3caaeb941bf1c4618b524763763edbb9171d55030cc2ba9b78
+  by: research preamble
 09LL definite.genus_theta_series:
   hash: 38032ed4157f5960f0112cf4061b1ca1eac0185fa59bcb01817d77ebbee7eb9f
   by: research preamble
@@ -2043,6 +2136,9 @@
   by: research preamble
 09VD definite.automorphism_group_order:
   hash: 7f9bacf6ff6afd7c012801800c934ab81ead698aa3e5ad8f7c8801a8155c3b91
+  by: research preamble
+09VD definite.genus_mass:
+  hash: b61f3b61f3e4233d967a3b72b3afc06168e824cc6971626b1501a475899bff08
   by: research preamble
 09VD definite.genus_theta_series:
   hash: 633c238a8a9df0a83b4eb8754c2b6ad0b097e280d644d3c8913a365332b4c5c4
@@ -2110,6 +2206,9 @@
 09ZD definite.automorphism_group_order:
   hash: f6d3999d7e7e74bd27571608a32bc1c3186e6d895fdb78453b5bde8a9bcea5e9
   by: research preamble
+09ZD definite.genus_mass:
+  hash: 79bf4da1ad8270a332ac84074e06555f0625508d2285ba9e0330597b6f2e1888
+  by: research preamble
 09ZD definite.genus_theta_series:
   hash: 84a29f057041b2cac0ed1598db363067731c5a7c2d4cea507e1eafe47a64707d
   by: research preamble
@@ -2175,6 +2274,9 @@
   by: research preamble
 0A1L definite.automorphism_group_order:
   hash: 0dc81d5917645884a96c1fdfca36717f24cb22e1b2f11f310fb269c9377c0434
+  by: research preamble
+0A1L definite.genus_mass:
+  hash: 58f4c55ed3c101234d23e06d732e79ee4b5f1da21498acb21ba8656ae0c2f8f4
   by: research preamble
 0A1L definite.genus_theta_series:
   hash: 7bba66937284c957514c2bb3a96913758d83b300468171d314ecbf0583e39983
@@ -2242,6 +2344,9 @@
 0A3V definite.automorphism_group_order:
   hash: 6760b3d0e9a988dab39014508c120252d7910b832402c10196d67c8c42741b6d
   by: research preamble
+0A3V definite.genus_mass:
+  hash: 8e9a0ebe46ef6fa1d3442604bfc98057651e67a9ee513809dc2b1eab42e30688
+  by: research preamble
 0A3V definite.genus_theta_series:
   hash: cd0e549139ad71c17c267c5f6d4c720d76aea3dfd1b5211bebba0519bd468b41
   by: research preamble
@@ -2307,6 +2412,9 @@
   by: research preamble
 0ADV definite.automorphism_group_order:
   hash: 777d1626c7ea5bb0ea52d99199696ecea3127f179503073855b75ab477fe5f71
+  by: research preamble
+0ADV definite.genus_mass:
+  hash: 1cb717cb10c50f9deec6921334932ef544acad2e2ec1e1416e32a1c82c0c7d0b
   by: research preamble
 0ADV definite.genus_theta_series:
   hash: d8195ae6e1124cef24768b69cfeba168c53fcb04c8c13bfa5eced3d192f665fd
@@ -2374,6 +2482,9 @@
 0AYZ definite.automorphism_group_order:
   hash: a3e91432c85813af39cc7364118be67c04658183ec6564e293c5520019d202f0
   by: research preamble
+0AYZ definite.genus_mass:
+  hash: 6415440ca48b309c7f7212f5e30cea184b0f132c38ec31daeff22074093962e2
+  by: research preamble
 0AYZ definite.genus_theta_series:
   hash: 7f058d615513ce4c8e5dc3060e546a65a7054a056fdb363a21e0458cf53e6f40
   by: research preamble
@@ -2439,6 +2550,9 @@
   by: research preamble
 0B45 definite.automorphism_group_order:
   hash: d7e753bd5aeabd5b0d513be5fb5dec880fa9f5a18815218b125ffbba5a998569
+  by: research preamble
+0B45 definite.genus_mass:
+  hash: d4098e72243a05c744cbec8ff2a671b3e049a02585fb2c7c55f3e6166f818f0f
   by: research preamble
 0B45 definite.genus_theta_series:
   hash: d7a34df021f0a6a96de4d73955324efd9eec8bb5823da33b5b89b18e9e5cdb7c
@@ -2506,6 +2620,9 @@
 0B8I definite.automorphism_group_order:
   hash: c77d21749246e010a63f3e4c7aa18a41af1aa4b07454b9567d7f51e3b31d2017
   by: research preamble
+0B8I definite.genus_mass:
+  hash: 009c83cd4b762748423cacf248b5840ef5b90edc634f827d6a103ff62fe1777f
+  by: research preamble
 0B8I definite.genus_theta_series:
   hash: eeea516d0b98d03f4eab6dfa05579d37395e49398f2039e4db3a9b581f619af2
   by: research preamble
@@ -2571,6 +2688,9 @@
   by: research preamble
 0BLA definite.automorphism_group_order:
   hash: 62f3e9f3c624f1d2f9396a356c3cc7585589e3e35deb46df793757bfeccfc204
+  by: research preamble
+0BLA definite.genus_mass:
+  hash: f8af2c06ca6862a2619ee3cafb1a495fc7b8baec04cbf5d9ee9add6eea92ad86
   by: research preamble
 0BLA definite.genus_theta_series:
   hash: 4a1848ae814c29aa90b635062cb3bdad34ce2d359d40578eb29bab1c24fee31e
@@ -2638,6 +2758,9 @@
 0C3E definite.automorphism_group_order:
   hash: abd42d7a9ccd771ae3d5a2a96a2c5eaa0069841dd4b6811d5fabe03b843e3e25
   by: research preamble
+0C3E definite.genus_mass:
+  hash: 8cd622d0fbf43637afcd3a3230b6d6e97bf1727a5d9909926c47c20ab2d4afe3
+  by: research preamble
 0C3E definite.genus_theta_series:
   hash: 674635bfd1ae3a1fa6003fb41e4dd73cdf6b9d7a00a4f92fc7d6141544924b9a
   by: research preamble
@@ -2703,6 +2826,9 @@
   by: research preamble
 0CGZ definite.automorphism_group_order:
   hash: 286d9ba70810ea9eef5ff60f5870cec7181b08215ab276f554cb8016d49a695f
+  by: research preamble
+0CGZ definite.genus_mass:
+  hash: ddcc12c2624595d425fb89513d5b8b4fc43c602ab0b74e65bbc3874b365c2524
   by: research preamble
 0CGZ definite.genus_theta_series:
   hash: 1b6cb2e06050ce3cb39a28034a19a9385276da3231cdd76f9626b5053db14475
@@ -2770,6 +2896,9 @@
 0CW6 definite.automorphism_group_order:
   hash: f156bec819ec002edfcfa4a70bc0564f9f82c00e1d974f4a56f64223589fb396
   by: research preamble
+0CW6 definite.genus_mass:
+  hash: 3cbc814cd91ba666e9ffda4a7753ad0cad9a7da75f542bca12235152cfa95f3a
+  by: research preamble
 0CW6 definite.genus_theta_series:
   hash: 3a440927ba7d2ed1eaf539d6977542a1e49bba6ce8c5a43bcbc2e21a069622cd
   by: research preamble
@@ -2835,6 +2964,9 @@
   by: research preamble
 0CZM definite.automorphism_group_order:
   hash: 26d3fc92c0b24acf72a2d0873bab985a9d18555b897e16dac02c746c355f078c
+  by: research preamble
+0CZM definite.genus_mass:
+  hash: f4ae0fac5149c3d88425767928d84b1cae436ce2f798dc3ecb338ad6e991bd68
   by: research preamble
 0CZM definite.genus_theta_series:
   hash: 6588dd461a75eb66acf5b20d2040eb962851d99f679087617c0ab26b2faba495
@@ -2902,6 +3034,9 @@
 0D0D definite.automorphism_group_order:
   hash: da6062c631631937d28d3fb96d50c6337d07e61dc175bfd4c013cea20d3f87b0
   by: research preamble
+0D0D definite.genus_mass:
+  hash: bfae2aab5032a2a1d05b9024974e6768b59ceeb33e1d2f12569be6f6b802cc72
+  by: research preamble
 0D0D definite.genus_theta_series:
   hash: a36275cf7ffabe19cd61e2c5b7c669891fcd11751f20433109fa3cbb0e22f9f9
   by: research preamble
@@ -2967,6 +3102,9 @@
   by: research preamble
 0D2U definite.automorphism_group_order:
   hash: 823bb2c969e6f928da3c1fe8e2dec90632ae58a36779271346fed05610b6db0d
+  by: research preamble
+0D2U definite.genus_mass:
+  hash: f863f92af3911d8164654e85692eee4a80ed43299a483db1e843ed5b6b9b0827
   by: research preamble
 0D2U definite.genus_theta_series:
   hash: d8818ee26172dab9f697b8937945a7c90cf56e8230bbc3cf632da2287ac6cc21
@@ -3034,6 +3172,9 @@
 0D45 definite.automorphism_group_order:
   hash: 62a464ab240c5fe924dd382925e32db4ed8e1fdeb4592c369bbaf7586721d9a7
   by: research preamble
+0D45 definite.genus_mass:
+  hash: 9adcfe17f5551a0a62afd9d7412806461ed2e1ca9d220957030b483f6458f1f7
+  by: research preamble
 0D45 definite.genus_theta_series:
   hash: 171e463007549c34d058bd8cce3545859d487e733c0690d8806ffb367be28c07
   by: research preamble
@@ -3099,6 +3240,9 @@
   by: research preamble
 0D4M definite.automorphism_group_order:
   hash: cf3564f1437d7556f0340ce98e761a16a8ba9572e271e81f3ed0b738165dc572
+  by: research preamble
+0D4M definite.genus_mass:
+  hash: 9560471d42c2bfee76e7e4cf3e974ca3973e7b34eaf23bcc329acb1b170bbd2a
   by: research preamble
 0D4M definite.genus_theta_series:
   hash: c78e1022e090b1286533039e55cd47b1db0143bd25fa69ef56d4d289178da47b
@@ -3166,6 +3310,9 @@
 0DHZ definite.automorphism_group_order:
   hash: e169db095a863e351efa62ce7ce097b10352df6bf199fa913eaccb6da5484c60
   by: research preamble
+0DHZ definite.genus_mass:
+  hash: b2404b805fba63ce5430d1fff5a55265cb3ad5e93abc3b0b057c5ffe88e7716f
+  by: research preamble
 0DHZ definite.genus_theta_series:
   hash: 188ac492d84a4e31d7c6c7471579efe6bd0deb77a6bd1e036c6763b68a59f6d1
   by: research preamble
@@ -3231,6 +3378,9 @@
   by: research preamble
 0DLS definite.automorphism_group_order:
   hash: 973b1379a973ebb154b7c8a7dbea582edd56c2cf1bd8ac84c7d693e252ae2faa
+  by: research preamble
+0DLS definite.genus_mass:
+  hash: bdef242fc0ac1d49cb4a435ddfffceb27790fa384f081d4d72879e207e7d04d4
   by: research preamble
 0DLS definite.genus_theta_series:
   hash: 5e724bbc230ab47a6ca638aedcce4e321cca2057cab9b8d6f29ff39b1590936e
@@ -3298,6 +3448,9 @@
 0DZH definite.automorphism_group_order:
   hash: b75a7e1a7a42243b450a8117d45a2e0c68445cf56dd5af4577ca0d9b61773084
   by: research preamble
+0DZH definite.genus_mass:
+  hash: cbf44f7ee6620e56570ad8bfcb0cc417fecf45f0aa76ff8ead1f00daa4174940
+  by: research preamble
 0DZH definite.genus_theta_series:
   hash: 6dbb8153f18d1111b38df576ea3064c820bc91df5386c073a9eed05bd4a07a63
   by: research preamble
@@ -3363,6 +3516,9 @@
   by: research preamble
 0E0Z definite.automorphism_group_order:
   hash: eedf79715d41bf530530d86c4e4415f41d41abb045ea8bbbda2262fc7d5bbdff
+  by: research preamble
+0E0Z definite.genus_mass:
+  hash: 595f902fc2f57fdbdfc24419faa4c8dee661c9d72f9f9f9e662fb04d7cc01c06
   by: research preamble
 0E0Z definite.genus_theta_series:
   hash: a18f47ac4b54767c221d94da20c69d574d6028fcb8f823402b932c9fe360ec5e
@@ -3430,6 +3586,9 @@
 0E6Z definite.automorphism_group_order:
   hash: d072a9f4b317af235b64c053636db381b04ad6bb6db93928be84ed99c5abeab0
   by: research preamble
+0E6Z definite.genus_mass:
+  hash: 5f9db5e3d09b6f1756efcd3d6bd0b3f9801bca1b329ff1fab81b1cfd96ff8722
+  by: research preamble
 0E6Z definite.genus_theta_series:
   hash: 7ff3473e87dbe69708955985a899e07223ebddc4d45cc8ed24f96967e19ebcb9
   by: research preamble
@@ -3489,6 +3648,9 @@
   by: research preamble
 0E9N definite.automorphism_group_order:
   hash: b2ae2599db6a92a067109218900fdf9fd07f81ce946b868c63d949f2eaa5d25e
+  by: research preamble
+0E9N definite.genus_mass:
+  hash: 5e1bbfa7207e292f8674826aa881c9ec8ee0108d0fc0002735e7b12540055b7e
   by: research preamble
 0E9N definite.genus_theta_series:
   hash: f0fa928f524f692073db034ad26611982c61bd8c8c2e8f1bbce9a15e6d512e84
@@ -3556,6 +3718,9 @@
 0EHV definite.automorphism_group_order:
   hash: e50289d5372613e08a89043a447f7502b16a5b1bd7cf857f3f3c5bd7b0e4e511
   by: research preamble
+0EHV definite.genus_mass:
+  hash: 6b63c43d5405fd1667fe4a5d1fd3e85636a267c7d9eb199d5f89e2f06b9aee40
+  by: research preamble
 0EHV definite.genus_theta_series:
   hash: b9b1deb7b77463f3e3a53ae37ab960e7f6f319472e6403f92e138ff8c3de0c24
   by: research preamble
@@ -3621,6 +3786,9 @@
   by: research preamble
 0EKP definite.automorphism_group_order:
   hash: d1305cbf5da567f45bb05d0343aa36757d7126d1e33a42fc5c81b629bcafae21
+  by: research preamble
+0EKP definite.genus_mass:
+  hash: 88784b8b7c60f98eae053b758f92872185ffa6660e9b7465f40077441b2b65f6
   by: research preamble
 0EKP definite.genus_theta_series:
   hash: c59fcda07f151d616155abd36e4ab1b83aa29820dc87ea4b435fc20495919d23
@@ -3688,6 +3856,9 @@
 0ETE definite.automorphism_group_order:
   hash: 5c8cc362226e208e632342f12b932ea347bb971647c6018e4f867dd46e842c71
   by: research preamble
+0ETE definite.genus_mass:
+  hash: c9611e97bcdd81c3bf0a62c94901be0e203d67f94e09c4837a947fbe15fd47e9
+  by: research preamble
 0ETE definite.genus_theta_series:
   hash: 9af0853981d0cb80bc3a32377bebed48c4db1f4eb2e1e5e5cc72dbfe8c490f39
   by: research preamble
@@ -3753,6 +3924,9 @@
   by: research preamble
 0F03 definite.automorphism_group_order:
   hash: a97fcea10601204094dcd14641d08da29f13d1f8d98247191779919619494a24
+  by: research preamble
+0F03 definite.genus_mass:
+  hash: f5c2f825ecf3d02a877a771fe2c8a88ee8bacfa70f305fec5e74271a8da52b20
   by: research preamble
 0F03 definite.genus_theta_series:
   hash: f6535d51f4b1573717e4011a065b77b0467f24c556971f85cfa3068852239899
@@ -3820,6 +3994,9 @@
 0F0L definite.automorphism_group_order:
   hash: 3ba5aab62e0398b1d275884121e9a6236673d5bd4f5f84d23fe6d00903e26b04
   by: research preamble
+0F0L definite.genus_mass:
+  hash: 098ac76a274dc9539ec3ab135866b1a6ab7ac285798cf80122403a7d0853988c
+  by: research preamble
 0F0L definite.genus_theta_series:
   hash: 5368e658b72a41b729985ceef2b4bc719f1897ef77dd44177c3e78adc89a0a77
   by: research preamble
@@ -3886,6 +4063,9 @@
 0F37 definite.automorphism_group_order:
   hash: dd06b6dc1bbcf13fa3d288c7c68c22a2b953a78edf455601b7760d00d6fe46d1
   by: research preamble
+0F37 definite.genus_mass:
+  hash: cb18a080c765627bf2745e46e5176e965b55e3c9f08f5f1bbb12956dbf8a107e
+  by: research preamble
 0F37 definite.genus_theta_series:
   hash: f09ffa6269895a6b344ade852d48b64ff8d3f489e9e53f2c17aefcfbd5c51566
   by: research preamble
@@ -3945,6 +4125,9 @@
   by: research preamble
 0F3Y definite.automorphism_group_order:
   hash: f1bdff5acd3d0ee3593afe43f2c7587082243a7a21313d440e4db1a2f989cba9
+  by: research preamble
+0F3Y definite.genus_mass:
+  hash: ad721d63db89b4c8499bf898f183d2e1cf57e55a0da9bfacbaccb6187f730292
   by: research preamble
 0F3Y definite.genus_theta_series:
   hash: fcf69d649c029e5edd00a0809591d8fbfcae786ba6886a2d52c366fc87b9ea10
@@ -4012,6 +4195,9 @@
 0FPT definite.automorphism_group_order:
   hash: 4995702a2abd75128076ded8c2e01d0d65453eed0fc29b02376c6b49576e74fd
   by: research preamble
+0FPT definite.genus_mass:
+  hash: ae98f2e9b6959be3d868e454bbd6ae41f3255a2274bf42fcbce03014c5f70cee
+  by: research preamble
 0FPT definite.genus_theta_series:
   hash: 92cd2bf3379bfe4a26f59feaa8d7b5290843e580264e5e90177558f6eeb25bda
   by: research preamble
@@ -4077,6 +4263,9 @@
   by: research preamble
 0G2K definite.automorphism_group_order:
   hash: 5db6bd1ad67f3820ec069234ae0f6fa91474ec132e4fdccdd5e8ea5fd22a17d6
+  by: research preamble
+0G2K definite.genus_mass:
+  hash: a5f90ae8ec78720d0069918ea55dd8b55834e272a245854d3e1ef7844586448c
   by: research preamble
 0G2K definite.genus_theta_series:
   hash: 692479a5ee89366bb31d86d94f84e7e6d498bb494998d8922e4d29118445dbfc
@@ -4144,6 +4333,9 @@
 0GCU definite.automorphism_group_order:
   hash: c325f3fcb136a881fe6d623257f3fd71b71be267f962df071026773f1660f904
   by: research preamble
+0GCU definite.genus_mass:
+  hash: 58dc95815b7970625ad5952fe488fab3ad6f7be17cf36dd0a24c60e9d92eb7ec
+  by: research preamble
 0GCU definite.genus_theta_series:
   hash: 344eecbf1337798ea026adc32a9d47e989fe84d6fad7341ec13857cb2af75ff8
   by: research preamble
@@ -4209,6 +4401,9 @@
   by: research preamble
 0GEC definite.automorphism_group_order:
   hash: 460357aca1d0b87c57cbd0e1dd30a8f4097f827efe3068533545d223c45d12b3
+  by: research preamble
+0GEC definite.genus_mass:
+  hash: 3030d8ce27afa0e9eac42a7fe57fe3cf7595e5bc048b7dd52908f948a9253bcb
   by: research preamble
 0GEC definite.genus_theta_series:
   hash: b76007003c82116345d1a684d2adccfca098f1591e7e5009f3390d3cf13dddeb
@@ -4276,6 +4471,9 @@
 0GFF definite.automorphism_group_order:
   hash: 6700c3cee5555ec0e97f9000304c88491b32c592b1c7c14ab6210f27a4493217
   by: research preamble
+0GFF definite.genus_mass:
+  hash: de27604de5693dfd3baaee91aa2f7b380029ce92c128ec6c4ce6a6b1d0300814
+  by: research preamble
 0GFF definite.genus_theta_series:
   hash: 4a7396dc9550f3693fd3f394c29f2441ccc1ac9f9daf8725747955ee3c26968c
   by: research preamble
@@ -4341,6 +4539,9 @@
   by: research preamble
 0GJG definite.automorphism_group_order:
   hash: 951decbf9b16037c8585cbff5260ab306ca5b3611a530689a65a76014c6c1987
+  by: research preamble
+0GJG definite.genus_mass:
+  hash: d0c65d9d9ff2425f82a46f9f552d87efa10b7bc1ae5abbff2d078c136743b611
   by: research preamble
 0GJG definite.genus_theta_series:
   hash: c3229a858328ccca1c052958b98609c0dd87b050d320b785eade74c4bf76b5b1
@@ -4408,6 +4609,9 @@
 0GVD definite.automorphism_group_order:
   hash: 8bc9385f78b2beb4c0344b15a7a95ebfe3a78c19608e214c9e61257f2bbc0062
   by: research preamble
+0GVD definite.genus_mass:
+  hash: e301502f879c7e097fbc367b72b91ff43acbeec4d9c8f31c26108a237da7042c
+  by: research preamble
 0GVD definite.genus_theta_series:
   hash: ab4e5e2eae53c27f59a1f2b02b0b42f3bf8d17f319acbd14528d9084073f62da
   by: research preamble
@@ -4473,6 +4677,9 @@
   by: research preamble
 0GYE definite.automorphism_group_order:
   hash: e25ac5bf0432e2c1ee66d30d47b4e08783bf7a7722b4c30cc3fc4b53c96c6d5b
+  by: research preamble
+0GYE definite.genus_mass:
+  hash: c9fc162eff2c90c4ffeae16aabcf87a97dd4790237f4a107367dac5df794b61d
   by: research preamble
 0GYE definite.genus_theta_series:
   hash: 6136b3736e39010358b507b7ad0660146595c4f51b885a0c90efd6950bbc63b2
@@ -4540,6 +4747,9 @@
 0HAK definite.automorphism_group_order:
   hash: f63a8b650a3ca5323dd99d6c81a49aa271cb9925f6896a4bcf5950642a045ffc
   by: research preamble
+0HAK definite.genus_mass:
+  hash: 84501f32600044d0d54de736c302edac97758a4efe57223d49ba02a4f94fbc31
+  by: research preamble
 0HAK definite.genus_theta_series:
   hash: 63a1eaa8cf180fc1339a8376bf1ba8bb2141b2ae05512337410fa9de53ef3886
   by: research preamble
@@ -4605,6 +4815,9 @@
   by: research preamble
 0HK7 definite.automorphism_group_order:
   hash: 51924284d3b0721553d8cf4d44b0d629217a76e82ea7a3e653682528ce77077c
+  by: research preamble
+0HK7 definite.genus_mass:
+  hash: 3b9e416e25304775b6cc36d788f216813f4f98c519e8b0f5172d5b45c985cd95
   by: research preamble
 0HK7 definite.genus_theta_series:
   hash: 45261755fe049c9db275f8d4a77dfb078278bb57c010e88f1f3e7ea1f110513e
@@ -4672,6 +4885,9 @@
 0HSZ definite.automorphism_group_order:
   hash: 2ae14920c6a49cb0f928b8ddf13e800006cf9448ef00f13a30ab2e262bfdcb2f
   by: research preamble
+0HSZ definite.genus_mass:
+  hash: ff77c370884e8263fae5554ec82d496bd00b08df089fd4fdde4adeee6c324b95
+  by: research preamble
 0HSZ definite.genus_theta_series:
   hash: 54028b6af902a67d6b0cc641cd54a097c80664b867ea0ef71e3095e67462f462
   by: research preamble
@@ -4737,6 +4953,9 @@
   by: research preamble
 0HTL definite.automorphism_group_order:
   hash: 9473f71f8cafc83255139320ca8f4801b4b5ecf0d95508b436ca7a2ba7d3fa71
+  by: research preamble
+0HTL definite.genus_mass:
+  hash: 2a69b5b6e6864e04eba81aaebb1f3d45fa304447f97eb59ea8255a2ce112e12c
   by: research preamble
 0HTL definite.genus_theta_series:
   hash: 432688342be3e48ad6d5039ec07d51fef2dea162b5960da3eb229f8b65844c91
@@ -4804,6 +5023,9 @@
 0HZY definite.automorphism_group_order:
   hash: 65ee58017e6c04b0c44381fa1d0da394383291c4915fde100792cabde7b5a650
   by: research preamble
+0HZY definite.genus_mass:
+  hash: 79bbe5c7e989c1022501e09469ee4852edd0884842e9cfbf307828828342d619
+  by: research preamble
 0HZY definite.genus_theta_series:
   hash: ee8c07091705711dc3a3db9893417c7266329f2eb987d3f866d5cdbba143a90f
   by: research preamble
@@ -4869,6 +5091,9 @@
   by: research preamble
 0IBT definite.automorphism_group_order:
   hash: 1960feb75b845480d595c5713400391ae103ca8a7b6c76e4a04a02499d74556d
+  by: research preamble
+0IBT definite.genus_mass:
+  hash: 9d263d7a5f8573770a7e95a725f20ebf1dff6f6f037d119c0f530b6c664b4132
   by: research preamble
 0IBT definite.genus_theta_series:
   hash: 798f675a910aba73e96012966ed4c51f78fe817896f2edfb7a07cbbaede8bf38
@@ -4936,6 +5161,9 @@
 0IDW definite.automorphism_group_order:
   hash: 0e3c9d1692b72e280aa24c4f0b8a2744a2dfe032cb968e6844b5aeff74052642
   by: research preamble
+0IDW definite.genus_mass:
+  hash: 89cfeeb3f8e74211bd56d3f78d178e78df687646815bf0b66695a948a30af35d
+  by: research preamble
 0IDW definite.genus_theta_series:
   hash: f27aca18e5bdd3bbffaca30c888952efd8cf3a7e9950e01fd4ad49e7c7dace71
   by: research preamble
@@ -5001,6 +5229,9 @@
   by: research preamble
 0IFR definite.automorphism_group_order:
   hash: 82f7ca675853e1506a70f6948975bd24ef9417a4eea47e7491d2b78aee28e67b
+  by: research preamble
+0IFR definite.genus_mass:
+  hash: 89c648ebcf5bba710306879ee545790f8e49d101673a599f4aaad07f7bc5976d
   by: research preamble
 0IFR definite.genus_theta_series:
   hash: 5cf5f0ee3660ccaee3cfb5fb56ff40748eea08a9216fbb12426d7a25fc217c31
@@ -5068,6 +5299,9 @@
 0IVA definite.automorphism_group_order:
   hash: 60efd38501890b3b2edbb6649c516fc9ef304613fec9a8c14cd43e2f1480d598
   by: research preamble
+0IVA definite.genus_mass:
+  hash: fb2f6201324bebb3bdd92bf563f56e470141f3ca27eb53ba99a30875f2987a96
+  by: research preamble
 0IVA definite.genus_theta_series:
   hash: 7edb86bee8518ae7c824cc2f09967089f23a34e5047854d39cd5874e33e984b2
   by: research preamble
@@ -5133,6 +5367,9 @@
   by: research preamble
 0J1O definite.automorphism_group_order:
   hash: 56905447d14c6f9c16e02f79cb99e06edc6c233b10e6878f7296d57018872266
+  by: research preamble
+0J1O definite.genus_mass:
+  hash: 217b41b80e9efa4f0939d1e242c36fe2ef13da3ad29ef27d42577e56bc87f247
   by: research preamble
 0J1O definite.genus_theta_series:
   hash: 1d806a3e129a65c035cbc2ff4674986098c0d346353f14adf9894b425d044e96
@@ -5200,6 +5437,9 @@
 0K0U definite.automorphism_group_order:
   hash: 3f77b627d31e8bbe7407a549469d24c40a707f875a8347ef588663d9fd0a9741
   by: research preamble
+0K0U definite.genus_mass:
+  hash: 89dac60747a15ae356206a49bbfc92db2bd9831e42f07f6b5b97736d697a402c
+  by: research preamble
 0K0U definite.genus_theta_series:
   hash: 382535bd8775faabce49583963dbe86aca1f4cd2664193a24656eb603ee703be
   by: research preamble
@@ -5265,6 +5505,9 @@
   by: research preamble
 0K5N definite.automorphism_group_order:
   hash: 964906aeaee394b1116b5d8054dcb11743149f24519c4588e8a3a7783d944ce0
+  by: research preamble
+0K5N definite.genus_mass:
+  hash: 3fdec775210cd12a86ba8c42fbca1fe441780435b1c591cad6b009b9e52d3746
   by: research preamble
 0K5N definite.genus_theta_series:
   hash: c929611e6fec35f9206b2efc29a386e4aa83362e39bf4d521fe43e2088f9d199
@@ -5332,6 +5575,9 @@
 0K6L definite.automorphism_group_order:
   hash: f627b46f9d7e90a71a30c9c277181139502022fe00c136087507f2d77e33693a
   by: research preamble
+0K6L definite.genus_mass:
+  hash: 2c0c0c50e115238d5ef90bf9e8620d1287584fbbed9241e60749fbc95eec50be
+  by: research preamble
 0K6L definite.genus_theta_series:
   hash: 95473710847e190c4e6776161bd18273549c7a6699515cb2a07c93b42ccc8c61
   by: research preamble
@@ -5397,6 +5643,9 @@
   by: research preamble
 0K76 definite.automorphism_group_order:
   hash: 724350e9ab5968616c2627a0b8ced54839c58fd88c47698b2ebcad0251702cfe
+  by: research preamble
+0K76 definite.genus_mass:
+  hash: cdd1c7e68e36a7719dc02caddc317c2440ab6781da2ca54551eb9bbb442c669b
   by: research preamble
 0K76 definite.genus_theta_series:
   hash: 12120f5dd948811b323ae17db1605cf087f4dbd3eb62352f4ff8918afbc49a3a
@@ -5464,6 +5713,9 @@
 0KEV definite.automorphism_group_order:
   hash: 6637c700c22806e6fec6fcf40eebb4585003c66596541e03b27cbe8bd57da745
   by: research preamble
+0KEV definite.genus_mass:
+  hash: 8ec81978d20dad117ca9ac2103670d0f195daf3cab1d17c6423c7c2da693bdac
+  by: research preamble
 0KEV definite.genus_theta_series:
   hash: 1d8115e68b9eeb9519a785e647e28edd4ea1c23559655b6409992ac1bb1e8de4
   by: research preamble
@@ -5529,6 +5781,9 @@
   by: research preamble
 0KKY definite.automorphism_group_order:
   hash: 14c2401d026002731d974651194206db3c43ed8278ceef58a9b66e524699276e
+  by: research preamble
+0KKY definite.genus_mass:
+  hash: f3de6751b72635da5a0efa5022e70eb75eb82604953f05cf18364f81fe8f15eb
   by: research preamble
 0KKY definite.genus_theta_series:
   hash: 9dc4737a0cd4d64b048f3a1d1054d2e4ca8a03be0ff008a834881cb6e9e77f69
@@ -7905,6 +8160,9 @@
   by: research preamble
 0RAL definite.automorphism_group_order:
   hash: 838c414d789d93f8f639250d1224dfc40f451e2b646b788c3dbd7b1b6e002a1a
+  by: research preamble
+0RAL definite.genus_mass:
+  hash: e0a42573dd45d37288fc99ba9a11127d979b73c5c0ce7eb34b8e6680326d6ff2
   by: research preamble
 0RAL definite.genus_theta_series:
   hash: 7ac6483a30e34441037c4adc11bf56fc0f8c18f22032fac5bf75a6bd1c99b2ca
@@ -10870,6 +11128,9 @@
 0Z6P definite.automorphism_group_order:
   hash: 598c0bce8277329f4a1fa4a59f2d381ee32d700d762e5386f015f826c5ce4fc8
   by: research preamble
+0Z6P definite.genus_mass:
+  hash: 664f50db33a51d83eb159ebe757ee542962b410695e5ed0ebc1ac490b8d612e1
+  by: research preamble
 0Z6P definite.genus_theta_series:
   hash: ed56f8dc0ed7400ab2d2dead8ef9b61ade29cc36cd0282b5e5289b8567482328
   by: research preamble
@@ -13635,6 +13896,9 @@
   by: research preamble
 168V definite.automorphism_group_order:
   hash: f327dd1388cbddb7ca8afaad3a4481ab8a2e2b41b71dc886fc4194e8adebabba
+  by: research preamble
+168V definite.genus_mass:
+  hash: 19d67c5f637fcd4fe347e0ba97067e98c1b8e66c2625ff6af501699bc477eb16
   by: research preamble
 168V definite.genus_theta_series:
   hash: 503ee2a56bf7ae8f9f72979601edb108f6e56c0b48b5cf4e14eb16ccb048c811
@@ -17061,6 +17325,9 @@
   by: research preamble
 1E8C definite.automorphism_group_order:
   hash: 93afee79ee641833a5ca2fb3cc28b000810da5e54d320e64b0c7c53d0cb2f74d
+  by: research preamble
+1E8C definite.genus_mass:
+  hash: 4b09f8c0d8fdb8ed03019437a34a5023dfd37d6ea2d5ddc44c329e771e43048a
   by: research preamble
 1E8C definite.genus_theta_series:
   hash: bd23e983f2ede390b718d1b6a13fdafd50f7e661eaa6272819aca54dc843f436
@@ -21070,6 +21337,9 @@
 2MV2 definite.automorphism_group_order:
   hash: 133e7a995ea4010f5cdc7681e4c90d5be3d07687af4df6050be60cda46eed856
   by: research preamble
+2MV2 definite.genus_mass:
+  hash: 47d015436db83aa72a8fe535f0e99a22d3bc7c3b5494fbcfa3652e13e30c3fdf
+  by: research preamble
 2MV2 definite.genus_theta_series:
   hash: af6d14c2d349d71cf16f139f901c8567847463d328cce3443653c8ade168bd9e
   by: research preamble
@@ -21129,6 +21399,9 @@
   by: research preamble
 2NHV definite.automorphism_group_order:
   hash: 92f08199d33097504d005a4f4945fd9b1cb7581681b8d6b8d3c329df6d9518fb
+  by: research preamble
+2NHV definite.genus_mass:
+  hash: fe107a305009c66cf463e40778536fe1479d3dbff0d2c0543d4773ec0f25e655
   by: research preamble
 2NHV definite.genus_theta_series:
   hash: ac0fc320cbd781fec5288b9e7187527b29f39204f54b12c0f04f412b1b6761e1
@@ -21190,6 +21463,9 @@
 2OBU definite.automorphism_group_order:
   hash: 1f0029aec9986a7a1b1f6526dc1dbf2e4a84b883a1d82fc1f33d4adf9d5954c4
   by: research preamble
+2OBU definite.genus_mass:
+  hash: 67c91119ead72b399c7a6931f79a5e1b9e171ef19bc282da9b997f992c738a63
+  by: research preamble
 2OBU definite.genus_theta_series:
   hash: 40bcea527ceefc1d20826fa9e5da1992e0ec048ff1fe60c141d9ecdd1895d8dd
   by: research preamble
@@ -21249,6 +21525,9 @@
   by: research preamble
 2OCR definite.automorphism_group_order:
   hash: 5824c8a04184079b01ee69c5ff420c9c6fb000ae4bc98a0079834a583c9bb0d8
+  by: research preamble
+2OCR definite.genus_mass:
+  hash: ba87a02879ff771a6ad7f1fd1627c6f6357f37d28bfe3ae0564ac5e903ce433e
   by: research preamble
 2OCR definite.genus_theta_series:
   hash: 8a78bdc906d5e65af8fe01dd65468ce86b88d252fa0d1978fbf49a429bdcd6cd
@@ -21310,6 +21589,9 @@
 2OWA definite.automorphism_group_order:
   hash: 35f77e46d37adb34b83630805539ab5069def29f32bd87ce0bed8d3bdf8b36cf
   by: research preamble
+2OWA definite.genus_mass:
+  hash: 865cc046e3f87a8c8de55628f0ffa375c4557814688bffac87c79e627e702a0c
+  by: research preamble
 2OWA definite.genus_theta_series:
   hash: 23f3b3097ee28e3eaab061ed288ef7ce837deaa4de962dacbd8888f674be5237
   by: research preamble
@@ -21369,6 +21651,9 @@
   by: research preamble
 2OX1 definite.automorphism_group_order:
   hash: ab36c04f96d744faee8c6143b46b445bda49394f05872ec4b0aa2c9816f2d3de
+  by: research preamble
+2OX1 definite.genus_mass:
+  hash: d7ac8f00d10f14235e7a7cdbad8b900398e4c29ea76fab6a059d2a2fafa01bc0
   by: research preamble
 2OX1 definite.genus_theta_series:
   hash: 74e1e0549748394e01e47136f2560c73661b8b2393ddd1de09f66289cabecb00
@@ -21430,6 +21715,9 @@
 2OYI definite.automorphism_group_order:
   hash: 4be7975186a9007c4685fa209fe33fbc8857e41d7ddd9182a16f81430517bdb6
   by: research preamble
+2OYI definite.genus_mass:
+  hash: a8dd1cacc03f02ad70d5ca7cc05106ba542b3eb1e2826f1dbdbf3f8754aa5081
+  by: research preamble
 2OYI definite.genus_theta_series:
   hash: 3c01b4ec9f84641ce1bd7441ea52dceabcffc3541dd5a5c160bac314af5587bf
   by: research preamble
@@ -21489,6 +21777,9 @@
   by: research preamble
 2P3C definite.automorphism_group_order:
   hash: 698f1e4c057aaa89bfcf4a47d234045ab22d6bac3a9a649e5603b7c1bde4c092
+  by: research preamble
+2P3C definite.genus_mass:
+  hash: 1d6d4b2b90e1036a7a61e0b05c02ba35926d62366cd1967f649a632d519d8aa4
   by: research preamble
 2P3C definite.genus_theta_series:
   hash: c1368b9092ac85213641032915605f44f7a6e923c3a12d35c9470c918c25d28b
@@ -21550,6 +21841,9 @@
 2P8S definite.automorphism_group_order:
   hash: d6a4f4118247dd357f9d911350d6c5ca256f31dc3bab9c786a091842489226d1
   by: research preamble
+2P8S definite.genus_mass:
+  hash: a667d1f5c88cb30f4f4002c8d615fe31d41540140ee8b7bb946d65a780414e47
+  by: research preamble
 2P8S definite.genus_theta_series:
   hash: 175bf471cdd07ec3b50f445623b66e87081940d25398f925c1ccac1195a4f543
   by: research preamble
@@ -21609,6 +21903,9 @@
   by: research preamble
 2P9C definite.automorphism_group_order:
   hash: 1ae9993e70b066dd5064fada25740f0d4caffa9c4afe65cb6fa944ff6e2a8487
+  by: research preamble
+2P9C definite.genus_mass:
+  hash: 7fd55ffefb474bf9a1670a83978c81d8396d9c278ec78179069fd188d3444b19
   by: research preamble
 2P9C definite.genus_theta_series:
   hash: 5778a5ab6eb09bf1e52c86c2fb6be779689a6b509a01f9d668a8b016501c6e2a
@@ -21670,6 +21967,9 @@
 2PMN definite.automorphism_group_order:
   hash: 115ed444bbd3a7d08592be647726ec887efd1df5ec8aefb1d549e3d365ef7021
   by: research preamble
+2PMN definite.genus_mass:
+  hash: 057c1699d12f29811ad9212c23e97d701cccc1a86470dfa2a96a26844c326b10
+  by: research preamble
 2PMN definite.genus_theta_series:
   hash: 506f36e7a0ccd1ad0670462e94c61c42dad52e08d62cd3d769c044a432f45f95
   by: research preamble
@@ -21729,6 +22029,9 @@
   by: research preamble
 2PNL definite.automorphism_group_order:
   hash: 00eb1d9e1194af2d811380ffde3cb84536e7b251e7270a2f61e92b1e3cb622d6
+  by: research preamble
+2PNL definite.genus_mass:
+  hash: 4241eba3de4c22e5092a1cec43683359f9b9020095ae6dfb3f353391e0ca8660
   by: research preamble
 2PNL definite.genus_theta_series:
   hash: 53b3e9d6cded3b84c55b4c7f86950ffc216cacba65aef0c084dfb79cb6982ec4
@@ -21790,6 +22093,9 @@
 2Q5Y definite.automorphism_group_order:
   hash: 103fdf7166864b20de8a7016c6f3ac8d564566b0f05bba4a7e1f49e03ae543da
   by: research preamble
+2Q5Y definite.genus_mass:
+  hash: 8704bc8913f85fb202ce80d0078f1a70160e3c374ff20179c149dd9c2c3a952f
+  by: research preamble
 2Q5Y definite.genus_theta_series:
   hash: 459b23519ce10acc1905670bf762ad5c3b0a5e7aa217fc8b739b1ec54c7aff72
   by: research preamble
@@ -21849,6 +22155,9 @@
   by: research preamble
 2Q91 definite.automorphism_group_order:
   hash: f1310f3dced936fc6f3a4377affb5631e8f38297e251d7e92185f823d1833739
+  by: research preamble
+2Q91 definite.genus_mass:
+  hash: e25b29a148939ba37b26c59290923973b61fd0ef200f1321006b2ac5536b4e7f
   by: research preamble
 2Q91 definite.genus_theta_series:
   hash: 1be652ce0b6b3429ab0dd3aaf687297f5d4e0d31402ab2b007a16d8513c97de2
@@ -21910,6 +22219,9 @@
 2QGB definite.automorphism_group_order:
   hash: fd4398f99250b79dca638eb2182edbbb08fdf8cacc95b31cdbfe13edbccd19d1
   by: research preamble
+2QGB definite.genus_mass:
+  hash: b28724838f05166d5fcbf2df9fa5ca34af60a1789fff15a379e19f0e70b50c16
+  by: research preamble
 2QGB definite.genus_theta_series:
   hash: 42d3fbbadb5ccb37a62041651b1ce8dabad5cc6c10264a5874e5ba03c555373c
   by: research preamble
@@ -21969,6 +22281,9 @@
   by: research preamble
 2QQ3 definite.automorphism_group_order:
   hash: 8d3ab171cf226f10eede22cd870126a775ca9dae387e3b17d293cddf310bd81c
+  by: research preamble
+2QQ3 definite.genus_mass:
+  hash: 23b275f31533a324400b450a48688a24af25f999cecd5cefe0c99d9b45bab0ae
   by: research preamble
 2QQ3 definite.genus_theta_series:
   hash: 59a35fb2d8df1dc266d89d75beb02206ea4b56a0fb0256b9849a190fa65f8441
@@ -22030,6 +22345,9 @@
 2QTI definite.automorphism_group_order:
   hash: f9319493bbc5c32fd8d2901c48a610e87b73c39e6e2d71856f793dddfd2f6843
   by: research preamble
+2QTI definite.genus_mass:
+  hash: d3722fea9a15376bc956d9371590c7af296b46b2e7bedbbcbd401ba5c41ba4cc
+  by: research preamble
 2QTI definite.genus_theta_series:
   hash: d36fd73d28ad5cfc1f886bb8b3ba9259715367ea14c9df675a2510e677f89924
   by: research preamble
@@ -22090,6 +22408,9 @@
 2QUC definite.automorphism_group_order:
   hash: a95e1be266e65d8cfc103e747ae580e719f864aa0d4cf316dafbd116a3112e99
   by: research preamble
+2QUC definite.genus_mass:
+  hash: c76105603fa75b136738b895540710533216bdb452ec151e4e8ef7d48378ec84
+  by: research preamble
 2QUC definite.genus_theta_series:
   hash: 2b44465418eedca3c5f5f8a9b7eee9fb3d162031e083bdd917497378ff8b63fa
   by: research preamble
@@ -22149,6 +22470,9 @@
   by: research preamble
 2R06 definite.automorphism_group_order:
   hash: 432f98ec13c0831715450e873692dd9c4ebb6ebb304e3bbe9eae0b7dc451d5de
+  by: research preamble
+2R06 definite.genus_mass:
+  hash: fa6aa7667d54eaff5223aa8ee7373d25a1b56fdbc99f4b77dd2f3858910609b2
   by: research preamble
 2R06 definite.genus_theta_series:
   hash: 6c76a80a1d3a06914c0b44bddafd91824b98b8226572c2b0fe3b82e85d8ae164
@@ -22216,6 +22540,9 @@
 2R1D definite.automorphism_group_order:
   hash: 7961cc6ad1366b0d0efcb20139cde959b078d4ba7a17be80f792b93c33f946fa
   by: research preamble
+2R1D definite.genus_mass:
+  hash: cc233bff14be1b856ef6788eb0e2ca042930c9e0a8633e2fc411a731413994ef
+  by: research preamble
 2R1D definite.genus_theta_series:
   hash: cfb586c544e78759cccc7ecb5a986fd01fe7277859be1d7adc5e4d4096934f88
   by: research preamble
@@ -22281,6 +22608,9 @@
   by: research preamble
 2R7K definite.automorphism_group_order:
   hash: 0ac36db8087b42ef1bd26c681937b7ef43186f2bcec9aa1e1e7d9d92759828b3
+  by: research preamble
+2R7K definite.genus_mass:
+  hash: bd7572a6be6fe4a001a5942843422654ce22d2358332e242bbbcf5c2203bee61
   by: research preamble
 2R7K definite.genus_theta_series:
   hash: e1046f2e00ac65c8b5aaf8393643a7371be7eb71f54f011125d47aa787cd56f9
@@ -22348,6 +22678,9 @@
 2RK7 definite.automorphism_group_order:
   hash: eb28d051c60bd63f4fd0a2d8f00483aa8c62a473262ac6646651a662047147bd
   by: research preamble
+2RK7 definite.genus_mass:
+  hash: ab84fdde539b3812399473975497bb6684b4e7b4574ff84cc95a680e0d9f6858
+  by: research preamble
 2RK7 definite.genus_theta_series:
   hash: 56ca652c4ea71f6f1a46836828b1ffdc458871f26cd4c64cfd5c0187ba2f2608
   by: research preamble
@@ -22413,6 +22746,9 @@
   by: research preamble
 2RM3 definite.automorphism_group_order:
   hash: 4018298b54909251bc2622fec21850589dbd834a6129e631c8c0487445ec8d30
+  by: research preamble
+2RM3 definite.genus_mass:
+  hash: 8df1bd5fe517ce1150909d73b598c639ec585fe13e53d80533ca9f8c3e43cc0d
   by: research preamble
 2RM3 definite.genus_theta_series:
   hash: 4b616983590367302ba662472119742a466e71e902ff5c088fadf11cb1b1ae86
@@ -22480,6 +22816,9 @@
 2RMP definite.automorphism_group_order:
   hash: 239d9b62ef9e8986ec6e78f4d9566a1e7a3769e1cebc960f019371ca5f17e16f
   by: research preamble
+2RMP definite.genus_mass:
+  hash: 78ff4dc8a7b2b5d2c0fdf0d6387838886db0756c800b1cf473012bbff1a7c1de
+  by: research preamble
 2RMP definite.genus_theta_series:
   hash: d5304086d0ab889ccd5cf891ea940ccf26b474cc84ae37e99752ae2cdd1cc250
   by: research preamble
@@ -22545,6 +22884,9 @@
   by: research preamble
 2S8J definite.automorphism_group_order:
   hash: f76bb14e6086691ea35b5a76d3c9a234671521dae316bf6e19977cdec9001a5f
+  by: research preamble
+2S8J definite.genus_mass:
+  hash: 4846a2c2801fd419d846f0abfc10d5bfc8ca91e8dae8ec397c70688fbee640b9
   by: research preamble
 2S8J definite.genus_theta_series:
   hash: e789cec7c38a0fc2d1b23da4d0f62f2d8408730f235d47ae96ef8dc3e17976be
@@ -22612,6 +22954,9 @@
 2SCW definite.automorphism_group_order:
   hash: 327eacb201039b24cf8a1c5668a3cda34bb952049a0c746da1ea220a7b96ad97
   by: research preamble
+2SCW definite.genus_mass:
+  hash: 7b5593f85bd1315a7e472f0427bb541dbcd3c2e59745673734d6ceda59135276
+  by: research preamble
 2SCW definite.genus_theta_series:
   hash: 18905c02492e1d8067dee3ad1213843e3ca4813f24ee602c444a8ed93315086d
   by: research preamble
@@ -22677,6 +23022,9 @@
   by: research preamble
 2SD0 definite.automorphism_group_order:
   hash: 1cfb27172279e79db99bd0e560dd7d0377a917f0a1854bc072ae425e90e75ba2
+  by: research preamble
+2SD0 definite.genus_mass:
+  hash: 9d8e75eedeb1c8c2516fcc630864b1c04db87676110cf6ec48bbd480bbb1bc24
   by: research preamble
 2SD0 definite.genus_theta_series:
   hash: b37a4f62f4a0413159196cca3ad0617f02da5361ef4167b7799b87016349104b
@@ -22744,6 +23092,9 @@
 2SJG definite.automorphism_group_order:
   hash: eca144b496765699dc3050c5abbd3530f7d7c7ebf634e9972abd3ab7501ff1fe
   by: research preamble
+2SJG definite.genus_mass:
+  hash: 50c0faa140511b671859f3799c8cb9165eb83904cd347d677d4700d2c29cfa2d
+  by: research preamble
 2SJG definite.genus_theta_series:
   hash: fdfa87b056e6c0944e7954cbc5e0bf53445103dc1874cef4ab2b466751212080
   by: research preamble
@@ -22809,6 +23160,9 @@
   by: research preamble
 2T6T definite.automorphism_group_order:
   hash: 19b3e6dfebef4458678c38abedc453ebeb4cec76edeec4f7a8028f993bc37cbc
+  by: research preamble
+2T6T definite.genus_mass:
+  hash: 18f42e160681ab8244f81421cf64ed063550660d6a862ecaeb0675ff5036c873
   by: research preamble
 2T6T definite.genus_theta_series:
   hash: 8eca1184e49c5e4cbcc91d1fd40d0eaa53979ebd97517d6d7727ce2087d2cc98
@@ -22876,6 +23230,9 @@
 2TDI definite.automorphism_group_order:
   hash: 84aa74e7b12e01d0209ed2932e14af27fc29a940e3cb7c684ab08f8da3e9e8eb
   by: research preamble
+2TDI definite.genus_mass:
+  hash: 273affe0be836752a85ae566cfba10c36b004ea43c8018b1f182f2c9941725eb
+  by: research preamble
 2TDI definite.genus_theta_series:
   hash: d196304605072a8e94f542b0a7e2ad77baf06bcac4b049bfaa2991d74249d8b5
   by: research preamble
@@ -22941,6 +23298,9 @@
   by: research preamble
 2TKH definite.automorphism_group_order:
   hash: daca1e71d89300b09d85a3b5b9f1bce542c110e340f172947eb97ffef29772c4
+  by: research preamble
+2TKH definite.genus_mass:
+  hash: 08f6a735715df2a035f6c5b0229fbef3ccc78e46e6e6c880869b3ff6e1bb0198
   by: research preamble
 2TKH definite.genus_theta_series:
   hash: 597ac2ec45e61f7ca4144fdc4ad2747739c6a72922545043e90a15e494e61892
@@ -23008,6 +23368,9 @@
 2TU7 definite.automorphism_group_order:
   hash: b40338073b99cfea2ed975d890b24fcc90b0f964fe55d69d1bc322d9877ee548
   by: research preamble
+2TU7 definite.genus_mass:
+  hash: 42519ac17fe48c2cea33419d117902a24da3f075766b936960e40129b3996762
+  by: research preamble
 2TU7 definite.genus_theta_series:
   hash: 224be6112266b83b10e60b552f9b8405c96b80e1c7758f1878785edf1d88023e
   by: research preamble
@@ -23073,6 +23436,9 @@
   by: research preamble
 2UB3 definite.automorphism_group_order:
   hash: 12d6aff1748349a995bd2a6b51c3a989454f17829bad2407de4d69bf576ecddb
+  by: research preamble
+2UB3 definite.genus_mass:
+  hash: 9c3f8bd1e7b99a0dbfd4ac9758729158c10731b877980b80263087eb1db9f49a
   by: research preamble
 2UB3 definite.genus_theta_series:
   hash: b91f8ba27bd3a003837f5e87a41314a3b8e058961f66293c5d49bfeacdcda03f
@@ -23140,6 +23506,9 @@
 2UDC definite.automorphism_group_order:
   hash: b8dd4b5a5b209650cf79a6ad999729c947ddf88eeefd3304230ee3fb778ad79a
   by: research preamble
+2UDC definite.genus_mass:
+  hash: 5c7d66b506a8a03868358c631ee4b1b34f80bd641db96c9c20d3635c78079525
+  by: research preamble
 2UDC definite.genus_theta_series:
   hash: ae7a00b81424413ba6af844b09bd1c7e531334ac716688955cedb3aa41272b18
   by: research preamble
@@ -23205,6 +23574,9 @@
   by: research preamble
 2UIB definite.automorphism_group_order:
   hash: b09595b0e7c187e3b91a4be000cfa4138d53e0c6bb61c30535df036472752236
+  by: research preamble
+2UIB definite.genus_mass:
+  hash: f8adb181259d1d8c90567ce1a1fe9ac5bca03c4498ab445ce627560986597c8f
   by: research preamble
 2UIB definite.genus_theta_series:
   hash: 9606d66ff08b21b18d75fb26eaa140816f65d5a4f3ffcd39b58a81085e33d207
@@ -23272,6 +23644,9 @@
 2UPN definite.automorphism_group_order:
   hash: 1b75c197995618bfb3437b09375b8d020e97ebc38335c482a8568dd2e5cb3433
   by: research preamble
+2UPN definite.genus_mass:
+  hash: 60a54d42804154fef7640d70298b82d144f7a1bc834c11582dffacbe6fa0a4c9
+  by: research preamble
 2UPN definite.genus_theta_series:
   hash: 2a6ea734afd48ebdef5078369655297de7adef3ca06fe3dcd155508e2cb099e3
   by: research preamble
@@ -23337,6 +23712,9 @@
   by: research preamble
 2UR2 definite.automorphism_group_order:
   hash: bf6f3c8b26484b600f8191f2034fc72313866d11cbc2ab9b0a134654d07e6a68
+  by: research preamble
+2UR2 definite.genus_mass:
+  hash: d171363e4b44ff17ed4d454d670f3842b9e74d5df00513ba7c145e93ab802ef2
   by: research preamble
 2UR2 definite.genus_theta_series:
   hash: 6337dc59f34d38a89a285d13b931b7cf14fec8c5a50671e7ea1347789de4cab5
@@ -23404,6 +23782,9 @@
 2USS definite.automorphism_group_order:
   hash: ff530e5a406d792aefd92c0bbe9a0b32d409f4b4739c4c0afb6cc2f867b13480
   by: research preamble
+2USS definite.genus_mass:
+  hash: 0ce7b4d6944fb7117547eeffa6bdd13df4d40d8ee3f3316491c342d4bb4820d8
+  by: research preamble
 2USS definite.genus_theta_series:
   hash: 245c7d2dc97151cabcb3285e90c40f64beb133f65318f734576c34f24eacc726
   by: research preamble
@@ -23469,6 +23850,9 @@
   by: research preamble
 2V0X definite.automorphism_group_order:
   hash: b788a5706cf0268cdda523c4b10abb3ca4e10045d02ea412ec2aadaaa0136a18
+  by: research preamble
+2V0X definite.genus_mass:
+  hash: e28addc56459370777eb7938a452eba7c7984fae60fe3481e0d46fff6fbbecfc
   by: research preamble
 2V0X definite.genus_theta_series:
   hash: a2050f1dc8d1542b407e09d106370edf694dc1c8bc1d122035f4da7aa70ea417
@@ -23536,6 +23920,9 @@
 2V4F definite.automorphism_group_order:
   hash: 245c823e72bb686e44a93c38626c1af18fe2a9804a27218f125170c4e747681e
   by: research preamble
+2V4F definite.genus_mass:
+  hash: 5e648e95a2f3cb9907676820da24b639e75d6ab0d5a063c0075a160dd0ef63a7
+  by: research preamble
 2V4F definite.genus_theta_series:
   hash: 23fcc6cf7c846f2c0236782ba403371ad3079abf9f759268139ad1fe25ae00b2
   by: research preamble
@@ -23601,6 +23988,9 @@
   by: research preamble
 2VH5 definite.automorphism_group_order:
   hash: fa53ecc78f46c2ab707916c7481a5830dbb984392e24e4e0dd21e8fed48c7864
+  by: research preamble
+2VH5 definite.genus_mass:
+  hash: 18a19f5d99a3dc51b49fff511a00fd7bc040ebe7d19c46114ef591e6412e5e3e
   by: research preamble
 2VH5 definite.genus_theta_series:
   hash: 6efcd8047173eafdd2ad0973cb83294e0dfcfb7cb5581a3e9f7092c1c14f8b38
@@ -23668,6 +24058,9 @@
 2VIL definite.automorphism_group_order:
   hash: 9c1a4243c260da4fbdf3a2a49400ca4a9126199691a152409787ddbaf741e916
   by: research preamble
+2VIL definite.genus_mass:
+  hash: 9c479ab0367b56793259cb7f36e8c6a5c331843d2b3cb807c6badcedf3474deb
+  by: research preamble
 2VIL definite.genus_theta_series:
   hash: 36bf73be3ece02c7f9289ad9975af123069c51bc5ed345026fa7a2702999eca0
   by: research preamble
@@ -23733,6 +24126,9 @@
   by: research preamble
 2VIR definite.automorphism_group_order:
   hash: ab14cb1fb8808b24e181ca852dd90eee467f9c59cbb788879193ed3538b7b170
+  by: research preamble
+2VIR definite.genus_mass:
+  hash: 0fd22855cdf8e55a94681f4c9e98abc292fcaf01c2bf8ff13776c1253d717e2a
   by: research preamble
 2VIR definite.genus_theta_series:
   hash: 6fa5d37382a18fb6c4078a4538ef6af352963d193609a12dfb69422638848b7e
@@ -23800,6 +24196,9 @@
 2VVE definite.automorphism_group_order:
   hash: ce7b1bc3884493ba0e1f3c254f09e5a6aa556c7ad758c38e2f61adcedfebff9f
   by: research preamble
+2VVE definite.genus_mass:
+  hash: 7751370ba3c2dabd4bf2e3f72cfe608c712d886d0b523307418a3c325caef617
+  by: research preamble
 2VVE definite.genus_theta_series:
   hash: 6e1fff057ccd59bb2977891399769f1c18e2d3870175605253e3afe75c687563
   by: research preamble
@@ -23865,6 +24264,9 @@
   by: research preamble
 2W2E definite.automorphism_group_order:
   hash: dac42087a18938297b13ea7ee5cb356d6b0c74d1f4cc05c2a7ddc3b9c690235b
+  by: research preamble
+2W2E definite.genus_mass:
+  hash: f99b79e0df466f8148e1c4c1b86c2b39187313646069f26e640ae08dabaee124
   by: research preamble
 2W2E definite.genus_theta_series:
   hash: b9f07c0ad1a30da4b559ad797b0ef1032ca2bb7a6da4d804633766a152a0fafe
@@ -23932,6 +24334,9 @@
 2WA1 definite.automorphism_group_order:
   hash: 25347137581a8b6dcb3db54e99eea74e4a618b562a135da4cb25d8e48f580272
   by: research preamble
+2WA1 definite.genus_mass:
+  hash: 196237ec83fea834a9e5e400768330a2b85711d03db13bbd18e8159bb65aeabd
+  by: research preamble
 2WA1 definite.genus_theta_series:
   hash: b11ab953f5e54eab89638adbbe904ff8811252f472f768af27d750868c6007c2
   by: research preamble
@@ -23997,6 +24402,9 @@
   by: research preamble
 2WBP definite.automorphism_group_order:
   hash: 3546561f712be44e66229e03d33dbd2901dbe58ba8eaff7219e56c5c1bb530a7
+  by: research preamble
+2WBP definite.genus_mass:
+  hash: 8190a27e10f05d8c4008c592e255c9877cf761a8b965ddc1567fcc4c2fb58058
   by: research preamble
 2WBP definite.genus_theta_series:
   hash: c5709a1526c5a64a21824c3e50a4d68325107ecb6a85f3633fa0edbe3c7ac0e9
@@ -24064,6 +24472,9 @@
 2WD2 definite.automorphism_group_order:
   hash: 77694136fc15b3fc005dcb12639579372ae8337be3eb2f0a8ec375cec7ad40c6
   by: research preamble
+2WD2 definite.genus_mass:
+  hash: 918c1f72dc0ae85417bb088dd287c2f9cdec6dd31f540ce79cc24cd4c076bc52
+  by: research preamble
 2WD2 definite.genus_theta_series:
   hash: ea06058ececc2052381996891a9735baf9dacf1cd9986f998b417ef0b7c3a405
   by: research preamble
@@ -24129,6 +24540,9 @@
   by: research preamble
 2X1P definite.automorphism_group_order:
   hash: 9ef68e5431cd5ebe9265413e0fcb67c4214b8b6466d2c4323dd0f0ae5a3965a5
+  by: research preamble
+2X1P definite.genus_mass:
+  hash: 6a5c04858ef18e9c83f3496b9638d62cdbecfe00ab03b2870d02f8b8ffb9b0a4
   by: research preamble
 2X1P definite.genus_theta_series:
   hash: a6a9b0f7bc8c1a669d1d2797dc7498e7c19f2509a45fe96c1f4107ca13c6fa35
@@ -24196,6 +24610,9 @@
 2X7R definite.automorphism_group_order:
   hash: 0ba9b2c4067651a4da30b976eb7d98ee6fc45762a15d464467db7f41efd87a3b
   by: research preamble
+2X7R definite.genus_mass:
+  hash: 30709a1abc66bb05b1fbc8384d10c20d81728685f975244ab22b6d46463a2b95
+  by: research preamble
 2X7R definite.genus_theta_series:
   hash: 8446933a0848dcd8b3b4b15f9f79208a94dddeb5cb8eea700199af90b6764959
   by: research preamble
@@ -24261,6 +24678,9 @@
   by: research preamble
 2XEJ definite.automorphism_group_order:
   hash: 6dac7622a8c3f41a5862e2a785d351c087ef6f38af65e2f5c362837365a1bcc3
+  by: research preamble
+2XEJ definite.genus_mass:
+  hash: 60818c41944a1e0bea27c0914440aa67aef3cfcd89d1de37d87ec536776c58c4
   by: research preamble
 2XEJ definite.genus_theta_series:
   hash: c3954b8f3a0d21af9246bdcc7bc5ab0a42bf019994e800f53e82009cf83f5b03
@@ -24328,6 +24748,9 @@
 2XKF definite.automorphism_group_order:
   hash: dfd76f71f835959cf619dc0cab2399e092da6cabe94e46fc60a4dcf1df944a1d
   by: research preamble
+2XKF definite.genus_mass:
+  hash: 4a06ef7a4fd72b1adce79ac70de45fd572f28123892305923eb2600ace011e9e
+  by: research preamble
 2XKF definite.genus_theta_series:
   hash: 507289aaabb1543b6994e6784fdb4461f0418b12aa1020ad975e5ee93a119845
   by: research preamble
@@ -24393,6 +24816,9 @@
   by: research preamble
 2Y32 definite.automorphism_group_order:
   hash: c3b3f5ea1b45409f9d60c0e0cbf5d3cfed5a34f9642aa63d3a0972dfd2d83468
+  by: research preamble
+2Y32 definite.genus_mass:
+  hash: 64cbe96aa0343aaaf97701cfc8771d390fdf3ee42af050ba0edaca982e2cf877
   by: research preamble
 2Y32 definite.genus_theta_series:
   hash: 5c90d224bd4f08d664c295f9ba564f05765c9eabfa91df662edf0ece5907a40d
@@ -24460,6 +24886,9 @@
 2Y33 definite.automorphism_group_order:
   hash: bb6a0d594a9f98d8e91e52b69b8187f1ab3907d76d8f26b89c08c9dd761c67aa
   by: research preamble
+2Y33 definite.genus_mass:
+  hash: fd038bc830e3202d7bac32c555abc8a227f2f13e76477a3106931dbe4492bb25
+  by: research preamble
 2Y33 definite.genus_theta_series:
   hash: 07aa0b6f57250ad3e60104538e16fd1eff7014b68683ff6367e06fbbe1dfa78c
   by: research preamble
@@ -24525,6 +24954,9 @@
   by: research preamble
 2Y99 definite.automorphism_group_order:
   hash: 2bb63a9c1ff8da8605a4116f56c6e5d50ce68196fe3ccbd7c056acb178c306ba
+  by: research preamble
+2Y99 definite.genus_mass:
+  hash: 604c407a927c295b75c1633ddb833aef2e9956957162788a51ad518cc871a998
   by: research preamble
 2Y99 definite.genus_theta_series:
   hash: 20eaccebe363375fd4354e4374872d392924b9e46d942de0711cc148065b0cfe
@@ -24592,6 +25024,9 @@
 2YDG definite.automorphism_group_order:
   hash: 809cfc9ef1ca467493bb200e8240de60e4f80f4a0d1af3c8d32f0b548247daac
   by: research preamble
+2YDG definite.genus_mass:
+  hash: 42f768c9bc242f8b97524b30da2ecfcded6fa401567541d13fbbbe13118adae7
+  by: research preamble
 2YDG definite.genus_theta_series:
   hash: 8d5a19a9b2f3a98908d61d979deae4e738d553d8d57df2defb03763726a6b800
   by: research preamble
@@ -24657,6 +25092,9 @@
   by: research preamble
 2YFY definite.automorphism_group_order:
   hash: 1686443fbea34dc7712cf7cd7da541c7a9abb71e6130f81809f96439374d87f0
+  by: research preamble
+2YFY definite.genus_mass:
+  hash: c1ea5b63cc742ae9bae5840c87f1859ed20d485e51f29d01ce4fcb37206c4380
   by: research preamble
 2YFY definite.genus_theta_series:
   hash: 61656cd4585d419f8064136964ee9aa6ab06183965acea00f611c7182bd89719
@@ -24724,6 +25162,9 @@
 2YUF definite.automorphism_group_order:
   hash: 625407ba88e6bfca5a7f4d13ba72b5e57880ba47e15875e71bd562bc11895210
   by: research preamble
+2YUF definite.genus_mass:
+  hash: ab1b49e4afc5d3c26fa5021486fa35e439faa6d2eee34087171a7f09107e8814
+  by: research preamble
 2YUF definite.genus_theta_series:
   hash: dbca465a201716d8c3427061b21407038e17f3a620be1ce11e4f783d2d00e1c2
   by: research preamble
@@ -24789,6 +25230,9 @@
   by: research preamble
 2YVC definite.automorphism_group_order:
   hash: 46294c7ea63ad1e700281e215590d90816a79241d4781a8a38f19f99fd77b6a7
+  by: research preamble
+2YVC definite.genus_mass:
+  hash: f7a1ef5ab239c1211c4ea9c665ea5be9f05ad309b2ce5ac065958eab697c8975
   by: research preamble
 2YVC definite.genus_theta_series:
   hash: 4889b7effef4c7de2cf4c763c61bc11f0cdcebc1ca7eab852c70fdc4f6a6906d
@@ -24856,6 +25300,9 @@
 2Z58 definite.automorphism_group_order:
   hash: 4ed0a5575b362e955175bde023b5e13d98a5946b320525638f459772e82881a8
   by: research preamble
+2Z58 definite.genus_mass:
+  hash: ee31bf1cbadee21e12aefcd9689984db1166c2055dcd990757bdcb653a4b23e7
+  by: research preamble
 2Z58 definite.genus_theta_series:
   hash: c9f6d743e3a68a166da6a97b5a69825ee0a09ac2f7db9ed2406f48994fd002b0
   by: research preamble
@@ -24921,6 +25368,9 @@
   by: research preamble
 2ZBD definite.automorphism_group_order:
   hash: 374220566997dfbcbf6e63e26e72a20309fa6ab2b5feae849e61fa01ba5f9c50
+  by: research preamble
+2ZBD definite.genus_mass:
+  hash: d005bb48b2fd258b59c947055624f745f9894ae96b288d09364f5027a41ca106
   by: research preamble
 2ZBD definite.genus_theta_series:
   hash: 544a9d25fe58637899953ede31f45bf52d91cf0a902d6fcaf0bd93d6502c4270
@@ -24988,6 +25438,9 @@
 2ZED definite.automorphism_group_order:
   hash: 18e9d9503f50c512e3405ea54e681bab417a96f79c19a940a96b7a163f8e9fd7
   by: research preamble
+2ZED definite.genus_mass:
+  hash: e2d113e824f6b121cd609d1133b57a16c0baffb2294640aff4d1cf0aedffa03e
+  by: research preamble
 2ZED definite.genus_theta_series:
   hash: f9a70e85518506d6afee65487d5820a854605974271766f0ea937ba6c2efd9f7
   by: research preamble
@@ -25053,6 +25506,9 @@
   by: research preamble
 2ZIS definite.automorphism_group_order:
   hash: 71a1638a2e45c977d77d2390963a6d0f5a1ae1cfedceb304432508227916b0ba
+  by: research preamble
+2ZIS definite.genus_mass:
+  hash: e7b49818038ad1e74fa83da120d96995df462fd2d2cb16cc756cb34b5aaef253
   by: research preamble
 2ZIS definite.genus_theta_series:
   hash: 4f88948185d4dadef972916d64639794434e014666ef5065328d63817c37e5bd
@@ -25120,6 +25576,9 @@
 2ZKD definite.automorphism_group_order:
   hash: a1ede5ff7b0c7287f35d6c52502d25af2de2a499e533bd02e94637f2f23e1591
   by: research preamble
+2ZKD definite.genus_mass:
+  hash: 490dcfb0a1d6c239e0687e31847784d2732183b4b1fdc62c5ea435b955d14dde
+  by: research preamble
 2ZKD definite.genus_theta_series:
   hash: 4b1c11a695b98e17b65774d8fbc45cf06a9874a428f03a1bfb460c5a2eef2601
   by: research preamble
@@ -25185,6 +25644,9 @@
   by: research preamble
 302A definite.automorphism_group_order:
   hash: 87b35331aa3137f0479a2f432de8ae3a719e992e6c9c1254242dad3f21b68b6f
+  by: research preamble
+302A definite.genus_mass:
+  hash: 65b9d3ec43b6d8b4ad5d987e90a69df877175ccc65a36bdd80c4fcbedf82270c
   by: research preamble
 302A definite.genus_theta_series:
   hash: 2dcd2ebfb282f6d37314f4f143ebc482cd416f96b4e8c9df735b5f87053eeb29
@@ -25252,6 +25714,9 @@
 309I definite.automorphism_group_order:
   hash: 56268aa0c669fe84c1bde38b713eab2b132cdf832a5eda2946149a335fca6287
   by: research preamble
+309I definite.genus_mass:
+  hash: b1373169108d51e386351fa0ee9a33855317d2f1fd85d503f5df37cd6492cd6c
+  by: research preamble
 309I definite.genus_theta_series:
   hash: 6d0601d3f25ac94fdf4d16cad00b5ad608e7d001123ccc156720e5609e795f73
   by: research preamble
@@ -25317,6 +25782,9 @@
   by: research preamble
 30BH definite.automorphism_group_order:
   hash: 95f4d198899b18e522439f3e92e19b9b49965f2c691248056036cc537daf218a
+  by: research preamble
+30BH definite.genus_mass:
+  hash: 24fc8abd4c08cd52afbac94d3fc2c8224b008161db979e384a2027eea261049f
   by: research preamble
 30BH definite.genus_theta_series:
   hash: fbcede5d848c17f0e347367b39ac2546b8334365b8d859ad8bc5350d12ef9f83
@@ -25384,6 +25852,9 @@
 30ET definite.automorphism_group_order:
   hash: 4693b31f241d0e63eebdd8d90f38144b902d98c6acc8caf6a3f3c43a37b54a3f
   by: research preamble
+30ET definite.genus_mass:
+  hash: 518ba96a570b65c34abba332bc6aa0c841dc288bdfb09d9778fee1c3400f08bc
+  by: research preamble
 30ET definite.genus_theta_series:
   hash: a41b131fcbcde93f4f30f44b4f75e48258b598d4bc0317f0868ad033371157a1
   by: research preamble
@@ -25449,6 +25920,9 @@
   by: research preamble
 30ND definite.automorphism_group_order:
   hash: 049c67ce3ac7384e16f6753722e7687cdd0752522be69cbe20decec89c47420a
+  by: research preamble
+30ND definite.genus_mass:
+  hash: 56eb9ee9546afae1448dd62a02111ca6ac80df40c0c44a0e619501ef4900e836
   by: research preamble
 30ND definite.genus_theta_series:
   hash: f7996a353a299f5b22c03edcaf4eeccce1d8eaeeb82ee99e3f076f7a441e5793
@@ -25516,6 +25990,9 @@
 30PI definite.automorphism_group_order:
   hash: 04350e2eed0cdc1c0ea2b59faa970bea3228c6446bcc7f96006feeb36eb7ea8d
   by: research preamble
+30PI definite.genus_mass:
+  hash: bb0c743f36c625cfd4a8bcbc065e9c4ab25fb64d663b07918ddffb0b3d916351
+  by: research preamble
 30PI definite.genus_theta_series:
   hash: 0aa5dd68cff4dff11f288f317701293500aa63ecf9f2633761a6c6d0abe898f0
   by: research preamble
@@ -25581,6 +26058,9 @@
   by: research preamble
 312T definite.automorphism_group_order:
   hash: d3f7f04ca6311aea278ebb9c56f77f3090c53f4f22a938a4aa3c3a54f0bffc1d
+  by: research preamble
+312T definite.genus_mass:
+  hash: b77a3c8370d4c8f910dce97f91a38d3d37d5c50f78c1d10b90f73044ba686d04
   by: research preamble
 312T definite.genus_theta_series:
   hash: 7cef6324c31a8b99d642c140f189e661ac7d112d3b2fc6e8dbd38ce96a996dc4
@@ -25648,6 +26128,9 @@
 3147 definite.automorphism_group_order:
   hash: 67aa478d2e3d745a484c05657f2019a22844661f2e4806bd1d1e9697e07740bf
   by: research preamble
+3147 definite.genus_mass:
+  hash: 873127dcbe97bdb66f15dd8d5a4437563a490b0e2906735f8d67244a8b3f7344
+  by: research preamble
 3147 definite.genus_theta_series:
   hash: 739cdfc66e71a7b884fd8d6b66d847a4c863d33a202f15a760a87ea6c4d0be62
   by: research preamble
@@ -25713,6 +26196,9 @@
   by: research preamble
 31AR definite.automorphism_group_order:
   hash: 0f0a742b4fcbd8d7523868306a5b553c541ebbc9f0f38ef396c6becbdba19921
+  by: research preamble
+31AR definite.genus_mass:
+  hash: 54827a01134a1b7173c472ed124ca38dc6e221beac997277e2825b746b28de39
   by: research preamble
 31AR definite.genus_theta_series:
   hash: f99576350a2b0159d43c31c84f10f0c2254aacac23ff43cd692fe99d5f13b3b8
@@ -25780,6 +26266,9 @@
 31HE definite.automorphism_group_order:
   hash: 88e11018a6c8694c7f69a8ee3fe4542e2d0d4a815a8e4f96658d733f24e9375a
   by: research preamble
+31HE definite.genus_mass:
+  hash: 028c92101eebb5a1496dea37118b0029a1652603e2e4c41f9c2cb9c279ca859e
+  by: research preamble
 31HE definite.genus_theta_series:
   hash: ac59da7203fd2a3997acc64fbf5360b8d1083c1a45e7c78c135ab7a46c666edd
   by: research preamble
@@ -25845,6 +26334,9 @@
   by: research preamble
 31L0 definite.automorphism_group_order:
   hash: 51a8e77d97165d45807506752386e6b3101daf646fc066a47218e5fcd9de6a7c
+  by: research preamble
+31L0 definite.genus_mass:
+  hash: 4d9b6a45142f86f136e09cfd266f53f4f17d70b3255d43f8889a894b9fc582cc
   by: research preamble
 31L0 definite.genus_theta_series:
   hash: c1f86766a9df422492570a22d9e9186eee253c3417a1264a7ae2648df92d00d5
@@ -25912,6 +26404,9 @@
 32K6 definite.automorphism_group_order:
   hash: 40cfe6bfb084287a31d4df1af7977a87ca790b61e56018b737fcfa92285eea64
   by: research preamble
+32K6 definite.genus_mass:
+  hash: cd8014a6d22d6752c50eaf13517de25a1aeb9e8f3895506ef3c22a6cb1c42d9d
+  by: research preamble
 32K6 definite.genus_theta_series:
   hash: 0a844ea59b0f8e4c68f9bc0939d3a9c3ecfa743cea5dacf35d4722e4f970bab6
   by: research preamble
@@ -25977,6 +26472,9 @@
   by: research preamble
 32KC definite.automorphism_group_order:
   hash: f23da4bb7818c5c52af1052937c663674f9698968e1f2321da9f627743228938
+  by: research preamble
+32KC definite.genus_mass:
+  hash: 6c17302d991d84b0fee9ce28e9a6aea96469d196018ab2fbd220e63fd3764268
   by: research preamble
 32KC definite.genus_theta_series:
   hash: dd78ed70cda63a463a9c84e701b2bd2866a5679b5dda875f9606ed88ebe05a38
@@ -26044,6 +26542,9 @@
 32N0 definite.automorphism_group_order:
   hash: c98854273d130c6c4d617df7383c4b24e1a048b51a7ad23102fe015538e3d955
   by: research preamble
+32N0 definite.genus_mass:
+  hash: c760bb002dd4b085b5e1d369f1b00ed1a5d80cbfae8a180bc161a1b6c8646f40
+  by: research preamble
 32N0 definite.genus_theta_series:
   hash: 275ef35386af5bb790d3659fb86b6e321d7929fa8780068e2d383f5f25696e14
   by: research preamble
@@ -26109,6 +26610,9 @@
   by: research preamble
 32ZF definite.automorphism_group_order:
   hash: 32ee2c7cbbd0c4f86203f40bd1299aa04f5bd28e2a96d34dbdc6e31e752f0b76
+  by: research preamble
+32ZF definite.genus_mass:
+  hash: 677d0320ecd5c02337b328a91e02a87c11b127c99e18558b4a13477ff7d84c92
   by: research preamble
 32ZF definite.genus_theta_series:
   hash: 53314fc3e937d9783c8442ac420a629d771bf3c31d187773ba3e3ad708b77abe
@@ -26176,6 +26680,9 @@
 335A definite.automorphism_group_order:
   hash: a4982212405ea5943255159c9f2f9e06bd71627bb89b12980d134113a2b1cb99
   by: research preamble
+335A definite.genus_mass:
+  hash: 73becd85e339ad99d813b22d8230746c6fae8c994a91e42675062b76e56b7600
+  by: research preamble
 335A definite.genus_theta_series:
   hash: c0980adf0b0592b8d0eba08b9ea362850b8ed45e0406d1c50e529a4523ae057e
   by: research preamble
@@ -26241,6 +26748,9 @@
   by: research preamble
 339X definite.automorphism_group_order:
   hash: 1d2bd9b3c86df8aa59c265217dc8b213952c05fb24b4d3547cea8c95e1ee207b
+  by: research preamble
+339X definite.genus_mass:
+  hash: 70b6a8272aecad3b7dc57da1dd9470392c799d819d59ecaf33746f4a4f15f9d1
   by: research preamble
 339X definite.genus_theta_series:
   hash: f56b749b17693368add1e883c1efeffdae3353940c1b1a03d8640f11836bf586
@@ -26308,6 +26818,9 @@
 33G1 definite.automorphism_group_order:
   hash: 013cab8c35b5c096fa7464ca1c07ab26cd8000a57f02868bc242ee2a64addf6b
   by: research preamble
+33G1 definite.genus_mass:
+  hash: 2826c65bcec0f8154f7bfd13ff4f1eeae6b58144aeb3ef239fb6d65041704a4b
+  by: research preamble
 33G1 definite.genus_theta_series:
   hash: edad68d6e5a3096ab3aa0e7434f2db6c5843edcec7f391469bb98f2d682875e4
   by: research preamble
@@ -26373,6 +26886,9 @@
   by: research preamble
 33H9 definite.automorphism_group_order:
   hash: 336a8f9702d5e0336e4f3cfc4444fe9449cfc93b6a0d4256e04cd64c5f59d3d0
+  by: research preamble
+33H9 definite.genus_mass:
+  hash: 7dd7d92c1e73bf602863a8ca1234531c51df0be1fd4c0e7fad516048e36f28f4
   by: research preamble
 33H9 definite.genus_theta_series:
   hash: 1d6cf3fadfd59b06de79661685dc884c8e0fce4ef04a5e2de6ec8bdde6d73fd5
@@ -26440,6 +26956,9 @@
 33OG definite.automorphism_group_order:
   hash: 09ab221fda753e271b742121dd3d443deb175b390c6b4731bbbfb2d325386e72
   by: research preamble
+33OG definite.genus_mass:
+  hash: 698e6a3ec93dc7f2eb70be1248e898e5cb34230a1dd33c8622de18d7b5fb8560
+  by: research preamble
 33OG definite.genus_theta_series:
   hash: 48b1164e3a3e77d2bd305ad9f703c8148d76fdf01f0398f5a46382885e610f0b
   by: research preamble
@@ -26505,6 +27024,9 @@
   by: research preamble
 33YP definite.automorphism_group_order:
   hash: f06ea112e2ca73f987de65ba96e679d1c953be5280499d6f904bfd941158dbe9
+  by: research preamble
+33YP definite.genus_mass:
+  hash: c92cce119a1adc312d66ec4df0cda1e0eafddd51ff31778413d4353bb9509521
   by: research preamble
 33YP definite.genus_theta_series:
   hash: 4dd35d62f86bf4b1c0c15c17a33cc1789f211a340c77038da4f208e4215da9de
@@ -26572,6 +27094,9 @@
 344K definite.automorphism_group_order:
   hash: 30a54011e6f294e5639b78060200219c66c74f839f7ca6a72dc4d0a10910aa71
   by: research preamble
+344K definite.genus_mass:
+  hash: 772e9d77417e80c5abb55df05222d010e5ca256f33dd2980cd65a865fcc1dc26
+  by: research preamble
 344K definite.genus_theta_series:
   hash: 1ecab25d80fcc23771de6c2e6c642246545abaa2ea195f70b91619d0f3bff4ec
   by: research preamble
@@ -26637,6 +27162,9 @@
   by: research preamble
 3473 definite.automorphism_group_order:
   hash: 3ff1ac4d810c85f7d65d260241ae48ea92a2d59d47dce872fff7a56f6e89456b
+  by: research preamble
+3473 definite.genus_mass:
+  hash: 1c4d5d01df3e4daa88852b1d3723925acf8046e5c44a61f2497a4e86693aab1f
   by: research preamble
 3473 definite.genus_theta_series:
   hash: 8cedfb55ce797a5b8d2ea80cfebc24c589a602a84dc690278d2fc4187f087aaa
@@ -26704,6 +27232,9 @@
 34CA definite.automorphism_group_order:
   hash: 321412f024423802db8589d01c18a4f17a79ea3429c504051e644483802fa607
   by: research preamble
+34CA definite.genus_mass:
+  hash: 52276f579274e8c518f7e95272618f2de3b2b8fe3abcf944e37c75e29c0972eb
+  by: research preamble
 34CA definite.genus_theta_series:
   hash: e3ad031db52a6ab9f9194941c4ed7096c4cf7283f56ca4fb982cde1ff9478a7a
   by: research preamble
@@ -26769,6 +27300,9 @@
   by: research preamble
 34LI definite.automorphism_group_order:
   hash: 005ccff7324508b32bc9d6db5875b695c5ac785db3b66c24c7419b5684257c64
+  by: research preamble
+34LI definite.genus_mass:
+  hash: fc998ae1cd50f09b1ead3d89d50110437a2f3182583078dcc451997943bb2c94
   by: research preamble
 34LI definite.genus_theta_series:
   hash: fb26a0643c7a3d243f1276080657a28507debbc4dc4d08bcf6a4289ad29d4d90
@@ -26836,6 +27370,9 @@
 34NN definite.automorphism_group_order:
   hash: e0266a1128634de19ff0e82db2965e4e0c0bbdd80140dfbc50293285679442e3
   by: research preamble
+34NN definite.genus_mass:
+  hash: 9a166399c968106f3e9fba7e0861b2614196766f946478eff3452f1c4de136d3
+  by: research preamble
 34NN definite.genus_theta_series:
   hash: 4192eb407c25a70f77efe9645571e7721d7060b506321c8e523ce761226c9453
   by: research preamble
@@ -26901,6 +27438,9 @@
   by: research preamble
 34NV definite.automorphism_group_order:
   hash: ec666cb336220859e000250e7b9e42353048778c9d730d691580bc46cae324b7
+  by: research preamble
+34NV definite.genus_mass:
+  hash: ade4661abd7166b1434bf63af163a7170fa0771ca76cd0baef74dd9f6c2f036b
   by: research preamble
 34NV definite.genus_theta_series:
   hash: b86d103b0a8614c7eb1d57c1f045e8661cc26c93a05cdbcd33843680e71b8958
@@ -26968,6 +27508,9 @@
 350E definite.automorphism_group_order:
   hash: 94fc553fe86c74a6ee9e2a98cd304708b68dcb9faec7865d3308524af87d8aeb
   by: research preamble
+350E definite.genus_mass:
+  hash: 4cfc3724733e36c079326814eee720c2e9f5b52f822d10e040a0fc84422b76d4
+  by: research preamble
 350E definite.genus_theta_series:
   hash: 3236318fffa12a8537f7f36120eab5f02a5f8fd0cbd79be9bc4b9af119bbcdc9
   by: research preamble
@@ -27033,6 +27576,9 @@
   by: research preamble
 3510 definite.automorphism_group_order:
   hash: b42b59b1d16d865c6ceb12d7ed3900ae492ef9d5404cdfbef1fe559b425f0273
+  by: research preamble
+3510 definite.genus_mass:
+  hash: 7b029117c090b8bfa12f94aecb8840021460fa197763ceeb6f45dc35680a7810
   by: research preamble
 3510 definite.genus_theta_series:
   hash: 5d73bb751e7eb5213a811b4c1b97ac010035669d4186042d7c8198912e6d1991
@@ -27100,6 +27646,9 @@
 359A definite.automorphism_group_order:
   hash: f150f25f2e35cc73072670b22260aa5bf1a7e135b0481a1c1a5142d2cf0b22dd
   by: research preamble
+359A definite.genus_mass:
+  hash: 411780ed9d6d638569c7ff302920677a0a269d9618b703dea8bc3596597ea7c2
+  by: research preamble
 359A definite.genus_theta_series:
   hash: 68e49074a7e269ce9941bdc1ede2c2b0036444a4cdf6adbbc6db5999c5b7cacf
   by: research preamble
@@ -27165,6 +27714,9 @@
   by: research preamble
 35EB definite.automorphism_group_order:
   hash: 029b1c2c5b46e34f2e4963a2019fdf5cb39cb789b66b7abc736c56c7cf8e4ad4
+  by: research preamble
+35EB definite.genus_mass:
+  hash: 007231ae35d36f36715490daba1877d86cde9710c25bba3e8294d819cbb2a677
   by: research preamble
 35EB definite.genus_theta_series:
   hash: 4d8f3207db7b270318b059b6de36103884f4a83b0b569f6d2a9d02dd59563a39
@@ -27232,6 +27784,9 @@
 35EM definite.automorphism_group_order:
   hash: e850d80f3e953f57d7b9f90f71f7fe6ad9d7d12009b3c43673fdc57cc090a36b
   by: research preamble
+35EM definite.genus_mass:
+  hash: e2a3caec674e21e64e637cf44b9faae0f75c3b5218b61ed9a9fe2970f1c1f83b
+  by: research preamble
 35EM definite.genus_theta_series:
   hash: a50176d77e10e634f4e3bc649cd6eec78195478a0e1dadbd228eb44967a477f7
   by: research preamble
@@ -27297,6 +27852,9 @@
   by: research preamble
 35GF definite.automorphism_group_order:
   hash: cffdd705c4527b77beadb132fabea2f86e1fc79c8d641d1dea459dd1fd08eba0
+  by: research preamble
+35GF definite.genus_mass:
+  hash: 895c74579540b7f01fe70c864b9594cd83e09b57b74692200b52dc903a77ab39
   by: research preamble
 35GF definite.genus_theta_series:
   hash: 81f3d50e0b210aeddaa8b5a0ae87244a477681167d8a78d5a93be5940b116b7b
@@ -27364,6 +27922,9 @@
 35ID definite.automorphism_group_order:
   hash: 8d691859c0948ab985195182481914734bbcf725bc2e915dce0347879eb6fcb5
   by: research preamble
+35ID definite.genus_mass:
+  hash: c33d720bc1f7d0a3c34810fc402ace39f0ea9981bc63c817a90d256a9b9de8fe
+  by: research preamble
 35ID definite.genus_theta_series:
   hash: fe38192f550943650e122c723a2fc743c1cc66abb6efea34d94ae0e4ddb96426
   by: research preamble
@@ -27429,6 +27990,9 @@
   by: research preamble
 35OF definite.automorphism_group_order:
   hash: 4409589c6a89274c7a506565349100c540451adaddb8e6629c6c1bcbb6422a55
+  by: research preamble
+35OF definite.genus_mass:
+  hash: d92c70b27acab0ce0e6068d6f240f0b1ef332c9f1b37e226ba99cc8670252fac
   by: research preamble
 35OF definite.genus_theta_series:
   hash: 2703b83a6836641657a13186bace131ca7f91f7f13a3f85ab4347e61f46f8309
@@ -27496,6 +28060,9 @@
 36FX definite.automorphism_group_order:
   hash: 40ac634b40669e0bad63938ebcba4e4c96bf3709a12b1c8ec69a2191dc29d1d1
   by: research preamble
+36FX definite.genus_mass:
+  hash: f26f7c48394bd72122bf4b00a41cad0614d4325040435c3462a38eaceeadda69
+  by: research preamble
 36FX definite.genus_theta_series:
   hash: 3aea642391d3b556ea4095f5479044673f9e7bd768ba59a301221b3b1daa7880
   by: research preamble
@@ -27561,6 +28128,9 @@
   by: research preamble
 370A definite.automorphism_group_order:
   hash: 2a45dc2105714b5a8c867074eafeb534f7424aaa81fd921c34048634fb5bb0a0
+  by: research preamble
+370A definite.genus_mass:
+  hash: 17c21286b2d946fec5daddfcc22cad0dfad9a4f89d45469eca81e11ba620c47f
   by: research preamble
 370A definite.genus_theta_series:
   hash: 8ef2d841113d772b45b6550cae9319afa441a36af32411b580365b8ef982028a
@@ -27628,6 +28198,9 @@
 37OU definite.automorphism_group_order:
   hash: 4ab15395da1123acbfdc9347ae434df6b0733a4141e40d73e262712eb466c7b7
   by: research preamble
+37OU definite.genus_mass:
+  hash: 2d143bfa01ffe5d991a900682882f201b273e227cfe27b16234a17592c03c69f
+  by: research preamble
 37OU definite.genus_theta_series:
   hash: e62f72684a3f04305cfdc5239f2dd9f2618e350c88dc22de985a6f2f26065e9c
   by: research preamble
@@ -27693,6 +28266,9 @@
   by: research preamble
 37WN definite.automorphism_group_order:
   hash: c07471ccf0eba0bfb10908b137a9fd2d4dd75ce42b63960cc1ee6c50e983797a
+  by: research preamble
+37WN definite.genus_mass:
+  hash: c6b25feac32709d199328cf2d2ccdb518808c88e926f9a8ee27ef3fb711130d1
   by: research preamble
 37WN definite.genus_theta_series:
   hash: 1af47fb5eea0e4418a349f63b2a2ab290f7036f530fd392716596ba6309afe22
@@ -27760,6 +28336,9 @@
 37X7 definite.automorphism_group_order:
   hash: 73697eef157d2a849cf9aae1950b4fdeedf4026efba2d55a8925b829acffc395
   by: research preamble
+37X7 definite.genus_mass:
+  hash: dd0b5b98b259561a1a85fbc280111b0364991f40055800bb1bb9a5f4d2f71bd8
+  by: research preamble
 37X7 definite.genus_theta_series:
   hash: 3dc475af3390905d4781bc2c0be4aa8c048a00118d74670b7ffd4d6f88f47dfa
   by: research preamble
@@ -27825,6 +28404,9 @@
   by: research preamble
 37ZU definite.automorphism_group_order:
   hash: 20229fa5da24ef05e5ac115eb16fbb9cccd56adc31d1cbaafcd50f137a6c6ea7
+  by: research preamble
+37ZU definite.genus_mass:
+  hash: 74ef91c4ac2ac228123ff4d6cfedb14ac7398a8f9c3b3c9def3b5d7ded23548b
   by: research preamble
 37ZU definite.genus_theta_series:
   hash: 278fce06586fc46b9aeccf0aa5b3ec6e4c2baaa63356be848163595d7cdc4a7a
@@ -27892,6 +28474,9 @@
 380J definite.automorphism_group_order:
   hash: c367b6eeb101261536d9f82121b76ad2f5a42c4780897b30acb1491982304deb
   by: research preamble
+380J definite.genus_mass:
+  hash: dad5a621f9a89e2f19acb99ae274863e75005c60e584d18d0726ac08ea41bcf8
+  by: research preamble
 380J definite.genus_theta_series:
   hash: 18aeadd02dab5a413b8526b9a46ba2df84a83319690b459067dc7439ba08f413
   by: research preamble
@@ -27957,6 +28542,9 @@
   by: research preamble
 382E definite.automorphism_group_order:
   hash: 37ff259d8e23a7155623ab828f9285af9989955d1a5daf4476c7fc26405b0f4d
+  by: research preamble
+382E definite.genus_mass:
+  hash: cee9ee6a910d02bf5aa8ff4e4ee463c295fb181da70ae7436458413bb3c2daa6
   by: research preamble
 382E definite.genus_theta_series:
   hash: 23f173e6acad7f947654ae12f7f92f5607a0b7939da352f107e52a1152f61d07
@@ -28024,6 +28612,9 @@
 384H definite.automorphism_group_order:
   hash: 2e36e78cc6cb195e71c27f7eeb9774e5f78498fe830d0329c0f4355faa3d074a
   by: research preamble
+384H definite.genus_mass:
+  hash: 39027e2d13e81e7f2bf3a10f0185d8f54375e79add00c99d4a2afa4b4b23c0a4
+  by: research preamble
 384H definite.genus_theta_series:
   hash: 05801684677489c92926cf1bffd89ac60287f8960bb5b43c705ea4f7d025f979
   by: research preamble
@@ -28089,6 +28680,9 @@
   by: research preamble
 384W definite.automorphism_group_order:
   hash: d86cb4b1e7e2fc97a341a8c120c07de43ed4127ecc9a7f2a7af441c7cf30be08
+  by: research preamble
+384W definite.genus_mass:
+  hash: 14d06fd427363dab6061af249283f4126842b88fdc25f879d8cc39892fbb36a6
   by: research preamble
 384W definite.genus_theta_series:
   hash: ddb02c556d7c3dd9513a9491a09cf61bf2691f07aa8e788228e5eb33d7682718
@@ -28156,6 +28750,9 @@
 388X definite.automorphism_group_order:
   hash: 6e0f9ccbbc4371964c1f8f8e505d9a1f67747c7813a007c2c4f7790b215fd3fc
   by: research preamble
+388X definite.genus_mass:
+  hash: 7ff505484067c801c80a8a0fc4a357d19b0224686c2287d3bb45713ebecc9409
+  by: research preamble
 388X definite.genus_theta_series:
   hash: 68655dcda4687285a7ff569c0c14b7bbcf2e1f7f14349fa27f6eaab9581db6a8
   by: research preamble
@@ -28221,6 +28818,9 @@
   by: research preamble
 389H definite.automorphism_group_order:
   hash: 455f6accafb04ce576b84a56ef534244b2742fded5466e77d407f518a6d41327
+  by: research preamble
+389H definite.genus_mass:
+  hash: 3043663f37b6b1a39198b1a93101d0012991617cccecf719d816fc3acdb3fb18
   by: research preamble
 389H definite.genus_theta_series:
   hash: 5ef97d55891472a600324ebccb4761d9d050263b9168186bd618a0020c491723
@@ -28288,6 +28888,9 @@
 38BF definite.automorphism_group_order:
   hash: ecfc15835e04f10ae9267b951da0898fadef96c13392f34c57c1abada2c3cf0f
   by: research preamble
+38BF definite.genus_mass:
+  hash: dd99d1f487eb1c7a0eba7ec75a95171e0af02ea79169bfca92f5731ab5e0fee4
+  by: research preamble
 38BF definite.genus_theta_series:
   hash: c79b1fad5e5b7621ba6b0a4a5bd33d593080b1d684e9b3953843004e0f82bef1
   by: research preamble
@@ -28353,6 +28956,9 @@
   by: research preamble
 38FT definite.automorphism_group_order:
   hash: e44efa74b20cb76a371fc2212b819993da93e4bb5b6e0315a3d251bb4fa06a91
+  by: research preamble
+38FT definite.genus_mass:
+  hash: 6d476c9b4bcfdcd0213109af804658d5b32c4bf3822f3fd6df98fe6a51510136
   by: research preamble
 38FT definite.genus_theta_series:
   hash: 3bcb242b01ce73ccd19dcc686bf7acf71191f97e2e4b9b3faf812c57b0648da9
@@ -28420,6 +29026,9 @@
 38KD definite.automorphism_group_order:
   hash: f0b1cdce4d3410de5cb1943705eb1372d0eb091366bb2cd3e4a587025bc0f6b7
   by: research preamble
+38KD definite.genus_mass:
+  hash: 04af95456358bb6741d1e25ab19d64381d114760422a2cc749176fda8e599184
+  by: research preamble
 38KD definite.genus_theta_series:
   hash: 74bbcce63df34c2c248a5c84b8af11bce76885e5e1aec889de5598146cfd3d0c
   by: research preamble
@@ -28485,6 +29094,9 @@
   by: research preamble
 3934 definite.automorphism_group_order:
   hash: 2957d70294a88d1f900248e05cbf50428a9ba756ae2021c6f495d0057ba44788
+  by: research preamble
+3934 definite.genus_mass:
+  hash: 4f5adf2ceb4ce473d4eba00c35a25462e84fc3d527eff067dec62e849944bec6
   by: research preamble
 3934 definite.genus_theta_series:
   hash: d9257eca2ac9019434dfbb010e4440870ebe1797e37d848fa33b21f502185557
@@ -28552,6 +29164,9 @@
 39HW definite.automorphism_group_order:
   hash: 7b5e9c53e395becf39b365689fc11fedc23e274e918cd03353b2d8d8af49a843
   by: research preamble
+39HW definite.genus_mass:
+  hash: 3336c04f94ed92203d4eca34614f30da6cff1535b031e9af0a842a4e9098f575
+  by: research preamble
 39HW definite.genus_theta_series:
   hash: 4167c19dc08dfc9f1e0ace78186013a5a620ed40689dda88e5ccf50c4efde0fc
   by: research preamble
@@ -28617,6 +29232,9 @@
   by: research preamble
 39W5 definite.automorphism_group_order:
   hash: 64eb673edf55bc499965ed8c87d5798d47231d737ed1ed33e1535bdc9f14ce91
+  by: research preamble
+39W5 definite.genus_mass:
+  hash: 1ef946de64fcd4f9ba83bc96a070e332fad6d9005d70feda3823c4e37fc9340c
   by: research preamble
 39W5 definite.genus_theta_series:
   hash: 157fb9531e3183dea249c41aa12bcc5c1eafe9644a0082d1c31de1cceb62b6a8
@@ -28684,6 +29302,9 @@
 39WO definite.automorphism_group_order:
   hash: 77a35daaece1d0d24db4547ebc7b24593fff987f03c94b6e8929f001aa0e600a
   by: research preamble
+39WO definite.genus_mass:
+  hash: fc4f34f8acb2f03c07217a4d2517bf45674d74fc40bfca4c5078841f11722d94
+  by: research preamble
 39WO definite.genus_theta_series:
   hash: 901d722ff8f86b4a33c157974f0b76bda593c7d8f49e656a9c8bc18d0042d56e
   by: research preamble
@@ -28749,6 +29370,9 @@
   by: research preamble
 3A1V definite.automorphism_group_order:
   hash: 645ee34ac47a6b9a324f294611bf40d531c9f44d863e81be47776172fa1ca538
+  by: research preamble
+3A1V definite.genus_mass:
+  hash: eade5cfd1ae4000c53d0ae483ec5eb94c56b889651412cdbd8ef29c75c2a5d29
   by: research preamble
 3A1V definite.genus_theta_series:
   hash: e11d84be015fa51b0f6323a246d3bc8c3b5f850391fba2f4173d9a03567f17ca
@@ -28816,6 +29440,9 @@
 3AA5 definite.automorphism_group_order:
   hash: ba8aec815cb0599936ac1228a752ba82815ad8831b3acd58b94e3e54dd3c02e3
   by: research preamble
+3AA5 definite.genus_mass:
+  hash: 0a70c714ea867322ff8504b43c4625c1e6b63683cc2289d9cac7a27ea0dcb3e3
+  by: research preamble
 3AA5 definite.genus_theta_series:
   hash: 451bff2336d9c9f3a83e71b25b372c8a6a19bf8e1ce438b8099b03a1bcb7c8cb
   by: research preamble
@@ -28881,6 +29508,9 @@
   by: research preamble
 3AK5 definite.automorphism_group_order:
   hash: 9ff64458968f0effa91991d27a3e928eef1e93ae9594572606ae06166a30034a
+  by: research preamble
+3AK5 definite.genus_mass:
+  hash: 251fd7099130a53b7804a81ed80bd67b327cf987d0a7ac25490bf502c7488475
   by: research preamble
 3AK5 definite.genus_theta_series:
   hash: 0494b4f18fb1fc3daa8ff39a0181ebb82296d2f68516ecabcdb01e5b8dd11096
@@ -28948,6 +29578,9 @@
 3AKJ definite.automorphism_group_order:
   hash: 4a31a1cb6b21090223c24f6332d01994e96f9ba730cb3519741fff3480cf1452
   by: research preamble
+3AKJ definite.genus_mass:
+  hash: c8ed70ab1e37a16def821e62c358f3cdd90fb82bab70701013789dace9aa3cc6
+  by: research preamble
 3AKJ definite.genus_theta_series:
   hash: 69286f9b9e3865509f713de39e4dd436a1da2aad36b8cbd3802be5fe2023593f
   by: research preamble
@@ -29013,6 +29646,9 @@
   by: research preamble
 3AM0 definite.automorphism_group_order:
   hash: a868774347f2d238aa8420dff20a7830e880b2f5109a005b6f6bc0db2adbc96a
+  by: research preamble
+3AM0 definite.genus_mass:
+  hash: f4c746f5393026f6da103becf6b218a84edcdbfaf85f8a0827bb22da84a62693
   by: research preamble
 3AM0 definite.genus_theta_series:
   hash: aeced2f88799c1307874d3585af8d696c3773f754b47f2743d993188b29193cb
@@ -29080,6 +29716,9 @@
 3AMS definite.automorphism_group_order:
   hash: f32b8c43c17967c03fb519016836e99e368f0b05f726fd97b2b392458165fb29
   by: research preamble
+3AMS definite.genus_mass:
+  hash: 735c7d08197b52a98a963ab13be3744c604959802341858152b4242f1bb3a1a0
+  by: research preamble
 3AMS definite.genus_theta_series:
   hash: 78c95e218175ff095fcbda868c43f394d1f7da9aaee17dd7f557bd3b7fac2b4a
   by: research preamble
@@ -29145,6 +29784,9 @@
   by: research preamble
 3AMY definite.automorphism_group_order:
   hash: e05be67b47bc78f332a27e4474b87978cbf71cf2524d645b45044ace88849582
+  by: research preamble
+3AMY definite.genus_mass:
+  hash: d2d84aed16a9f375ff9972e28f874344aa475b7d3c47e1a64b7577fe361700ec
   by: research preamble
 3AMY definite.genus_theta_series:
   hash: 7d4611cc27b0dc2accc3a61874f2564759938406d15494591ac99d7d08da4974
@@ -29212,6 +29854,9 @@
 3ANX definite.automorphism_group_order:
   hash: 47ae140d05800014cf9c0d7855989310ea3e3d2bec068e91131180f032ebc730
   by: research preamble
+3ANX definite.genus_mass:
+  hash: 7348b0cc23e32c2fef9eb95642f29f280810e8bdc4940ccfe0d2903ddd854459
+  by: research preamble
 3ANX definite.genus_theta_series:
   hash: 8c41df8b2fd9862747817afb9a60c1a0b459fac415e9865b910d4c77a3e98ffa
   by: research preamble
@@ -29277,6 +29922,9 @@
   by: research preamble
 3ASA definite.automorphism_group_order:
   hash: ece4deea72d55a03e2c6c47554429288044558a35010128a38f7507401c3202c
+  by: research preamble
+3ASA definite.genus_mass:
+  hash: 6ccd78149c1c92efa7abb29e3c0532f602638665f801e997123f1e386fe3c2c2
   by: research preamble
 3ASA definite.genus_theta_series:
   hash: c50b7348d5d6c189e3b560c8141b71de87e7364b6cf44f42040718d85e6ac781
@@ -29344,6 +29992,9 @@
 3ASB definite.automorphism_group_order:
   hash: 469cb6f3bc1073ad84a17c7c0b6681da8da4f5b736a035531a2b493024a008b2
   by: research preamble
+3ASB definite.genus_mass:
+  hash: 4095198e7e4dfa0a889ffbc36ebec10f8c31401160a01118fe1fe2dca49f9e58
+  by: research preamble
 3ASB definite.genus_theta_series:
   hash: 4bc84ed36b733397b23e9a62d8de5f071e6ba28b8652ad99bc21560ae92b39ad
   by: research preamble
@@ -29409,6 +30060,9 @@
   by: research preamble
 3AVQ definite.automorphism_group_order:
   hash: 0742a337f8363685f7a0b1eb1ac6a1169eeb3aeeda839bed4e4b7d739714d6bf
+  by: research preamble
+3AVQ definite.genus_mass:
+  hash: 77aeefe6ed103d223714732f5cffdda7948434d036191eda73ae9c88daca3458
   by: research preamble
 3AVQ definite.genus_theta_series:
   hash: 2b8332b9f6af840001f812ebebc26f2e6324b97465757ea6050bb9b85f9df163
@@ -29476,6 +30130,9 @@
 3AYD definite.automorphism_group_order:
   hash: ae985a7364228169cf1ab71c1e036d1319a77f2c969eac75fdb1a8c56e11b9b5
   by: research preamble
+3AYD definite.genus_mass:
+  hash: 7f19b3787d2ba4ba6a210ca1a60572197e4221d4cdaab2516eee65d20ff82822
+  by: research preamble
 3AYD definite.genus_theta_series:
   hash: 986f431428c3eb7557ab7d91a1a04fd61c9ec7f0281f3221d9288103a18fb105
   by: research preamble
@@ -29541,6 +30198,9 @@
   by: research preamble
 3B1C definite.automorphism_group_order:
   hash: 55709fda001c77ad0df3a5dba8527674935c710e7c95c8cd6c92c11f949eafc6
+  by: research preamble
+3B1C definite.genus_mass:
+  hash: 4470aeafab0dde9483bb027c3de6556d6d22854de40b318dd0f31b779496eabc
   by: research preamble
 3B1C definite.genus_theta_series:
   hash: 4242bc83798fe88de35c02777024bf4949c2093321e6f0e6b040519300f529c3
@@ -29608,6 +30268,9 @@
 3B5T definite.automorphism_group_order:
   hash: 3057d86125805e9c35a84ae0c00c33da93faefc0281c6dcf1b353674de5c572b
   by: research preamble
+3B5T definite.genus_mass:
+  hash: 0621d2296416fab97037b2af4eb2e9011557bcf0d5fc9b75cc2e34751b1d03a0
+  by: research preamble
 3B5T definite.genus_theta_series:
   hash: 7143327b5ff9751057c8356975d9a7727cc3c7448865e013082bb536a21ba404
   by: research preamble
@@ -29673,6 +30336,9 @@
   by: research preamble
 3BLY definite.automorphism_group_order:
   hash: ce3344a4518e0a9ae12dc21643891cd100257e15cbb51a55a9855cf9f4e6ac22
+  by: research preamble
+3BLY definite.genus_mass:
+  hash: b1255589e736ca04ff745cbea76d97818ee120f56b1d3139e40bed1d4e67406c
   by: research preamble
 3BLY definite.genus_theta_series:
   hash: cc2ce5032085156614cf0a4503a5de87ca7d02bac8fe2f923c84b9561c96ff45
@@ -29740,6 +30406,9 @@
 3BXG definite.automorphism_group_order:
   hash: 6e8eb3aba07617b8c62cdea6382a3ca09594d2b4e9ce99393856ae5dc0b7fc96
   by: research preamble
+3BXG definite.genus_mass:
+  hash: aec33305ab8f4bcd6f8ff8355d4c7e4ace699af71c498867992b5400f8e865df
+  by: research preamble
 3BXG definite.genus_theta_series:
   hash: aff1b2378dab5d0a11a4fa248ab17efe59dd6e305d4f823f599e1b0742227093
   by: research preamble
@@ -29805,6 +30474,9 @@
   by: research preamble
 3CGY definite.automorphism_group_order:
   hash: f080304499f8475bda70d2859bcca1f6ac50401934e1c5af0e9b07b4f2725527
+  by: research preamble
+3CGY definite.genus_mass:
+  hash: e3193a341381519840c280201ef5671e231f970c924292f1c342c6b409fb4d4d
   by: research preamble
 3CGY definite.genus_theta_series:
   hash: 0c796639b12c7d958c9f11c0d81a37cf26047563a80785825bf54fa9c6044e35
@@ -29872,6 +30544,9 @@
 3CHI definite.automorphism_group_order:
   hash: 28bc45c900e8673cc5775dd710e3c7e793167c4cf9aabd03933ec0993710c09f
   by: research preamble
+3CHI definite.genus_mass:
+  hash: ed24b7b62433ae2fb8b50be97e2ca9b6668670b89377cd928252b397dd752b0c
+  by: research preamble
 3CHI definite.genus_theta_series:
   hash: ca2d0ecf0e9b3c3dd057e424affc0b46f420243691ce6b85c388fe136ffae2a5
   by: research preamble
@@ -29937,6 +30612,9 @@
   by: research preamble
 3CIA definite.automorphism_group_order:
   hash: a222f3362293e5f57821a5f02cf3144ad74a5df0cb5789f108874937b7ae2f06
+  by: research preamble
+3CIA definite.genus_mass:
+  hash: f7355bc8d67065ec6e738727ba7ce0e97afe5b610c00bdee37c39a4d834ef4bb
   by: research preamble
 3CIA definite.genus_theta_series:
   hash: b5c309690b31881f1d7a79015eff40f4b798b4e6a7deb4ee62ff17c5144444d6
@@ -30004,6 +30682,9 @@
 3D6X definite.automorphism_group_order:
   hash: 3f2ce6fb62314247550a76a64d9fb255e8f1945e26ba403349889ea3d7df24b6
   by: research preamble
+3D6X definite.genus_mass:
+  hash: c5e8e9508a6fd60d88e07a8315d09e3b85ff2ae1b7fbc524323ffae5b1378375
+  by: research preamble
 3D6X definite.genus_theta_series:
   hash: 4a4e3390da5002479be4cba962faaa25d34ddb2d967293cbe54f4af688e8f0de
   by: research preamble
@@ -30069,6 +30750,9 @@
   by: research preamble
 3DEC definite.automorphism_group_order:
   hash: 43434ca393e2ec2339f285e274db3e2f03e1ec65790722f1f927255259b032bd
+  by: research preamble
+3DEC definite.genus_mass:
+  hash: d7bc026781063154466cd0c3b8b1c14305626468a8f704ceed0296943f2699ba
   by: research preamble
 3DEC definite.genus_theta_series:
   hash: 9b35fb3129880d4387ede418915fdcf9af0ac20473c7578c4bf970ed4cd0f635
@@ -30136,6 +30820,9 @@
 3DIX definite.automorphism_group_order:
   hash: 3484ac0be8135ca8824d95a06df66b37edc64bede917cf52eb381d52a1c39583
   by: research preamble
+3DIX definite.genus_mass:
+  hash: 401254f3d1084d4d7839403d90bd1c2651ee9b07faaf43c850f3578397fc56a8
+  by: research preamble
 3DIX definite.genus_theta_series:
   hash: b6840e6211deccc61755e118ef93f71f70cf5cc49b0be0e5f8f35d61df710f96
   by: research preamble
@@ -30201,6 +30888,9 @@
   by: research preamble
 3DNB definite.automorphism_group_order:
   hash: b7b01365b182267f00c0d7f8271f00a92680c7491b2221ef7adf2a4e1de17a96
+  by: research preamble
+3DNB definite.genus_mass:
+  hash: ea5814fd0fe69cf0b2d369d8e375209ac5388ddd4eaa3edff78e715d72b3986d
   by: research preamble
 3DNB definite.genus_theta_series:
   hash: 08553f613368d89836c1f4ebe5794fbc1c6cf6ea09a448053328eb3da359dead
@@ -30268,6 +30958,9 @@
 3DXT definite.automorphism_group_order:
   hash: 91cd6e62d6c60d100362115982117f14e8b2746d0493d92a90f0fd98a6761a5a
   by: research preamble
+3DXT definite.genus_mass:
+  hash: a1009bad07dd9a93dbad78acdc9045116b69dbffb829962c0709c06b6930220f
+  by: research preamble
 3DXT definite.genus_theta_series:
   hash: 0eee7cb4246a9e486a9a3478f3674f358614cdd3b95ff940a4874be65f9129d2
   by: research preamble
@@ -30333,6 +31026,9 @@
   by: research preamble
 3E6P definite.automorphism_group_order:
   hash: 08bfb9802e12935648eaab96a79b7173d839321b5721511c5dd1a77e34fd6eb8
+  by: research preamble
+3E6P definite.genus_mass:
+  hash: 27dc959e9da72b57b3e10a2502f83a23f3a5c287b28be6140e92e1cb04b76cc2
   by: research preamble
 3E6P definite.genus_theta_series:
   hash: d924345f5cd7cc5c062c75883651e34e7e052cced42223ae91d8761ab6a45010
@@ -30400,6 +31096,9 @@
 3EAE definite.automorphism_group_order:
   hash: 54189e014166388261c898a9d4d03ed83cf09e81070b85d911a3be0975f6154d
   by: research preamble
+3EAE definite.genus_mass:
+  hash: acf9e308795302629322167c500b33c7fab0705272eaf67ed00613e50f81c8c9
+  by: research preamble
 3EAE definite.genus_theta_series:
   hash: 9566c282dfdf595342047305f89d62c83e64b2af0f83a8778a2d27cc71c42755
   by: research preamble
@@ -30465,6 +31164,9 @@
   by: research preamble
 3ELS definite.automorphism_group_order:
   hash: d6a30fe47a9acd85081deb784e99ffd0013cbced6b37fbe035730ba629b56f05
+  by: research preamble
+3ELS definite.genus_mass:
+  hash: a18b85dd0c5db9ea1a779b6a636984804d2863d2c00a7807994dde0f9b1c18f4
   by: research preamble
 3ELS definite.genus_theta_series:
   hash: c3f6337d5fa87a1ac18b06e46c631a08c34043cc454f7bf59b50b4b0ab349a7a
@@ -30532,6 +31234,9 @@
 3EOR definite.automorphism_group_order:
   hash: 164f1119008f3dbbb2aa510a0e50dfdb6b8c5c593401427721f66f857663ec91
   by: research preamble
+3EOR definite.genus_mass:
+  hash: 2735ea282c4e5b80d5a3817db4507ff539eaae67c7272f995497343a143739a0
+  by: research preamble
 3EOR definite.genus_theta_series:
   hash: 8086488fbf5e42776d510bc3a41cc0fa7aac4148eb312e45c5a08e75699097c0
   by: research preamble
@@ -30598,6 +31303,9 @@
 3EYP definite.automorphism_group_order:
   hash: ae38449075607e9485a735bd1fda1cea3a582e78c2025a068bd1a55936bf4f50
   by: research preamble
+3EYP definite.genus_mass:
+  hash: 3fe64b5e4200f5dec47571b3b6365dcc011470e8334b06825ed2d72c663177d5
+  by: research preamble
 3EYP definite.genus_theta_series:
   hash: ab7d1a5817c7be3cc459178e2244e34bc788ad88c6b90690d6e12cfacf4c2f4f
   by: research preamble
@@ -30651,6 +31359,9 @@
   by: research preamble
 3EZK definite.automorphism_group_order:
   hash: 8c91a4e47717a69ee52767670f6c1e3299f8745e796b3d868eba744ae1f37dc6
+  by: research preamble
+3EZK definite.genus_mass:
+  hash: 92d78c9e945c41a97bead5e5dbb1b4a928fff2556854c71721a8b592a76dd3cd
   by: research preamble
 3EZK definite.genus_theta_series:
   hash: 2359dbe5c7d988e4cd81f376f5258b2fcf1ebbefb5d2ae1ea2a5b496ec88a3fa
@@ -30709,6 +31420,9 @@
 3F2H definite.automorphism_group_order:
   hash: c60d2d309359b638e5c6081a55e89da4d88c94438d359a4463917bd495039173
   by: research preamble
+3F2H definite.genus_mass:
+  hash: 3be1f8d3a461de1730b8ac272ebf67f8da6d1263426926a34e185278806cd1eb
+  by: research preamble
 3F2H definite.genus_theta_series:
   hash: b9b270d622c3be78c49360413e6765aee8ba7f25848d473a03b2dd842f22e997
   by: research preamble
@@ -30765,6 +31479,9 @@
   by: research preamble
 3FD0 definite.automorphism_group_order:
   hash: 8615d91d8d0d51e07a440562d5b9fdd5404d29e739ddb07775c8aa71e850720b
+  by: research preamble
+3FD0 definite.genus_mass:
+  hash: f131210d23c04b3a6ce8c6ebb04ee677e3b1b05d410c6c7c42b081ae81e3df65
   by: research preamble
 3FD0 definite.genus_theta_series:
   hash: 8957301d8b97d7e6a990ee1ef99d2ab65dd2cc14ab6680880060be1520139fc3
@@ -30823,6 +31540,9 @@
 3FSP definite.automorphism_group_order:
   hash: 5e79fda76d9e3f633d27a01ce1027146d1e11d37d81aacc55e91807c94dd85e0
   by: research preamble
+3FSP definite.genus_mass:
+  hash: ea0709a474ed0a3b2a26343b40307741685838d5f585c56497aff9fd68720ac5
+  by: research preamble
 3FSP definite.genus_theta_series:
   hash: 58b4e041379a4c9b0e9279c92819570cbae80ea4c02fe9e4a3f5784c4c264574
   by: research preamble
@@ -30876,6 +31596,9 @@
   by: research preamble
 3G0P definite.automorphism_group_order:
   hash: 90e54122ff9606d13e83aedf484ec1cecbf22d342f25bdfac1877961751cf87c
+  by: research preamble
+3G0P definite.genus_mass:
+  hash: 0d52b632932c8e13aae4a0e92868d56f82ca30c116e70a98c453dd5cd8f71ad0
   by: research preamble
 3G0P definite.genus_theta_series:
   hash: 361907534309fa94abcf03bd6fc2efa2876441e3fc98d4704eb6572022b74de4
@@ -30942,6 +31665,9 @@
   by: research preamble
 3G22 definite.automorphism_group_order:
   hash: 3519e081ffca4ffb04638a1c6ac475165a47a2ffbc74ac371da26ad7dd3e071a
+  by: research preamble
+3G22 definite.genus_mass:
+  hash: e7f3f5432e2962e39d9e55c3e670eda6208f3a43c39c33411c12e31716178c93
   by: research preamble
 3G22 definite.genus_theta_series:
   hash: f0d0ca8c338f418b3acdf8f9887cc14748264d0cb7b8159ce817801756200c08
@@ -31014,6 +31740,9 @@
   by: research preamble
 3GVX definite.automorphism_group_order:
   hash: 1dc147a616c865406938fd51416627328606ff293fec9d2623a33b6c3c4cfa7d
+  by: research preamble
+3GVX definite.genus_mass:
+  hash: 3d8dc5630e891b305c8824b12edcc9d03c8a5532963dd96a23857b25de465258
   by: research preamble
 3GVX definite.genus_theta_series:
   hash: 75f0670c66caf29b4f1fb5effa5df722581fac76868c24b153950a3c3aee5118
@@ -31252,6 +31981,9 @@
 3HV9 definite.automorphism_group_order:
   hash: 6dcdc247c5b5caadfd475cbe40506f9082a0e4e195bfd6e16ff4b2b83c25a2ec
   by: research preamble
+3HV9 definite.genus_mass:
+  hash: 03aaccd0df56b5d20ba681f2efddc52dc07aa23645bd06e057c9b24e276ff652
+  by: research preamble
 3HV9 definite.genus_theta_series:
   hash: 2044ae35eef228fe3ae67f6e509e8a89bc6b1a3499b8d94a166eece1740cf2f6
   by: research preamble
@@ -31401,6 +32133,9 @@
   by: research preamble
 52D8 definite.automorphism_group_order:
   hash: 4ae5c7fa8e400b2186fe2307d0179c972c0830d8c24663b06f80e8b7f4afafe6
+  by: research preamble
+52D8 definite.genus_mass:
+  hash: 6d26ad7503d4e3d1c630a3f7db96403dd0beb9e04f2dc7fd70c87e54ae7a9bf7
   by: research preamble
 52D8 definite.genus_theta_series:
   hash: 228d789bdf5e040a4c6408f49bddad7096312752817e037b3fd71b0529af494a
