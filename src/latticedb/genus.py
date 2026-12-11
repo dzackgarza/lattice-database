@@ -51,6 +51,7 @@ BLOCKS: dict[str, tuple[str, type[BaseModel]]] = {
     "elementary_primes": ("integral", IntegralData),
     "genus_symbol": ("integral", IntegralData),
     "genus_class_count": ("integral", IntegralData),
+    "genus_mass": ("definite", DefiniteData),
     "overlattice_count": ("integral", IntegralData),
     "spinor_genus_count": ("integral", IntegralData),
     "spinor_genera": ("integral", IntegralData),
@@ -167,6 +168,8 @@ def applies(field: str, lattice: Lattice) -> bool:
       counts identifications and not orbits, and no preamble operation states the count.
     """
     if field in {"cusp_form_coordinates", "polarization_counts", "cusp_chambers", "cusp_root_orbits"}:
+        return False
+    if field == "genus_mass" and lattice.integral is None:
         return False
     block_name, _model = stored_in(field, lattice.definiteness)
     match block_name:
@@ -1153,7 +1156,7 @@ def certify(
                     held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
                     if computation in failed:
                         failures.resolve(root, computation, stored_lattice)
-                certified_fields = [*BLOCKS, *(base for base in dict.fromkeys(orbit_row_of(row)[0] for row in row_fields) if base not in BLOCKS)]
+                certified_fields = dict.fromkeys([*(field for field in BLOCKS if field in values and values[field] is not None), *(orbit_row_of(row)[0] for row in row_fields)])
                 for field in certified_fields:
                     block_name = stored_in(field, stored_lattice.definiteness)[0]
                     block = stored.get(block_name)

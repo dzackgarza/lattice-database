@@ -996,6 +996,10 @@ class Automorphisms(Record):
 class DefiniteData(Record):
     """Invariants of a definite lattice. They are stated for a positive definite form; on a negative definite lattice they are the invariants of $-b$."""
 
+    genus_mass: Annotated[Rational, Field(gt=0)] | None = Field(
+        default=None,
+        description="Smith–Minkowski–Siegel mass of the integral definite genus, computed by the preamble.",
+    )
     minimum: Rational | None = Field(
         default=None,
         description="Optional cached least value of $b(x,x)$ over nonzero $x$.",

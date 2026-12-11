@@ -5,7 +5,7 @@ Prerequisites: [specification](spec.md), [implementation plan](plan.md), [source
 ### Unit 1: T001
 Paths: src/latticedb/invariant_models.py, src/latticedb/genus.py, src/latticedb/sage_genus.py, README.md, tests/source_intake/test_deflatdb_mass.py
 
-- [ ] T001 [US4] Land the optional exact definite genus mass field and the normal certification dispatch to the preamble's mass formula; preserve the existing certificate contract. Acceptance: the existing Sage runtime computes 3/16 for the two-class rank-three genus, and the real request/record/certificate path preserves the exact rational result. Focused check: `just test-file tests/source_intake/test_deflatdb_mass.py`.
+- [x] T001 [US4] Land the optional exact definite genus mass field and the normal certification dispatch to the preamble's mass formula; preserve the existing certificate contract. Acceptance: the existing Sage runtime computes 3/16 for the two-class rank-three genus, and the real request/record/certificate path preserves the exact rational result. Focused check: `just test-file tests/source_intake/test_deflatdb_mass.py`.
 
 ### Unit 2: T002, T003
 Paths: src/latticedb/catalogues.py, src/latticedb/corpus.py, src/latticedb/checks/catalogues.py, src/latticedb/deflatdb.py, src/latticedb/cli.py, justfile, .gitignore, sources/deflatdb/**, README.md, tests/source_intake/test_deflatdb.py, tests/source_intake/fixtures/deflatdb/**, lattices/*.md, gram-index.json
