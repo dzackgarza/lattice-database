@@ -15,4 +15,4 @@ The existing CLI has a `deflatdb` group. All commands accept the existing root o
 | benchmark LABEL [--ordinal N] | Independent computed/source values, exact class correspondence when comparing full genus, ordinary cards and certificates. |
 | verify-source | Check all pinned archives, digests, counts and reciprocal sums against manifest. |
 
-Sage helpers alongside card(tag)/lattice(tag) expose source member and scaled genus lookup. Read-only commands do not mutate cards. Exact integer and rational values survive JSON and YAML; rational Gram components use the existing integer or p/q format.
+Sage helpers alongside card(tag)/lattice(tag): deflatdb_member(label, ordinal, source=None) returns the owned integral lattice; deflatdb_lookup(L, source=None, start=1, limit=20) returns (LatticeGenus, Fraction, tuple of owned scaled lattices) or None for absence. Both raise for invalid input or failed owner operations. Read-only commands do not mutate cards. Exact integer and rational values survive JSON and YAML; rational Gram components use the existing integer or p/q format.
