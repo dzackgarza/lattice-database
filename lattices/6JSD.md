@@ -8,6 +8,14 @@ certifications:
   definite.genus_mass: a745f138c25287181c8fda34bfe1ced122efb2e2aea4fa65b6a4a5130e840dd7
   definite.automorphism_group_order: 50826300706c9196bc51a44c855d9d83dbd303daf62ebd6400e2d8fb455df124
   definite.automorphism_group_generator_morphisms: 1402b7ac3b299708e3e0d95708c5939aca832da084f397f8acb4a69f29d61277
+  derive: 3c456106c41e15cdefe38b0223bb4e13321b6514027c76c2c5b9d8e505005430
+  form.integer_valued: 30750cae48a467c3a7d897cea7ee64afb462079b74c46979bf059295a0706df7
+  integral.elementary_primes: b1c004bbddfda37c36def47089570b12c3371a0be9f902a0f983f9ee242b293a
+  integral.overlattice_count: 0bbef12952f6c74d91ab5b2f741ba6b2a36977f4cf9291676ad384f4f3af203f
+  integral.spinor_genus_count: 8421890aeac1fa2905d496a318ee0e52feac1124d0d12dc754137eec486a19ca
+  integral.spinor_genera: 70375c8ced3cabac24a8fbc0c9b4cf410df4e03383373e4920728de040f92ce9
+  integral.hyperbolic_index: dff2ede365d8e9e74dc509ced048c12dc17f91b5ed53572d11daa6393c2b230a
+  integral.discriminant_sequence: f27d6d90dde148a91609ca264e7a349b6adc20cb4a60947b40c6cb1721b9e660
 rank: 3
 gram_tensor:
 - [4, 0, 1]
@@ -16,16 +24,75 @@ gram_tensor:
 signature: [3, 0]
 determinant: 10
 definiteness: positive_definite
+dual_gram_tensor:
+- [1/2, 1/2, -1]
+- [1/2, 11/10, -2]
+- [-1, -2, 4]
 form:
   integer_valued: true
 integral:
+  elementary_primes: []
   parity: odd
+  level: 20
+  discriminant_group: [10]
+  discriminant_sequence:
+    discriminant_factors: [10]
+    discriminant_basis_lifts:
+    - [1/2, -1/10, '0']
+    discriminant_quadratic_gram:
+    - [1/10]
+    discriminant_group_order: 2
+    discriminant_generators:
+    - - [9]
+    image_generators:
+    - - [9]
+    - - [1]
+    - - [9]
+    image_order: 2
+    kernel_order: 4
+    coset_representatives:
+    - - [1]
+    mm_trivial: true
+    image_normal: true
+    quotient_generator_cosets: [0]
+    quotient_multiplication:
+    - [0]
+  overlattice_count: 1
+  bad_reduction_primes: [2, 5]
   genus_symbol: 'I_{3,0} (2: [1^-2 2^1]_3; 5: 1^2 5^-1)'
   genus_class_count: 2
+  spinor_genus_count: 1
+  spinor_genera: [2]
+  hyperbolic_index: 0
 definite:
   genus_mass: 3/16
+  minimum: 2
+  kissing_number: 4
   automorphism_group_order: 8
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3]
+  minimal_vectors:
+  - [-1, -1, 2]
+  - [0, -1, 2]
+  - [0, 1, -2]
+  - [1, 1, -2]
+  perfect: false
+  theta_series: [1, 0, 4, 4, 4, 8, 0, 4, 4, 8, 10, 8, 8]
+  root_system: [A1, A1]
+  roots:
+  - type: A1
+    scale: 1
+    simple_roots:
+    - [0, 1, -2]
+  - type: A1
+    scale: 5
+    simple_roots:
+    - [0, 1, 0]
+  - type: A1
+    scale: 1
+    simple_roots:
+    - [1, 1, -2]
+root_sublattice:
+  invariant_factors: [1, 1, 2]
 morphisms:
 - target: 6JSD
   name: O(L) generator 1
