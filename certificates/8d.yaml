@@ -30988,11 +30988,29 @@
 3GYD definite.automorphism_group_order:
   hash: c6f85bb0737ccfdea24b17add96c49794d842fdb198485ad5e239da5308ff3ae
   by: research preamble
+3GYD definite.genus_theta_series:
+  hash: b2d6d61ab51ea60f5c17501caddca226800933f3f042f250b89110d84dea6ff0
+  by: research preamble
+3GYD definite.siegel_eisenstein_coefficients:
+  hash: 612d3221657e63591c5cc463877bb3b9ad4d5da7f8cc68084fea1d2a9f56aab2
+  by: research preamble
+3GYD definite.theta_series_cuspidal_component:
+  hash: d3c271d00fea928a06fa4bcf1345852ed05a753b4d7f2c2fd2f4cf977afe4ea5
+  by: research preamble
 3GYD derive:
   hash: 66a5ea523ca5eecef1ee3b3f31356e7003bf067747fe562a0dcf99219f8b9889
   by: research preamble
 3GYD form.integer_valued:
   hash: 3a072ed88730ee15215dcf3aa1273c6e84be09021792a0bb301f60fa2d693448
+  by: research preamble
+3GYD integral.anisotropic_primes:
+  hash: 09da211079eeef2c4ff8d9ec869ffa9f0fa0ff70787edc2278f7e4af8d50b6bb
+  by: research preamble
+3GYD integral.discriminant_form:
+  hash: 8e1014041c4b08c3c77fe004dc757b55e0fba1013674ad57cab40ed57483bd79
+  by: research preamble
+3GYD integral.discriminant_orbits:
+  hash: 652ecefec29c99bd3de99cb2a1b1273668779a234b30ee9052ed7f70da97d6b6
   by: research preamble
 3GYD integral.elementary_primes:
   hash: 6ae565cc4e123596062018a9de38c81b4ac92d35b4652eb4b155909c3ff7bc83
@@ -31006,8 +31024,20 @@
 3GYD integral.hyperbolic_index:
   hash: 4e724cb669158d1e8366243b30c6391af94bbf29d281712c7c03079c00e5739d
   by: research preamble
+3GYD integral.local_densities:
+  hash: e1db2b173cfb18d0ec88429fa8fcefdd23a53f62c8b8ca791697c0fabd0d64f0
+  by: research preamble
+3GYD integral.local_representations:
+  hash: 10e7f87f22e324f7a3a5d7e1262ef22a5a754fd3dfe818cb4f81bde41f401c76
+  by: research preamble
+3GYD integral.modular_scale:
+  hash: b93d7f1c7cc499e3da8e602764cf7f05eabce6e001c581b1414858971b633182
+  by: research preamble
 3GYD integral.overlattice_count:
   hash: 4090b281e700c937b27f955e55e811602e533f6d92ebe7efb60851f74d44d98d
+  by: research preamble
+3GYD integral.primitive_orbits:
+  hash: 290671811fb116c8f913cc44ce89eaaae88261e2b5ee88b783608f7138752270
   by: research preamble
 3GYD integral.spinor_genera:
   hash: fba98bf8d20fda5623a6282d55a4c69f535c6e5d278c2f1bf7393e27f2d8adc4

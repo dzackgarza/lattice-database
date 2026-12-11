@@ -15,6 +15,16 @@ certifications:
   integral.hyperbolic_index: 4e724cb669158d1e8366243b30c6391af94bbf29d281712c7c03079c00e5739d
   definite.automorphism_group_order: c6f85bb0737ccfdea24b17add96c49794d842fdb198485ad5e239da5308ff3ae
   definite.automorphism_group_generator_morphisms: 1a4accb4b7f94491408cc6f6c636b5c46cd5356616d06069e1f2aaf147d052c3
+  integral.discriminant_form: 8e1014041c4b08c3c77fe004dc757b55e0fba1013674ad57cab40ed57483bd79
+  integral.primitive_orbits: 290671811fb116c8f913cc44ce89eaaae88261e2b5ee88b783608f7138752270
+  integral.discriminant_orbits: 652ecefec29c99bd3de99cb2a1b1273668779a234b30ee9052ed7f70da97d6b6
+  integral.modular_scale: b93d7f1c7cc499e3da8e602764cf7f05eabce6e001c581b1414858971b633182
+  definite.genus_theta_series: b2d6d61ab51ea60f5c17501caddca226800933f3f042f250b89110d84dea6ff0
+  definite.theta_series_cuspidal_component: d3c271d00fea928a06fa4bcf1345852ed05a753b4d7f2c2fd2f4cf977afe4ea5
+  definite.siegel_eisenstein_coefficients: 612d3221657e63591c5cc463877bb3b9ad4d5da7f8cc68084fea1d2a9f56aab2
+  integral.anisotropic_primes: 09da211079eeef2c4ff8d9ec869ffa9f0fa0ff70787edc2278f7e4af8d50b6bb
+  integral.local_representations: 10e7f87f22e324f7a3a5d7e1262ef22a5a754fd3dfe818cb4f81bde41f401c76
+  integral.local_densities: e1db2b173cfb18d0ec88429fa8fcefdd23a53f62c8b8ca791697c0fabd0d64f0
 rank: 5
 gram_tensor:
 - [2, -1, -1, -1, 1]
@@ -37,6 +47,7 @@ integral:
   elementary_primes: []
   parity: even
   level: 60
+  modular_scale: false
   discriminant_group: [5, 5, 5, 30]
   overlattice_count: 27
   bad_reduction_primes: [2, 3, 5]
@@ -45,6 +56,113 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 0
+      z: [0, 1, 0, 0]
+      w: [0, 0, 0, 0]
+    SO:
+      constant: 0
+      z: [0, 1, 0, 0]
+      w: [0, 0, 0, 0]
+    Otilde:
+      constant: 0
+      z: [0, 1, 0, 0]
+      w: [0, 0, 0, 0]
+    SOtilde:
+      constant: 0
+      z: [0, 2, 0, 0]
+      w: [0, 0, 0, 0]
+    O+:
+      constant: 0
+      z: [0, 1, 0, 0]
+      w: [0, 0, 0, 0]
+    SO+:
+      constant: 0
+      z: [0, 1, 0, 0]
+      w: [0, 0, 0, 0]
+    Otilde+:
+      constant: 0
+      z: [0, 2, 0, 0]
+      w: [0, 0, 0, 0]
+    SOtilde+:
+      constant: 0
+      z: [0, 2, 0, 0]
+      w: [0, 0, 0, 0]
+  discriminant_form:
+    orthogonal_group_order: 62400
+    isotropic_classes: 105
+    isotropic_orbits: 2
+  discriminant_orbits:
+    Otilde:
+      constant: 105
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+    SOtilde:
+      constant: 105
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+    Otilde+:
+      constant: 105
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+    SOtilde+:
+      constant: 105
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+    O:
+      constant: 2
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+    SO:
+      constant: 2
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+    O+:
+      constant: 2
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+    SO+:
+      constant: 2
+      z: [0, 1, 0, 1]
+      w: [0, 2, 0, 1]
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 1
+    - representative: 6
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  - prime: 5
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 0
+    - representative: 5
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [0, 15/8, 0, 15/8, 0, 35/16, 0, 135/64]
+  - prime: 3
+    densities: [8/9, 8/9, 32/27, 8/9, 8/9, 34/27, 8/9, 8/9]
+  - prime: 5
+    densities: [0, 2, 2, 0, 26/25, 0, 2, 2]
 definite:
   minimum: 2
   kissing_number: 2
@@ -55,6 +173,9 @@ definite:
   - [1, 0, 0, 0, 0]
   perfect: false
   theta_series: [1, 0, 2, 0, 0, 0, 0, 0, 18]
+  genus_theta_series: [1, 0, 2, 0, 0, 0, 0, 0, 18]
+  theta_series_cuspidal_component: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  siegel_eisenstein_coefficients: [0, 2, 0, 0, 0, 0, 0, 18]
   root_system: [A1]
   roots:
   - type: A3
