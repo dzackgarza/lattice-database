@@ -26977,7 +26977,7 @@
   lost: true
 3H2D integral.overlattice_count:
   hash: db4ddb2a6e88adb5a028fe00e2e43e976e30ec6b3a98c81aab3ee04ec07e4ed0
-  seconds: 5201
+  seconds: 6985
   lost: true
 3H4I integral.discriminant_sequence:
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
@@ -27154,10 +27154,6 @@
 3TE2 integral.primitive_orbits[SO]:
   hash: ad9dc4c65666f14e758e2fe7ecae1922458e2157316a8961f676f505b48f7e30
   seconds: 1474
-  lost: true
-3TE2 integral.primitive_orbits[SOtilde]:
-  hash: 6e314e1c44305a8369ace63a0fd05bb3dd2cf119711e902f34816cb0046f0d61
-  seconds: 6925
   lost: true
 3YCV integral.hyperbolic_index:
   hash: c4e6ea0bcf77488d5a614c3e19706ff8acabfadb5283e824d8a961b9118f5e62
