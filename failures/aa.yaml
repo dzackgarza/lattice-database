@@ -17721,12 +17721,12 @@
       - 2
       - -4
       - 17
-    reason: certification budget exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 19246.0
-    recorded_at: 2026-12-11 05:48:34.359424+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48616517639/attempts/1
-    database_revision: 9cf0de7e385634d9e38c6c2612b3309c9e8fb658
+    seconds: 10640.0
+    recorded_at: 2026-12-11 04:08:20.916794+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48706744367/attempts/1
+    database_revision: 851a5608ff44331d9bd5554f8a6c30301268d387
     research_revision: adbf0f44b9da541aa017efa672467bdad4fef9dd
   notes: []
 3H1R integral.overlattice_count:
