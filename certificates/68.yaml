@@ -31615,11 +31615,23 @@
 3H1P definite.automorphism_group_order:
   hash: 0d5d48078802310f54f6e45867f39f34787bfc2115a950b5ade1c6af14167d9d
   by: research preamble
+3H1P definite.genus_theta_series:
+  hash: 274b7213a517f09f938003799cfd12ba93151aaa2584b298a474bf10f0ce1ffb
+  by: research preamble
+3H1P definite.siegel_eisenstein_coefficients:
+  hash: 6a3aab511297d0e13c04bcc3310a1d7efc99a17ad5256ddd2bd3f1dba07948ea
+  by: research preamble
+3H1P definite.theta_series_cuspidal_component:
+  hash: af475c8508f94d621a8c987c287e5180592071e88a07dc5a7cfdec1e0e722c7c
+  by: research preamble
 3H1P derive:
   hash: 95668385208fe7d87bb774d7492f0ac8aa1c6ec07953e242fbe32ca8bffc58c2
   by: research preamble
 3H1P form.integer_valued:
   hash: f31ba8a9ae88bdde5306133794bdb8e4273dd72fe073fbd8305d6aa6f69465f3
+  by: research preamble
+3H1P integral.anisotropic_primes:
+  hash: c9c69d4b35ec407b54ba698864a3a4be68f3118c0dc9e49617244f71f74740aa
   by: research preamble
 3H1P integral.elementary_primes:
   hash: c4785acdfb1a912e73e30ac2ebe645160532e770948f563c36c0c494fbe89adf
@@ -31632,6 +31644,18 @@
   by: research preamble
 3H1P integral.hyperbolic_index:
   hash: 050c05369661e7a1bc69c4410e63445d748b5bd3cd188b7389c673f2e473e49e
+  by: research preamble
+3H1P integral.local_densities:
+  hash: ac373b65efb9b57a2b7ebe95fbbaca0d3dcf2610e7a90d3a6212f5fc082bd128
+  by: research preamble
+3H1P integral.local_representations:
+  hash: cf0b9a40340ba9641a45c1c977a6a678608ad47842a6ed4de538ac73f10ebda9
+  by: research preamble
+3H1P integral.modular_scale:
+  hash: 70e38cb4245e886a063e658e450b3b3593b19b56d112f4023e35f2893f1cf862
+  by: research preamble
+3H1P integral.primitive_orbits:
+  hash: 8325d7270d9e67e3a933f89e944aad06f27622b3341080f7529ab75cdaa61971
   by: research preamble
 3H1P integral.spinor_genera:
   hash: 6d988a43ecbb8dbc91637d3611f57565e74cdf9f4d7b04566b731f5162758569
