@@ -18442,6 +18442,9 @@
 1MYB definite.automorphism_group_order:
   hash: c3bcf570afcad532449ae16e9d2fa553d3c222e9322af23bf6f8a9196a428850
   by: research preamble
+1MYB definite.genus_mass:
+  hash: 9ca6791f21c4e285de8c20f6a7ef090953460ad2ffa1def9304b57f8f0dff056
+  by: research preamble
 1MYB definite.genus_theta_series:
   hash: 1ee22264ca434c64e11dad2b2251ce7c68a32caf86b05ceeec73af34fba05ff6
   by: research preamble
@@ -18507,6 +18510,9 @@
   by: research preamble
 1NF8 definite.automorphism_group_order:
   hash: c08637fc3a6c6987d8a8778cc61444eb63420a46f174260ecafa92da84e815d6
+  by: research preamble
+1NF8 definite.genus_mass:
+  hash: e68e7a4b1844f9239dba41674370ebac69686d2e0d7b9420503c9ab7395db313
   by: research preamble
 1NF8 definite.genus_theta_series:
   hash: 6c2386a55f532ff3f6e2461ddf27096c49431f736f8838b3ce8ee2b67d9ca902
