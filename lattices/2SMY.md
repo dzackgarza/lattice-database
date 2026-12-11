@@ -268,6 +268,8 @@ references:
   url: https://math.colgate.edu/~integers/t45/t45.pdf
 - citation: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms, Mathematika 44 (1997), 332-341, form 789, as tabulated in A. G. Doyle, B. Muskat, K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45, Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular, since a form is spinor regular if it represents all the positive integers represented by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and the spinor genus lies in the genus.'
   url: https://math.colgate.edu/~integers/t45/t45.pdf
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 3.3.486.54.II{1}^{-2}_{II}{2}^{1}_{1}{9}^{-1}{27}^{-1}, class 2; Hecke level 54, symbol II{1}^{-2}_{II}{2}^{1}_{1}{9}^{-1}{27}^{-1}, source determinant 486, parity even, class number 3, mass 1/4, automorphism group order 8; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.486.54.II%7B1%7D%5E%7B-2%7D_%7BII%7D%7B2%7D%5E%7B1%7D_%7B1%7D%7B9%7D%5E%7B-1%7D%7B27%7D%5E%7B-1%7D
 ---
 
 Source entry `brandt_intrau:Brandt_2.html:2328` gives this Gram tensor.

@@ -6,6 +6,7 @@ the Markdown prose with BibTeX citations.
 """
 
 import ast
+from hashlib import sha256
 from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
@@ -66,6 +67,26 @@ class ArithmeticGroup(CatalogueRecord):
         return self
 
 
+class DefLatDBArchive(Record):
+    label: str
+    revision: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")]
+    sha256: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]
+    level: Annotated[int, Field(gt=0)]
+
+    @property
+    def slug(self) -> str:
+        return "deflatdb-" + sha256(self.label.encode()).hexdigest()
+
+    def label_fields(self) -> tuple[int, int, int, int, str]:
+        rank, positive, determinant, level, symbol = self.label.split(".", 4)
+        numbers = (rank, positive, determinant, level)
+        if any(not n.isascii() or not n.isdecimal() or int(n) <= 0 for n in numbers):
+            raise ValueError("Invalid numeric components of DefLatDB label")
+        if int(rank) != int(positive) or int(level) != self.level or not symbol.startswith("I") or "/" in symbol or "\\" in symbol:
+            raise ValueError("Invalid reduced DefLatDB genus label")
+        return int(rank), int(positive), int(determinant), int(level), symbol
+
+
 class LatticeGenus(CatalogueRecord):
     """A genus of integral quadratic lattices; member tags name isometry classes."""
 
@@ -77,6 +98,7 @@ class LatticeGenus(CatalogueRecord):
     class_number: Annotated[int, Field(gt=0)] | None = None
     representatives_complete: bool = False
     mass: Rational | None = None
+    source: DefLatDBArchive | None = None
 
     @model_validator(mode="after")
     def check_genus(self) -> Self:
@@ -85,7 +107,15 @@ class LatticeGenus(CatalogueRecord):
                 "genus_members",
                 "a genus lists each representative tag at most once",
             )
-        if self.representatives_complete and self.class_number != len(self.representative_tags):
+        if self.source is not None:
+            rank, positive, determinant, _, symbol = self.source.label_fields()
+            if (self.slug != self.source.slug or self.signature != (positive, rank - positive)
+                or self.determinant != determinant or self.symbol != symbol
+                or self.parity != ("even" if symbol.startswith("II") else "odd")
+                or self.representative_tags or not self.representatives_complete
+                or self.class_number is None or self.mass is None or self.mass <= 0):
+                raise ValueError("A source-backed complete genus must agree with its archive label and hold a positive class number and mass")
+        elif self.representatives_complete and self.class_number != len(self.representative_tags):
             raise PydanticCustomError("genus_complete", "a complete list has exactly its stated class number")
         return self
 

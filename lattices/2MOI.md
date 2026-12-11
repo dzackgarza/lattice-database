@@ -161,6 +161,8 @@ related: []
 references:
 - citation: Brandt–Intrau–Schiemann ternary form table, Brandt_1.html:56.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/Brandt_1.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 3.3.17.17.I{1}^{3}_{7}{17}^{-1}, class 2; Hecke level 17, symbol I{1}^{3}_{7}{17}^{-1}, source determinant 17, parity odd, class number 2, mass 1/2, automorphism group order 4; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.17.17.I%7B1%7D%5E%7B3%7D_%7B7%7D%7B17%7D%5E%7B-1%7D
 ---
 
 Source entry `brandt_intrau:Brandt_1.html:56` gives this Gram tensor.

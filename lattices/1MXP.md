@@ -283,6 +283,8 @@ related: []
 references:
 - citation: G. Nipp, Tables of Quaternary and Quinary Quadratic Forms, d1732.html:1882.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/d1732.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 4.4.1728.72.II{1}^{-2}_{II}{8}^{2}_{2}{3}^{-1}{9}^{-1}, class 2; Hecke level 72, symbol II{1}^{-2}_{II}{8}^{2}_{2}{3}^{-1}{9}^{-1}, source determinant 1728, parity even, class number 4, mass 1/8, automorphism group order 96; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/4.4.1728.72.II%7B1%7D%5E%7B-2%7D_%7BII%7D%7B8%7D%5E%7B2%7D_%7B2%7D%7B3%7D%5E%7B-1%7D%7B9%7D%5E%7B-1%7D
 ---
 
 Source entry `nipp:d1732.html:1882` gives this Gram tensor.

@@ -214,6 +214,8 @@ references:
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/Brandt_1.html
 - citation: A. G. Earnest and A. Haensch, Completeness of the list of spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Table 1, row 11; its spinor genus has one class.
   url: https://arxiv.org/abs/1711.05811v2
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 3.3.108.36.I{1}^{-2}_{4}{4}^{1}_{1}{3}^{1}{9}^{1}, class 2; Hecke level 36, symbol I{1}^{-2}_{4}{4}^{1}_{1}{3}^{1}{9}^{1}, source determinant 108, parity odd, class number 2, mass 1/4, automorphism group order 8; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.108.36.I%7B1%7D%5E%7B-2%7D_%7B4%7D%7B4%7D%5E%7B1%7D_%7B1%7D%7B3%7D%5E%7B1%7D%7B9%7D%5E%7B1%7D
 ---
 
 Source entry `brandt_intrau:Brandt_1.html:1261` gives this Gram tensor.

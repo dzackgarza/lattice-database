@@ -7,7 +7,7 @@ import sys
 import time
 from pathlib import Path
 from types import FrameType
-from typing import Annotated
+from typing import Annotated, Literal
 from urllib.request import Request, urlopen
 
 import frontmatter
@@ -21,6 +21,7 @@ from latticedb import (
     certificates,
     checks,
     corpus,
+    deflatdb,
     failures,
     genus,
     keyed_merge,
@@ -329,16 +330,9 @@ def verify(
         print("\n".join(invalid.problems), file=sys.stderr)
         print(f"{len(invalid.problems)} problems", file=sys.stderr)
         sys.exit(1)
-    # Each verification process reports the peak memory it needed, and, when it verified one
-    # shard, that shard and how many cards it read: a run's log then says which cards were
-    # verified and what they cost. It is reported before the run refuses its problems, so a
-    # shard that finds one still records both (#6).
     held = "" if selected is None else f" for {verified} cards in shard {selected[0]}/{selected[1]}"
     line = f"memory: {checks.peak()} peak{held}"
     print(line, flush=True)
-    # On a workflow runner the same line is also an annotation. A job log needs
-    # repository-admin rights to download and an annotation is part of the run's own API
-    # response, so a scheduled run's per-shard peaks are readable where they were not (#6).
     if os.environ.get("GITHUB_ACTIONS") == "true":
         title = "verify" if selected is None else f"shard {selected[0]}/{selected[1]}"
         print(f"::notice title={title}::{line}", flush=True)
@@ -371,11 +365,6 @@ def deduplicate(root: Root = Path()) -> None:
     leave `certificates/`: a value it certified is already on the earliest
     card under that card's own certificate.
     """
-    # What this run can certify is what it can see: the tags it names, or the tags its shard holds.
-    # Reading the whole corpus costs 7.3 GiB of cards and 1.8 GiB of certificates and about sixteen
-    # minutes before a worker starts (#30); a shard of 16 needs a sixteenth of that, and nothing it
-    # computes reads another shard's cards. `certificates.save` is given the same tags, so it writes
-    # only the groups it read in full.
     visible: tuple[str, ...] = tag
     if not visible and (index, count) != (0, 1):
         visible = tuple(name for name in corpus.tags(root) if genus.in_shard(name, (index, count)))
@@ -491,11 +480,6 @@ def certify(
     index, count = (int(part) for part in shard.split("/"))
     if not 0 <= index < count:
         raise ValueError(f"shard {shard} names no shard of {count}")
-    # What this run can certify is what it can see: the tags it names, or the tags its shard holds.
-    # Reading the whole corpus costs 7.3 GiB of cards and 1.8 GiB of certificates and about sixteen
-    # minutes before a worker starts (#30); a shard of 16 needs a sixteenth of that, and nothing it
-    # computes reads another shard's cards. `certificates.save` is given the same tags, so it writes
-    # only the groups it read in full.
     visible: tuple[str, ...] = tag
     if not visible and (index, count) != (0, 1):
         visible = tuple(name for name in corpus.tags(root) if genus.in_shard(name, (index, count)))
@@ -544,6 +528,75 @@ def deploy(root: Root = Path()) -> None:
 def next_tag(root: Root = Path()) -> None:
     """Print the tag for the next new record."""
     print(corpus.next_tag(root))
+
+
+deflatdb_app = App(name="deflatdb", help="Query and collate the pinned DefLatDB source.")
+app.command(deflatdb_app)
+
+
+@deflatdb_app.command(name="fetch")
+def deflatdb_fetch(*, source: Path | None = None, root: Root = Path()) -> None:
+    """Obtain the pinned source or check an existing archive directory."""
+    print(deflatdb.fetch(root, source))
+
+
+@deflatdb_app.command(name="genera")
+def deflatdb_genera(
+    *, rank: int | None = None, determinant: int | None = None, parity: Literal["even", "odd"] | None = None,
+    label: str | None = None, symbol: str | None = None, root: Root = Path(),
+) -> None:
+    """List matching complete source genera without reading their archives."""
+    print(json.dumps([
+        genus.model_dump(mode="json") for genus in deflatdb.genera(root)
+        if (rank is None or genus.signature[0] == rank)
+        and (determinant is None or genus.determinant == determinant)
+        and (parity is None or genus.parity == parity)
+        and (label is None or (genus.source is not None and genus.source.label == label))
+        and (symbol is None or genus.symbol == symbol)
+    ]))
+
+
+@deflatdb_app.command(name="members")
+def deflatdb_members(
+    label: str, *, start: int = 1, limit: int = 20, source: Path | None = None, root: Root = Path(),
+) -> None:
+    """Read a contiguous window of exact source representatives."""
+    index = deflatdb._indexed_grams(root)
+    print(json.dumps([deflatdb.member_payload(member, index) for member in deflatdb.members(root, label, source, start=start, limit=limit)]))
+
+
+@deflatdb_app.command(name="member")
+def deflatdb_member(label: str, ordinal: int, *, source: Path | None = None, root: Root = Path()) -> None:
+    """Read one exact source representative by its one-based ordinal."""
+    member = deflatdb.members(root, label, source, start=ordinal, limit=1)[0]
+    print(json.dumps(deflatdb.member_payload(member, deflatdb._indexed_grams(root))))
+
+
+@deflatdb_app.command(name="materialize")
+def deflatdb_materialize(
+    label: str, ordinal: int, *, limit: int = 1, source: Path | None = None, root: Root = Path(),
+) -> None:
+    """Attach source provenance or write ordinary cards for selected representatives."""
+    index = deflatdb._indexed_grams(root, writing=True)
+    result = []
+    for member in deflatdb.members(root, label, source, start=ordinal, limit=limit):
+        tag, conflicts = deflatdb.materialize(root, member, index=index)
+        result.append({"ordinal": member.ordinal, "tag": tag, "conflicts": conflicts})
+    print(json.dumps(result))
+
+
+@deflatdb_app.command(name="exact-join")
+def deflatdb_exact_join(*, source: Path | None = None, root: Root = Path()) -> None:
+    """Attach every exact source Gram match without allocating new tags."""
+    print(json.dumps(deflatdb.exact_join(root, source)))
+
+
+@deflatdb_app.command(name="verify-source")
+def deflatdb_verify_source(*, source: Path | None = None, root: Root = Path()) -> None:
+    """Check the complete pinned archive inventory, row counts and reciprocal-order sums."""
+    count, rows = deflatdb.verify_source(root, source)
+    print(json.dumps({"genera": count, "representatives": rows}))
+
 
 
 def main() -> None:

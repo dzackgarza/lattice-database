@@ -215,6 +215,8 @@ references:
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/Classi/watson
 - citation: 'W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms, Mathematika 44 (1997), 332-341, form 61, as tabulated in A. G. Doyle, B. Muskat, K. Pehlivan and K. S. Williams, Positive integers represented by regular primitive positive-definite integral ternary quadratic forms, Integers 19 (2019), #A45, Tables 1 and 2; regular by W. C. Jagy, I. Kaplansky and A. Schiemann, There are 913 regular ternary forms, Mathematika 44 (1997), 332-341; hence spinor regular, since a form is spinor regular if it represents all the positive integers represented by its spinor genus (A. G. Earnest and A. Haensch, Completeness of the list of spinor regular ternary quadratic forms, arXiv:1711.05811v2 (2018), Abstract) and the spinor genus lies in the genus.'
   url: https://math.colgate.edu/~integers/t45/t45.pdf
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 3.3.30.30.I[{1}^{2}{2}^{1}]_{5}{3}^{1}{5}^{-1}, class 1; Hecke level 30, symbol I[{1}^{2}{2}^{1}]_{5}{3}^{1}{5}^{-1}, source determinant 30, parity odd, class number 1, mass 1/8, automorphism group order 8; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.30.30.I%5B%7B1%7D%5E%7B2%7D%7B2%7D%5E%7B1%7D%5D_%7B5%7D%7B3%7D%5E%7B1%7D%7B5%7D%5E%7B-1%7D
 ---
 
 Source entry `brandt_intrau:Brandt_1.html:139` gives this Gram tensor.

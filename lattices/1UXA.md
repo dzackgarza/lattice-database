@@ -296,6 +296,8 @@ related: []
 references:
 - citation: G. Nipp, Tables of Quaternary and Quinary Quadratic Forms, tbl.270.html:516.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/tbl.270.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 5.5.528.132.II{1}^{2}_{II}[{2}^{2}{4}^{1}]_{5}{3}^{-1}{11}^{1}, class 2; Hecke level 132, symbol II{1}^{2}_{II}[{2}^{2}{4}^{1}]_{5}{3}^{-1}{11}^{1}, source determinant 528, parity even, class number 14, mass 305/384, automorphism group order 64; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/5.5.528.132.II%7B1%7D%5E%7B2%7D_%7BII%7D%5B%7B2%7D%5E%7B2%7D%7B4%7D%5E%7B1%7D%5D_%7B5%7D%7B3%7D%5E%7B-1%7D%7B11%7D%5E%7B1%7D
 ---
 
 Source entry `nipp:tbl.270.html:516` gives this Gram tensor.

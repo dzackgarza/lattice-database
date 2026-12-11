@@ -301,6 +301,8 @@ related: []
 references:
 - citation: G. Nipp, Tables of Quaternary and Quinary Quadratic Forms, tbl.300.html:2876.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/tbl.300.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 5.5.600.30.II{1}^{-2}_{II}{2}^{3}_{7}{3}^{1}{5}^{2}, class 7; Hecke level 30, symbol II{1}^{-2}_{II}{2}^{3}_{7}{3}^{1}{5}^{2}, source determinant 600, parity even, class number 9, mass 13/32, automorphism group order 32; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/5.5.600.30.II%7B1%7D%5E%7B-2%7D_%7BII%7D%7B2%7D%5E%7B3%7D_%7B7%7D%7B3%7D%5E%7B1%7D%7B5%7D%5E%7B2%7D
 ---
 
 Source entry `nipp:tbl.300.html:2876` gives this Gram tensor.

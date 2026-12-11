@@ -237,6 +237,8 @@ related: []
 references:
 - citation: Brandt–Intrau–Schiemann ternary form table, Brandt_2.html:820.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/Brandt_2.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 3.3.270.270.II{1}^{2}_{II}{2}^{1}_{1}{27}^{-1}{5}^{-1}, class 6; Hecke level 270, symbol II{1}^{2}_{II}{2}^{1}_{1}{27}^{-1}{5}^{-1}, source determinant 270, parity even, class number 6, mass 3/2, automorphism group order 8; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.270.270.II%7B1%7D%5E%7B2%7D_%7BII%7D%7B2%7D%5E%7B1%7D_%7B1%7D%7B27%7D%5E%7B-1%7D%7B5%7D%5E%7B-1%7D
 ---
 
 Source entry `brandt_intrau:Brandt_2.html:820` gives this Gram tensor.

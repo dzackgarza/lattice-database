@@ -362,6 +362,8 @@ related: []
 references:
 - citation: G. Nipp, Tables of Quaternary and Quinary Quadratic Forms, d777.html:2748.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/d777.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 4.4.729.27.II{1}^{4}_{II}{3}^{-1}{9}^{-1}{27}^{-1}, class 2; Hecke level 27, symbol II{1}^{4}_{II}{3}^{-1}{9}^{-1}{27}^{-1}, source determinant 729, parity even, class number 3, mass 1/24, automorphism group order 48; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/4.4.729.27.II%7B1%7D%5E%7B4%7D_%7BII%7D%7B3%7D%5E%7B-1%7D%7B9%7D%5E%7B-1%7D%7B27%7D%5E%7B-1%7D
 ---
 
 The Gram tensor is the integral bilinear form of the quadratic form at line 2748 of Nipp's table `d777.html`.

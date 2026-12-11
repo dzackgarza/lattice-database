@@ -206,3 +206,8 @@ setup-openmath-os:
 [doc("Run one Sage test file or an exact case in that file.")]
 test-file file case="":
     @just -f ~/ai-review-ci/justfiles/sage.just -d . test-file {{quote(file)}} {{quote(case)}}
+
+[doc("Query and collate the pinned DefLatDB definite genus census.")]
+[positional-arguments]
+deflatdb *ARGS:
+    just _latticedb deflatdb "$@"

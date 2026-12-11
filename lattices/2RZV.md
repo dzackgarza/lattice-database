@@ -238,6 +238,8 @@ related: []
 references:
 - citation: Brandt–Intrau–Schiemann ternary form table, Brandt_2.html:1500.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/Brandt_2.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 3.3.378.126.II{1}^{-2}_{II}{2}^{1}_{7}{3}^{-1}{9}^{1}{7}^{1}, class 2; Hecke level 126, symbol II{1}^{-2}_{II}{2}^{1}_{7}{3}^{-1}{9}^{1}{7}^{1}, source determinant 378, parity even, class number 2, mass 1/3, automorphism group order 12; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.378.126.II%7B1%7D%5E%7B-2%7D_%7BII%7D%7B2%7D%5E%7B1%7D_%7B7%7D%7B3%7D%5E%7B-1%7D%7B9%7D%5E%7B1%7D%7B7%7D%5E%7B1%7D
 ---
 
 Source entry `brandt_intrau:Brandt_2.html:1500` gives this Gram tensor.

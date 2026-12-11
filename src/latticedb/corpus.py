@@ -241,7 +241,6 @@ def load(root: Path, tags: Iterable[str] | None = None) -> Corpus:
     retired: Retired = {}
     families_path = root / FAMILIES_FILE
     retired_path = root / RETIRED_FILE
-    # Pydantic reports the problems of a value only through this exception.
     try:
         families = TypeAdapter(Families).validate_python(yaml.safe_load(families_path.read_text()))
     except ValidationError as error:
@@ -306,6 +305,10 @@ def load(root: Path, tags: Iterable[str] | None = None) -> Corpus:
             )
         except ValidationError as error:
             found.extend(_record_problems(path, error))
+    from latticedb import deflatdb
+
+    explicit_genera = _catalogue(root, "genera", LatticeGenus, found)
+    source_genera = tuple(CatalogueEntry(value, "", root / deflatdb.MANIFEST) for value in deflatdb.genera(root)) if (root / deflatdb.MANIFEST).is_file() else ()
     loaded = Corpus(
         tuple(entries),
         families,
@@ -313,7 +316,7 @@ def load(root: Path, tags: Iterable[str] | None = None) -> Corpus:
         tuple(geometric),
         tuple(geometric_families),
         tuple(graphs),
-        _catalogue(root, "genera", LatticeGenus, found),
+        explicit_genera + source_genera,
         _catalogue(root, "lattice-polytopes", LatticePolytope, found),
         _catalogue(root, "toric-varieties", ToricVariety, found),
         _catalogue(root, "geometric-maps", GeometricMap, found),

@@ -182,6 +182,8 @@ related: []
 references:
 - citation: Brandt–Intrau–Schiemann ternary form table, Brandt_1.html:2881.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/Brandt_1.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 3.3.175.175.I{1}^{3}_{1}{25}^{-1}{7}^{1}, class 4; Hecke level 175, symbol I{1}^{3}_{1}{25}^{-1}{7}^{1}, source determinant 175, parity odd, class number 10, mass 45/16, automorphism group order 16; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.175.175.I%7B1%7D%5E%7B3%7D_%7B1%7D%7B25%7D%5E%7B-1%7D%7B7%7D%5E%7B1%7D
 ---
 
 Source entry `brandt_intrau:Brandt_1.html:2881` gives this Gram tensor.

@@ -205,6 +205,8 @@ related: []
 references:
 - citation: G. Nipp, Tables of Quaternary and Quinary Quadratic Forms, d1161.html:3929.
   url: https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/d1161.html
+- citation: S. Brandhorst and S. Muller, DefLatDB, revision 971d6880923b203f73bb164a478ce4074b13becd, genus 4.4.72.24.I{1}^{3}_{7}{8}^{1}_{1}{3}^{2}, class 2; Hecke level 24, symbol I{1}^{3}_{7}{8}^{1}_{1}{3}^{2}, source determinant 72, parity odd, class number 3, mass 5/32, automorphism group order 32; scale 1.
+  url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/4.4.72.24.I%7B1%7D%5E%7B3%7D_%7B7%7D%7B8%7D%5E%7B1%7D_%7B1%7D%7B3%7D%5E%7B2%7D
 ---
 
 The Gram tensor is the integral bilinear form of the quadratic form at line 3929 of Nipp's table `d1161.html`. The source form is the twist of this lattice by 2.

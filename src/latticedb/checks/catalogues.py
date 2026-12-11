@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 
 from latticedb.corpus import CatalogueEntry, Corpus
+from latticedb.catalogues import LatticeGenus
 from latticedb.geometric import ProjectiveComplexVariety, ToricHypersurfaceConstruction
 from latticedb.invariant_models import STANDARD_SUBGROUPS
 
@@ -21,7 +22,8 @@ def slug_problems(entries: Sequence[CatalogueEntry]) -> list[str]:
     slugs: set[str] = set()
     for entry in entries:
         directory = entry.path.parent.name
-        if entry.path.stem != entry.value.slug or entry.value.slug in slugs:
+        source_backed = isinstance(entry.value, LatticeGenus) and entry.value.source is not None and entry.path.name == "genera.jsonl.gz"
+        if (not source_backed and entry.path.stem != entry.value.slug) or entry.value.slug in slugs:
             found.append(f"{entry.path}: {directory} slug must be unique and match its file name")
         slugs.add(entry.value.slug)
     return found
@@ -65,8 +67,6 @@ def reference_problems(loaded: Corpus) -> list[str]:
             found.append(f"{path}: relators require the generator list they are words in")
         generators = group_data.generator_morphisms
         if generators is not None:
-            # A generator is one isometry L -> L on the lattice card it names, so its name
-            # occurs once in the list and names exactly one morphism entry with scale 1.
             names = [morphism.name for morphism in lattice.morphisms if morphism.target == lattice.tag and morphism.scale == 1]
             if len(set(generators)) != len(generators):
                 found.append(f"{path}: each generator of {lattice.tag} occurs once in the generator list")
@@ -121,7 +121,6 @@ def reference_problems(loaded: Corpus) -> list[str]:
                 continue
             seen: set[tuple[int, ...]] = set()
             for row in rows:
-                # A row of a lattice of signature (1, n) states no cusp, and need not print its walls.
                 vectors = ([row.cusp] if row.cusp is not None else []) + [wall.vector for wall in row.walls or ()]
                 if any(len(vector) != lattice.rank for vector in vectors):
                     found.append(f"{lattice_entry.path}: cusp_chambers[{key}] {row.statement or 'a computed chamber'}: the cusp and its walls have one coordinate per basis vector")
