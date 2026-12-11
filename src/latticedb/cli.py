@@ -585,6 +585,49 @@ def deflatdb_materialize(
     print(json.dumps(result))
 
 
+@deflatdb_app.command(name="lookup")
+def deflatdb_lookup(
+    tag: str | None = None, *, gram: str | None = None, start: int = 1, limit: int = 20,
+    source: Path | None = None, root: Root = Path(),
+) -> None:
+    """Find the reduced source genus and return representatives in the input scale."""
+    if (tag is None) == (gram is None):
+        raise ValueError("Supply exactly one of TAG and --gram JSON")
+    tensor = records.gram_tensor(json.loads(gram)) if gram is not None else deflatdb._card(root, tag).gram_tensor
+    if tensor is None:
+        raise ValueError(f"{tag}: no Gram tensor")
+    result = deflatdb.lookup(root, tensor, source, start=start, limit=limit)
+    if result is None:
+        print("null")
+        return
+    entry, scale, selected = result
+    index = deflatdb._indexed_grams(root)
+    rows = []
+    for member, lattice in selected:
+        matrix = deflatdb._serialized_gram(lattice)
+        rows.append({**deflatdb.member_payload(member, {}), "gram_tensor": matrix, "existing_tags": index.get(deflatdb._gram_key(matrix), []), "reference": member.reference(scale), "signature": [entry.signature[0], 0] if scale > 0 else [0, entry.signature[0]], "determinant": records.rational(records._fraction_of(lattice.determinant()))})
+    print(json.dumps({"genus": entry.model_dump(mode="json"), "scale": str(scale), "representatives": rows}))
+
+
+@deflatdb_app.command(name="collate")
+def deflatdb_collate(*tags: str, source: Path | None = None, root: Root = Path()) -> None:
+    """Persist exact isometry correspondences for the selected existing cards."""
+    if not tags:
+        raise ValueError("Supply at least one tag")
+    print(json.dumps([{"tag": tag, "match": deflatdb.collate(root, tag, source)} for tag in tags]))
+
+
+@deflatdb_app.command(name="benchmark")
+def deflatdb_benchmark(
+    label: str, *, ordinal: int | None = None, source: Path | None = None, root: Root = Path(),
+) -> None:
+    """Independently compute and compare selected source classes and persist evidence."""
+    result = deflatdb.benchmark(root, label, source, ordinal=ordinal)
+    print(json.dumps(result))
+    if not result["matches"]:
+        sys.exit(1)
+
+
 @deflatdb_app.command(name="exact-join")
 def deflatdb_exact_join(*, source: Path | None = None, root: Root = Path()) -> None:
     """Attach every exact source Gram match without allocating new tags."""
