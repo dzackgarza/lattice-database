@@ -1,3 +1,4 @@
+import json
 from fractions import Fraction
 from pathlib import Path
 import shutil
@@ -76,3 +77,84 @@ def test_materialize_and_exact_join_preserve_existing_values(source_root: Path) 
     result = deflatdb.exact_join(source_root)
     assert result["matched_rows"] == 2 and result["matched_cards"] == 2
     assert len(corpus.tags(source_root)) == 2
+
+
+def test_scaled_lookup_and_collation(source_root: Path) -> None:
+    first, second = deflatdb.members(source_root, LABEL)
+    rows = [[Fraction(-3, 2) * x for x in row] for row in first.gram]
+    match = deflatdb.lookup(source_root, tuple(map(tuple, rows)))
+    assert match is not None
+    entry, scale, selected = match
+    assert entry == first.genus and scale == Fraction(-3, 2)
+    assert len(selected) == 2
+    assert selected[0][0] == first
+    assert deflatdb.owned_gram(selected[0][1]) == tuple(map(tuple, rows))
+    with pytest.raises(ValueError, match="definite"):
+        deflatdb.lookup(source_root, ((Fraction(1), Fraction(0)), (Fraction(0), Fraction(-1))))
+    assert deflatdb.lookup(source_root, ((Fraction(1),),)) is None
+    legacy = source_root / "lattices/0001.md"
+    legacy.write_text(records.record_text({
+        "tag": "0001", "name": "Legacy", "latex": "L",
+        "rank": 3, "gram_tensor": [[-6, 0, "3/2"], [0, -15, "-15/2"], ["3/2", "-15/2", "-9/2"]],
+        "signature": [0, 3], "determinant": "-135/4",
+        "definiteness": "negative_definite",
+    }, ""))
+    result = deflatdb.collate(source_root, "0001")
+    assert result is not None and result["ordinal"] == 1 and result["scale"] == "-3/2"
+    assert result["target"] != "0001"
+    old, new = [corpus.cards(source_root, (tag,)).entries[0].lattice for tag in ("0001", result["target"])]
+    assert len(old.morphisms) == 1
+    assert not records.morphism_problems(old.morphisms[0], old, new)
+    assert new.gram_tensor == tuple(map(tuple, rows))
+    before = legacy.read_bytes()
+    assert deflatdb.collate(source_root, "0001") == result
+    assert legacy.read_bytes() == before
+    assert second.ordinal == 2
+
+
+def test_independent_benchmark(source_root: Path) -> None:
+    from latticedb import certificates, site
+    from zipfile import ZipFile
+
+    result = deflatdb.benchmark(source_root, LABEL)
+    assert result["matches"] is True
+    assert result["enumerated_class_count"] == 2
+    assert [row["computed"]["automorphism_group_order"] for row in result["representatives"]] == [8, 16]
+    tags = tuple(row["tag"] for row in result["representatives"])
+    held = certificates.load(source_root, tags)
+    for entry in corpus.cards(source_root, tags).entries:
+        card = entry.lattice
+        assert card.definite.genus_mass == Fraction(3, 16)
+        assert card.integral.genus_class_count == 2
+        for field in ("definite.genus_mass", "definite.automorphism_group_order", "integral.genus_class_count"):
+            assert f"{card.tag} {field}" in held and field in card.certifications
+    before = {tag: (source_root / "lattices" / f"{tag}.md").read_bytes() for tag in tags}
+    assert deflatdb.benchmark(source_root, LABEL) == result
+    assert all((source_root / "lattices" / f"{tag}.md").read_bytes() == text for tag, text in before.items())
+    archive = source_root / deflatdb.ARCHIVES / LABEL
+    with ZipFile(archive) as source:
+        data = source.read(LABEL)
+    with ZipFile(archive, "w") as target:
+        target.writestr(LABEL, data.replace(b"|8", b"|9", 1))
+    deflatdb.build_manifest(source_root, archive.parent)
+    mismatch = deflatdb.benchmark(source_root, LABEL, ordinal=1)
+    assert mismatch["matches"] is False
+    row = mismatch["representatives"][0]
+    assert row["computed"]["automorphism_group_order"] == 8
+    assert row["expected"]["automorphism_group_order"] == 9
+    repository = Path(__file__).resolve().parents[2]
+    publication = source_root / "publication"
+    (publication / "lattices").mkdir(parents=True)
+    for tag in ("0001", "0002", "0013", "0016", "0151", "027E", "027Z", "0283"):
+        shutil.copyfile(repository / "lattices" / f"{tag}.md", publication / "lattices" / f"{tag}.md")
+    for name in ("families.yaml", "retired-tags.yaml", "geometric-bibliography.bib"):
+        shutil.copyfile(repository / name, publication / name)
+    shutil.copytree(repository / "theory", publication / "theory")
+    (publication / deflatdb.MANIFEST).parent.mkdir(parents=True)
+    shutil.copyfile(repository / deflatdb.MANIFEST, publication / deflatdb.MANIFEST)
+    deflatdb.materialize(publication, deflatdb.members(publication, LABEL, FIXTURE, limit=1)[0])
+    target = source_root / "_site"
+    physical = set(corpus.tags(publication))
+    assert site.build(publication, target) == len(physical)
+    assert {row["tag"] for row in json.loads((target / "lattices.json").read_text())["rows"]} == physical
+    assert {path.stem for path in (target / "tag").glob("*.html")} == physical

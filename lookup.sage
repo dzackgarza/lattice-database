@@ -34,3 +34,20 @@ def lattice(tag: str) -> Lattices.ParentMethods:
     record = card(tag)
     assert record.gram_tensor is not None, f"card {tag} stores no Gram tensor"
     return Lattices(ZZ)(record.gram_tensor)
+
+
+
+def deflatdb_member(label, ordinal, source=None):
+    """Return the owned integral lattice of a pinned source row."""
+    from latticedb import deflatdb
+    return deflatdb._owned_member(deflatdb.members(LATTICES.parent, label, None if source is None else Path(source), start=int(ordinal), limit=1)[0])
+
+
+def deflatdb_lookup(L, source=None, start=1, limit=20):
+    """Return the source genus, signed scale, and owned scaled representatives."""
+    from latticedb import deflatdb
+    result = deflatdb.lookup(LATTICES.parent, deflatdb.owned_gram(L), None if source is None else Path(source), start=int(start), limit=int(limit))
+    if result is None:
+        return None
+    entry, scale, selected = result
+    return entry, scale, tuple(lattice for member, lattice in selected)
