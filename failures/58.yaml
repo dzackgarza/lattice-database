@@ -18343,6 +18343,104 @@
     database_revision: fbe131e1903ea50969c6a8d5f7a1299b3ab65961
     research_revision: 98171a342b750bd9a1a1c51f570e9e93c0e37ea0
   notes: []
+4M66 definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: c27f3860aead5bd2b461e274b51792b0555aa69ae8583c45f92f49e1ca3a9e92
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 4
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 4
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+      - 3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 3
+      - -6
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 18167.0
+    recorded_at: 2026-12-11 05:47:45.581782+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48616517639/attempts/1
+    database_revision: b2aad192e239e0e301cbe77ec63e2f8eac4871d1
+    research_revision: adbf0f44b9da541aa017efa672467bdad4fef9dd
+  notes: []
+4M66 definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 3f78e27ff518c8f00e7ebff58e5c4b4978537f7087e6aa413c044758aa0a0496
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 4
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 4
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+      - 3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 3
+      - -6
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 18199.0
+    recorded_at: 2026-12-11 05:48:19.185616+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48616517639/attempts/1
+    database_revision: b2aad192e239e0e301cbe77ec63e2f8eac4871d1
+    research_revision: adbf0f44b9da541aa017efa672467bdad4fef9dd
+  notes: []
 4OHO integral.discriminant_form:
   disposition: open
   attempts:
