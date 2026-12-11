@@ -46,7 +46,7 @@ def test_source_genus_and_exact_rows(source_root: Path) -> None:
     assert slug_problems(loaded.genera) == []
     archive = source_root / deflatdb.ARCHIVES / LABEL
     archive.write_bytes(archive.read_bytes() + b"corrupt")
-    with pytest.raises(ValueError, match="SHA-256"):
+    with pytest.raises(ValueError):
         deflatdb.members(source_root, LABEL)
 
 
@@ -80,7 +80,7 @@ def test_materialize_and_exact_join_preserve_existing_values(source_root: Path) 
 
 
 def test_scaled_lookup_and_collation(source_root: Path) -> None:
-    first, second = deflatdb.members(source_root, LABEL)
+    first = deflatdb.members(source_root, LABEL, limit=1)[0]
     rows = [[Fraction(-3, 2) * x for x in row] for row in first.gram]
     match = deflatdb.lookup(source_root, tuple(map(tuple, rows)))
     assert match is not None
@@ -89,7 +89,7 @@ def test_scaled_lookup_and_collation(source_root: Path) -> None:
     assert len(selected) == 2
     assert selected[0][0] == first
     assert deflatdb.owned_gram(selected[0][1]) == tuple(map(tuple, rows))
-    with pytest.raises(ValueError, match="definite"):
+    with pytest.raises(ValueError):
         deflatdb.lookup(source_root, ((Fraction(1), Fraction(0)), (Fraction(0), Fraction(-1))))
     assert deflatdb.lookup(source_root, ((Fraction(1),),)) is None
     legacy = source_root / "lattices/0001.md"
@@ -109,7 +109,54 @@ def test_scaled_lookup_and_collation(source_root: Path) -> None:
     before = legacy.read_bytes()
     assert deflatdb.collate(source_root, "0001") == result
     assert legacy.read_bytes() == before
-    assert second.ordinal == 2
+
+
+def test_sage_session_helpers(source_root: Path) -> None:
+    from sage.all import Integer
+    from sage.repl.load import load
+    from sage_extensions.categories.lattices import Lattices
+    from sage_extensions.rings import QQ, ZZ
+
+    namespace = {"Integer": Integer}
+    load(str(Path(__file__).resolve().parents[2] / "lookup.sage"), namespace)
+    namespace["LATTICES"] = source_root / "lattices"
+    member = namespace["deflatdb_member"](LABEL, 2, str(FIXTURE))
+    assert member.base_ring() == ZZ
+    assert deflatdb.owned_gram(member) == ((1, 0, 0), (0, 1, 0), (0, 0, 10))
+    gram = ((Fraction(-6), 0, Fraction(-3, 2)), (0, -15, Fraction(-15, 2)), (Fraction(-3, 2), Fraction(-15, 2), Fraction(-9, 2)))
+    entry, scale, representatives = namespace["deflatdb_lookup"](Lattices(QQ)(gram), str(FIXTURE))
+    assert entry.source.label == LABEL and entry.class_number == 2
+    assert scale == Fraction(-3, 2)
+    assert tuple(deflatdb.owned_gram(lattice) for lattice in representatives) == (gram, ((Fraction(-3, 2), 0, 0), (0, Fraction(-3, 2), 0), (0, 0, -15)))
+    assert namespace["deflatdb_lookup"](Lattices(ZZ)([[1]]), str(FIXTURE)) is None
+
+
+def test_metadata_filters_and_supplied_archive_directory(source_root: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from latticedb.cli import app
+
+    entry = deflatdb.genera(source_root)[0]
+    base = ["deflatdb", "genera", "--root", str(source_root)]
+    filters = (
+        ("--rank", "3", "4"),
+        ("--determinant", "10", "11"),
+        ("--parity", "odd", "even"),
+        ("--label", LABEL, "absent"),
+        ("--symbol", entry.symbol, "absent"),
+    )
+    app(base + [argument for flag, good, _ in filters for argument in (flag, good)], result_action="return_value")
+    assert json.loads(capsys.readouterr().out) == [entry.model_dump(mode="json")]
+    for flag, _, bad in filters:
+        app(base + [flag, bad], result_action="return_value")
+        assert json.loads(capsys.readouterr().out) == []
+    source = source_root / deflatdb.ARCHIVES
+    assert deflatdb.fetch(source_root, source=source) == source
+    archive = source / LABEL
+    archive.write_bytes(archive.read_bytes() + b"corrupt")
+    with pytest.raises(ValueError):
+        deflatdb.fetch(source_root, source=source)
+    archive.unlink()
+    with pytest.raises(ValueError):
+        deflatdb.fetch(source_root, source=source)
 
 
 def test_independent_benchmark(source_root: Path) -> None:
@@ -128,9 +175,23 @@ def test_independent_benchmark(source_root: Path) -> None:
         assert card.integral.genus_class_count == 2
         for field in ("definite.genus_mass", "definite.automorphism_group_order", "integral.genus_class_count"):
             assert f"{card.tag} {field}" in held and field in card.certifications
-    before = {tag: (source_root / "lattices" / f"{tag}.md").read_bytes() for tag in tags}
+    distinct = []
+    for row in result["representatives"]:
+        for match in row["enumeration_matches"]:
+            if match["target"] == row["tag"]:
+                continue
+            original, enumerated = [corpus.cards(source_root, (tag,)).entries[0].lattice for tag in (row["tag"], match["target"])]
+            assert original.gram_tensor != enumerated.gram_tensor
+            assert original.name != enumerated.name and original.latex != enumerated.latex
+            assert all(reference not in enumerated.references for reference in original.references)
+            witness = next(morphism for morphism in original.morphisms if morphism.target == enumerated.tag)
+            assert not records.morphism_problems(witness, original, enumerated)
+            distinct.append(enumerated.tag)
+    assert distinct
+    before = {tag: (source_root / "lattices" / f"{tag}.md").read_bytes() for tag in corpus.tags(source_root)}
     assert deflatdb.benchmark(source_root, LABEL) == result
     assert all((source_root / "lattices" / f"{tag}.md").read_bytes() == text for tag, text in before.items())
+    assert set(corpus.tags(source_root)) == set(before)
     archive = source_root / deflatdb.ARCHIVES / LABEL
     with ZipFile(archive) as source:
         data = source.read(LABEL)

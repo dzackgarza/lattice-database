@@ -282,7 +282,7 @@ def member_payload(member: Member, index: dict[str, list[str]]) -> dict[str, Yam
     }
 
 
-def _fields(member: Member, gram: list[list[int | str]], scale: Fraction, tag: str) -> dict[str, Yaml]:
+def _fields(member: Member, gram: list[list[int | str]], scale: Fraction) -> dict[str, Yaml]:
     from latticedb.card_serialization import rational
 
     rank = member.genus.signature[0]
@@ -291,7 +291,7 @@ def _fields(member: Member, gram: list[list[int | str]], scale: Fraction, tag: s
         name += f", scale {scale}"
     escaped = name.translate(str.maketrans({"\\": r"\textbackslash{}", "{": r"\{", "}": r"\}", "_": r"\_", "^": r"\^{}", "&": r"\&", "%": r"\%", "#": r"\#", "$": r"\$"}))
     fields: dict[str, Yaml] = {
-        "tag": tag, "name": name, "latex": r"\text{" + escaped + "}",
+        "name": name, "latex": r"\text{" + escaped + "}",
         "gram_tensor": gram, "rank": rank,
         "signature": [rank, 0] if scale > 0 else [0, rank],
         "definiteness": "positive_definite" if scale > 0 else "negative_definite",
@@ -342,13 +342,27 @@ def _attach(root: Path, tag: str, fields: dict[str, Yaml]) -> dict[str, list[Yam
     return conflicts
 
 
+def _create_card(root: Path, fields: dict[str, Yaml], index: dict[str, list[str]]) -> str:
+    from latticedb import corpus
+    from latticedb.card_serialization import record_text
+
+    if _sparse(root):
+        raise ValueError("Materializing a new permanent tag requires a complete checkout")
+    tag = corpus.next_tag(root)
+    metadata = {"tag": tag, **fields}
+    card = Lattice.model_validate(metadata)
+    assert card.gram_tensor is not None
+    with (root / "lattices" / f"{tag}.md").open("x") as output:
+        output.write(record_text(metadata, ""))
+    corpus.append_index(root, tag, card.gram_tensor)
+    index[corpus.gram_key(card.gram_tensor)] = [tag]
+    return tag
+
+
 def materialize(
     root: Path, member: Member, *, gram: list[list[int | str]] | None = None, scale: Fraction = Fraction(1),
     index: dict[str, list[str]] | None = None,
 ) -> tuple[str, dict[str, list[Yaml]]]:
-    from latticedb import corpus
-    from latticedb.card_serialization import gram_tensor, record_text
-
     if gram is None:
         gram = [list[int | str](row) for row in member.gram]
     if index is None:
@@ -356,17 +370,8 @@ def materialize(
     key = _gram_key(gram)
     if matches := index.get(key):
         tag = matches[0]
-        return tag, _attach(root, tag, _fields(member, gram, scale, tag))
-    if _sparse(root):
-        raise ValueError("Materializing a new permanent tag requires a complete checkout")
-    tag = corpus.next_tag(root)
-    fields = _fields(member, gram, scale, tag)
-    Lattice.model_validate(fields)
-    with (root / "lattices" / f"{tag}.md").open("x") as output:
-        output.write(record_text(fields, ""))
-    corpus.append_index(root, tag, gram_tensor(gram))
-    index[key] = [tag]
-    return tag, {}
+        return tag, _attach(root, tag, _fields(member, gram, scale))
+    return _create_card(root, _fields(member, gram, scale), index), {}
 
 
 def exact_join(root: Path, source: Path | None = None) -> dict[str, Yaml]:
@@ -393,7 +398,7 @@ def exact_join(root: Path, source: Path | None = None) -> dict[str, Yaml]:
     conflicts: dict[str, Yaml] = {}
     for member, tag in found:
         gram = [list[int | str](row) for row in member.gram]
-        result = _attach(root, tag, _fields(member, gram, Fraction(1), tag))
+        result = _attach(root, tag, _fields(member, gram, Fraction(1)))
         if result:
             conflicts[tag] = result
     return {"matched_rows": matched_rows, "matched_cards": len({tag for _, tag in found}), "conflicts": conflicts}
@@ -526,7 +531,7 @@ def collate(root: Path, tag: str, source: Path | None = None) -> dict[str, Yaml]
             continue
         gram = _serialized_gram(_owned_member(member, scale))
         if owned_gram(candidate) == owned_gram(reduced):
-            target, conflicts = tag, _attach(root, tag, _fields(member, gram, scale, tag))
+            target, conflicts = tag, _attach(root, tag, _fields(member, gram, scale))
             matrix = None
         else:
             target, conflicts = materialize(root, member, gram=gram, scale=scale)
@@ -537,7 +542,7 @@ def collate(root: Path, tag: str, source: Path | None = None) -> dict[str, Yaml]
 
 
 def benchmark(root: Path, label: str, source: Path | None = None, *, ordinal: int | None = None) -> dict[str, Yaml]:
-    from latticedb import certificates, corpus, genus as computations
+    from latticedb import certificates, corpus, genus as computations, seed
 
     entry = _genus(root, label)
     assert entry.class_number is not None and entry.mass is not None
@@ -577,8 +582,29 @@ def benchmark(root: Path, label: str, source: Path | None = None, *, ordinal: in
         witnesses = []
         for i in matches:
             other = enumerated[i]
-            target, _ = materialize(root, member, gram=_serialized_gram(other), index=index)
+            gram = _serialized_gram(other)
+            if present := index.get(_gram_key(gram)):
+                target = present[0]
+            else:
+                rank, determinant = int(other.module_rank()), int(other.determinant())
+                target = _create_card(root, {
+                    "name": f"Preamble genus representative {label}, enumeration {i + 1}",
+                    "latex": rf"\operatorname{{GenRep}}_{{{rank},{determinant},{i + 1}}}",
+                    "gram_tensor": gram, "rank": rank, "signature": [rank, 0],
+                    "determinant": determinant, "definiteness": "positive_definite",
+                    "form": {"integer_valued": True},
+                    "integral": {"parity": "even" if other.is_even() else "odd"},
+                }, index)
             witness = _persist_isometry(root, tag, target, f"DefLatDB benchmark isometry to {target}", f"Independent preamble genus representative matching {label}, class {member.ordinal}.", lattice, other)
+            if target != tag:
+                seed.attach(
+                    root / "lattices" / f"{target}.md",
+                    {"references": [{
+                        "citation": f"DefLatDB revision {REVISION}, genus {label}, class {member.ordinal}; isometric via the witness on card {tag}, not the source Gram presentation.",
+                        "url": member.reference()["url"],
+                    }]},
+                    f"The research preamble enumerated this Gram presentation. The integral isometry recorded on card `{tag}` identifies it with DefLatDB genus `{label}`, class {member.ordinal}.",
+                )
             witnesses.append({"enumerated_ordinal": i + 1, "target": target, "matrix": witness})
         agrees = not unavailable and same_genus and len(matches) == 1 and all(computed.get(key) == value for key, value in expected.items())
         all_matches &= agrees
