@@ -355,6 +355,7 @@ VALUES = {
     "elementary_primes": _elementary_primes,
     "genus_symbol": lambda lattice: str(lattice.conway_sloane_genus_symbol()),
     "genus_class_count": lambda lattice: int(lattice.genus_class_number()),
+    "genus_mass": lambda lattice: _rational(lattice.genus().mass()),
     "overlattice_count": lambda lattice: int(lattice.integral_overlattice_inclusions().cardinality()),
     "spinor_genus_count": lambda lattice: int(lattice.spinor_genus_count()),
     "spinor_genera": lambda lattice: [int(value) for value in lattice.spinor_genus_class_numbers()],
@@ -458,7 +459,6 @@ def _compute(request: Request) -> None:
         if "derive" in request["fields"]:
             derived = _run(tag, ["derive"], lambda: {"derived": records.derive(request["record"])})["derived"]
         else:
-            # The card's first request emitted this derivation; it is repeated only to select the fields.
             derived = records.derive(request["record"])
         stored = Lattice.model_validate(derived)
         if "integer_valued" in request["fields"]:
@@ -469,8 +469,6 @@ def _compute(request: Request) -> None:
         if stored.determinant == 0:
             return
         request["integral"] = stored.integral is not None
-        # An arithmetic-group field is a value of another card, computed from this Gram tensor, so the
-        # derived hypotheses of this card do not select it.
         request["fields"] = [field for field in request["fields"] if field != "derive" and (field.startswith(ARITHMETIC_PREFIX) or applies(field, stored))]
     ring = OWNED_ZZ if request["integral"] else OWNED_QQ
     lattice = Lattices(ring)(request["gram"])
@@ -489,16 +487,11 @@ def _compute(request: Request) -> None:
         if field in done:
             continue
         if field.startswith(ARITHMETIC_PREFIX):
-            # One card's index and its generators are two fields of one group; each is certified alone.
             slug, short = field[len(ARITHMETIC_PREFIX) :].rsplit(".", 1)
             done.add(field)
             _run(tag, [field], lambda: {field: _arithmetic_group_value(subgroup(slug), short)})
             continue
         if field in joint:
-            # The answer is one computation, so every field of it that was asked for is
-            # announced until it finishes and stored together. A field of the computation
-            # this request did not ask for is not announced: it would be logged as an
-            # interruption and never stored.
             fields, compute = joint[field]
             done |= fields
             _run(tag, [asked for asked in sorted(fields) if asked in request["fields"]], lambda: compute(lattice))
@@ -506,9 +499,6 @@ def _compute(request: Request) -> None:
         done.add(field)
         parts = orbit_row_parts(field)
         if parts is not None:
-            # One subgroup's row of an orbit series is one computation, and one part of it is
-            # one computation: the eight rows and their plane counts are asked separately, so a
-            # subgroup that does not return costs only the part that did not (#7).
             _, row, axis = parts
             compute = _primitive_isotropic_plane_row if axis == "planes" else _primitive_isotropic_line_row
             _run(tag, [field], lambda row=row, field=field, compute=compute: {field: compute(lattice, row)})
