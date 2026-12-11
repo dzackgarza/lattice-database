@@ -18775,6 +18775,9 @@
 1MQ9 definite.automorphism_group_order:
   hash: ae2d2f28b43f04923a48950a7d6dc08195e4e9264f960ad5f30805cc1999d739
   by: research preamble
+1MQ9 definite.genus_mass:
+  hash: 85a2070cde2927bffe85fbae0aadad69f8a5607be79d12a1c6e32e861dc3f5c9
+  by: research preamble
 1MQ9 definite.genus_theta_series:
   hash: 6952adc3adbe0667fc07c7c6a9d64d889582bde48874ea35f0561761752e5f5b
   by: research preamble
@@ -18840,6 +18843,9 @@
   by: research preamble
 1MU5 definite.automorphism_group_order:
   hash: 7a72e277146d614a587c05391ad8ac9af593a62bcb7e739e00fe80f70bc23777
+  by: research preamble
+1MU5 definite.genus_mass:
+  hash: 221ee5c445bebf3e5498fc47a34f609661c3751715dcd7eef4354d8823e2c72d
   by: research preamble
 1MU5 definite.genus_theta_series:
   hash: a4c04d85384695bf433e6b5894735aba35818c840a84b8cc95d477731fd2657d
@@ -18907,6 +18913,9 @@
 1N2C definite.automorphism_group_order:
   hash: 49f5f4e000258bbff82fe1f11223eae579ada9ee6d0d6c2a99b57c936513a1ef
   by: research preamble
+1N2C definite.genus_mass:
+  hash: 9e9ba5677d36e98554ee41654f1bba7857f969a992532482f27c611b9fb24e58
+  by: research preamble
 1N2C definite.genus_theta_series:
   hash: 6a6d93d3dd97d07a8d71cec5a2f3cf76a832aa1e87d8cfc6a98133dad510ad33
   by: research preamble
@@ -18972,6 +18981,9 @@
   by: research preamble
 1N70 definite.automorphism_group_order:
   hash: 55dbcb6cb2a2403e3f90c4f0adf79e92f6caa80b7a7514a8dd8108c192c73a04
+  by: research preamble
+1N70 definite.genus_mass:
+  hash: 1edd9bfc9875ce2208050eeaaae863cdaae2f06f126be317b3fac0577b22eaaa
   by: research preamble
 1N70 definite.genus_theta_series:
   hash: 0338e8c195bf6774665f3aeccc54b5e4148f5348f5eb58fae152d7c817a21abd
@@ -31876,11 +31888,26 @@
 5ALI definite.automorphism_group_order:
   hash: 6d225c29f9cbbaf6c1333b4d2c2b0499dd33625d4c95e9fbcbffaf2e3d37ffab
   by: research preamble
+5ALI definite.genus_mass:
+  hash: 99649ea44c01ca4ec42e587bda240064ac74e92eb397445449b34537afae96e9
+  by: research preamble
+5ALI definite.genus_theta_series:
+  hash: bfd8ad6b72e7ed993387e6b26b1b9889af0bb0188febbcd42d260f718d2f563a
+  by: research preamble
+5ALI definite.siegel_eisenstein_coefficients:
+  hash: 851a76642a23075037e7270613bb3d96abcfafaa2a2ebd5eface76708a048b4f
+  by: research preamble
+5ALI definite.theta_series_cuspidal_component:
+  hash: 910f50282b1d8659959c849390ba6f8f7284b8376c1f23e010009f644099d916
+  by: research preamble
 5ALI derive:
   hash: 02fae691d6494530d426e5c80dbb411b0f80ae3cb8b18972ccf41d51a5e9cceb
   by: research preamble
 5ALI form.integer_valued:
   hash: c9d450ee6184d320241bad065f9db5e6de752f86e55cb9ce6aa90221943ce973
+  by: research preamble
+5ALI integral.anisotropic_primes:
+  hash: 67e03379db25ea0af50ede476a0183941960ced0ed532753cb4d6a13114b2195
   by: research preamble
 5ALI integral.discriminant_sequence:
   hash: 35dead91494557b3008cc34a4a1c93e20634c93e696ebe33b6067b7a89a97603
@@ -31897,8 +31924,20 @@
 5ALI integral.hyperbolic_index:
   hash: d8f4c0ea94088d29b7ef9fe73d2e7f2ac04c1de1251da2c87cb969ea45473379
   by: research preamble
+5ALI integral.local_densities:
+  hash: 9669f5235abc67a1e4586e2f0415b0137c518e4e4519c02034f8745d13329938
+  by: research preamble
+5ALI integral.local_representations:
+  hash: 36fe55f096a781e71793a144aaf297f8156f9d892785b1a3bf3bbfebc10779d5
+  by: research preamble
+5ALI integral.modular_scale:
+  hash: 89328fd173a3b252a462773868f094249b87e67a47991e83c2ccab4176dff959
+  by: research preamble
 5ALI integral.overlattice_count:
   hash: 74b63135e4c4da68cd4c739b9d8cfd9cdb2bd31a41461a6a7c92e44113926750
+  by: research preamble
+5ALI integral.primitive_orbits:
+  hash: a26acb6bd5566132e5c399f1a08307dc51f9b6bd8371cb6fecb298749b02ea0a
   by: research preamble
 5ALI integral.spinor_genera:
   hash: 4528350d73fc5beceb6ec751ed59c1c49ff4e6749012e1754ef3281f121fb3c2
@@ -31990,6 +32029,9 @@
 6IVA definite.automorphism_group_order:
   hash: c72fdbffe175ccb48970bf59c4fe1c4277954256a9f646a6f826ac3c842ab534
   by: research preamble
+6IVA definite.genus_mass:
+  hash: f46f33f197453b6c787ed6913d219c58687ebbec796aa28be1756442ee305283
+  by: research preamble
 6IVA definite.genus_theta_series:
   hash: e69993b5fa024b6d27120281631a4f318284328728a42ac342ca4a652bf13c9b
   by: research preamble
@@ -32010,6 +32052,9 @@
   by: research preamble
 6IVA integral.discriminant_form:
   hash: bf3a0cf77bed5c6079f6a66570d44c242f8352d9b92fb01aa0dc07eec3fd859b
+  by: research preamble
+6IVA integral.discriminant_orbits:
+  hash: 0666b91ed56fd3c06a1173bba8074f284b7a1140b7b4dd9bc29659235c8fc05d
   by: research preamble
 6IVA integral.discriminant_sequence:
   hash: 753469c82df8cf59b5e4a911e4ee8a75e526295c839a0d74f297724f7a862f0b

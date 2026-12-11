@@ -18634,6 +18634,9 @@
 1MKO definite.automorphism_group_order:
   hash: 0d82be99fa2894e98eac3f2bc5ad8393106ff1df3e91e5fc02722e8f52ba19f7
   by: research preamble
+1MKO definite.genus_mass:
+  hash: 764b2259b4f7a942513baaaca5c6988ab9c8c2559cea34b0a4d48d90465e1144
+  by: research preamble
 1MKO definite.genus_theta_series:
   hash: 20bdf1fe4b498362e43f10333aba96bac2dcfec1158977cef55700dc398f4cfc
   by: research preamble
@@ -18699,6 +18702,9 @@
   by: research preamble
 1MQY definite.automorphism_group_order:
   hash: 1d081331db5fb02e8d6417fd15e6a90717d9df5c5ced861aff1373fcbcf744d1
+  by: research preamble
+1MQY definite.genus_mass:
+  hash: 3e5fc8fbeb36d132997d257a06a2f9a3cd56faf25af091e0e074a8d3af3ff560
   by: research preamble
 1MQY definite.genus_theta_series:
   hash: eb3c9edc0f93c50083f72d5d02131f3b2413b19ab7743f456001232723bedec9
@@ -18766,6 +18772,9 @@
 1MZZ definite.automorphism_group_order:
   hash: 14acd70fa28ae32cea46108e29ef9f182f7bc1a51c7a73111766d77188e99562
   by: research preamble
+1MZZ definite.genus_mass:
+  hash: f2a0af8f11e9b3485dcee87420b47742425c258ddf1e908dfd41292cdb609da0
+  by: research preamble
 1MZZ definite.genus_theta_series:
   hash: b1535eeaeeca9d99cd714345e333418cf8312d8a48b87817dfe131ad92808dfd
   by: research preamble
@@ -18832,6 +18841,9 @@
 1N1M definite.automorphism_group_order:
   hash: 107743794482802530499a6dc581c29ab41c152c82164f0fb18b3229e611b6b6
   by: research preamble
+1N1M definite.genus_mass:
+  hash: a8276e169d97191ddb1b81a0daeb599c8fded02b36778a5810118df86fcf0a8a
+  by: research preamble
 1N1M definite.genus_theta_series:
   hash: c5f983c2d8e88d4ca98babc2e40678f9b4e1a80d9cc93951ce265375b2bb8ed3
   by: research preamble
@@ -18897,6 +18909,9 @@
   by: research preamble
 1NGW definite.automorphism_group_order:
   hash: 8ccc03a6253c37e23ee92d31dd7ecb284fa00d878eb6a9b73760edd42c52d4ac
+  by: research preamble
+1NGW definite.genus_mass:
+  hash: 299392eff138d70314966c1c9c9e2a56b850903c6098f1da3e1db76b9df62949
   by: research preamble
 1NGW definite.genus_theta_series:
   hash: 1b51e9210f64806805da2f169b933dbde68754f8b55c750be805a6a370418026
@@ -29707,6 +29722,9 @@
 3GOU definite.automorphism_group_order:
   hash: d1ee91b8593f8a5c123f24eaca427a2353fa3d0737e283106e46611c3b945862
   by: research preamble
+3GOU definite.genus_mass:
+  hash: 4f0c4dd340297c5cb7277ec9f8905175b0815afad01247493be06341057d94c2
+  by: research preamble
 3GOU definite.genus_theta_series:
   hash: c0afc7772614e86b9783c41c773f730c000eb93890a11c52ee76d2a1f82b2abc
   by: research preamble
@@ -30031,6 +30049,15 @@
 5QHL form.integer_valued:
   hash: 2c75e83c4219cf39066b81c2e39d698182ea914fe9cf125d04cf13f71ad365c7
   by: research preamble
+5QHL integral.anisotropic_primes:
+  hash: f971a3e3994eb27dbc0df50f8c8c759fe5f3a5a762550af4adbdcb04a04e4150
+  by: research preamble
+5QHL integral.discriminant_form:
+  hash: 915132bfe041cc9cf903db65bb87a74900684184086b7224b818fcef4efa6f6a
+  by: research preamble
+5QHL integral.discriminant_orbits:
+  hash: 23be39076c9f0e69fd2b6154f123bc766a51bd5be3fcfe9f9a3a61f8192ad0d0
+  by: research preamble
 5QHL integral.elementary_primes:
   hash: f19ea032e9c263866d92c59f065c5331d3e8f6765a1a0bbffc8059b10bb3f8ab
   by: research preamble
@@ -30043,8 +30070,20 @@
 5QHL integral.hyperbolic_index:
   hash: 356cb30fbc43eebf2b6da3d3472df5b457f9758903900b87ea324929770e78ad
   by: research preamble
+5QHL integral.local_densities:
+  hash: 916ff5919bd30b8f0d5bb8a1774422566335a9655f6c78ba6726b6756c95b94b
+  by: research preamble
+5QHL integral.local_representations:
+  hash: e9fbfbe6046c0ec07600d91273aa40dda0f04d06ebd206380bcd188286cbef55
+  by: research preamble
+5QHL integral.modular_scale:
+  hash: 35a823feb065a935d98486cc50f6762fc1f28c6ee887718ca96abdd9ba7ce8e0
+  by: research preamble
 5QHL integral.overlattice_count:
   hash: 02c794a119eb000afdcd16d4c563a17dc1f67cdbb68ae93a396676240d6a4f07
+  by: research preamble
+5QHL integral.primitive_orbits:
+  hash: 13ed987c752b7361440455ddbb7023672f3a507ea47a8ab91f464620fbc3ef66
   by: research preamble
 5QHL integral.spinor_genera:
   hash: 78821f5e378f09350c6473a73dff20e8d71eb07a488128245a33bbeb68ef77a7

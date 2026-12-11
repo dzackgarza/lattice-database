@@ -19810,6 +19810,9 @@
 1MYC definite.automorphism_group_order:
   hash: 75bc833d5071439218af7a78f2b17b9aa96c6965a8e18bf8648a87905ea15e08
   by: research preamble
+1MYC definite.genus_mass:
+  hash: 87afb359a8e185f33492fc0b93664f0a4427dc2f6b0b5bae7d4209d802ed718c
+  by: research preamble
 1MYC definite.genus_theta_series:
   hash: dbe3149ae608250ddcb68df024411341c85db125f1b50603e8ea7eecc889fccf
   by: research preamble
@@ -19875,6 +19878,9 @@
   by: research preamble
 1N9M definite.automorphism_group_order:
   hash: 2db8c11325ea764e18679acb469ce430c29e02bb19ca609cae293bfdc5d99e98
+  by: research preamble
+1N9M definite.genus_mass:
+  hash: 3c6f07a55912b6645aab52c3ade17a69da9ff8764b6b18c61207d23ea18c1f2e
   by: research preamble
 1N9M definite.genus_theta_series:
   hash: 6761636ca4f3ef47d6895fc9fa66a865a1ec9e833af13b0f0ff3b49aae606732
@@ -19942,6 +19948,9 @@
 1NHY definite.automorphism_group_order:
   hash: 2967a622e68026986f639a05a0098cb2dc756c956dd06fcacbeeccb7d98f3c89
   by: research preamble
+1NHY definite.genus_mass:
+  hash: 59895b9a5748a69320cef524686e494395e34d1fe7712e2f49cef3d751f2fa63
+  by: research preamble
 1NHY definite.genus_theta_series:
   hash: 7f60a95e0126f7e8e0e7cd0b8ada2d5822308c71dc3d3c33b6e7ac44df7e5dbc
   by: research preamble
@@ -19959,6 +19968,12 @@
   by: research preamble
 1NHY integral.anisotropic_primes:
   hash: d61ef535905125ed9defc2e4929c1c229ec9e56fe71f0679da245ed0bad2f099
+  by: research preamble
+1NHY integral.discriminant_form:
+  hash: 9b7fa592f8a91156b0ff0f1b400a954d6c763f16f3405bdc7e3510adb4a20d47
+  by: research preamble
+1NHY integral.discriminant_orbits:
+  hash: 43c7e0e25172bf251db378949739e36665e876ac06e61992d9fe181cb0a03af1
   by: research preamble
 1NHY integral.discriminant_sequence:
   hash: 817be0d26abef99f9ae0843317ca0ab2a6b0a0ebe89a0ddc5759d2bc61a6bc36
