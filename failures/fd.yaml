@@ -17948,6 +17948,44 @@
     database_revision: 5d9fef6a05f07ba9fb2f659f283f76d0883f0f04
     research_revision: 4d6d88f0637d91882839c8996f83dd80624490f8
   notes: []
+3H1J integral.overlattice_count:
+  disposition: open
+  attempts:
+  - hash: d07f13da66fcc2d4a78696f390a404e1713e990c54fe3e6d949bf9a1ed0ea60c
+    gram_tensor:
+    - - 8
+      - 4
+      - 2
+      - 2
+      - -4
+    - - 4
+      - 8
+      - 4
+      - -2
+      - -2
+    - - 2
+      - 4
+      - 11
+      - -1
+      - -1
+    - - 2
+      - -2
+      - -1
+      - 11
+      - -1
+    - - -4
+      - -2
+      - -1
+      - -1
+      - 11
+    reason: memory exhausted
+    stderr: ''
+    seconds: 5.395723407000332
+    recorded_at: 2026-12-12 06:21:27.176573+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/48861558728/attempts/1
+    database_revision: d1ad89d72c1bbbd039de18daca151b82face188d
+    research_revision: eecfd83090703c88cffdd79ef4f29437aad35d3f
+  notes: []
 5X3B automorphisms.automorphism_group_generator_morphisms:
   disposition: open
   attempts:

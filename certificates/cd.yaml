@@ -33319,6 +33319,24 @@
 3GUN integral.spinor_genus_count:
   hash: b4dac7a10a69e4f1097e5c191ce8097aaded3dacf5251958a70c6b9f26fb6127
   by: research preamble
+3H33 definite.genus_mass:
+  hash: 923de274a2a27459cf21ef65cdee65a889614f3f89e05a9ebcf41ae06773a196
+  by: research preamble
+3H33 derive:
+  hash: 5df7ddee835331d8e2290759b93a2727f803b6f71cc0a00f1e1d0a950aa38e48
+  by: research preamble
+3H33 form.integer_valued:
+  hash: c558163da1844329033a1b989662b45a2f29231fc486d4323fe8a0a7d102a084
+  by: research preamble
+3H33 integral.elementary_primes:
+  hash: 69f790918c95023bc57c3885d91eb219b379226049d6149982fee22231243f19
+  by: research preamble
+3H33 integral.genus_class_count:
+  hash: 8d49b0b9ebb23af20e490e8a65654a0e0de361566e832f54c43a25902cd5d0d0
+  by: research preamble
+3H33 integral.genus_symbol:
+  hash: 29695c31e632cc651893f563a2a2a1acdd861c74c1697159fbcfbbecbdae6c78
+  by: research preamble
 3HVB definite.automorphism_group_generator_morphisms:
   hash: b062727aa9588e3d65b10a83a15268b62fd9cd338bacb066a720bda486135a8f
   by: research preamble
@@ -33594,6 +33612,30 @@
   by: research preamble
 3I6K integral.spinor_genus_count:
   hash: 7128d7bfc9361041a66e823d2629d8868d934693c7b155fda0f7192441ae6f3b
+  by: research preamble
+3KLY derive:
+  hash: cba80e6843253926683b9288ad0d4548de46f262cf3e92ad4ba4dbd83ac927cd
+  by: research preamble
+3KLY form.integer_valued:
+  hash: 855c6bed6baaebc85470e84949aa8c39decd7b86d12c05f032714a2b0c072e41
+  by: research preamble
+3KLY integral.elementary_primes:
+  hash: a3dffa605c376fdafb1fc12113b8cdf88e7657f8f050b7ab25626957304a3423
+  by: research preamble
+3KLY integral.genus_class_count:
+  hash: 3fa6d2724b7ec0df7ad843abfab5a3486c4966e7d246f2c7f65ae228f4347a96
+  by: research preamble
+3KLY integral.genus_symbol:
+  hash: dd1d0d689a4d32bb2faa4576880bfbec169ad4f04b2dcc7562bc70069b73ec61
+  by: research preamble
+3KLY integral.overlattice_count:
+  hash: bc272a3c09cf72ca7d7b49806b2898530c71513c9ede6ca755040c6390433c74
+  by: research preamble
+3KLY integral.spinor_genera:
+  hash: 1dd9d10626c9c6c6f6c4afba72dd52ff58a89db5f5aaa3e22aa3170e19d73f44
+  by: research preamble
+3KLY integral.spinor_genus_count:
+  hash: cc17dd8ccbfea73e93d0ce88e4abe96a708887edf897253342d2a8632d1395e5
   by: research preamble
 3W1K derive:
   hash: f0c6bc48e7fac01ce8e0f78ca1fff52e4210b7c8c742fa5aff87348896d1f68d
