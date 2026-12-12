@@ -27458,6 +27458,13 @@
   killed_by: memory
   peak_bytes: 306155520
   limit_bytes: 1675943116
+3IE1 worker:
+  hash: a47654bfa68df147e4e402a75c4c08456de0a643627242fac7cea60b8453982a
+  seconds: 0
+  lost: true
+  killed_by: memory
+  peak_bytes: 303812608
+  limit_bytes: 1675943116
 3IEA integral.hyperbolic_index:
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
