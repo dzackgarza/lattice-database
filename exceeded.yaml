@@ -27301,7 +27301,7 @@
   lost: true
 3H0M integral.overlattice_count:
   hash: 08e795f9ae7c462abd91457b383b2c13fc4d677fe95ca0a9cc323bc0e5266918
-  seconds: 4332
+  seconds: 6544
   lost: true
 3H0S integral.discriminant_sequence:
   hash: b890e305938647bc6f9a0c4625692f3ffe37e8524155ff6ba9f544e605b7afc6
@@ -27465,13 +27465,6 @@
   lost: true
   killed_by: memory
   peak_bytes: 306155520
-  limit_bytes: 1675943116
-3IE1 worker:
-  hash: a47654bfa68df147e4e402a75c4c08456de0a643627242fac7cea60b8453982a
-  seconds: 0
-  lost: true
-  killed_by: memory
-  peak_bytes: 303812608
   limit_bytes: 1675943116
 3IEA integral.hyperbolic_index:
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
