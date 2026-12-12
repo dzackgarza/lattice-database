@@ -27307,13 +27307,6 @@
   hash: b890e305938647bc6f9a0c4625692f3ffe37e8524155ff6ba9f544e605b7afc6
   seconds: 1656
   lost: true
-3H1J integral.overlattice_count:
-  hash: d07f13da66fcc2d4a78696f390a404e1713e990c54fe3e6d949bf9a1ed0ea60c
-  seconds: 5
-  lost: true
-  killed_by: memory
-  peak_bytes: 12972085248
-  limit_bytes: 1675942297
 3H4I integral.discriminant_sequence:
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
   seconds: 1326
@@ -27592,8 +27585,7 @@
   lost: true
 4NBT integral.primitive_orbits[O+]:
   hash: 008a6c60679922d3ef3dde737d2ca026d6780f23b950a5b1a02687459f3da5fb
-  seconds: 12209
-  lost: true
+  seconds: 13848
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
   seconds: 19500
@@ -27644,12 +27636,6 @@
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
   seconds: 182
   lost: true
-4QVG automorphisms.automorphism_group_generator_morphisms:
-  hash: daf6c0510e201994ee740b796580d91cbdddab8109d77f997549ebf41b0a9838
-  seconds: 12451
-4QVG automorphisms.automorphism_group_order:
-  hash: 2470dd5bba39587fda6edefb1ca027024ef548d20500c618475a0a90b8e1a153
-  seconds: 12451
 4VLA integral.primitive_orbits[O]:
   hash: 760c998e6b6b561e30479a316dca7a1133a2457d99cebcfec3afb26f1c831be2
   seconds: 0
@@ -27702,6 +27688,9 @@
 5E5O integral.primitive_orbits[O]:
   hash: 299a4b8d3959660e77ce42fc8d0c006c76830f15a4ae8c70367c6ef8692f04a9
   seconds: 19256
+5E5O integral.primitive_orbits[SO+]:
+  hash: 27552ee5d3f212c1c1f6b7264c4bf499da91b67517ab347466cb93b0db94b600
+  seconds: 16032
 5F31 integral.primitive_orbits[O+]:
   hash: fa6b6efeb97ab3def7e11d3304b6a7f62677d27c27b504dd3a23b193e4a0f6fe
   seconds: 19456
@@ -27723,9 +27712,6 @@
 5FHK automorphisms.automorphism_group_order:
   hash: bf7fb4a6e6ee37a4ee62b3a977f11249eeb5153909bc24c8e3449d638a88d6b0
   seconds: 19148
-5FHK integral.primitive_orbits[O+]:
-  hash: 5bd07785e30f40b9d14d685c931b379879c535e3aa7d1f766297053d75d2e221
-  seconds: 15012
 5FHK integral.primitive_orbits[O]:
   hash: 351779fd9803538377030e720909339f7338cfbc8259bc3a31f9e096853b5b9e
   seconds: 19328
