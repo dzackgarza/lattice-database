@@ -27713,10 +27713,6 @@
   killed_by: memory
   peak_bytes: 13306298368
   limit_bytes: 1646338457
-5DDM integral.hyperbolic_index:
-  hash: 63873ea83bb9cefb299144e39c594500706f17fe61d07dcd399bd09013cdae2e
-  seconds: 0
-  lost: true
 5E5O automorphisms.automorphism_group_generator_morphisms:
   hash: 9ddae87e380bd14744786095445fac41d87eb45c81a92aeb5ed12d6136535be4
   seconds: 19381
@@ -27753,6 +27749,10 @@
 5FHK integral.primitive_orbits[O]:
   hash: 351779fd9803538377030e720909339f7338cfbc8259bc3a31f9e096853b5b9e
   seconds: 19328
+5I4Z integral.discriminant_sequence:
+  hash: 2220e06704b9816005f57d59aa952f6191df8cac3ac5c5abbe5a60724c13b6c0
+  seconds: 1073
+  lost: true
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
