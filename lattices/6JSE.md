@@ -16,6 +16,13 @@ certifications:
   definite.automorphism_group_order: 7d2b8175cf76dc841a6a1aec1b0851f68832c3dc6b441f472c9da25298287edf
   definite.automorphism_group_generator_morphisms: f0dc7878772edbaba55261cad34dc41a875645a29a86abe966efa7cb88f75f4a
   integral.discriminant_sequence: c5c08c94d4fcaf908d0291128a31b114f89cb1f8998e400be362631215a7012b
+  integral.primitive_orbits: 7a910a7de80b932ab4778f127cfc6c87f284b852704a76bae06a73ac9ab86af2
+  integral.modular_scale: 344d41f73f5db27483647ddf5519aca4bc4a33616d37083d2f20ccb37debc030
+  definite.genus_theta_series: d43d07ff9bc8f91baf0dd56721a143a829b9a65cf7fb31bb7765035f423f83ab
+  definite.theta_series_cuspidal_component: f8981b336ed8ea25c18dad8dde90e7750e510937be0419dc6101ebaf69382065
+  integral.anisotropic_primes: 593d902244ef598455cb160aa892d5f6a711bb2313b5660456d4148d1e4c1b02
+  integral.local_representations: a7405ef405dc49c6aad5e5acad96f3f2bbd95c747231d58a52d8dac9b5908be6
+  integral.local_densities: eaca18028530a2e13decbe37a10c40899bac110e7e617f3f2bbd51b08efd9dc6
 rank: 3
 gram_tensor:
 - [2, 0, -1]
@@ -34,6 +41,7 @@ integral:
   elementary_primes: []
   parity: odd
   level: 20
+  modular_scale: false
   discriminant_group: [10]
   discriminant_sequence:
     discriminant_factors: [10]
@@ -64,6 +72,62 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [2]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 0
+      z: [0, 2, 1, 1]
+      w: [0, 0, 0, 0]
+    SO:
+      constant: 0
+      z: [0, 2, 1, 1]
+      w: [0, 0, 0, 0]
+    Otilde:
+      constant: 0
+      z: [0, 2, 2, 1]
+      w: [0, 0, 0, 0]
+    SOtilde:
+      constant: 0
+      z: [0, 2, 2, 2]
+      w: [0, 0, 0, 0]
+    O+:
+      constant: 0
+      z: [0, 2, 1, 1]
+      w: [0, 0, 0, 0]
+    SO+:
+      constant: 0
+      z: [0, 2, 1, 1]
+      w: [0, 0, 0, 0]
+    Otilde+:
+      constant: 0
+      z: [0, 2, 2, 2]
+      w: [0, 0, 0, 0]
+    SOtilde+:
+      constant: 0
+      z: [0, 2, 2, 2]
+      w: [0, 0, 0, 0]
+  anisotropic_primes: [2]
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 0
+    - representative: 3
+      least_valuation: 0
+    - representative: 5
+      least_valuation: 0
+    - representative: 7
+      least_valuation: 0
+    - representative: 2
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [1, 3/2, 1, 3/2, 1, 0, 1, 3/4, 1, 3/2, 1, 3/2]
+  - prime: 5
+    densities: [4/5, 4/5, 4/5, 4/5, 8/5, 4/5, 4/5, 4/5, 4/5, 2, 4/5, 4/5]
 definite:
   genus_mass: 3/16
   minimum: 2
@@ -77,6 +141,8 @@ definite:
   - [1, 0, 0]
   perfect: false
   theta_series: [1, 0, 4, 4, 4, 8, 0, 4, 4, 8, 10, 8, 8]
+  genus_theta_series: [1, 4/3, 4, 8/3, 4, 8, 0, 8/3, 4, 20/3, 10, 8, 8]
+  theta_series_cuspidal_component: [0, -4/3, 0, 4/3, 0, 0, 0, 4/3, 0, 4/3, 0, 0, 0]
   root_system: [A1, A1]
   roots:
   - type: A1

@@ -35524,11 +35524,20 @@
 6JSE definite.genus_mass:
   hash: a6202e5e9117dd302484ddf39ea679c4685fa329ad52da06eac39d900d4d08cb
   by: research preamble
+6JSE definite.genus_theta_series:
+  hash: d43d07ff9bc8f91baf0dd56721a143a829b9a65cf7fb31bb7765035f423f83ab
+  by: research preamble
+6JSE definite.theta_series_cuspidal_component:
+  hash: f8981b336ed8ea25c18dad8dde90e7750e510937be0419dc6101ebaf69382065
+  by: research preamble
 6JSE derive:
   hash: fd940b0d240a6731bd23589708454220a93cb10b70628bdfeeb82bbc75f1eada
   by: research preamble
 6JSE form.integer_valued:
   hash: 987dc015b44549d38ecfb503d700154605fb6bcbc2b358e19cf358e1338fea26
+  by: research preamble
+6JSE integral.anisotropic_primes:
+  hash: 593d902244ef598455cb160aa892d5f6a711bb2313b5660456d4148d1e4c1b02
   by: research preamble
 6JSE integral.discriminant_sequence:
   hash: c5c08c94d4fcaf908d0291128a31b114f89cb1f8998e400be362631215a7012b
@@ -35545,8 +35554,20 @@
 6JSE integral.hyperbolic_index:
   hash: d32a14d15fa6f5e4e0e188f5b25861939942a5ec312812ae6d19636024c83d25
   by: research preamble
+6JSE integral.local_densities:
+  hash: eaca18028530a2e13decbe37a10c40899bac110e7e617f3f2bbd51b08efd9dc6
+  by: research preamble
+6JSE integral.local_representations:
+  hash: a7405ef405dc49c6aad5e5acad96f3f2bbd95c747231d58a52d8dac9b5908be6
+  by: research preamble
+6JSE integral.modular_scale:
+  hash: 344d41f73f5db27483647ddf5519aca4bc4a33616d37083d2f20ccb37debc030
+  by: research preamble
 6JSE integral.overlattice_count:
   hash: dc3ee0aed07bb8fc651ee875006c313907f84665f23a13fe8b08a765090a527f
+  by: research preamble
+6JSE integral.primitive_orbits:
+  hash: 7a910a7de80b932ab4778f127cfc6c87f284b852704a76bae06a73ac9ab86af2
   by: research preamble
 6JSE integral.spinor_genera:
   hash: 5c3308388a27b8efc55cadd7a81ab6e96316349478182319abe997cb6d695d2a
