@@ -27578,10 +27578,6 @@
   hash: 51dcb635534072712ec7fb48241701dcc58af8bdf363181911f1cbe3ffebf15c
   seconds: 3476
   lost: true
-4NBT integral.primitive_orbits[O+]:
-  hash: 008a6c60679922d3ef3dde737d2ca026d6780f23b950a5b1a02687459f3da5fb
-  seconds: 5249
-  lost: true
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
   seconds: 19500
@@ -27631,6 +27627,10 @@
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
   seconds: 182
+  lost: true
+4QDW integral.discriminant_sequence:
+  hash: a18529df158b0affd3ef998574f2c013cd3c0723fbb9aabf112131dd10d990d7
+  seconds: 3588
   lost: true
 4QVG automorphisms.automorphism_group_generator_morphisms:
   hash: daf6c0510e201994ee740b796580d91cbdddab8109d77f997549ebf41b0a9838
