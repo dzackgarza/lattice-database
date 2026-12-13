@@ -33544,6 +33544,21 @@
 5IDT integral.spinor_genus_count:
   hash: f66d683107f13a6cba6ffefa7b811fbb26d7ff892d3dc2074ff170b7da1efa1a
   by: research preamble
+5P87 derive:
+  hash: 3b0fc4e9a6a18f6f2aed4bc95f90fe33c19278b93a042529c38b31c6819e7b27
+  by: research preamble
+5P87 form.integer_valued:
+  hash: e5a17040e59865e780b7f41c3e868b32bc65039910706b401ce588b917654b45
+  by: research preamble
+5P87 integral.elementary_primes:
+  hash: 278a609a440ed24855897c1d2e007450c731f0ecef206c8faef765f170d4203f
+  by: research preamble
+5P87 integral.genus_class_count:
+  hash: df6ed29e5fc0fb3c7bb367805872d7d7cdc33dbdbcfc696986ab82da456a343a
+  by: research preamble
+5P87 integral.genus_symbol:
+  hash: 895cd27dc71c922d667ded04b6934bb3c0df9aea94537b9cc7e6d0145d795f8c
+  by: research preamble
 64FK automorphisms.automorphism_group_generator_morphisms:
   hash: ec6ed71acb84c63f290e12eaa0db0c0629b9000c6a20b4b05224988162d5110d
   by: research preamble
