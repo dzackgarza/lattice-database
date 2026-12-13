@@ -17614,6 +17614,104 @@
     database_revision: 7d472444482be8877744a3fc9689135fcfed1582
     research_revision: 4d6d88f0637d91882839c8996f83dd80624490f8
   notes: []
+58UZ definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 371495d05b8e13a9dbdadb49dff6f13faf6a70eaca23ed857d5e596464575bb7
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -4
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - -4
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: memory exhausted
+    stderr: ''
+    seconds: 48.11578290000034
+    recorded_at: 2026-12-13 03:05:23.494086+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49010048398/attempts/1
+    database_revision: 923e11cf9b8b9cf304ae206000d53e207bedd97c
+    research_revision: c5e0359186cd71b01c4195ab404ea4415e35cb09
+  notes: []
+58UZ definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 7659b978542a257b61a26374a1a3d96df9b5c64d3ceb023e92437f4a0b42419f
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -4
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - -4
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: memory exhausted
+    stderr: ''
+    seconds: 71.86167561500042
+    recorded_at: 2026-12-13 03:05:46.662633+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49010048398/attempts/1
+    database_revision: 923e11cf9b8b9cf304ae206000d53e207bedd97c
+    research_revision: c5e0359186cd71b01c4195ab404ea4415e35cb09
+  notes: []
 5MHS integral.discriminant_sequence:
   disposition: open
   attempts:

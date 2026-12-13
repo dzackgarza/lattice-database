@@ -27593,10 +27593,6 @@
   hash: 51dcb635534072712ec7fb48241701dcc58af8bdf363181911f1cbe3ffebf15c
   seconds: 3476
   lost: true
-4NBT integral.primitive_orbits[O+]:
-  hash: 008a6c60679922d3ef3dde737d2ca026d6780f23b950a5b1a02687459f3da5fb
-  seconds: 8859
-  lost: true
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
   seconds: 19500
@@ -27680,14 +27676,24 @@
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
   lost: true
-523L integral.hyperbolic_index:
-  hash: 13e70f0509cc6587ac8a3f1f1dfe2eb91a2fe8d021fca808af9b2a76a9850fe9
-  seconds: 85
-  lost: true
 52HJ integral.hyperbolic_index:
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
   lost: true
+53MR definite.automorphism_group_generator_morphisms:
+  hash: ebadea8a27bc35ed15bce374ccc0e37750dd9617b6bf7408a760508966943699
+  seconds: 48
+  lost: true
+  killed_by: memory
+  peak_bytes: 12995850240
+  limit_bytes: 1646338457
+53MR definite.automorphism_group_order:
+  hash: 129a9e12b326ca9741f416c45547292ab6c9379b488f8b94a0ecd400bcdbdd32
+  seconds: 71
+  lost: true
+  killed_by: memory
+  peak_bytes: 12995850240
+  limit_bytes: 1646338457
 56GR automorphisms.automorphism_group_generator_morphisms:
   hash: 9db5522682c7ad24ec9140567c17dec313481c9df48f2acc98b7c52a3273d561
   seconds: 19345
@@ -27705,6 +27711,24 @@
   seconds: 19232
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
+  seconds: 0
+  lost: true
+58UZ definite.automorphism_group_generator_morphisms:
+  hash: 371495d05b8e13a9dbdadb49dff6f13faf6a70eaca23ed857d5e596464575bb7
+  seconds: 48
+  lost: true
+  killed_by: memory
+  peak_bytes: 13306298368
+  limit_bytes: 1646338457
+58UZ definite.automorphism_group_order:
+  hash: 7659b978542a257b61a26374a1a3d96df9b5c64d3ceb023e92437f4a0b42419f
+  seconds: 71
+  lost: true
+  killed_by: memory
+  peak_bytes: 13306298368
+  limit_bytes: 1646338457
+5DDM integral.hyperbolic_index:
+  hash: 63873ea83bb9cefb299144e39c594500706f17fe61d07dcd399bd09013cdae2e
   seconds: 0
   lost: true
 5E5O automorphisms.automorphism_group_generator_morphisms:
