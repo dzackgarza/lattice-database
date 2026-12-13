@@ -26,6 +26,7 @@ certifications:
   integral.local_densities: 875194b55857a867f26b144b603f7b90727eefb7d708776003b630e276220327
   integral.discriminant_form: 1affaa96e0d4ff35ea3e6ef15f369e62759992aaf012b5700596b06df36854b3
   integral.discriminant_orbits: b2e794fbbcf1a32dc0660e7b4a5f95140f1ab5bfe3722c3d124589505657c4dd
+  definite.genus_mass: 84289b5016d954aab00dd39f4c922bba2ab0bd88add6c5a7946cbaa9f08bd088
 rank: 4
 gram_tensor:
 - [4, 0, 1, 0]
@@ -177,6 +178,7 @@ integral:
   - prime: 293
     densities: [294/293, 292/293, 292/293, 294/293, 292/293, 294/293, 292/293, 292/293, 294/293, 294/293, 292/293, 292/293]
 definite:
+  genus_mass: 425/24
   minimum: 4
   kissing_number: 4
   automorphism_group_order: 2
