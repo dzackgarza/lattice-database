@@ -5,7 +5,9 @@ sections come from the record and whose prose comes from the Markdown body;
 a database page that filters and sorts `lattices.json`, the union of all
 records; an index of tags; one page for each collection in `pages/`; one page for each
 part of the theory in `theory/`, which the other pages link to; and a
-reference page for the fields, generated from the schema.
+reference page for the fields, generated from the schema. Builds may use a subset
+of the corpus: related tags absent from the subset are not linked, while
+checks.relations.problems reports absent targets against the full corpus.
 """
 
 import json
@@ -14,10 +16,9 @@ import shutil
 import subprocess
 from collections.abc import Iterator
 from dataclasses import dataclass
-from html.parser import HTMLParser
 from importlib.resources import files
 from pathlib import Path
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import urlencode
 
 import frontmatter
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
@@ -309,38 +310,17 @@ def articles(directory: Path) -> tuple[ArticlePage, ...]:
     return tuple(sorted(pages, key=lambda page: page.article.order))
 
 
-class _Anchors(HTMLParser):
-    """The internal links (`href` and `src` without a scheme) and the element ids of one HTML page."""
-
-    def __init__(self) -> None:
-        super().__init__()
-        self.links: list[str] = []
-        self.ids: set[str] = set()
-
-    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        for name, value in attrs:
-            match name, value:
-                case "id", str():
-                    self.ids.add(value)
-                case "href" | "src", str() if not urlsplit(value).scheme:
-                    self.links.append(value)
-
-
-def broken_links(target: Path) -> list[str]:
-    """Each internal link of the site under `target` whose file, or whose anchor in that file, does not exist."""
-    pages = {}
-    for path in target.rglob("*.html"):
-        parser = _Anchors()
-        parser.feed(path.read_text())
-        pages[path.resolve()] = parser
-    broken = []
-    for path, parser in pages.items():
-        for link in parser.links:
-            parts = urlsplit(link)
-            destination = (path.parent / parts.path).resolve() if parts.path else path
-            if not destination.exists() or (parts.fragment and parts.fragment not in pages[destination].ids):
-                broken.append(f"{path.relative_to(target.resolve())}: {link}")
-    return broken
+def check_links(target: Path) -> None:
+    """Validate all generated HTML, including local assets and fragments, offline."""
+    target = target.resolve()
+    subprocess.run(
+        [
+            "lychee", "--offline", "--no-ignore", "--hidden", "--include-fragments",
+            "--root-dir", str(target), "--index-files", "index.html", "**/*.html",
+        ],
+        cwd=target,
+        check=True,
+    )
 
 
 def database_query(collection: Collection) -> str | None:
@@ -461,6 +441,8 @@ def orthogonal_groups(
 
 def build(root: Path, target: Path) -> int:
     """Write the site for the corpus under `root` to `target`. Returns the number of lattices."""
+    if shutil.which("lychee") is None:
+        raise RuntimeError("Site publication requires lychee on PATH")
     corpus = load(root)
     entries = corpus.entries
     pages = collections(root / "pages", entries)
@@ -533,8 +515,6 @@ def build(root: Path, target: Path) -> int:
                 nullity=lattice.nullity,
                 prose=prose[index],
                 components_text=components.replace('"', ""),
-                # A related tag the loaded corpus does not hold is no link; `checks.relations.problems`
-                # reports it against the whole corpus, and the build may be given a subset of the cards.
                 related=[(by_tag[related.tag].lattice, related.relation) for related in lattice.related if related.tag in by_tag],
                 span_name=root_span_name(lattice, lattices),
                 span_summands=span_summands(lattice, lattices),
@@ -699,6 +679,5 @@ def build(root: Path, target: Path) -> int:
             separators=(",", ":"),
         )
     )
-    broken = broken_links(target)
-    assert not broken, "links to a missing page or anchor:\n" + "\n".join(broken)
+    check_links(target)
     return len(entries)

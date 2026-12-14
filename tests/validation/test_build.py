@@ -7,6 +7,9 @@ per-test ceiling and no job budget holds (#29: the `built` fixture below ran pas
 inside `site.markdown_to_html`). So the module builds a *bounded* corpus: the tags these tests name,
 every lattice those cards' morphisms reach, and every lattice an arithmetic-group or lie-group card
 names. Every assertion stays an assertion about the site the builder makes; what shrinks is the corpus.
+The named cards include E8, U, U ⊕ U(2), Λ_9, Z^10, U(3), U ⊕ ⟨-2⟩ ⊕ E8,
+K12, Z^12(2), D12, Λ_23 and T_En. Only the two exercised collection pages are
+copied because the builder rejects empty collections.
 Fast coverage of the same site logic on fixtures lives in `tests/test_geometric.py` and
 `tests/test_catalogue_schemas.py`.
 """
@@ -22,14 +25,7 @@ from markupsafe import escape
 from latticedb import corpus, site
 
 ROOT = Path(__file__).resolve().parent.parent.parent
-
-# The tags this module asserts on, by number: E8, U, U ⊕ U(2), Λ_9, Z^10, U(3), U ⊕ ⟨-2⟩ ⊕ E8, K12,
-# Z^12(2), D12, Λ_23 and T_En. Everything else in the corpus is out of scope here.
 NAMED = {"0001", "0016", "0036", "0094", "0110", "0120", "0124", "0128", "0150", "0151", "0233", "029J"}
-
-# The directories the builder reads besides `lattices/`, all of them small. `pages/` is not copied whole:
-# the builder refuses a collection page no card satisfies, and a bounded corpus holds no degenerate
-# lattice, so the two pages this module asserts on are copied by name below.
 DIRECTORIES = ("theory", "arithmetic-groups", "lie-groups", "geometric-objects", "geometric-families", "graphs", "lattice-families")
 PAGES = ("even-unimodular.md", "root-lattices.md")
 FILES = (corpus.FAMILIES_FILE, corpus.RETIRED_FILE, "geometric-bibliography.bib")
@@ -167,13 +163,13 @@ def test_the_page_of_a_root_lattice_states_norms_of_roots_that_generate_it(
 def test_rows_render_only_stored_root_type_and_root_span_data(
     rows: dict[str, site.Row],
 ) -> None:
+    """Φ(Z^10) has type B10 with short roots of norm 1; B10(1/2) is Z^10.
+    Λ_9's Φ is D8(2) ⊕ A1(4), with A1(4) the rank-one lattice ⟨8⟩.
+    R(U) is ⟨2⟩ ⊕ ⟨−2⟩, represented by twists of the record ⟨1⟩ = 0001."""
     e8 = rows["0094"]
     assert (e8["phi_type"], e8["root_span"]) == ("E8", "E8")
 
     i10 = rows["0120"]
-    # The row states ZΦ(I_{10,0}) as the orthogonal sum of the root lattices of the
-    # components of `definite.roots`: Φ(Z^10) is of type B10 with short roots of norm 1,
-    # so its scale is 1/2, and B10(1/2) ≅ Z^10(2 · 1/2) is I_{10,0} itself.
     assert (i10["root_system"], i10["phi_type"], i10["root_span"]) == (
         "D10",
         "B10",
@@ -181,16 +177,11 @@ def test_rows_render_only_stored_root_type_and_root_span_data(
     )
 
     laminated_9 = rows["0110"]
-    # Λ_9's Φ is D8(2) ⊕ A1(4), as the card's own `derive` certificate computed it;
-    # A1(4) is the rank-one lattice ⟨8⟩. The row names the components' root lattices.
     assert (
         laminated_9["root_system"],
         laminated_9["phi_type"],
         laminated_9["root_span"],
     ) == ("", "D8 A1", "D8(2) + A1(4)")
-
-    # R(U) = ⟨2⟩ ⊕ ⟨−2⟩, which the card states as twists of the record ⟨1⟩ = `0001`,
-    # the form README gives for a summand ({tag: '0001', scale: 2} for ⟨1⟩(2)).
     assert rows["0016"]["root_span"] == "<1>(2) + <1>(-2)"
     assert (rows["0151"]["phi_type"], rows["0151"]["root_span"]) == ("D12", "D12")
     assert rows["0150"]["root_span"] == "0"
@@ -199,12 +190,12 @@ def test_rows_render_only_stored_root_type_and_root_span_data(
 def test_the_page_of_a_lattice_writes_its_roots_in_the_basis_of_the_record(
     built: Path,
 ) -> None:
-    # The record of E8 is in a basis of simple roots, so the simple root alpha_j is e_j.
+    """E8 uses its simple-root basis. The roots e_1 + e_2 and e_1 - e_2 of U
+    generate a sublattice isometric to ⟨2⟩ ⊕ ⟨−2⟩."""
     e8 = (built / "tag" / "0094.html").read_text()
     for index in range(1, 9):
         assert rf"<td>\(\alpha_{{{index}}}\)</td>" in e8
         assert rf"<td>\(e_{{{index}}}\)</td>" in e8
-    # The roots of U are e_1 + e_2 and e_1 - e_2; they generate a sublattice that is isometric to <2> + <-2>.
     u = (built / "tag" / "0016.html").read_text()
     assert r"\(e_{1} + e_{2}\)" in u
     assert r"\(e_{1} - e_{2}\)" in u
@@ -277,19 +268,9 @@ def test_the_theory_index_links_each_theory_page_and_a_lattice_page_links_the_th
     assert 'href="../theory/definite-lattices.html#theta-series"' in e8
 
 
-def test_the_link_check_reports_a_missing_page_and_a_missing_anchor(
-    tmp_path: Path,
-) -> None:
-    (tmp_path / "theory").mkdir()
-    (tmp_path / "theory" / "roots.html").write_text('<h2 id="roots">Roots</h2>')
-    (tmp_path / "index.html").write_text('<a href="theory/roots.html#roots">a</a><a href="theory/roots.html#record">b</a><a href="theory/morphisms.html">c</a>')
-    assert site.broken_links(tmp_path) == [
-        "index.html: theory/roots.html#record",
-        "index.html: theory/morphisms.html",
-    ]
-
-
 def test_real_orthogonal_groups_are_first_class_cards_with_lattice_backlinks(built: Path, rows: dict[str, site.Row]) -> None:
+    """The lattice reaches its ambient real group through its arithmetic-group card.
+    O(p, q) attaches to the signature rather than a lattice named for the group."""
     html = (built / "lie-groups.html").read_text()
     signatures = {
         (min(row["n_plus"], row["n_minus"]), max(row["n_plus"], row["n_minus"]))
@@ -308,6 +289,4 @@ def test_real_orthogonal_groups_are_first_class_cards_with_lattice_backlinks(bui
     arithmetic_html = (built / "arithmetic-group" / "gamma-en-2.html").read_text()
     assert 'href="../tag/029J.html"' in arithmetic_html
     assert 'href="../lie-group/o-2-10.html"' in arithmetic_html
-    # The lattice reaches its ambient real group through the stored arithmetic-group card.
-    # No card is named for a group: O(p, q) attaches to the signature.
     assert "I_{" not in html
