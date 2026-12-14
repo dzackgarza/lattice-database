@@ -25,6 +25,8 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Provision the shared Sage environment
         uses: ./.github/actions/sage
+        with:
+          check-site-links: 'true'
       - name: Install pandoc
         run: |
           curl --fail --location --output pandoc.deb https://github.com/jgm/pandoc/releases/download/3.10.2/pandoc-3.10.2-1-amd64.deb

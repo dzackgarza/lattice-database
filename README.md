@@ -720,10 +720,23 @@ Mathematical validation in CI is performed by construction of the corresponding 
 These tests detect importer/transcription drift.
 They do not certify a lattice invariant and do not contribute to `just verify`.
 
-The build needs `pandoc` on `PATH`. The pages load MathJax and DataTables from a CDN. Ordinary enrichment uses the preamble's lattice computations.
+The build needs `pandoc` and [Lychee](https://lychee.cli.rs/installation/) (0.23.0 or later) on the executing Python environment's `PATH`.
+Lychee checks all generated HTML pages, including local assets and HTML anchors, offline before publication; a failed check fails the build. The pages load MathJax and DataTables from a CDN. Ordinary enrichment uses the preamble's lattice computations.
 `latticedb certify` runs under SageMath's Python and starts its computation worker with that same interpreter.
 Card reads use PyYAML's LibYAML safe parser; the shared CI environment installs its native wheel so corpus loading does not consume the computation budget.
 The nightly workflow provisions the bridge's Oscar project, saves completed values even after a computation failure or timeout, and triggers a site build when it finishes.
+
+The scheduled complete-suite workflow runs the database tests first without fail-fast, retaining
+certificate-reference coverage (`tests/test_stored_records.py`, #5 and #21) even when stale
+preamble imports fail collection. The `--continue-on-collection-errors` option does not make
+collection failures successful. The owner-contract suite runs afterward regardless of the first
+suite's result, against sage-extensions main (the owner installed through research's shim).
+Its timing recorder needs the exact checkout's Git HEAD: the root container uses
+`safe.directory` through Git's environment config, checks the toplevel to exclude an enclosing
+repository, and verifies HEAD (#29). Julia bridge startup occurs before pytest, so initialization
+does not consume the owner's 60-second test ceiling (sage-extensions#237). The owner suite's
+`--no-time-gates` disables its separate 20-second performance verdicts on cold CI runners,
+not the contract assertions or their per-test timeouts.
 
 ## Sources to absorb
 
