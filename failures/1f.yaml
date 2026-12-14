@@ -12565,6 +12565,44 @@
     database_revision: 312681e5df660af1423d6bc38500978672085e58
     research_revision: 41fcff7d6c411a3e4d69b838cd4c79dd6d8acf4b
   notes: []
+3H20 integral.overlattice_count:
+  disposition: open
+  attempts:
+  - hash: 201a22bb0ac12f91163460172a520b77d2cc1767b28cbd5679e2bf6cfce21c57
+    gram_tensor:
+    - - 4
+      - -1
+      - -2
+      - 2
+      - 0
+    - - -1
+      - 10
+      - 5
+      - 4
+      - 3
+    - - -2
+      - 5
+      - 10
+      - -1
+      - 0
+    - - 2
+      - 4
+      - -1
+      - 10
+      - 0
+    - - 0
+      - 3
+      - 0
+      - 0
+      - 12
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1814.0
+    recorded_at: 2026-12-14 02:39:26.596926+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49195091893/attempts/1
+    database_revision: 75d0d04921d953f5e170000d7a2ad449450cff57
+    research_revision: 677d11e6304c1e56485fd72fd9972cc7b9938e38
+  notes: []
 5IB7 integral.discriminant_form:
   disposition: open
   attempts:

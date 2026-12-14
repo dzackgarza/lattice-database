@@ -19274,6 +19274,104 @@
     database_revision: 75e3fbee1474d22f252ab95126d8dc4cb3c33228
     research_revision: 44f944d1d3d593c56a890f809c534bb6e2d5e415
   notes: []
+5SKL definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 2120b95735b7a946683a31e7dcb2c12f0dea0248b728242f7b59ea8940baa7eb
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 4
+      - -6
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -6
+      - 12
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 3999.0
+    recorded_at: 2026-12-14 02:42:15.674622+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49195091893/attempts/1
+    database_revision: 75d0d04921d953f5e170000d7a2ad449450cff57
+    research_revision: 677d11e6304c1e56485fd72fd9972cc7b9938e38
+  notes: []
+5SKL definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 33c2a7052d06c4dcf976994796899187ea342add644bdf701127f08d58930858
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 4
+      - -6
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -6
+      - 12
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 3999.0
+    recorded_at: 2026-12-14 02:42:38.206015+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49195091893/attempts/1
+    database_revision: 75d0d04921d953f5e170000d7a2ad449450cff57
+    research_revision: 677d11e6304c1e56485fd72fd9972cc7b9938e38
+  notes: []
 64FK integral.discriminant_sequence:
   disposition: open
   attempts:
