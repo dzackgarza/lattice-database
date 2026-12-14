@@ -1,5 +1,9 @@
 name: Lattice database Sage environment
 description: Provision the research preamble, lattice database and pinned Julia/Oscar bridge in sage-env.
+inputs:
+  check-site-links:
+    description: Install the offline site checker in the Sage environment.
+    default: "false"
 runs:
   using: composite
   steps:
@@ -26,6 +30,16 @@ runs:
         docker exec -i -w "$GITHUB_WORKSPACE" sage-env \
           /sage/.venv/bin/python -c \
           'import sys, sage.version, sage.all, sage.interfaces.maxima_lib; assert sys.version_info >= (3, 14); print(sys.version); print(sage.version.version)'
+      shell: bash
+    - name: Install the pinned offline site checker
+      if: inputs.check-site-links == 'true'
+      run: |
+        archive="$RUNNER_TEMP/lychee.tar.gz"
+        curl --fail --location --output "$archive" https://github.com/lycheeverse/lychee/releases/download/lychee-v0.23.0/lychee-x86_64-unknown-linux-musl.tar.gz
+        echo "5538440d2c69a45a0a09983271e5dee0c2fe7137d8035d25b2632e10a66a090a  $archive" | sha256sum --check -
+        tar -xzf "$archive" -C "$RUNNER_TEMP" lychee
+        docker cp "$RUNNER_TEMP/lychee" sage-env:/usr/local/bin/lychee
+        docker exec -i sage-env lychee --version
       shell: bash
     - name: Install current research and lattice database checkouts
       run: |
