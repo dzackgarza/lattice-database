@@ -27479,10 +27479,6 @@
 3T5C automorphisms.automorphism_group_order:
   hash: 6eb3a7fd80e1ab73fdd29a014692d8f9dd364250bb2cfba11728b71508493101
   seconds: 19014
-3T5C integral.discriminant_sequence:
-  hash: 06f6691a9b6aec6011b245d8866d106a8dcb88463c750e0fd7f5677933e39c2f
-  seconds: 8875
-  lost: true
 3TE2 automorphisms.automorphism_group_generator_morphisms:
   hash: cd225227a8f32f7da8852dabde8dfce5bf186ad5e51b49e1cb422fe48edbc5be
   seconds: 1532
@@ -27563,7 +27559,7 @@
   seconds: 19318
 4FMW integral.primitive_orbits[SOtilde+]:
   hash: 359ca3b7117b6d91ce4c1f913aa52fc7ee0a6f02e7b58cb7b3d8606751c32700
-  seconds: 19411
+  seconds: 16702
 4I8D automorphisms.automorphism_group_generator_morphisms:
   hash: fefe280e08614f488bc3b85eac04d3ac651fdb52cd97b555b085630b55337829
   seconds: 0
@@ -27620,9 +27616,6 @@
 4NT0 integral.primitive_orbits[SO]:
   hash: 26873c2bf40cd7762f3a7f1e8a096e65ba47d680d76531550e1d24906b278147
   seconds: 19483
-4NT0 integral.primitive_orbits[SOtilde]:
-  hash: 1491ab2b0109485609ccf40ab9e65e5376b8ac04ee25537de0817a5897909fca
-  seconds: 19450
 4OEZ automorphisms.automorphism_group_generator_morphisms:
   hash: 87718923f329d6330375f064530195bd21116f30fb49583d8c56092276cf780c
   seconds: 17936
@@ -27765,19 +27758,16 @@
 5MIY definite.automorphism_group_order:
   hash: d2c4fc429f41b4a77ae76e4b6fbfdbfeaad43bee0857ecb0a2f407db15f75a68
   seconds: 18379
-5P87 integral.overlattice_count:
-  hash: a5ee13fa74765d2c2a3d28557c778fdc91adf070c5e7e99414afb084bf12d458
-  seconds: 16
 5RR1 integral.primitive_orbits[SOtilde]:
   hash: 2b2f37ca731c7f2c974be88ea8d147c4f3c85c99adec5cb66a320253d297072a
   seconds: 19709
 5SKL definite.automorphism_group_generator_morphisms:
   hash: 2120b95735b7a946683a31e7dcb2c12f0dea0248b728242f7b59ea8940baa7eb
-  seconds: 3999
+  seconds: 5820
   lost: true
 5SKL definite.automorphism_group_order:
   hash: 33c2a7052d06c4dcf976994796899187ea342add644bdf701127f08d58930858
-  seconds: 3999
+  seconds: 5820
   lost: true
 5UXL definite.automorphism_group_generator_morphisms:
   hash: 9c3b410051e2e6a545ea38f8b59b15655e4f05fbcfdef0c20b500a27d342cbd3
