@@ -33544,11 +33544,26 @@
 5IDT integral.spinor_genus_count:
   hash: f66d683107f13a6cba6ffefa7b811fbb26d7ff892d3dc2074ff170b7da1efa1a
   by: research preamble
+5P87 automorphisms.automorphism_group_generator_morphisms:
+  hash: f814a5f3c44334ef772357bf64d0f5aad04e0103cb9f9292d5def15271fc9696
+  by: research preamble
+5P87 automorphisms.automorphism_group_order:
+  hash: e91642ef85dc4af370f12ca9acbc5c99f1ac63ba8eb3ba8929d832d1f6d619b6
+  by: research preamble
 5P87 derive:
   hash: 3b0fc4e9a6a18f6f2aed4bc95f90fe33c19278b93a042529c38b31c6819e7b27
   by: research preamble
 5P87 form.integer_valued:
   hash: e5a17040e59865e780b7f41c3e868b32bc65039910706b401ce588b917654b45
+  by: research preamble
+5P87 integral.anisotropic_primes:
+  hash: 28a308e4089eb691a4904d419759f13ade0e8764b1c579443a6c42c09ec419cc
+  by: research preamble
+5P87 integral.discriminant_form:
+  hash: 9cbfa04fee28e1d4d7d8df20e2ab27a5f6e0a5f9becb5584df662f8d9bb38471
+  by: research preamble
+5P87 integral.discriminant_orbits:
+  hash: 96368c1f8f881d9c1ddbf140d5cdd402c6081b9bbee217ac7851c6f55f164684
   by: research preamble
 5P87 integral.elementary_primes:
   hash: 278a609a440ed24855897c1d2e007450c731f0ecef206c8faef765f170d4203f
@@ -33558,6 +33573,30 @@
   by: research preamble
 5P87 integral.genus_symbol:
   hash: 895cd27dc71c922d667ded04b6934bb3c0df9aea94537b9cc7e6d0145d795f8c
+  by: research preamble
+5P87 integral.hyperbolic_index:
+  hash: d61069242a54b13d6586a1db83d4a76cd84e2dc9effb37e057ca71a7539359b3
+  by: research preamble
+5P87 integral.local_densities:
+  hash: 7c507a67d2aae86e9dd71b03696a67a18ad8d7b4c9dc00c4f5553492a224cfd4
+  by: research preamble
+5P87 integral.local_representations:
+  hash: 176c9d9312a25a589b9777ef4d38d176c51266ea74305b80e9da932ae25f88c1
+  by: research preamble
+5P87 integral.modular_scale:
+  hash: 9342d838704270084e3db04a0a8d9bb016db8a44f83afd7602b45be2e936a76d
+  by: research preamble
+5P87 integral.overlattice_count:
+  hash: cf64e9f0d6f434828721ea88a31734f50db61978cc5778710630123597756961
+  by: research preamble
+5P87 integral.primitive_orbits:
+  hash: 90c7331a0527e7050db8c995f4907ecc938d49529db7cc97ca40aa49a98c4acc
+  by: research preamble
+5P87 integral.spinor_genera:
+  hash: 4cd070bcaed4a8d84e86cd565ece96373793e9e702b536bad5fc1dda30241113
+  by: research preamble
+5P87 integral.spinor_genus_count:
+  hash: 12485d191748b32038533dd949bae38640536827e78fef10b02e6eedc7baffce
   by: research preamble
 64FK automorphisms.automorphism_group_generator_morphisms:
   hash: ec6ed71acb84c63f290e12eaa0db0c0629b9000c6a20b4b05224988162d5110d
