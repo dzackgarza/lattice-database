@@ -35092,11 +35092,23 @@
 3H0M definite.genus_mass:
   hash: 8ccc622119cc2fa8ce22d731b93858617e929b942d4a654fda5b9960fefcff2f
   by: research preamble
+3H0M definite.genus_theta_series:
+  hash: 5b15295ee4df3277ae93abc0fc24e58a8adcefa72c5cd2c84078e3c0c552168a
+  by: research preamble
+3H0M definite.siegel_eisenstein_coefficients:
+  hash: 0d8c4a771edbac6ca1eacfdd95d23395ae4ba95300a7584a1fcf1be126d47ead
+  by: research preamble
+3H0M definite.theta_series_cuspidal_component:
+  hash: 51842b4a56233e1448bd876cc9f5191cfde07fb908baa6392696305082d588d4
+  by: research preamble
 3H0M derive:
   hash: 4e6de0ee72950d8ba05ffb0bf5c232138baf7da32586df73e6045c221c49f990
   by: research preamble
 3H0M form.integer_valued:
   hash: 6de8d5fe37369140f83cfafffb6cf79c26f580cb556a9659625dd62f20380784
+  by: research preamble
+3H0M integral.anisotropic_primes:
+  hash: 1f0bb30ce7d465ff07151b4742553bda32298f3c433fe823dc9f97dece91545b
   by: research preamble
 3H0M integral.elementary_primes:
   hash: 5e8c6dd0f260a7f6823e6aee4a7565f0f4a0f582b9f9ba17f6d214ebbed48abd
@@ -35109,6 +35121,18 @@
   by: research preamble
 3H0M integral.hyperbolic_index:
   hash: f6d84d0d68c9f5a6ccce3ffc05b17740dbfccc516073692d704ff098dd5a0680
+  by: research preamble
+3H0M integral.local_densities:
+  hash: fe9438549765ac98688740d0ab87e187d88e3492a0056e014e92a56e9e13ac0f
+  by: research preamble
+3H0M integral.local_representations:
+  hash: 80c0fe61358c0124d49b37b0c32323dbdd5f299b5b82c2308f9a7b70be1002ed
+  by: research preamble
+3H0M integral.modular_scale:
+  hash: 2d62ee3d34614604e14dd90890413d2be5158e674b5974c2875caff32cf1db3d
+  by: research preamble
+3H0M integral.primitive_orbits:
+  hash: d68724139b6a82a694acc6e20b6b10b2d015a36d3ad6c646172066730342e61d
   by: research preamble
 3H0M integral.spinor_genera:
   hash: f6cd4b3f906642051c327882331ac96e090aada5a7cdb70270c9c51f27209df3
