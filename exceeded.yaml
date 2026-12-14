@@ -27767,6 +27767,14 @@
 5RR1 integral.primitive_orbits[SOtilde]:
   hash: 2b2f37ca731c7f2c974be88ea8d147c4f3c85c99adec5cb66a320253d297072a
   seconds: 19709
+5SKL definite.automorphism_group_generator_morphisms:
+  hash: 2120b95735b7a946683a31e7dcb2c12f0dea0248b728242f7b59ea8940baa7eb
+  seconds: 14829
+  lost: true
+5SKL definite.automorphism_group_order:
+  hash: 33c2a7052d06c4dcf976994796899187ea342add644bdf701127f08d58930858
+  seconds: 14829
+  lost: true
 5UXL definite.automorphism_group_generator_morphisms:
   hash: 9c3b410051e2e6a545ea38f8b59b15655e4f05fbcfdef0c20b500a27d342cbd3
   seconds: 19422
