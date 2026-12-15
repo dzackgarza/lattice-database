@@ -8851,3 +8851,41 @@
     database_revision: 14217be0b06293a263cc14a64e7b56183f0f56ab
     research_revision: 5a7ea9fbadef1e55d89ff044f2ddb2f9182571d8
   notes: []
+4QVG integral.primitive_orbits[O]:
+  disposition: open
+  attempts:
+  - hash: 3f29478860d61b410fc847f4bb577878250ca829c1d1726ad20efb05ad792ffc
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - -3
+      - 0
+      - 0
+    - - 0
+      - -3
+      - 6
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -4
+      - 6
+    - - 0
+      - 0
+      - 0
+      - 6
+      - -12
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19318.0
+    recorded_at: 2026-12-15 01:11:20.008804+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49373522931/attempts/1
+    database_revision: 27a4d4f99cf444788bd20bda0f13e8bdd39e50e3
+    research_revision: 92a09c2be6ce017f73e4c8a36d1973519b7953bb
+  notes: []
