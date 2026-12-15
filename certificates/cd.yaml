@@ -33319,6 +33319,12 @@
 3GUN integral.spinor_genus_count:
   hash: b4dac7a10a69e4f1097e5c191ce8097aaded3dacf5251958a70c6b9f26fb6127
   by: research preamble
+3H33 definite.automorphism_group_generator_morphisms:
+  hash: 8dbcd9b8d2d64e998c1eeed6c2d5fd8f2ee0e0b73becafd45e05ff8f3b6badf0
+  by: research preamble
+3H33 definite.automorphism_group_order:
+  hash: 69daa5b8a2cfae22719832199b81c06270285c6400cc1321a6d6748d58c6138c
+  by: research preamble
 3H33 definite.genus_mass:
   hash: 923de274a2a27459cf21ef65cdee65a889614f3f89e05a9ebcf41ae06773a196
   by: research preamble
@@ -33336,6 +33342,15 @@
   by: research preamble
 3H33 integral.genus_symbol:
   hash: 29695c31e632cc651893f563a2a2a1acdd861c74c1697159fbcfbbecbdae6c78
+  by: research preamble
+3H33 integral.hyperbolic_index:
+  hash: c19ee5668bce2bc97f9c10ec8bb69c16087c7fdf20fdca362991c4b5d0e668bb
+  by: research preamble
+3H33 integral.spinor_genera:
+  hash: 21f23818877ef29d5812c359b08265f8145c12895038c940a8a72b9a29ac27ea
+  by: research preamble
+3H33 integral.spinor_genus_count:
+  hash: b90310de122a86589774682ce9f7d3888ca5f5d090a3c440616d0ac97974cf39
   by: research preamble
 3HVB definite.automorphism_group_generator_morphisms:
   hash: b062727aa9588e3d65b10a83a15268b62fd9cd338bacb066a720bda486135a8f
