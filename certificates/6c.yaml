@@ -31336,6 +31336,9 @@
 3TE2 form.integer_valued:
   hash: b47c48ff341e4679e44263da024ee03a7109a96182468cb22092fd587777b4b7
   by: research preamble
+3TE2 integral.anisotropic_primes:
+  hash: 3439368e036fee14c98f0a87fa9e2886919dd5f1d0d19d22159a5d40ba9183ab
+  by: research preamble
 3TE2 integral.elementary_primes:
   hash: d908635d32681af35e25e02edf763e3e33c5888c6098cb189801f99b235c3598
   by: research preamble
@@ -31344,6 +31347,15 @@
   by: research preamble
 3TE2 integral.genus_symbol:
   hash: fbf4250d3337634000b86b6a40de982f82eab664738671daf1159097d6f1cf8f
+  by: research preamble
+3TE2 integral.local_densities:
+  hash: 114936ca5f4a2e57897a01730841ba358d09b0b6b6b1ea89f300cec104cb92ea
+  by: research preamble
+3TE2 integral.local_representations:
+  hash: 9cf9e3b2d1d7b6dc1971d943fc2b79afaa8ff23de2554664fcec8659c45ae396
+  by: research preamble
+3TE2 integral.modular_scale:
+  hash: 2bd2186151f71a05ed14cbf59da52d622514840e14d76e50a45acc3f53033f8d
   by: research preamble
 3TE2 integral.overlattice_count:
   hash: f11fb2f4a1cfe56ce30a2eb912864249c00ec4b3fb520afbb755e2f3ca40673e

@@ -33078,11 +33078,20 @@
 3IEV integral.spinor_genus_count:
   hash: f66d3656f9fe3e6e6fd57583c42d19dde372e543df62bb7cd6fcb4c6959ce4fc
   by: research preamble
+3UNY automorphisms.automorphism_group_generator_morphisms:
+  hash: 61f2b49f295ea8be2ef0fb97ef0c0075339506e8a21aa585b90c7459738c373d
+  by: research preamble
+3UNY automorphisms.automorphism_group_order:
+  hash: bb4630a2045d61d466fd4e6f4452ebbc18431c1a217e986f0dfc699d5a809afd
+  by: research preamble
 3UNY derive:
   hash: c56a81a7c93bc51667e6067eeec461407707ee1f827e1225df1b2fb2bb101312
   by: research preamble
 3UNY form.integer_valued:
   hash: b8ed282a65a32d4befb8c5d0340278c8f4d4479abd8aeaaa4ad1ba1c4b3c942a
+  by: research preamble
+3UNY integral.anisotropic_primes:
+  hash: 61b3c59eb7f4df8f410d1aac9b5d4c17c834e31c36e5618e0f5433d250475752
   by: research preamble
 3UNY integral.elementary_primes:
   hash: 23b860425ac9f78ef25334d9c46e28b31ca4e20b2a665d97bfa95279320984f0
@@ -33092,6 +33101,15 @@
   by: research preamble
 3UNY integral.genus_symbol:
   hash: 0da25a9227cd50ade3ca8e8cdc8fe7420ddd9a737caab8912cfa67552ea30d9c
+  by: research preamble
+3UNY integral.local_densities:
+  hash: c337aebe65802a46bda6ae7a2664a46e246c38a48f0eff42372edd4a4c1242b6
+  by: research preamble
+3UNY integral.local_representations:
+  hash: 4f5ff69123116b1d2c85c6aafb5742bfbe55ed44d02cdffcdb7c2bb5b548644b
+  by: research preamble
+3UNY integral.modular_scale:
+  hash: c9f89cd934db1022287e79693191571ebdd8f682afbd1024ac3ac8a6f68976e4
   by: research preamble
 3UNY integral.overlattice_count:
   hash: 83932d5c12c131ad416eece224477e2f08213269c6de0be9145fd11c75209496

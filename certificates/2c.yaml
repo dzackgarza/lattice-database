@@ -30256,11 +30256,26 @@
 4VB5 definite.automorphism_group_order:
   hash: 3a761651193c31d9ff02fd9b44d710b1de0e56973dfa2645fe11e76b1e5d5fb5
   by: research preamble
+4VB5 definite.genus_mass:
+  hash: c72ef4c7c0c47b0ceb4957c227098cc38762cea48fb062baffd1465204a63e44
+  by: research preamble
+4VB5 definite.genus_theta_series:
+  hash: 33b12cb22481bfc379377d6d61acbd9a654d9271de8870041c9cf5cd25c03cad
+  by: research preamble
+4VB5 definite.siegel_eisenstein_coefficients:
+  hash: e5adaeed239e1bec1712a2f6905ebec84f80fa44a6b79ad91ff8a8e13bf28261
+  by: research preamble
+4VB5 definite.theta_series_cuspidal_component:
+  hash: 69654e6773e7d5301b5617071d14b28604f26b6edd4bdc2e245ae2d7d79b8720
+  by: research preamble
 4VB5 derive:
   hash: 4c0da1c9cf92a68a1a841d40d49f467d1bd913c0bc88c99ccbcd6b15b749ee03
   by: research preamble
 4VB5 form.integer_valued:
   hash: 13f9ae0ffc26bcc71e31b287a27a7b2ed553061eec8de3c0401aedaaa41d5bf9
+  by: research preamble
+4VB5 integral.anisotropic_primes:
+  hash: 0d319e2264a358a35749f0e27d63dafaa2354e523e69f5383b65db8ae7472375
   by: research preamble
 4VB5 integral.discriminant_sequence:
   hash: f64d811b9662c693974d9ff102ebd6de99e8f3592fe4dd727ef2876cad2ead9a
@@ -30277,8 +30292,20 @@
 4VB5 integral.hyperbolic_index:
   hash: dc069336c00c0d087195ff488fd47dfd3cbc916b932e791b26a5bb9a4bd89f32
   by: research preamble
+4VB5 integral.local_densities:
+  hash: 14aca5a50e662cda3dded87c7d7c970c866bfc84c2774a60919b4cef8825190e
+  by: research preamble
+4VB5 integral.local_representations:
+  hash: ef2724879b7b1be1c366cf9caa30dca4390a42e403b8143d9e15255e70c74010
+  by: research preamble
+4VB5 integral.modular_scale:
+  hash: a5ecca04a73c773eb501d5d456a356ab8710eacff8c7b3bb1b4959988648b5d4
+  by: research preamble
 4VB5 integral.overlattice_count:
   hash: b62c9a0c620d9fbdf5fe71d425f95fd177c28365b09fd5c16f2900bb2642b428
+  by: research preamble
+4VB5 integral.primitive_orbits:
+  hash: e0a0bec966f030aa0f6e4a0bd6483ad5821b480797b7cf55393e84fedfd844ea
   by: research preamble
 4VB5 integral.spinor_genera:
   hash: 0d2b38d5123f8f146c96c31629e35eac409d3dfec79a33c0bfdc29d2c415e6b7

@@ -31867,6 +31867,15 @@
 5UWF form.integer_valued:
   hash: 07909cf7e585e50797a7b761fb58c5763a41b54fde1cb5d36cc1f92bdf26664b
   by: research preamble
+5UWF integral.anisotropic_primes:
+  hash: e8b07ce314cf0308cd3f3b1f55e5a23b9f7d1226fae500c4d21ba3c1578d17fb
+  by: research preamble
+5UWF integral.discriminant_form:
+  hash: 0821f3c68bb37945dd610859652c69f1c72d0fa8483e8acbb3ae239aacba6d51
+  by: research preamble
+5UWF integral.discriminant_orbits:
+  hash: a685c123db16a3daa1cac25b2f6ec293647de587e3e1fac3f8d3044eb2b28a0a
+  by: research preamble
 5UWF integral.elementary_primes:
   hash: d232c80cb429ba38aba163494b27350694385c6bc66e689c7acf98f1720e312c
   by: research preamble
@@ -31879,8 +31888,20 @@
 5UWF integral.hyperbolic_index:
   hash: 8648227a33656d67ac4001d30f5936b786a42ab2fbeeb8610851e946a2ded6e9
   by: research preamble
+5UWF integral.local_densities:
+  hash: a1df00df7fc09bb16731819ada36aef199255bb4154429823b8df6144a303df3
+  by: research preamble
+5UWF integral.local_representations:
+  hash: 583a61fe56527b1da1afa1cc48657d908ace9f436df87b62e3f90d93f4ce3ccc
+  by: research preamble
+5UWF integral.modular_scale:
+  hash: bc21cde9b1dd749bb4651881909ab80cb734180d7134e5d0f85d6e36aaa9f898
+  by: research preamble
 5UWF integral.overlattice_count:
   hash: 807e5635dc575cda554c32deb179634a2e82d2ee33e84365b8eb04a4c7532ef3
+  by: research preamble
+5UWF integral.primitive_orbits:
+  hash: 3fcc94983d1f43c0af007bdd1e15b2d8a95748542e0ccbe780e3220ee9976a14
   by: research preamble
 5UWF integral.spinor_genera:
   hash: 902d0f51f408dd55584e6246025e942cdd7f266e0bb7c1e9cd7001373019dee9

@@ -14,6 +14,11 @@ certifications:
   integral.hyperbolic_index: 8dc10ae408d96195e8e203da85e793e045b43d909c99791f3800dedc6349b29a
   automorphisms.automorphism_group_order: fbab976dcaf81e2d23e8118a8e48e3278dae63a8b50177e321dc8ddc1ed701e5
   automorphisms.automorphism_group_generator_morphisms: 0c4206329a1ec125f881b1f390c932e7cc04184748b3de06a2fabdbd1b057caa
+  integral.primitive_orbits: 754c213b95a7e0f74c2a1b7cd53e953ed1b36ee5bfecff9800ce5d22c2efaa3f
+  integral.modular_scale: 0b3b2ef1c21b1683ba9ef8082ae1dfa98b8a1d1365cb09c7bbf9a3134f8064c4
+  integral.anisotropic_primes: fb665148df167a5616353bfa9c3bf32a339074a90a8db175d222b779698b12c2
+  integral.local_representations: b9f685b9fc20893f103a7e923cb6d6a5ab415115c5a9410b3759341aebaabe1c
+  integral.local_densities: 89cbb70cb9cc798c4b41e83385f7dcd195ba277c833b69e289b3c1da7618eeda
 rank: 5
 gram_tensor:
 - [1, 0, 0, 0, 0]
@@ -36,6 +41,7 @@ integral:
   elementary_primes: []
   parity: odd
   level: 6
+  modular_scale: false
   discriminant_group: [2, 6]
   overlattice_count: 4
   bad_reduction_primes: [2, 3]
@@ -44,6 +50,46 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 1
+  primitive_orbits:
+    O:
+      constant: 2
+      z: []
+      w: []
+    O+:
+      constant: 2
+      z: []
+      w: []
+    SO:
+      constant: 2
+      z: []
+      w: []
+    SO+:
+      constant: 2
+      z: []
+      w: []
+    Otilde:
+      constant: 4
+      z: []
+      w: []
+    Otilde+:
+      constant: 4
+      z: []
+      w: []
+    SOtilde:
+      constant: 4
+      z: []
+      w: []
+    SOtilde+:
+      constant: 4
+      z: []
+      w: []
+  anisotropic_primes: []
+  local_representations: []
+  local_densities:
+  - prime: 2
+    densities: [5/4, 1/2, 1/2, 49/32, 7/4, 1/2, 1/2, 23/16]
+  - prime: 3
+    densities: [8/9, 8/9, 32/27, 8/9, 8/9, 34/27, 8/9, 8/9]
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10, O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 14, O(L) generator 15, O(L) generator 16, O(L) generator 17, O(L) generator 18, O(L) generator 19, O(L) generator 20, O(L) generator 21, O(L) generator 22, O(L) generator 23]
