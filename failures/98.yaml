@@ -17191,6 +17191,104 @@
     database_revision: b046d46a13d33c1078b5d8a037bca2c462fabc72
     research_revision: 0152e984c2d6fc0d56bca38e4ce425f029729927
   notes: []
+5T70 definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 5e54001a7d2081f638e7e5ee55874019b01b89e4ce3b4083b799844b784fc667
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - -3
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -3
+      - 6
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -4
+      - 6
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 6
+      - -12
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 15504.0
+    recorded_at: 2026-12-15 08:13:59.504703+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49490477410/attempts/1
+    database_revision: 439fec1a9dff007955deea1933097648b112bf38
+    research_revision: de5ce36fac68f2c898f227c9214393731d785999
+  notes: []
+5T70 definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: d0131d4e2aeb71029d2c754e2725187bf742bb15164bcafeec9a0929d05a2df1
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - -3
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -3
+      - 6
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -4
+      - 6
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 6
+      - -12
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 15504.0
+    recorded_at: 2026-12-15 08:14:19.483426+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49490477410/attempts/1
+    database_revision: 439fec1a9dff007955deea1933097648b112bf38
+    research_revision: de5ce36fac68f2c898f227c9214393731d785999
+  notes: []
 64Y1 integral.discriminant_sequence:
   disposition: open
   attempts:
