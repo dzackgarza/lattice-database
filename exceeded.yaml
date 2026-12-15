@@ -27485,6 +27485,10 @@
 3T5C integral.discriminant_sequence:
   hash: 06f6691a9b6aec6011b245d8866d106a8dcb88463c750e0fd7f5677933e39c2f
   seconds: 19471
+3T5C integral.primitive_orbits[O]:
+  hash: 0fa22c02e0eeea4c7b0427f0f6ad6d65e9d6d67bcdf43ae331abbc0ad64ced4a
+  seconds: 1638
+  lost: true
 3TE2 automorphisms.automorphism_group_generator_morphisms:
   hash: cd225227a8f32f7da8852dabde8dfce5bf186ad5e51b49e1cb422fe48edbc5be
   seconds: 1532
