@@ -27621,6 +27621,10 @@
 4NBT integral.primitive_orbits[O+]:
   hash: 008a6c60679922d3ef3dde737d2ca026d6780f23b950a5b1a02687459f3da5fb
   seconds: 18209
+4NBT integral.primitive_orbits[Otilde]:
+  hash: a44c08a5ce4c6777595eb96d587e44d01dfe89ab032c9bbe25e649ed57726cc5
+  seconds: 1639
+  lost: true
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
   seconds: 19500
