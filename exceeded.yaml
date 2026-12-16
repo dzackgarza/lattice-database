@@ -27381,7 +27381,8 @@
   limit_bytes: 1675943116
 3HL7 integral.discriminant_sequence:
   hash: 22a56426f4c44143a950150e2eeaf1b02cd43b51c8aa2a1ac3526ac635957c4e
-  seconds: 693
+  seconds: 1604
+  lost: true
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
   seconds: 655
