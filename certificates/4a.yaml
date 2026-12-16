@@ -35140,6 +35140,24 @@
 3H0M integral.spinor_genus_count:
   hash: b95b37310f519d4d0ddbcedb6dd58aacc9a410aea9f4e265cc6fb6d6db56b448
   by: research preamble
+3H51 definite.genus_mass:
+  hash: ccd5ea2c67b222a26aff5e14e1c09fe76b9584180e62af63d9be3ff103acd9d1
+  by: research preamble
+3H51 derive:
+  hash: f26589594110c1243dd5519725f38da90b39ee2b28f0d3bc1ed25663b2200a32
+  by: research preamble
+3H51 form.integer_valued:
+  hash: c888fb2556441edb6dadbc703ba5a64882bb6f51148efa3a312cc39087a6cee8
+  by: research preamble
+3H51 integral.elementary_primes:
+  hash: e841015fa9a22b851ab27397f02d8faa3dd29c6d48ec3a90dfe914e805de3c78
+  by: research preamble
+3H51 integral.genus_class_count:
+  hash: 95c716e25a595c08836ac592ef83675ff03ed35f86d5d689c1289dda429b5912
+  by: research preamble
+3H51 integral.genus_symbol:
+  hash: d8fe84879eb457f79fd2459d8ec991274b46d1b0c61c406800f54967c869e03e
+  by: research preamble
 3IA1 definite.automorphism_group_generator_morphisms:
   hash: dd5c8ce324c335f93d59cae8af008652efb35a4d6cf769c4f4b38996dd722c97
   by: research preamble
