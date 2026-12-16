@@ -2,6 +2,19 @@
 tag: 3IFP
 name: Constructed lattice 3IFP
 latex: L_{\mathrm{3IFP}}
+certifications:
+  derive: 71044fa14e4d7cf6cf7c235abaf064fd37719b92f631755a8eebf098b8f7fc94
+  form.integer_valued: 440a41b54eebcba5491956e0339dd8e8d74dd939c5d06715c4c1d4b64bf10a50
+  integral.elementary_primes: 24aac4a941d8314ab6be985f35d48ff448373fdadd88cbaa76328da5517beeb2
+  integral.genus_symbol: 36bbe7f9c6663e977f3b707245d4c6c17919dae4118ffdbc4277d4fd17ef11fc
+  integral.genus_class_count: c99d14f841dfdc6b2d1dd3e20d8ff43d56dd4694e0fffbd4b8dceaacc653b595
+  definite.genus_mass: a026be116f8b4c42a1a86b483062453769498eb95f6024564edcb6916a7a1a2c
+  integral.overlattice_count: 2b46d0dbb8bd999fa088801336c1be075e93a60f40c1676203a1271d5205bcf2
+  integral.spinor_genus_count: 4747a11da0ee120f51792d644616b5744ec6a33a83c5b00515aecd3e8df39641
+  integral.spinor_genera: d787cc56d37861a531323dd48e5930d0d55ddad26a112c7b1feb950b41a2cb05
+  integral.hyperbolic_index: e654989c31545ab43f1a57e9a083247ce864249d856094a58dc585f42ea57958
+  definite.automorphism_group_order: d7a60e343004e69ebd00adbf0c2a1460ec5d39a49544f7c7d33d2fef4d4c3432
+  definite.automorphism_group_generator_morphisms: 23c2420f154a289549a254ffb4d37190f348d6f7815d41eab6861fde3ad7987a
 rank: 6
 gram_tensor:
 - [4, -2, 0, 0, 0, 0]
@@ -10,6 +23,157 @@ gram_tensor:
 - [0, 0, -2, 4, -2, 0]
 - [0, 0, 0, -2, 4, 0]
 - [0, 0, -2, 0, 0, 4]
+signature: [6, 0]
+determinant: 192
+definiteness: positive_definite
+dual_gram_tensor:
+- [2/3, 5/6, 1, 2/3, 1/3, 1/2]
+- [5/6, 5/3, 2, 4/3, 2/3, 1]
+- [1, 2, 3, 2, 1, 3/2]
+- [2/3, 4/3, 2, 5/3, 5/6, 1]
+- [1/3, 2/3, 1, 5/6, 2/3, 1/2]
+- [1/2, 1, 3/2, 1, 1/2, 1]
+form:
+  integer_valued: true
+integral:
+  elementary_primes: []
+  parity: even
+  level: 6
+  discriminant_group: [2, 2, 2, 2, 2, 6]
+  overlattice_count: 514
+  bad_reduction_primes: [2, 3]
+  quadratic_character: -3
+  genus_symbol: 'II_{6,0} (2: 2^-6; 3: 1^-5 3^-1)'
+  genus_class_count: 1
+  spinor_genus_count: 1
+  spinor_genera: [1]
+  hyperbolic_index: 0
+definite:
+  genus_mass: 1/103680
+  minimum: 4
+  kissing_number: 72
+  automorphism_group_order: 103680
+  automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3]
+  minimal_vectors:
+  - [-1, -2, -3, -2, -1, -2]
+  - [-1, -2, -3, -2, -1, -1]
+  - [-1, -2, -2, -2, -1, -1]
+  - [-1, -2, -2, -1, -1, -1]
+  - [-1, -2, -2, -1, 0, -1]
+  - [-1, -1, -2, -2, -1, -1]
+  - [-1, -1, -2, -1, -1, -1]
+  - [-1, -1, -2, -1, 0, -1]
+  - [-1, -1, -1, -1, -1, -1]
+  - [-1, -1, -1, -1, -1, 0]
+  - [-1, -1, -1, -1, 0, -1]
+  - [-1, -1, -1, -1, 0, 0]
+  - [-1, -1, -1, 0, 0, -1]
+  - [-1, -1, -1, 0, 0, 0]
+  - [-1, -1, 0, 0, 0, 0]
+  - [-1, 0, 0, 0, 0, 0]
+  - [0, -1, -2, -2, -1, -1]
+  - [0, -1, -2, -1, -1, -1]
+  - [0, -1, -2, -1, 0, -1]
+  - [0, -1, -1, -1, -1, -1]
+  - [0, -1, -1, -1, -1, 0]
+  - [0, -1, -1, -1, 0, -1]
+  - [0, -1, -1, -1, 0, 0]
+  - [0, -1, -1, 0, 0, -1]
+  - [0, -1, -1, 0, 0, 0]
+  - [0, -1, 0, 0, 0, 0]
+  - [0, 0, -1, -1, -1, -1]
+  - [0, 0, -1, -1, -1, 0]
+  - [0, 0, -1, -1, 0, -1]
+  - [0, 0, -1, -1, 0, 0]
+  - [0, 0, -1, 0, 0, -1]
+  - [0, 0, -1, 0, 0, 0]
+  - [0, 0, 0, -1, -1, 0]
+  - [0, 0, 0, -1, 0, 0]
+  - [0, 0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, 0, -1]
+  - [0, 0, 0, 0, 0, 1]
+  - [0, 0, 0, 0, 1, 0]
+  - [0, 0, 0, 1, 0, 0]
+  - [0, 0, 0, 1, 1, 0]
+  - [0, 0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0, 1]
+  - [0, 0, 1, 1, 0, 0]
+  - [0, 0, 1, 1, 0, 1]
+  - [0, 0, 1, 1, 1, 0]
+  - [0, 0, 1, 1, 1, 1]
+  - [0, 1, 0, 0, 0, 0]
+  - [0, 1, 1, 0, 0, 0]
+  - [0, 1, 1, 0, 0, 1]
+  - [0, 1, 1, 1, 0, 0]
+  - [0, 1, 1, 1, 0, 1]
+  - [0, 1, 1, 1, 1, 0]
+  - [0, 1, 1, 1, 1, 1]
+  - [0, 1, 2, 1, 0, 1]
+  - [0, 1, 2, 1, 1, 1]
+  - [0, 1, 2, 2, 1, 1]
+  - [1, 0, 0, 0, 0, 0]
+  - [1, 1, 0, 0, 0, 0]
+  - [1, 1, 1, 0, 0, 0]
+  - [1, 1, 1, 0, 0, 1]
+  - [1, 1, 1, 1, 0, 0]
+  - [1, 1, 1, 1, 0, 1]
+  - [1, 1, 1, 1, 1, 0]
+  - [1, 1, 1, 1, 1, 1]
+  - [1, 1, 2, 1, 0, 1]
+  - [1, 1, 2, 1, 1, 1]
+  - [1, 1, 2, 2, 1, 1]
+  - [1, 2, 2, 1, 0, 1]
+  - [1, 2, 2, 1, 1, 1]
+  - [1, 2, 2, 2, 1, 1]
+  - [1, 2, 3, 2, 1, 1]
+  - [1, 2, 3, 2, 1, 2]
+  perfect: true
+  theta_series: [1, 0, 0, 0, 72, 0, 0, 0, 270]
+  root_system: []
+  roots:
+  - type: E6
+    scale: 2
+    simple_roots:
+    - [0, 0, 0, 0, 1, 0]
+    - [0, 0, 0, 1, 0, 0]
+    - [0, 0, 1, 0, 0, 0]
+    - [0, 1, 0, 0, 0, 0]
+    - [1, 0, 0, 0, 0, 0]
+    - [0, 0, 0, 0, 0, 1]
+root_sublattice:
+  invariant_factors: [1, 1, 1, 1, 1, 1]
+  norms: [4]
+morphisms:
+- target: 3IFP
+  name: O(L) generator 1
+  matrix:
+  - [1, 0, 0, 0, 0, 0]
+  - [1, 0, 1, 0, -1, -1]
+  - [1, 0, 1, 1, -1, -2]
+  - [1, -1, 1, 1, -1, -1]
+  - [1, -1, 1, 0, 0, -1]
+  - [0, 0, 1, 0, 0, -1]
+  scale: 1
+- target: 3IFP
+  name: O(L) generator 2
+  matrix:
+  - [-1, 1, 0, -1, 1, 0]
+  - [-1, 1, 1, -2, 1, 0]
+  - [0, 1, 1, -3, 2, 0]
+  - [0, 1, 1, -2, 1, -1]
+  - [0, 1, 0, -1, 0, 0]
+  - [0, 0, 1, -2, 1, 0]
+  scale: 1
+- target: 3IFP
+  name: O(L) generator 3
+  matrix:
+  - [1, 0, 0, -1, 1, 0]
+  - [0, 1, 0, -2, 2, 0]
+  - [0, 0, 1, -3, 3, 0]
+  - [0, 0, 0, -2, 2, 1]
+  - [0, 0, 0, -1, 1, 1]
+  - [0, 0, 0, -1, 2, 0]
+  scale: 1
 related:
 - tag: 3IFN
   relation: This presentation is obtained by scaling the form by -2 of 3IFN.

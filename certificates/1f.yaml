@@ -32944,11 +32944,29 @@
 3H20 definite.genus_mass:
   hash: 8f1d6fe57fcaa24c3df08220865d4c0c1f034c8d700502644e8999a4c9e01a92
   by: research preamble
+3H20 definite.genus_theta_series:
+  hash: 5555fa6f5ffe8c340153fedeac08f08f2a9c140cd577a047ad0bb564cbafb099
+  by: research preamble
+3H20 definite.siegel_eisenstein_coefficients:
+  hash: 07adfc44beb67f3cfccd61b1a033bf00a01b95c96b64fdc0f2a9560201306418
+  by: research preamble
+3H20 definite.theta_series_cuspidal_component:
+  hash: 663c1b955a91a5835c150d15978c9af53db8c227b49c1d9af37203308b0bcd51
+  by: research preamble
 3H20 derive:
   hash: b6ff0b18664f892ff484a07354fbdf95abb38e69626057059b5afb116c4a928c
   by: research preamble
 3H20 form.integer_valued:
   hash: efc3e8b24bab8910bc1c53f2227799410f5a8a22432bd430a97d6b14f2a8c265
+  by: research preamble
+3H20 integral.anisotropic_primes:
+  hash: bc27ab554791c6cd4751412826f1998fd8c947cf481731520555f6a228e56057
+  by: research preamble
+3H20 integral.discriminant_form:
+  hash: 1f6f6c7e0fbb0ddf7d76a783043e314e5bebcf9b64c44d280dca2dbd90293dbc
+  by: research preamble
+3H20 integral.discriminant_orbits:
+  hash: f737737ac8da8474ec2a2d187d9cfc3c52a5196d35fe88ef2b05c3bb29fe6044
   by: research preamble
 3H20 integral.elementary_primes:
   hash: 3de5357de97f8637fda764c542d894adb8aaed29a6a536853003894aa9711785
@@ -32962,8 +32980,20 @@
 3H20 integral.hyperbolic_index:
   hash: 9975f9ed0a95bbd995b1930fa8c88bfe04fe3a5c584a80fe079b48693e31da84
   by: research preamble
+3H20 integral.local_densities:
+  hash: b84810a84cb269d9fd27ce8b4db77510c9142fc50b0657f4dff7c805033255cd
+  by: research preamble
+3H20 integral.local_representations:
+  hash: 58cf850f663adac1c4c9d955404f508cc38bc4c1b579c36a138e560092130f40
+  by: research preamble
+3H20 integral.modular_scale:
+  hash: 264fc36218dfcff21590b9156177cbf614e196cc6ec8d5ae6ff8d34be70b2012
+  by: research preamble
 3H20 integral.overlattice_count:
   hash: 10e8cf6cbc33d1e8743dadfe3511e44a056d3a662b7679ab563970264a87ebf0
+  by: research preamble
+3H20 integral.primitive_orbits:
+  hash: c72dbf2edca9c86ebe755bc6e617570da3eda85cdea651576bf52d850fba3e8f
   by: research preamble
 3H20 integral.spinor_genera:
   hash: 03e2c6c7ac20154c27577a287ad75eb8801dcf2ec0deb02dd8bd3cf8f3722f3b
