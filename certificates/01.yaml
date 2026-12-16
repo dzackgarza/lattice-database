@@ -34858,6 +34858,9 @@
 4Y1F form.integer_valued:
   hash: af72e7f5366145c787e0a956488ae4be08d852afdf1c87d03d47b2f83a9f3658
   by: research preamble
+4Y1F integral.anisotropic_primes:
+  hash: aacb63be767d9b89831b68801bbb5042f5452a3f362f6d64e0244b09ff0f8f77
+  by: research preamble
 4Y1F integral.elementary_primes:
   hash: f89ee930f732e2099c184c98521c921785cf24423723f0e964abcf134b23e8b8
   by: research preamble
@@ -34866,6 +34869,15 @@
   by: research preamble
 4Y1F integral.genus_symbol:
   hash: 0093d203639df5400abfc8418bf2f95f518a683d4c90f64344ae6839b33de637
+  by: research preamble
+4Y1F integral.local_densities:
+  hash: ec6ed34eb8d15d295cc3b61af0692f38b69c1d4bc958c2260787fb5320dae5be
+  by: research preamble
+4Y1F integral.local_representations:
+  hash: bf66d2908977763719d0764704a645147f71d8a4e89ea7057d6d4d13869f024c
+  by: research preamble
+4Y1F integral.modular_scale:
+  hash: 4ed39b491778b5ed9d900874ab58b1588e748dbd0cc1fc4d39914c8f82398197
   by: research preamble
 4Y1F integral.overlattice_count:
   hash: 68f2d4fa78c2b7e4dbf1d92c960eca6d03d4ed487d5fcd5df444d6864b271557

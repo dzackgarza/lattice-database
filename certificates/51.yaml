@@ -36610,6 +36610,9 @@
 3GZ5 definite.automorphism_group_order:
   hash: e3bd02410dd816efdaa60f68cf219a69e8edfcd657207811e6973e9d666d7cd7
   by: research preamble
+3GZ5 definite.genus_mass:
+  hash: ea4d6338fa53ac62a882d557a8eb78092665c5adacabf4da0a0e10076fc91b7e
+  by: research preamble
 3GZ5 definite.genus_theta_series:
   hash: f0fe81bbdbcd7ba056bc8a7eb5e16788edcb0134969bb3b43b4c1bd98985f0c8
   by: research preamble
@@ -36627,6 +36630,12 @@
   by: research preamble
 3GZ5 integral.anisotropic_primes:
   hash: d4af4357ef12569b4688e4550fe7d276121bf3da96de9dc6d3440c0fd5845ad0
+  by: research preamble
+3GZ5 integral.discriminant_form:
+  hash: 4eaadb8028f940df5dd515eb2dfd513cabcce0a49a0a4070653c50ca7288b142
+  by: research preamble
+3GZ5 integral.discriminant_orbits:
+  hash: 0ccc22c27ea4d62cceb2b902eac7b3574ad6555b082f0eda516eb0f09f87e025
   by: research preamble
 3GZ5 integral.discriminant_sequence:
   hash: 9cd49433ddccb75bb7a80880379ae4e624f8ca0e524eddc96bdf42988143d091

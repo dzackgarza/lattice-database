@@ -23,6 +23,8 @@ certifications:
   integral.anisotropic_primes: 700273b8149a0c1e60bab76b288d813d61bdddca77e9555c37bee46a336aad68
   integral.local_representations: 890ec7c827f2c79b1e09402d9004b18d36607755cf3a89ad50c6fd9dbae90be6
   integral.local_densities: 45e04d62e6a384dba589b3d672899fb07ebf5d87c43cddbf1b323175f2cbd4ca
+  definite.genus_mass: 5926af2e5818ddea3fef14a62f5914862d8760b6a4a178c4cbc5d74838c253b4
+  integral.discriminant_sequence: 355ad92f8c58eda1dd7200cbea10de1e652a6ce1a40d8e9013ef5f18105e3c2d
 rank: 5
 gram_tensor:
 - [1, 0, 0, 0, 0]
@@ -47,6 +49,45 @@ integral:
   level: 6
   modular_scale: false
   discriminant_group: [2, 6]
+  discriminant_sequence:
+    discriminant_factors: [2, 6]
+    discriminant_basis_lifts:
+    - ['0', -1/2, '0', 1/2, '0']
+    - ['0', 1/3, -1/6, -1/6, 1/3]
+    discriminant_quadratic_gram:
+    - ['0', 1/2]
+    - [1/2, 2/3]
+    discriminant_group_order: 12
+    discriminant_generators:
+    - - [1, 3]
+      - [1, 4]
+    - - [1, 3]
+      - [0, 1]
+    - - [1, 3]
+      - [0, 5]
+    image_generators:
+    - - [1, 0]
+      - [0, 5]
+    - - [1, 0]
+      - [1, 1]
+    - - [1, 3]
+      - [0, 5]
+    - - [1, 3]
+      - [0, 1]
+    - - [1, 0]
+      - [0, 1]
+    - - [1, 0]
+      - [0, 5]
+    image_order: 12
+    kernel_order: 16
+    coset_representatives:
+    - - [1, 0]
+      - [0, 1]
+    mm_trivial: true
+    image_normal: true
+    quotient_generator_cosets: [0, 0, 0]
+    quotient_multiplication:
+    - [0]
   overlattice_count: 4
   bad_reduction_primes: [2, 3]
   genus_symbol: 'I_{5,0} (2: [1^-3]_3 2^2; 3: 1^-4 3^-1)'
@@ -95,6 +136,7 @@ integral:
   - prime: 3
     densities: [10/9, 10/9, 20/27, 10/9, 10/9, 22/27, 10/9, 10/9]
 definite:
+  genus_mass: 1/192
   minimum: 1
   kissing_number: 2
   automorphism_group_order: 192

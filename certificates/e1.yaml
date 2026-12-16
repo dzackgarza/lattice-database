@@ -34906,6 +34906,15 @@
 5YYJ form.integer_valued:
   hash: 04d654c609a4505774a4a9ca9f627395c6c10680743f001204816c26a0265e2d
   by: research preamble
+5YYJ integral.anisotropic_primes:
+  hash: 9ee2bdf52a0b202ba7ccb56c1c0783c73d1d804f87d08b50ab6a3791152e4f37
+  by: research preamble
+5YYJ integral.discriminant_form:
+  hash: de4ab60e33ee876e7325a97838f43a79915d9fea092165386c727a7eb2ce0f17
+  by: research preamble
+5YYJ integral.discriminant_orbits:
+  hash: b61c97c31d60ad5b0f4447ad3ad848522d272739fbd61f4f6074a6ccd3e950ce
+  by: research preamble
 5YYJ integral.elementary_primes:
   hash: fe0ac5ec1ad107c4c3aaa4a566435953ebeec2e8e524dca20c4c27dae8264b88
   by: research preamble
@@ -34918,8 +34927,20 @@
 5YYJ integral.hyperbolic_index:
   hash: e04e9810b29c94e712d6cfd54312721993f3947a833cc801354276f1a012ca36
   by: research preamble
+5YYJ integral.local_densities:
+  hash: 8e30f03038ef729c6886b5a099ea67b2173e6834879f0e304d889d840d73319d
+  by: research preamble
+5YYJ integral.local_representations:
+  hash: df8eebbc018045088edbec17cdd2426ec941eccb450aad12a2255889e8b7d267
+  by: research preamble
+5YYJ integral.modular_scale:
+  hash: 75bc8428edfa131c2b1559c64fb7f74ad7590b2b464ad610e648e9b9c54537a6
+  by: research preamble
 5YYJ integral.overlattice_count:
   hash: e1311e8df3f676c6fd773df05ce179b0c907012d9ec34062c71e67e4e6e19370
+  by: research preamble
+5YYJ integral.primitive_orbits:
+  hash: 9e9d1856ce9b402688d9c38e3485fdd4adb2a567e2dc2451b1ffb60140a79c9c
   by: research preamble
 5YYJ integral.spinor_genera:
   hash: 8d7724af24c094f22b76ea0be0551fe1e811eff1223dcd412131321609efbdf3

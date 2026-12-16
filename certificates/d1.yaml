@@ -33832,6 +33832,15 @@
 5KCT form.integer_valued:
   hash: 0c3fa0a6b6c7fde7ebcee6b564c1e8929c35ff160bf254e4241abf0e3ef2e535
   by: research preamble
+5KCT integral.anisotropic_primes:
+  hash: f2f7dc68be673d24163851c890675c043c5a6b08eeccfd382cccd91adec12b27
+  by: research preamble
+5KCT integral.discriminant_form:
+  hash: 7040dbd59eb5abbcbafffbe9e14842d0ec649667db875eda3992912e33ae56c0
+  by: research preamble
+5KCT integral.discriminant_orbits:
+  hash: fcba8b196844f1902d8df2c652a39f5a76685113e547d94550153086403a23ff
+  by: research preamble
 5KCT integral.elementary_primes:
   hash: 1a19edd67d445add35042c109e87ff476499f3efdbe5531851e494a9e4e9d6e5
   by: research preamble
@@ -33844,8 +33853,20 @@
 5KCT integral.hyperbolic_index:
   hash: 5aa97679726997830d7edbb79ee6a46fcaf2b4bff8395bbd4041731b0042372d
   by: research preamble
+5KCT integral.local_densities:
+  hash: 9119dc4d63d97d4010a542482a91ee806a4d791bc89d0584e643c57cc0fdf783
+  by: research preamble
+5KCT integral.local_representations:
+  hash: 07779999bc757a81c96f36ef2466ad0ee4d282321d79d27325bd613923b9307d
+  by: research preamble
+5KCT integral.modular_scale:
+  hash: e3b62235f6ed67c3a0e34b37aee99edcf93fc9d81b3b871415d44c9f8461f2c1
+  by: research preamble
 5KCT integral.overlattice_count:
   hash: afe71bf133cdb487509a78b561215df904a00ec36a132f8259484c8e0e979264
+  by: research preamble
+5KCT integral.primitive_orbits:
+  hash: a6be062703651d81237506242e1d95858da31f40e7fa9559e94daaeff3f17ece
   by: research preamble
 5KCT integral.spinor_genera:
   hash: 626be7fd0e603f63c65f646a0c91cb556058e4dab2c2c5b3ca2bbc80ad645d26
