@@ -27714,6 +27714,10 @@
 56GR integral.primitive_orbits[O]:
   hash: 2839198919b9df590a90578ce1fdee5d845762d7b6d2b0a69feb2b8d20c5c56c
   seconds: 19221
+56GR integral.primitive_orbits[Otilde+]:
+  hash: 24825464411ef414703fe049aa78142e6744420a207af2549d158633a883a9bc
+  seconds: 1575
+  lost: true
 56GR integral.primitive_orbits[Otilde]:
   hash: 5c0b9406ed8a75fbf5c8cf6af39dc369d37f2e3e57ed210cdcbde85376adb6c2
   seconds: 19343
