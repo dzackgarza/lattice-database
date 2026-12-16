@@ -27315,10 +27315,6 @@
 3H22 integral.overlattice_count:
   hash: c7f233e325a79fceb9ff156378c61b85e8a6b5a91257a7b8f31dcffc8574614b
   seconds: 11335
-3H2A integral.discriminant_sequence:
-  hash: da8b14af1ccb170934600334048096ae7b9b610b71e2a0f80dfae0588a23190d
-  seconds: 3331
-  lost: true
 3H32 integral.discriminant_sequence:
   hash: 0e4cead8ce87c2495eb59a2deb3a644f7a4b07237df2a8e45c775711340a1511
   seconds: 19406
@@ -27385,7 +27381,7 @@
   limit_bytes: 1675943116
 3HL7 integral.discriminant_sequence:
   hash: 22a56426f4c44143a950150e2eeaf1b02cd43b51c8aa2a1ac3526ac635957c4e
-  seconds: 1604
+  seconds: 3422
   lost: true
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
