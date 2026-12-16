@@ -1,0 +1,46 @@
+name: verify-596
+'on':
+  push:
+    branches: [verify/596]
+permissions:
+  contents: read
+jobs:
+  row:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    - uses: ./.github/actions/sage
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: dzackgarza/sage-extensions
+        ref: 272ebbea0079913069f85caba16dc8d1b621b517
+        path: sage-ext
+    - name: Clear the stored SOtilde+ constant so the driver asks it
+      run: |
+        python3 - <<'PY'
+        import pathlib, re
+        p = pathlib.Path("lattices/6JRR.md")
+        t = p.read_text()
+        new, n = re.subn(r"(\n    SOtilde\+:\n      constant: )527\n", r"\1null\n", t, count=1)
+        assert n == 1
+        p.write_text(new)
+        PY
+        git diff --stat
+        git diff lattices/6JRR.md
+    - name: Driver run on the stored Gram tensor
+      run: |
+        docker exec -i sage-env bash -c 'grep -E "MemTotal|MemAvailable" /proc/meminfo'
+        status=0
+        docker exec -i \
+          --env "PYTHONPATH=$GITHUB_WORKSPACE/sage-ext/src:$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src" \
+          --workdir "$GITHUB_WORKSPACE" \
+          sage-env bash -c '/usr/bin/time -v timeout 60m /sage/.venv/bin/python -c "import sage_extensions, sys; print(\"sage_extensions from\", sage_extensions.__file__)" && /usr/bin/time -v timeout 60m /sage/.venv/bin/python -m latticedb certify --tag 6JRR --field primitive_orbits --phase fields --workers 1 --minutes 60' 2>&1 | tee driver.log || status=$?
+        echo "exit status $status"
+        git diff lattices/6JRR.md certificates failures exceeded.yaml | head -80
+        grep -A4 "    SOtilde+:" lattices/6JRR.md
+        grep -E "Elapsed|Maximum resident" driver.log
+        exit "$status"
