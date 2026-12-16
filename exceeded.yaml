@@ -27488,10 +27488,6 @@
   killed_by: memory
   peak_bytes: 311713792
   limit_bytes: 1675943116
-3IFP integral.discriminant_sequence:
-  hash: a8592093a1fce200e2a327088ba26212134b7ac81e6520aa21cfc20360d07bc5
-  seconds: 2736
-  lost: true
 3OZ9 automorphisms.automorphism_group_generator_morphisms:
   hash: 7b1e34cc92ae81d82d209bcf1cada2a4ff082db32a8522375611f79a7c1bae54
   seconds: 16875
@@ -27681,7 +27677,7 @@
   lost: true
 4ONP integral.primitive_orbits[SOtilde]:
   hash: 0b4a40a0ed33bc2413a52f7b56f008eb3488b862d9455d3623984b83625fb009
-  seconds: 1606
+  seconds: 3420
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
