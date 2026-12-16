@@ -27706,6 +27706,10 @@
 4VNE integral.primitive_orbits[SO]:
   hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
   seconds: 19317
+4Y5R integral.discriminant_sequence:
+  hash: 5127d10aa22f7f5078cf93c93addb2762754d8451b4585b1b33a2a117c932133
+  seconds: 1604
+  lost: true
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
