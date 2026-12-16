@@ -33136,6 +33136,54 @@
 61ZE integral.spinor_genus_count:
   hash: beb1f24a2f6543f1a20aa8a41b65bb82909471b48cfe0d356fb684e996c7fd68
   by: research preamble
+68VG automorphisms.automorphism_group_generator_morphisms:
+  hash: 5f58f0f8ee0451d2bae383242cf6940e3384a98795f675e8f7122f60df307d7f
+  by: research preamble
+68VG automorphisms.automorphism_group_order:
+  hash: 8f655e33275c4dd189d9c38fd5fb0244c2d062a21228699a85f0f57f956749bb
+  by: research preamble
+68VG derive:
+  hash: 1da5f5d8ae60378e3bfca47a5264fc1db4e6f6ddbaa8949ce603b5df26027e1e
+  by: research preamble
+68VG form.integer_valued:
+  hash: 09f3978c87063d0bf526dccb03daa4a124a873e99fa54ee126ff80e1956c5f6a
+  by: research preamble
+68VG integral.elementary_primes:
+  hash: 9043817b9f3c62cab146bdfdf75d38ccb28809e5a086af86fb1c9218c0abe693
+  by: research preamble
+68VG integral.genus_class_count:
+  hash: 3d57284c768603c7224ca42e87a83b52a249ce663d5a9d6c56294d2edeaddb2c
+  by: research preamble
+68VG integral.genus_symbol:
+  hash: 6ac4cb67b3c292e3538ce65523762e1fecb3b0ba48c30d110f6dd2465aa898c3
+  by: research preamble
+68VG integral.hyperbolic_index:
+  hash: e63de03957145470069f92fce71b0205f0d14e647a96da9b396200337edd661c
+  by: research preamble
+68VG integral.overlattice_count:
+  hash: 35916759b1b752849c64b9ac116c825c3f84adc6cb89eb3edbf824b823fcfba7
+  by: research preamble
+68VG integral.spinor_genera:
+  hash: c7e4e149b28de2ee898de4551f13067725966519bd726be118532d8d410e090d
+  by: research preamble
+68VG integral.spinor_genus_count:
+  hash: 8ad5962e3a9521aa0932601a1b03ed32dde45207c2cebbcc620c28a8ea98bb7a
+  by: research preamble
+6C6A derive:
+  hash: dfe9b836811e8befdd856d406fe72650b5720756dcc8e993833067d756941b5f
+  by: research preamble
+6C6A form.integer_valued:
+  hash: cdd5c3f4c4f1f2d349f02f8a9a92752c66c7a367688a138937843449c46dbd06
+  by: research preamble
+6C6A integral.elementary_primes:
+  hash: 31ddff3fdf674699c8bf3f94fc53e67cf635a90c63a6b6ec8550a92eda85d78a
+  by: research preamble
+6C6A integral.genus_class_count:
+  hash: 3fcb8c0de179c82806bae46397e7285ba56090237be1907277280e7231b0b972
+  by: research preamble
+6C6A integral.genus_symbol:
+  hash: 0e581751c655b26739b4a1891fadca5c36d071c6299da36906724e5d18e88ecf
+  by: research preamble
 6I5P definite.automorphism_group_generator_morphisms:
   hash: 3a45876fe0763b38808583a751385ac299b0aa034846cc98b12a01af25b42cb3
   by: research preamble
