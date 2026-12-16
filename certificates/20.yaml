@@ -30526,6 +30526,9 @@
 5A6K form.integer_valued:
   hash: 550f9eb9cdcc7b8bc330a2432470efeb648baaa2ffc75f632f4bbbe342e81b32
   by: research preamble
+5A6K integral.anisotropic_primes:
+  hash: 985d52632d1e5b3c777b551026bfbfe7430beaf6d974d7a76cab6d33da3d941c
+  by: research preamble
 5A6K integral.elementary_primes:
   hash: 8a71b1e3097955bf5893c922c5aa8c3d9b30b6b4e77344994e28e6d89838dde6
   by: research preamble
@@ -30538,8 +30541,20 @@
 5A6K integral.hyperbolic_index:
   hash: 09589bc721181ce13be47976949848940b3a676a9532c99ee0ab29b93a457a1c
   by: research preamble
+5A6K integral.local_densities:
+  hash: a3e44cbb2545350252e263ab2c4c851c82497a519e26c158a8d9989fd32d9741
+  by: research preamble
+5A6K integral.local_representations:
+  hash: 47f4a8191450b48db55e96da75db150100a706d70443b6c09643fd836c717602
+  by: research preamble
+5A6K integral.modular_scale:
+  hash: b3562a4d8a8a2e371fb4c2dba6c7729173a92c3d7ad1452060ef89ce8950b354
+  by: research preamble
 5A6K integral.overlattice_count:
   hash: 9aaaa85d014d93329d93bf997d3fb3e7f22cc3e38fa85cfd72eb97e8cad4c0d9
+  by: research preamble
+5A6K integral.primitive_orbits:
+  hash: e34d6fc150ae8bd2d7a1c72101dc1d22d6c6a3ce08253ae5be43128205e09040
   by: research preamble
 5A6K integral.spinor_genera:
   hash: 1d26bfd96bab81385be1243b67c14b62ca268a4ebc3c8745937a3396c7460b96
@@ -30553,6 +30568,9 @@
 5F31 form.integer_valued:
   hash: 8886c0d2bfa3a4cc33a950b7179ffd5e65bf2e40bd77bb45a42b1c5f355253d3
   by: research preamble
+5F31 integral.anisotropic_primes:
+  hash: 6f23fa44d4c27dfffad59915604559c3318b1f2c4776c7cc761d4b7af171a513
+  by: research preamble
 5F31 integral.elementary_primes:
   hash: e672722a2b81e8613fc46722febc92cdb857b05023acc2a295ac276d97aa8c6b
   by: research preamble
@@ -30561,6 +30579,15 @@
   by: research preamble
 5F31 integral.genus_symbol:
   hash: ab3c332fb4709f1ddae4cff2236674c99114f55880c4516af802803c53898c6a
+  by: research preamble
+5F31 integral.local_densities:
+  hash: 25f869df98baf18982db557b09c08d70024e86840cfb76cfd1c2560bc558f730
+  by: research preamble
+5F31 integral.local_representations:
+  hash: 39ba7270b9a4dc7ae2cb11fc071afc70a5df9086853ed9acc595d30d3c5d4b94
+  by: research preamble
+5F31 integral.modular_scale:
+  hash: 68cef2af65c1cc59abb3155a9e7b418a29611d14c8feeb87f8858c59f90c33db
   by: research preamble
 5F31 integral.overlattice_count:
   hash: fd34e2be7b59e5f1cbfa54364e56e55809baecc4bd8e5d183281f9c4b3ee98b3
