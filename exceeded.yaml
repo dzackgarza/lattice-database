@@ -27381,8 +27381,7 @@
   limit_bytes: 1675943116
 3HL7 integral.discriminant_sequence:
   hash: 22a56426f4c44143a950150e2eeaf1b02cd43b51c8aa2a1ac3526ac635957c4e
-  seconds: 3422
-  lost: true
+  seconds: 693
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
   seconds: 655
@@ -27681,7 +27680,7 @@
   lost: true
 4ONP integral.primitive_orbits[SOtilde+]:
   hash: 0d14ca8aba1ed22a56d6bb6495ec186220382fe21e2b42f78383417524819d02
-  seconds: 1603
+  seconds: 3389
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
