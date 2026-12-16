@@ -6350,6 +6350,82 @@
     database_revision: 8d7f42e4108f646a662d65e0145bbd597caac202
     research_revision: 94217348a9d7988462476de7efd2c81c51ccc000
   notes: []
+4Y5R automorphisms.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 2801de70510403f9d10be8347c3229ba1c2475870cd955876900639fadef2926
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 4
+      - -2
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 4
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 15573.0
+    recorded_at: 2026-12-16 05:22:25.136890+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49720885019/attempts/1
+    database_revision: d73400f0e8b1bd160dd131a769656643d8f1128c
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
+4Y5R automorphisms.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 0586cf7f43c4d863b4cfd58318016ce340def893f624a7dafedf7cd17f433782
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 4
+      - -2
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 4
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 15573.0
+    recorded_at: 2026-12-16 05:23:07.681376+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49720885019/attempts/1
+    database_revision: d73400f0e8b1bd160dd131a769656643d8f1128c
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 4Y5R integral.hyperbolic_index:
   disposition: open
   attempts:
