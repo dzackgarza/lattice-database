@@ -27667,10 +27667,6 @@
 4QVG integral.discriminant_sequence:
   hash: 69a408d4817a3e75ae0ea09fa0ef11616a82eb3a2ef801fed3810d7192306485
   seconds: 19076
-4QVG integral.primitive_orbits[O+]:
-  hash: 78d9235e71e920f41feb11884b42014303cbaa4d2b95e5658282f0efdf2694ec
-  seconds: 10644
-  lost: true
 4QVG integral.primitive_orbits[O]:
   hash: 3f29478860d61b410fc847f4bb577878250ca829c1d1726ad20efb05ad792ffc
   seconds: 19318
@@ -27774,7 +27770,7 @@
   seconds: 19328
 5FHK integral.primitive_orbits[Otilde]:
   hash: c8a8c500ffea070719c1e61bafa55f1dc5b564d0945cd3d71b14cd01dab7af38
-  seconds: 8874
+  seconds: 10693
   lost: true
 5FHK integral.primitive_orbits[SO+]:
   hash: e823b5f23c08f16e559c842ac150bc0539ccf815b057bf3247d32df754a415d2
