@@ -34633,11 +34633,32 @@
 3HL7 definite.genus_mass:
   hash: 92750a5cddddaa9fe412e6c4b4c1f99a7a3370127ced64c0b79ca7e88c5aeeb6
   by: research preamble
+3HL7 definite.genus_theta_series:
+  hash: af6161a805c506a3e7b2460e8cfb23d7427fbca72545af1650843ae7a984f0e1
+  by: research preamble
+3HL7 definite.siegel_eisenstein_coefficients:
+  hash: d3ff3f7612690c453c2171780bd161802ee720388ecc4bb030f08d16f553eb8a
+  by: research preamble
+3HL7 definite.theta_series_cuspidal_component:
+  hash: 7a7465f6a92a5ede6fbfe9f0a673344542508aec4a1a133e792bd4cdfdc05043
+  by: research preamble
 3HL7 derive:
   hash: 136e235fe1a81c783441914a3bd426fb23987697f84ca0d295034e91f7fe384f
   by: research preamble
 3HL7 form.integer_valued:
   hash: b0ab8f4def64308e1fb8a9247da7c806990ff70c96dbd3b88ebb6940ad4ec829
+  by: research preamble
+3HL7 integral.anisotropic_primes:
+  hash: 01e344251e6bcb4a44d82882be9430283864172e62b6f866c3a0ef242d83fcdb
+  by: research preamble
+3HL7 integral.discriminant_form:
+  hash: 8555a1ae44def6b90350b3ec8cafe9f05bb68d692ccdf42c37153bd62a62bb5f
+  by: research preamble
+3HL7 integral.discriminant_orbits:
+  hash: 93ef5abe81b690f27bc7d8325997f9a6a11b5592e4cc310b3c37af471f1ece43
+  by: research preamble
+3HL7 integral.discriminant_sequence:
+  hash: 66800ad0744836ce33e6cab40eb6a5cfa67bf596238bdd8c158d6b1a71fbea7a
   by: research preamble
 3HL7 integral.elementary_primes:
   hash: ed6572b2cbe5dc288de432400460f0e2ceb55553c65f385ef068e74931a638c7
@@ -34651,8 +34672,20 @@
 3HL7 integral.hyperbolic_index:
   hash: 970a8f633eae809b50707e26510780e25818ef42f8c898c36aebfc58a90e2524
   by: research preamble
+3HL7 integral.local_densities:
+  hash: 296080d38c83155155dae7751aa758e6e65585280980ea2c7d8423ad08d01175
+  by: research preamble
+3HL7 integral.local_representations:
+  hash: faecd86a54afceea2cd284e2234008a8f230be6278303c24e02714fa04d545ce
+  by: research preamble
+3HL7 integral.modular_scale:
+  hash: ec741562f722e4fb7e5fb0eed613043ff84dfe996a2e28d9ebe5d484759e5c03
+  by: research preamble
 3HL7 integral.overlattice_count:
   hash: bac2af026ad549bb7fb60224d9a4a393f237b2b390f5b2c6bb1d4e0b01d18c65
+  by: research preamble
+3HL7 integral.primitive_orbits:
+  hash: 76d29153103d1401c83705ebac59920f1a9bfe6ba02360673fe6962be7d46cf1
   by: research preamble
 3HL7 integral.spinor_genera:
   hash: a7a56ad0d7f5c407c7679c474f70e353fd96f62d04f9a32d98a84339c4eaceb6
