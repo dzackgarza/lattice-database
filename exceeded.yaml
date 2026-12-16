@@ -27383,6 +27383,9 @@
   killed_by: memory
   peak_bytes: 307568640
   limit_bytes: 1675943116
+3HL7 integral.discriminant_sequence:
+  hash: 22a56426f4c44143a950150e2eeaf1b02cd43b51c8aa2a1ac3526ac635957c4e
+  seconds: 693
 3I9Z integral.discriminant_sequence:
   hash: 7dbc0ada5ff76a2987b5d86e04984e775f24298fc19f497059ec85b07a744194
   seconds: 655
@@ -27715,6 +27718,10 @@
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
   lost: true
+552H integral.primitive_orbits[O]:
+  hash: b119c301c1500b6c990e8cc95757f079e5dd1a713290ae3a5fd088afe40225e6
+  seconds: 12243
+  lost: true
 56GR automorphisms.automorphism_group_generator_morphisms:
   hash: 9db5522682c7ad24ec9140567c17dec313481c9df48f2acc98b7c52a3273d561
   seconds: 19345
@@ -27733,6 +27740,9 @@
 56GR integral.primitive_orbits[SO]:
   hash: 6f35566708b5f8147eb3f22739e468b18e720343c640b5128f5e9493fbe77dc1
   seconds: 19232
+56GR integral.primitive_orbits[SOtilde]:
+  hash: 5f4b41b6c51e4bea80adb0424014396b1512bb74c93c97a4ee894247fc56de01
+  seconds: 19152
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
