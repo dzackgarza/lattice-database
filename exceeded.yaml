@@ -27498,10 +27498,6 @@
 3T5C integral.discriminant_sequence:
   hash: 06f6691a9b6aec6011b245d8866d106a8dcb88463c750e0fd7f5677933e39c2f
   seconds: 19471
-3T5C integral.primitive_orbits[O+]:
-  hash: 1cf57d7ec3959bc92501edb7e6a225622c719eec1821bfbbf99059f6715009e1
-  seconds: 14297
-  lost: true
 3TE2 automorphisms.automorphism_group_generator_morphisms:
   hash: cd225227a8f32f7da8852dabde8dfce5bf186ad5e51b49e1cb422fe48edbc5be
   seconds: 1532
@@ -27619,7 +27615,7 @@
   seconds: 18209
 4NBT integral.primitive_orbits[Otilde]:
   hash: a44c08a5ce4c6777595eb96d587e44d01dfe89ab032c9bbe25e649ed57726cc5
-  seconds: 12459
+  seconds: 14279
   lost: true
 4NT0 integral.discriminant_sequence:
   hash: d5f33cbbc899b97e3221e26a93f567db9fb059c4457d5da470e1607c66874ff3
@@ -27683,9 +27679,6 @@
 4QVG integral.discriminant_sequence:
   hash: 69a408d4817a3e75ae0ea09fa0ef11616a82eb3a2ef801fed3810d7192306485
   seconds: 19076
-4QVG integral.primitive_orbits[O+]:
-  hash: 78d9235e71e920f41feb11884b42014303cbaa4d2b95e5658282f0efdf2694ec
-  seconds: 19440
 4QVG integral.primitive_orbits[O]:
   hash: 3f29478860d61b410fc847f4bb577878250ca829c1d1726ad20efb05ad792ffc
   seconds: 19318
@@ -27710,12 +27703,10 @@
   seconds: 19317
 4Y5R automorphisms.automorphism_group_generator_morphisms:
   hash: 2801de70510403f9d10be8347c3229ba1c2475870cd955876900639fadef2926
-  seconds: 15573
-  lost: true
+  seconds: 16945
 4Y5R automorphisms.automorphism_group_order:
   hash: 0586cf7f43c4d863b4cfd58318016ce340def893f624a7dafedf7cd17f433782
-  seconds: 15573
-  lost: true
+  seconds: 16945
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
@@ -27737,9 +27728,6 @@
 56GR integral.primitive_orbits[O]:
   hash: 2839198919b9df590a90578ce1fdee5d845762d7b6d2b0a69feb2b8d20c5c56c
   seconds: 19221
-56GR integral.primitive_orbits[Otilde+]:
-  hash: 24825464411ef414703fe049aa78142e6744420a207af2549d158633a883a9bc
-  seconds: 19173
 56GR integral.primitive_orbits[Otilde]:
   hash: 5c0b9406ed8a75fbf5c8cf6af39dc369d37f2e3e57ed210cdcbde85376adb6c2
   seconds: 19343
