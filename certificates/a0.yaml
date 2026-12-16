@@ -20743,6 +20743,9 @@
 1NHK definite.automorphism_group_order:
   hash: 615e8474ab7fa0042a8d8773ddbe5301441b33769db428786a859dc9cc0e339c
   by: research preamble
+1NHK definite.genus_mass:
+  hash: 9729240361cafe56add77f987619a0227df1a68e32d1c43d34c7553260bc3a6a
+  by: research preamble
 1NHK definite.genus_theta_series:
   hash: 3f6ad6a7e1cae7030684a9e927f1cc1b15700a2104fcd684654d8edca7f7d50e
   by: research preamble
@@ -20760,6 +20763,12 @@
   by: research preamble
 1NHK integral.anisotropic_primes:
   hash: a0b56f716f36d2e2ae444c976a8990102f3f0c9590b96ee142baff255de0b821
+  by: research preamble
+1NHK integral.discriminant_form:
+  hash: 5f9e6995aaa10a7da1017b4a2d058d7f62912132d0de003c28e7e11724226f6d
+  by: research preamble
+1NHK integral.discriminant_orbits:
+  hash: a7d6549b5ebc77228e8bd5fda79bdecbedce357bd902ca85bd2893ba66282347
   by: research preamble
 1NHK integral.discriminant_sequence:
   hash: ca11c1ac6dd88a914096d1cfb1ae63123a693f5a4ed0106d501349faaaa3e46a

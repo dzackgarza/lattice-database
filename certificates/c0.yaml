@@ -31282,6 +31282,9 @@
 3H4C definite.automorphism_group_order:
   hash: 95c5b042d652c2e580dd70f2cf25742f6cab19a8398424dbc04182e067c97791
   by: research preamble
+3H4C definite.genus_mass:
+  hash: df4e0c06f50014c341a176cffdeeef9d1fef434bd3cbcc8bb7c6ffee8c660555
+  by: research preamble
 3H4C definite.genus_theta_series:
   hash: 92929216fa849056c7e5c01fd03b0e10012687dc2148dad49117e850c39deef2
   by: research preamble
@@ -31299,6 +31302,12 @@
   by: research preamble
 3H4C integral.anisotropic_primes:
   hash: 59f18b53976ef2860a1de4ede73be18ef60dcaa55166facee5b672fb4766c48f
+  by: research preamble
+3H4C integral.discriminant_form:
+  hash: 4366764aa14848afb4e48c9d2e4755e7fd8ae9696ea85fab173ceea203dff48e
+  by: research preamble
+3H4C integral.discriminant_orbits:
+  hash: 2140af94b7651d674a1a3ab3999d6dbae853cffe1d8b26759663ea55906799ea
   by: research preamble
 3H4C integral.discriminant_sequence:
   hash: 2dad44316c5023a40b18bd343256a76b9e2f0ad50d7a33736298f7f6722e3357

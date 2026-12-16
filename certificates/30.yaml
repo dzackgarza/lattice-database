@@ -30775,7 +30775,10 @@
   hash: 1bc87b82e133f8635d8b98b1982ef7adaec7b8acc272cc0774d528fdb28a0afd
   by: research preamble
 6JRU automorphisms.automorphism_group_generator_morphisms:
-  hash: 3ca00b0bcf8229b8d7eb097b5f64f951904e119c193138a10849131594308af1
+  hash: 241f4b496f000b7900761e15ae2924c76a7de31ff2ee4c5f1d70e29ced1c2601
+  by: research preamble
+6JRU automorphisms.automorphism_group_order:
+  hash: d7e27402fa3313bc1b64f8ae73b23d621d7d4b69410f6d7b7bb557adcf66928f
   by: research preamble
 6JRU derive:
   hash: d117e8fbabb4ed690fc5edccc79d0d01664b2dc404b42fcd07596f2bb54bb0f2
@@ -30783,8 +30786,14 @@
 6JRU form.integer_valued:
   hash: 2b0e9d88266c04659aff31fa51942436946558f9b954382f9d3c6778aed40338
   by: research preamble
+6JRU integral.anisotropic_primes:
+  hash: 4180d00cfe5b51ba30483e7d53bc1754c658ddf6534284a09b02a5d4c6a7a5fb
+  by: research preamble
 6JRU integral.discriminant_form:
   hash: d73b5a8b24f2b34422729b5806afe6a4fe3d6dbf74982de66f3e176af8b33643
+  by: research preamble
+6JRU integral.discriminant_orbits:
+  hash: 880e0b5efee35f970f53ddcc7777ccae4ea207e7c956fc21b643caf7a81fc704
   by: research preamble
 6JRU integral.elementary_primes:
   hash: 27d8766a273cad6d065b9a57e3d75be45e11f8ff41205bcf61c4491f52b015cd
@@ -30798,11 +30807,20 @@
 6JRU integral.hyperbolic_index:
   hash: 5220650398eee2a1d7895e4f0d14b01c5b0686536cd35e902acb328bff08e9af
   by: research preamble
+6JRU integral.local_densities:
+  hash: 42f0cce16e2e114dfe7181d445cf9bc0cd3eee38f9750067c65daf26418aa37a
+  by: research preamble
+6JRU integral.local_representations:
+  hash: 215b26a9aa2f18ad011e356e2d88637f37e2a63678036b2293491d0f6648c008
+  by: research preamble
+6JRU integral.modular_scale:
+  hash: 42eb6e3d0e7fa2c46ac04c86ee4b0edd25906312ea1b23e9d3cc8c049495fe15
+  by: research preamble
 6JRU integral.overlattice_count:
   hash: 1fd75e030fa463e0b319c7e87f4cafd4f74396c6f1779133fe23f5d61c3f31ef
   by: research preamble
 6JRU integral.primitive_orbits:
-  hash: eca9a44c0e247c7809b42786888fb16dabc7dbc100c4cb22a8b512b040200fea
+  hash: bbc7f0a44821d84e3f07983a5a463f8a9debdc309c8a14f1daee9a8b1c7d0e0a
   by: research preamble
 6JRU integral.spinor_genera:
   hash: a8b1a5652a54d286ad919f2d05db1556339fb38670ec8c2571bd1020c71dccaa

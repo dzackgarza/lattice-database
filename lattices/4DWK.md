@@ -15,6 +15,15 @@ certifications:
   definite.automorphism_group_order: 5a610e5c7e63ff77fcacae4c86b8ddfc02fe9b1431991be0ce7a6ec3035b0a5a
   definite.automorphism_group_generator_morphisms: 1cf1ac2178b2d677bcaf74478796a24d261fc561df0f59fd7e6d711b5f053163
   integral.discriminant_sequence: 8a733859d05b4ae642ef24388fb0efb27016d4fc000f3426c7ff48d2d733b6f2
+  definite.genus_mass: ef3274b066ed29a48444e3ef91a84b4719be1f9690b1d005bddd3f3ed9de4d2b
+  integral.primitive_orbits: 02e3a25fe852936cb7991979bbc001ebb1d73757153bb80d09d7307a278f8c13
+  integral.modular_scale: 11ae8af79d93d9cc3306915808fc20aa76ef649283fd0eaa3bf81c572ab0c564
+  definite.genus_theta_series: 4e4d76725ff390122ccb657eae4bfce4679a5c6f232a52db2b83adac6b5dbf61
+  definite.theta_series_cuspidal_component: 97b4958a51deb54a47ca34e5ebec65e0ac287547a4efedffc6a69c8553b97f33
+  definite.siegel_eisenstein_coefficients: 03149979f79caf4ef676dbddf9126dbae5b7882314d5618957b03053fa53f121
+  integral.anisotropic_primes: a95ff3921b73cfe7f95d2fff601f2a3eeb0e94f902ffb517a312b36b3e5fcd45
+  integral.local_representations: 51f3a8f072ef772d06eaa5a7a97d69d098a402d7fb7939e0fcfa6c010e921925
+  integral.local_densities: db8b8054d0588b1f9d16515f0ef7cd78d8f0f98cc65092ae8ba4dacbf53e673f
 rank: 5
 gram_tensor:
 - [1, 0, 0, 0, 0]
@@ -37,6 +46,7 @@ integral:
   elementary_primes: []
   parity: odd
   level: 12
+  modular_scale: false
   discriminant_group: [2, 6]
   discriminant_sequence:
     discriminant_factors: [2, 6]
@@ -80,7 +90,48 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [2]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 0
+      z: [1, 2, 2, 2]
+      w: [0, 0, 0, 0]
+    SO:
+      constant: 0
+      z: [1, 2, 2, 2]
+      w: [0, 0, 0, 0]
+    Otilde:
+      constant: 0
+      z: [1, 3, 3, 3]
+      w: [0, 0, 0, 0]
+    SOtilde:
+      constant: 0
+      z: [1, 3, 3, 3]
+      w: [0, 0, 0, 0]
+    O+:
+      constant: 0
+      z: [1, 2, 2, 2]
+      w: [0, 0, 0, 0]
+    SO+:
+      constant: 0
+      z: [1, 2, 2, 2]
+      w: [0, 0, 0, 0]
+    Otilde+:
+      constant: 0
+      z: [1, 3, 3, 3]
+      w: [0, 0, 0, 0]
+    SOtilde+:
+      constant: 0
+      z: [1, 3, 3, 3]
+      w: [0, 0, 0, 0]
+  anisotropic_primes: []
+  local_representations: []
+  local_densities:
+  - prime: 2
+    densities: [1, 1, 5/4, 15/16, 1, 1, 3/4, 15/16]
+  - prime: 3
+    densities: [10/9, 10/9, 20/27, 10/9, 10/9, 22/27, 10/9, 10/9]
 definite:
+  genus_mass: 1/96
   minimum: 1
   kissing_number: 2
   automorphism_group_order: 192
@@ -90,6 +141,9 @@ definite:
   - [1, 0, 0, 0, 0]
   perfect: false
   theta_series: [1, 2, 10, 20, 30, 56, 50, 60, 90]
+  genus_theta_series: [1, 4, 12, 20, 30, 48, 44, 60, 90]
+  theta_series_cuspidal_component: [0, -2, -2, 0, 0, 8, 6, 0, 0]
+  siegel_eisenstein_coefficients: [4, 12, 20, 30, 48, 44, 60, 90]
   root_system: [A2, A1, A1]
   roots:
   - type: B2
