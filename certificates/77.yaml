@@ -34360,6 +34360,12 @@
 3IET integral.spinor_genus_count:
   hash: f2c80cd3822cf0fc2bbc3e875ee33945685738f643bf5e44e20fed2164f6ddf5
   by: research preamble
+3IET root_span.norms:
+  hash: 3f04f668ce0ac6fd263f5efc6e6591ca7dbb5de29f35675e03422067b960e8f2
+  by: research preamble
+3IET root_span.roots:
+  hash: dd2e39016ac1f608fe1d421c1a011e30c78c9a1f29ac1035a54f7dd34e590a1a
+  by: research preamble
 4J6O automorphisms.automorphism_group_generator_morphisms:
   hash: b24111bd49a3fa64ab884e17485065839842665e0cb879076da99969043ea4b2
   by: research preamble
