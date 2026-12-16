@@ -32668,6 +32668,12 @@
 3GJ0 integral.spinor_genus_count:
   hash: c91214773a72b5b7b07221e53ef12cd14a6a5af9528e13aae2e7a5a4a74e9455
   by: research preamble
+3GZ4 definite.automorphism_group_generator_morphisms:
+  hash: 046ade17032a6c7991c02931002b6417f193bbe8cd42dd8db3b826b46590b546
+  by: research preamble
+3GZ4 definite.automorphism_group_order:
+  hash: 03c8aff07dd3000e555b68401fdbce2520357e82ade65361ab17f5e4ecb96da1
+  by: research preamble
 3GZ4 definite.genus_mass:
   hash: d00799213eaa21060c6aa8d4074b7a79b8bac93dc718810f4667a8e562682227
   by: research preamble
@@ -32685,6 +32691,15 @@
   by: research preamble
 3GZ4 integral.genus_symbol:
   hash: fea41ee68207b37086e388acfdef867abd4991e6667e3fc6c57357023176da0c
+  by: research preamble
+3GZ4 integral.hyperbolic_index:
+  hash: b98bfd33b4ea464db06cd08fccd28eb6d0a084022388a6952e3f2e779de248eb
+  by: research preamble
+3GZ4 integral.spinor_genera:
+  hash: bd6d9fa9821ffab63b78d245a5bf2e95bd3b07c1d9451a690fb3bd4e4ea1345a
+  by: research preamble
+3GZ4 integral.spinor_genus_count:
+  hash: db09819ae5d44386ac6e2e894dba67ff2d536b23a151743d10c19ccd7666d8ba
   by: research preamble
 3H2A definite.genus_mass:
   hash: 96c2effe4e11e6c7cde2733870b54633e8c413123cc39a2d78d3197b3577c746
