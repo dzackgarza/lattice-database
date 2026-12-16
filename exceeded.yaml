@@ -27821,6 +27821,10 @@
 5KW2 integral.primitive_orbits[O]:
   hash: af29058542ff56bb867eeda5b70af656894afcecde256fee78b973646bc0f785
   seconds: 19363
+5KW2 integral.primitive_orbits[Otilde+]:
+  hash: bc223bcfec6048b7c00e3bded16481c205c6173beb32a1e8fd02352595584d07
+  seconds: 8800
+  lost: true
 5KW2 integral.primitive_orbits[SO]:
   hash: d2a0a1d289c31d0c19e72277ec208a271cfe980c39c653b6daeb349cee14adec
   seconds: 19258
