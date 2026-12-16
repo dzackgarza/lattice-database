@@ -33,7 +33,7 @@ jobs:
         git diff lattices/6JRR.md
     - name: Driver run on the stored Gram tensor
       run: |
-        docker exec -i sage-env bash -c 'grep -E "MemTotal|MemAvailable" /proc/meminfo'
+        docker exec -i sage-env bash -c 'grep -E "MemTotal|MemAvailable" /proc/meminfo; git config --global --add safe.directory "*"; git -C '"$GITHUB_WORKSPACE"'/sage-ext rev-parse HEAD'
         set -o pipefail
         cat > "$GITHUB_WORKSPACE/.measure.py" <<'PY2'
         import resource, subprocess, sys, time
