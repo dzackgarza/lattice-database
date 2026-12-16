@@ -32995,11 +32995,32 @@
 3IFP definite.genus_mass:
   hash: a026be116f8b4c42a1a86b483062453769498eb95f6024564edcb6916a7a1a2c
   by: research preamble
+3IFP definite.genus_theta_series:
+  hash: 660b1dc047682281d74ae0d4d72eda61bb4490a96af5a5f511cf5a9a7142306f
+  by: research preamble
+3IFP definite.siegel_eisenstein_coefficients:
+  hash: b2c7ca9e9d537556912a23dfa8a204cb2b3f35eb122c29980f619230162af06c
+  by: research preamble
+3IFP definite.theta_series_cuspidal_component:
+  hash: 04d0a940f73bc295365798372d78979bfc5992073da67e931c7c097fef7c7588
+  by: research preamble
 3IFP derive:
   hash: 71044fa14e4d7cf6cf7c235abaf064fd37719b92f631755a8eebf098b8f7fc94
   by: research preamble
 3IFP form.integer_valued:
   hash: 440a41b54eebcba5491956e0339dd8e8d74dd939c5d06715c4c1d4b64bf10a50
+  by: research preamble
+3IFP integral.anisotropic_primes:
+  hash: 4a04497474b2e5246e79a5cc0d3b7060f801b78c6e5dabb4003bbc82f534920a
+  by: research preamble
+3IFP integral.discriminant_form:
+  hash: bb6941180806c9d21480f29cc85c7775eab35220025414c3fb301cce886cf7fd
+  by: research preamble
+3IFP integral.discriminant_orbits:
+  hash: 53e99bb2875b7e7921a85b04a020dd02117568ac4867f87afabeb1ab9ceae675
+  by: research preamble
+3IFP integral.discriminant_sequence:
+  hash: 01f3ebc6dc2653ff5bab5771b60812cbd510b84c5d7327d327c671032d475232
   by: research preamble
 3IFP integral.elementary_primes:
   hash: 24aac4a941d8314ab6be985f35d48ff448373fdadd88cbaa76328da5517beeb2
@@ -33013,8 +33034,20 @@
 3IFP integral.hyperbolic_index:
   hash: e654989c31545ab43f1a57e9a083247ce864249d856094a58dc585f42ea57958
   by: research preamble
+3IFP integral.local_densities:
+  hash: 411ea9097c3c9cc10ac45d9cbcfd0ce645571ba2c743f68e9bddc67352e1ab20
+  by: research preamble
+3IFP integral.local_representations:
+  hash: b769b509199176b901e83341d16e51ff1de7ae6141eac16ae762f5ff2a7157d9
+  by: research preamble
+3IFP integral.modular_scale:
+  hash: 5505f51a233d55a9cc394919ca9ebc8db93da990ad21a2164a77140f833afe66
+  by: research preamble
 3IFP integral.overlattice_count:
   hash: 2b46d0dbb8bd999fa088801336c1be075e93a60f40c1676203a1271d5205bcf2
+  by: research preamble
+3IFP integral.primitive_orbits:
+  hash: 996f22d1c843b94864fa15949c12820ee0bce349c8928af362bf6c13ad96e600
   by: research preamble
 3IFP integral.spinor_genera:
   hash: d787cc56d37861a531323dd48e5930d0d55ddad26a112c7b1feb950b41a2cb05

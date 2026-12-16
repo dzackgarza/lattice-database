@@ -15,6 +15,17 @@ certifications:
   integral.hyperbolic_index: e654989c31545ab43f1a57e9a083247ce864249d856094a58dc585f42ea57958
   definite.automorphism_group_order: d7a60e343004e69ebd00adbf0c2a1460ec5d39a49544f7c7d33d2fef4d4c3432
   definite.automorphism_group_generator_morphisms: 23c2420f154a289549a254ffb4d37190f348d6f7815d41eab6861fde3ad7987a
+  integral.discriminant_sequence: 01f3ebc6dc2653ff5bab5771b60812cbd510b84c5d7327d327c671032d475232
+  integral.discriminant_form: bb6941180806c9d21480f29cc85c7775eab35220025414c3fb301cce886cf7fd
+  integral.primitive_orbits: 996f22d1c843b94864fa15949c12820ee0bce349c8928af362bf6c13ad96e600
+  integral.discriminant_orbits: 53e99bb2875b7e7921a85b04a020dd02117568ac4867f87afabeb1ab9ceae675
+  integral.modular_scale: 5505f51a233d55a9cc394919ca9ebc8db93da990ad21a2164a77140f833afe66
+  definite.genus_theta_series: 660b1dc047682281d74ae0d4d72eda61bb4490a96af5a5f511cf5a9a7142306f
+  definite.theta_series_cuspidal_component: 04d0a940f73bc295365798372d78979bfc5992073da67e931c7c097fef7c7588
+  definite.siegel_eisenstein_coefficients: b2c7ca9e9d537556912a23dfa8a204cb2b3f35eb122c29980f619230162af06c
+  integral.anisotropic_primes: 4a04497474b2e5246e79a5cc0d3b7060f801b78c6e5dabb4003bbc82f534920a
+  integral.local_representations: b769b509199176b901e83341d16e51ff1de7ae6141eac16ae762f5ff2a7157d9
+  integral.local_densities: 411ea9097c3c9cc10ac45d9cbcfd0ce645571ba2c743f68e9bddc67352e1ab20
 rank: 6
 gram_tensor:
 - [4, -2, 0, 0, 0, 0]
@@ -39,7 +50,71 @@ integral:
   elementary_primes: []
   parity: even
   level: 6
+  modular_scale: false
   discriminant_group: [2, 2, 2, 2, 2, 6]
+  discriminant_sequence:
+    discriminant_factors: [2, 2, 2, 2, 2, 6]
+    discriminant_basis_lifts:
+    - [1/2, '0', '0', '0', '0', '0']
+    - ['0', 1/2, '0', '0', '0', '0']
+    - ['0', '0', 1/2, '0', '0', '0']
+    - ['0', '0', '0', 1/2, '0', '0']
+    - [-1/2, '-1', '0', -1/2, 1/2, 1/2]
+    - [1/6, 1/3, '0', 1/6, -1/6, '0']
+    discriminant_quadratic_gram:
+    - ['1', 1/2, '0', '0', '0', '0']
+    - [1/2, '1', 1/2, '0', 1/2, 1/2]
+    - ['0', 1/2, '1', 1/2, '0', 1/2]
+    - ['0', '0', 1/2, '1', 1/2, 1/2]
+    - ['0', 1/2, '0', 1/2, '1', '0']
+    - ['0', 1/2, 1/2, 1/2, '0', 2/3]
+    discriminant_group_order: 103680
+    discriminant_generators:
+    - - [0, 1, 1, 0, 1, 0]
+      - [1, 1, 1, 0, 1, 3]
+      - [0, 1, 1, 0, 1, 3]
+      - [0, 1, 1, 1, 1, 3]
+      - [1, 1, 1, 0, 0, 0]
+      - [0, 0, 1, 0, 1, 2]
+    - - [1, 1, 1, 1, 1, 3]
+      - [0, 0, 0, 1, 1, 0]
+      - [1, 0, 0, 0, 0, 3]
+      - [1, 0, 1, 0, 1, 0]
+      - [0, 1, 1, 1, 0, 0]
+      - [0, 0, 0, 1, 1, 1]
+    image_generators:
+    - - [0, 1, 1, 0, 0, 3]
+      - [1, 0, 0, 0, 0, 3]
+      - [1, 1, 1, 0, 1, 0]
+      - [0, 0, 1, 1, 0, 0]
+      - [1, 1, 1, 0, 1, 3]
+      - [0, 0, 1, 0, 0, 1]
+    - - [1, 1, 0, 0, 0, 0]
+      - [0, 1, 1, 0, 0, 3]
+      - [0, 1, 1, 1, 1, 3]
+      - [0, 0, 1, 1, 0, 3]
+      - [0, 0, 1, 1, 1, 0]
+      - [0, 0, 1, 0, 1, 2]
+    - - [1, 0, 0, 0, 0, 0]
+      - [0, 1, 0, 0, 0, 0]
+      - [0, 0, 1, 0, 0, 0]
+      - [0, 0, 1, 1, 1, 0]
+      - [0, 0, 0, 0, 1, 0]
+      - [1, 0, 0, 0, 1, 5]
+    image_order: 103680
+    kernel_order: 1
+    coset_representatives:
+    - - [1, 0, 0, 0, 0, 0]
+      - [0, 1, 0, 0, 0, 0]
+      - [0, 0, 1, 0, 0, 0]
+      - [0, 0, 0, 1, 0, 0]
+      - [0, 0, 0, 0, 1, 0]
+      - [0, 0, 0, 0, 0, 1]
+    mm_trivial: true
+    image_normal: true
+    quotient_generator_cosets: [0, 0]
+    quotient_multiplication:
+    - [0]
   overlattice_count: 514
   bad_reduction_primes: [2, 3]
   quadratic_character: -3
@@ -48,6 +123,101 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 0
+      z: [0, 0, 0, 1]
+      w: [0, 0, 0, 0]
+    SO:
+      constant: 0
+      z: [0, 0, 0, 1]
+      w: [0, 0, 0, 0]
+    Otilde:
+      constant: 0
+      z: [0, 0, 0, 72]
+      w: [0, 0, 0, 0]
+    SOtilde:
+      constant: 0
+      z: [0, 0, 0, 72]
+      w: [0, 0, 0, 0]
+    O+:
+      constant: 0
+      z: [0, 0, 0, 1]
+      w: [0, 0, 0, 0]
+    SO+:
+      constant: 0
+      z: [0, 0, 0, 1]
+      w: [0, 0, 0, 0]
+    Otilde+:
+      constant: 0
+      z: [0, 0, 0, 72]
+      w: [0, 0, 0, 0]
+    SOtilde+:
+      constant: 0
+      z: [0, 0, 0, 72]
+      w: [0, 0, 0, 0]
+  discriminant_form:
+    orthogonal_group_order: 103680
+    isotropic_classes: 28
+    isotropic_orbits: 2
+  discriminant_orbits:
+    Otilde:
+      constant: 28
+      z: [0, 1, 0, 37]
+      w: [0, 1, 0, 37]
+    SOtilde:
+      constant: 28
+      z: [0, 1, 0, 37]
+      w: [0, 1, 0, 37]
+    Otilde+:
+      constant: 28
+      z: [0, 1, 0, 37]
+      w: [0, 1, 0, 37]
+    SOtilde+:
+      constant: 28
+      z: [0, 1, 0, 37]
+      w: [0, 1, 0, 37]
+    O:
+      constant: 2
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 2]
+    SO:
+      constant: 2
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 2]
+    O+:
+      constant: 2
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 2]
+    SO+:
+      constant: 2
+      z: [0, 1, 0, 2]
+      w: [0, 1, 0, 2]
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 3
+    - representative: 6
+      least_valuation: 3
+    - representative: 10
+      least_valuation: 3
+    - representative: 14
+      least_valuation: 3
+  local_densities:
+  - prime: 2
+    densities: [0, 0, 0, 9/2, 0, 0, 0, 27/8]
+  - prime: 3
+    densities: [8/9, 10/9, 80/81, 8/9, 10/9, 82/81, 8/9, 10/9]
 definite:
   genus_mass: 1/103680
   minimum: 4
@@ -129,6 +299,9 @@ definite:
   - [1, 2, 3, 2, 1, 2]
   perfect: true
   theta_series: [1, 0, 0, 0, 72, 0, 0, 0, 270]
+  genus_theta_series: [1, 0, 0, 0, 72, 0, 0, 0, 270]
+  theta_series_cuspidal_component: [0, 0, 0, 0, 0, 0, 0, 0, 0]
+  siegel_eisenstein_coefficients: [0, 0, 0, 72, 0, 0, 0, 270]
   root_system: []
   roots:
   - type: E6
