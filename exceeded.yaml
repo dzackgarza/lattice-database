@@ -27315,6 +27315,10 @@
 3H22 integral.overlattice_count:
   hash: c7f233e325a79fceb9ff156378c61b85e8a6b5a91257a7b8f31dcffc8574614b
   seconds: 11335
+3H2A integral.discriminant_sequence:
+  hash: da8b14af1ccb170934600334048096ae7b9b610b71e2a0f80dfae0588a23190d
+  seconds: 5124
+  lost: true
 3H32 integral.discriminant_sequence:
   hash: 0e4cead8ce87c2495eb59a2deb3a644f7a4b07237df2a8e45c775711340a1511
   seconds: 19406
@@ -27686,6 +27690,9 @@
 4QVG integral.primitive_orbits[O]:
   hash: 3f29478860d61b410fc847f4bb577878250ca829c1d1726ad20efb05ad792ffc
   seconds: 19318
+4QVG integral.primitive_orbits[SO]:
+  hash: 920c7efc3d71104dbce3c8381f6e854545aa8f6a7de51ec9d2a96848881fee3c
+  seconds: 19409
 4VLA integral.primitive_orbits[O]:
   hash: 760c998e6b6b561e30479a316dca7a1133a2457d99cebcfec3afb26f1c831be2
   seconds: 0
@@ -27705,6 +27712,9 @@
 4VNE integral.primitive_orbits[SO]:
   hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
   seconds: 19317
+4Y5R integral.discriminant_sequence:
+  hash: 5127d10aa22f7f5078cf93c93addb2762754d8451b4585b1b33a2a117c932133
+  seconds: 19306
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
@@ -27795,6 +27805,9 @@
 5FHK integral.primitive_orbits[SO]:
   hash: 4fa460bbe7f537b73b24352bb6c8a3662d164d40e1d44dd5eb8b504b96983a8a
   seconds: 19291
+5FP0 integral.discriminant_sequence:
+  hash: 46c036cafa65efc0099e68dc8b075fda9791b361cb421287b3518d819f4eb327
+  seconds: 19470
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
@@ -27872,10 +27885,6 @@
 66NC definite.automorphism_group_order:
   hash: 41e5867437833688acb060ec98a13d5ee87e59ea518b0cd41a1b1ea41d377095
   seconds: 601
-  lost: true
-6C6A integral.discriminant_sequence:
-  hash: bb1a1be4d10d17b18de8b5c5d3abbed0daa863266fb0d19357e5bd7e2566f3ee
-  seconds: 3591
   lost: true
 6GYX definite.automorphism_group_generator_morphisms:
   hash: a332067c3323acebab19412853cd6fe51d857eb7d422d8526cea9437a6c6e396
