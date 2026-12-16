@@ -27324,7 +27324,7 @@
   lost: true
 3H52 integral.discriminant_sequence:
   hash: 99a34ff9a726787c90329bbdb2174a21e808066aa2e060ae193a9b95d9f5f1c3
-  seconds: 5185
+  seconds: 7013
   lost: true
 3H56 integral.discriminant_sequence:
   hash: ac6a9fa4ccbadcf16a7b9ae80875da0528625a4160e1d18e8079dccf59241bb3
@@ -27713,10 +27713,6 @@
 52HJ integral.hyperbolic_index:
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
-  lost: true
-552H integral.primitive_orbits[O]:
-  hash: b119c301c1500b6c990e8cc95757f079e5dd1a713290ae3a5fd088afe40225e6
-  seconds: 6850
   lost: true
 56GR automorphisms.automorphism_group_generator_morphisms:
   hash: 9db5522682c7ad24ec9140567c17dec313481c9df48f2acc98b7c52a3273d561
