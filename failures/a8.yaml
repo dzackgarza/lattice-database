@@ -19400,6 +19400,104 @@
     database_revision: 75e3fbee1474d22f252ab95126d8dc4cb3c33228
     research_revision: 44f944d1d3d593c56a890f809c534bb6e2d5e415
   notes: []
+60V9 definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 0aa4b43e5c934fda01bbb93ba593a9e251541f958ed0abc6e6196552ca806dae
+    gram_tensor:
+    - - -2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -1
+      - 2
+    reason: memory exhausted
+    stderr: ''
+    seconds: 31.510400994999145
+    recorded_at: 2026-12-16 07:01:52.776118+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49672949980/attempts/1
+    database_revision: c1991fcfe5f50a581bfda48e4ea9c75ccef14ea1
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
+60V9 definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 5b2d573419eb29a45ecb228459e690e83adede2f4694d3f0baf4dd6a7f9315e0
+    gram_tensor:
+    - - -2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -1
+      - 2
+    reason: memory exhausted
+    stderr: ''
+    seconds: 61.176312847999725
+    recorded_at: 2026-12-16 07:02:18.919573+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49672949980/attempts/1
+    database_revision: c1991fcfe5f50a581bfda48e4ea9c75ccef14ea1
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 6HKL integral.discriminant_sequence:
   disposition: open
   attempts:
