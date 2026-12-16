@@ -10994,11 +10994,11 @@
       - 0
       - -1
       - 2
-    reason: certification budget exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 19152.0
-    recorded_at: 2026-12-16 20:12:22.772787+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49820761953/attempts/1
-    database_revision: b784e76da2df13e0bf9c9abb6077a7822211cb19
+    seconds: 17804.0
+    recorded_at: 2026-12-16 20:30:24.252167+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49890561684/attempts/1
+    database_revision: e1fa0832ed3194ea66a9cd27c5b50e1c08c61194
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
