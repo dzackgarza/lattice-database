@@ -31942,11 +31942,20 @@
 5F8A integral.spinor_genus_count:
   hash: 445e2b33c5199d0d046d947647c93690a7d51d095872530b3d9fe9e102c9c9d0
   by: research preamble
+5FEV automorphisms.automorphism_group_generator_morphisms:
+  hash: a8c6db32e27203f664c16b6f05a01e1c4fba87e9ee25d00eb9049c6a0b9c6655
+  by: research preamble
+5FEV automorphisms.automorphism_group_order:
+  hash: ff31ebf5794f308cedb8aed2c806b3e8fae2120e6737048b6d83218018b52a68
+  by: research preamble
 5FEV derive:
   hash: f804a2897abe485721d537e26d94cf359435c8f4a913317e5af2781f5a25b303
   by: research preamble
 5FEV form.integer_valued:
   hash: 604f4f3084381aa33ce7e9641d7615c092400c396d830c1b87e9a68d61029e7b
+  by: research preamble
+5FEV integral.anisotropic_primes:
+  hash: 56e016cbd346a384f88343ba9bdf392e82e001f5ffaf5d7194abecdea8c26d55
   by: research preamble
 5FEV integral.elementary_primes:
   hash: fd94f65ab27c5f1f1ccccca9575efaa5618b23c0c0cb61f6c0597c2ae3a6642c
@@ -31957,8 +31966,20 @@
 5FEV integral.genus_symbol:
   hash: 99ead880a0ca03eeeea6a44a500c202e3eef1c6d3dcf6d55abe0ca65947b9deb
   by: research preamble
+5FEV integral.local_densities:
+  hash: ed2c352e11e980a7ecebf17d577bc2703ccc634f20a824b4370e4724d956e4ca
+  by: research preamble
+5FEV integral.local_representations:
+  hash: 9bc9b8cc67ab96e172c9e638fedc63c8e6068cd349c2ad6137500f8a95f215e3
+  by: research preamble
+5FEV integral.modular_scale:
+  hash: 7bcf9d47d4c6c7774bd4318d13919490d60491435b378db16529f13b29806537
+  by: research preamble
 5FEV integral.overlattice_count:
   hash: e620694f2941c0a9d1d4df39ad7a5fdce852a80b7cb2b11c6c68ae8177fda5b7
+  by: research preamble
+5FEV integral.primitive_orbits:
+  hash: 488fd6ed1198997f984f16bdc74a449e489d3fdbf57b9ec9ed7fe6fb9bc3cfbe
   by: research preamble
 5FEV integral.spinor_genera:
   hash: 637d696b19fc143f05d283852025c09118bdbce6cb8f80466ae91ba3379a7593

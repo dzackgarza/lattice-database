@@ -32218,6 +32218,9 @@
 4FMW form.integer_valued:
   hash: 7f7e4bd9c2631f0545f1b4cc69ce48ccfd0ce69a4fe9ddc8ee2f91c6e2973c6a
   by: research preamble
+4FMW integral.anisotropic_primes:
+  hash: 4f6f10183e5cd5182f55a49ab1a999662fe5060e795b8b9f0824c6bae3a15629
+  by: research preamble
 4FMW integral.elementary_primes:
   hash: f1d03271a24f3ddd29af629b38c295e8909784eccf125d258eb687f79399a01b
   by: research preamble
@@ -32226,6 +32229,15 @@
   by: research preamble
 4FMW integral.genus_symbol:
   hash: eb41a17db16987837903f9793bc495c575334a4ab5e82cfd5d400b2b0df63ffa
+  by: research preamble
+4FMW integral.local_densities:
+  hash: cda9ca0af6e041eae2a5bb9be1491d91c5cfc77829813f13abe84f1667973b6f
+  by: research preamble
+4FMW integral.local_representations:
+  hash: e03597a10d7b6f2df88e89155d62d525c5fe6610fd4912d297bd6c7dc7d79a41
+  by: research preamble
+4FMW integral.modular_scale:
+  hash: 48b8616807b3828dbe947ccad35bb67b45c26fc07fde4e023ba6a94ad8385cdf
   by: research preamble
 4FMW integral.overlattice_count:
   hash: 7d516bd430f73e0a3d246f1e12145972c7afcecc913e906e2db0867c275c5c86

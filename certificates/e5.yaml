@@ -30757,6 +30757,9 @@
 4NFC form.integer_valued:
   hash: fd71caf2e18025a300ef9b9d31568d36ead5697a6fb02d00455464bf156fc0b2
   by: research preamble
+4NFC integral.anisotropic_primes:
+  hash: 412f15a63cd7af50bad7f0c1d5b480514229a97e2598131ea4603406e6a182fa
+  by: research preamble
 4NFC integral.elementary_primes:
   hash: fbe1bd75239394d5d9042b5b036eedc88f19bcd104aabdc1fa6ef1ef6cbce939
   by: research preamble
@@ -30769,8 +30772,20 @@
 4NFC integral.hyperbolic_index:
   hash: 0ca890dd11dc685ba7f57307a2a03bd5e07f5e7d46718cb3a758fa6146ffefb7
   by: research preamble
+4NFC integral.local_densities:
+  hash: b958347ba109953b8bea03239368f67d834d9d5b82eeef9fc80620d62ac682ed
+  by: research preamble
+4NFC integral.local_representations:
+  hash: 795f26376c3f644645c98ba75bbe122ae7fed26bba31d9ed4d4d6a915cc9bd05
+  by: research preamble
+4NFC integral.modular_scale:
+  hash: a35658a1141c0fa9828714f770079d28f8f833bc33ece33bcf870b05c9982e25
+  by: research preamble
 4NFC integral.overlattice_count:
   hash: 0268dbb95db6c9180a05e2ada888d67b7f4fa263d0039c19d620ffc9d4fd1da0
+  by: research preamble
+4NFC integral.primitive_orbits:
+  hash: 432f99284596792c0205349055e7eca87cb7b109369882adf4d9e9bedbf7181c
   by: research preamble
 4NFC integral.spinor_genera:
   hash: 8724d72a5abce28b3b66c7944f94eab4f47cb25b4aa3041017d9844c0efbe487
