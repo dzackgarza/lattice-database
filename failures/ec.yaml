@@ -11669,6 +11669,28 @@
     database_revision: d47c03172b3f831c10308951f7e602a9b6ed99a0
     research_revision: a7d19ef291af950e9556e65bc430121b077b46a5
   notes: []
+3IEG worker:
+  disposition: open
+  attempts:
+  - hash: ab01a4cdfc31e25b7431e24d4dea227fa515f931000763a11ac66ed1c195fe99
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+    - - 0
+      - -1
+      - 0
+    reason: memory exhausted
+    stderr: ''
+    seconds: 0.0
+    recorded_at: 2026-12-16 05:58:04.114090+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49720885019/attempts/1
+    database_revision: d73400f0e8b1bd160dd131a769656643d8f1128c
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 3IES derive:
   disposition: open
   attempts:
