@@ -34,13 +34,22 @@ jobs:
     - name: Driver run on the stored Gram tensor
       run: |
         docker exec -i sage-env bash -c 'grep -E "MemTotal|MemAvailable" /proc/meminfo'
+        set -o pipefail
+        cat > "$GITHUB_WORKSPACE/.measure.py" <<'PY2'
+        import resource, subprocess, sys, time
+        start = time.monotonic()
+        rc = subprocess.call(sys.argv[1:])
+        peak = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        print(f"wall seconds {time.monotonic() - start:.1f}; peak child RSS {peak / 1024:.0f} MiB; exit {rc}", flush=True)
+        sys.exit(rc)
+        PY2
         status=0
         docker exec -i \
           --env "PYTHONPATH=$GITHUB_WORKSPACE/sage-ext/src:$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src" \
           --workdir "$GITHUB_WORKSPACE" \
-          sage-env bash -c '/usr/bin/time -v timeout 60m /sage/.venv/bin/python -c "import sage_extensions, sys; print(\"sage_extensions from\", sage_extensions.__file__)" && /usr/bin/time -v timeout 60m /sage/.venv/bin/python -m latticedb certify --tag 6JRR --field primitive_orbits --phase fields --workers 1 --minutes 60' 2>&1 | tee driver.log || status=$?
+          sage-env bash -c "/sage/.venv/bin/python -c 'import sage_extensions; print(\"sage_extensions from\", sage_extensions.__file__)' && timeout 60m /sage/.venv/bin/python $GITHUB_WORKSPACE/.measure.py /sage/.venv/bin/python -m latticedb certify --tag 6JRR --field primitive_orbits --phase fields --workers 1 --minutes 60" 2>&1 | tee driver.log || status=$?
         echo "exit status $status"
         git diff lattices/6JRR.md certificates failures exceeded.yaml | head -80
         grep -A4 "    SOtilde+:" lattices/6JRR.md
-        grep -E "Elapsed|Maximum resident" driver.log
+        grep -E "wall seconds|6JRR" driver.log || true
         exit "$status"
