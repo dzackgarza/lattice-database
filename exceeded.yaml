@@ -27309,10 +27309,6 @@
 3H20 integral.discriminant_sequence:
   hash: 3d5c9edc5e0e7fcf73faef40dc8fa51875d65b957c838ecfc151dcc32e18375b
   seconds: 19531
-3H22 integral.discriminant_sequence:
-  hash: 80dd78706c1e88dae0bd6e68958ac8e2400b9b72b1a53bd6fa89221b2f322a8b
-  seconds: 3473
-  lost: true
 3H22 integral.overlattice_count:
   hash: c7f233e325a79fceb9ff156378c61b85e8a6b5a91257a7b8f31dcffc8574614b
   seconds: 11335
@@ -27494,7 +27490,7 @@
   limit_bytes: 1675943116
 3IFP integral.discriminant_sequence:
   hash: a8592093a1fce200e2a327088ba26212134b7ac81e6520aa21cfc20360d07bc5
-  seconds: 923
+  seconds: 2736
   lost: true
 3OZ9 automorphisms.automorphism_group_generator_morphisms:
   hash: 7b1e34cc92ae81d82d209bcf1cada2a4ff082db32a8522375611f79a7c1bae54
