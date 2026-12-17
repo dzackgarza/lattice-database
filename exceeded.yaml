@@ -27325,10 +27325,6 @@
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
   seconds: 1326
   lost: true
-3H51 integral.discriminant_sequence:
-  hash: ba9738951aba42145e9adcd6585c4ea3a3b7e795246d7507e53a0ce9cc138f40
-  seconds: 12442
-  lost: true
 3H52 integral.discriminant_sequence:
   hash: 99a34ff9a726787c90329bbdb2174a21e808066aa2e060ae193a9b95d9f5f1c3
   seconds: 19337
@@ -27853,11 +27849,11 @@
   seconds: 18379
 5PT5 definite.automorphism_group_generator_morphisms:
   hash: ed2f632abf33979740eec08080f320f161e91f830476bdd654d5d30062a32f0f
-  seconds: 1479
+  seconds: 3298
   lost: true
 5PT5 definite.automorphism_group_order:
   hash: 814f0e680953778819c84e832c1e3f7ebde7e4051e1d65c3029dffb1f7705fcb
-  seconds: 1479
+  seconds: 3298
   lost: true
 5RR1 integral.primitive_orbits[SOtilde]:
   hash: 2b2f37ca731c7f2c974be88ea8d147c4f3c85c99adec5cb66a320253d297072a
