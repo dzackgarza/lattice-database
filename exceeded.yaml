@@ -27496,9 +27496,6 @@
 3OZ9 integral.discriminant_sequence:
   hash: d0d5f299e4319420d5742bc8b91554fcaebeb185873c0e53df54aef616f455c4
   seconds: 19567
-3OZ9 integral.primitive_orbits[O]:
-  hash: 751da86a697ca6452bb392f1acc46e21bc7c0cbb064b77819ba95d6d3cdbf7ab
-  seconds: 19375
 3T5C automorphisms.automorphism_group_generator_morphisms:
   hash: 350c650bd03f4366b3362c905aa6ac6ca3b51ca815acb4a77cbbce9567c405e4
   seconds: 18986
@@ -27688,11 +27685,11 @@
   lost: true
 4OXG automorphisms.automorphism_group_generator_morphisms:
   hash: cd3bffd4d11d776cd77e776dc7f4358b9c69f5e75b910c393e93b1315f7aa5e7
-  seconds: 16032
+  seconds: 17847
   lost: true
 4OXG automorphisms.automorphism_group_order:
   hash: 6858ecf3b94b830029c16e7fd5283490ab65870c7b0bfa736c00d86e05858138
-  seconds: 16032
+  seconds: 17847
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
@@ -27729,6 +27726,9 @@
 4VNE integral.primitive_orbits[SO]:
   hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
   seconds: 19317
+4Y5R integral.primitive_orbits[O]:
+  hash: 95b8e422439dd0f254fc8e8fe7126edc7ac0eccfdca151db583e52a224ab70c7
+  seconds: 19573
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
@@ -27759,9 +27759,6 @@
 56GR integral.primitive_orbits[SO]:
   hash: 6f35566708b5f8147eb3f22739e468b18e720343c640b5128f5e9493fbe77dc1
   seconds: 19232
-56GR integral.primitive_orbits[SOtilde+]:
-  hash: 651fdcb133f3334a89c7d673031fd1b8a6fe192f1f1b07548dfa68fca27cb879
-  seconds: 19513
 58S6 integral.local_densities:
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
@@ -27854,9 +27851,6 @@
 5KW2 integral.primitive_orbits[SO]:
   hash: d2a0a1d289c31d0c19e72277ec208a271cfe980c39c653b6daeb349cee14adec
   seconds: 19258
-5KW2 integral.primitive_orbits[SOtilde]:
-  hash: afe2d88603d3804efd93b01d935cfb41fdc733016612d9361134d7a2bc214fee
-  seconds: 19391
 5MIY definite.automorphism_group_generator_morphisms:
   hash: 9fc47ef8d07d337a5dccd1d44b2dccf98e651ccb43cc6c5fc4852fc71fa4998a
   seconds: 18360
