@@ -11958,6 +11958,44 @@
     database_revision: 2ce99f973fc60e30f31fb35afa722b72a0d542e1
     research_revision: 301af815cafa574827f964ca1036da98f8dfb003
   notes: []
+5FHK integral.primitive_orbits[SOtilde]:
+  disposition: open
+  attempts:
+  - hash: e8d5097836d2e81799f342dff8758e088ce9cec4273723b24fbaed1124b7c14c
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - -1
+    - - 0
+      - 0
+      - 0
+      - -1
+      - 2
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19276.0
+    recorded_at: 2026-12-17 15:40:07.153175+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50026415681/attempts/1
+    database_revision: 45a33eda4d0ecfba53c99f78844ba2e7cea12198
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 5Q4D integral.discriminant_sequence:
   disposition: open
   attempts:
