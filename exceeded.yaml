@@ -27315,6 +27315,10 @@
 3H22 integral.overlattice_count:
   hash: c7f233e325a79fceb9ff156378c61b85e8a6b5a91257a7b8f31dcffc8574614b
   seconds: 11335
+3H2A integral.discriminant_sequence:
+  hash: da8b14af1ccb170934600334048096ae7b9b610b71e2a0f80dfae0588a23190d
+  seconds: 15961
+  lost: true
 3H32 integral.discriminant_sequence:
   hash: 0e4cead8ce87c2495eb59a2deb3a644f7a4b07237df2a8e45c775711340a1511
   seconds: 19406
@@ -27883,10 +27887,6 @@
 66NC definite.automorphism_group_order:
   hash: 41e5867437833688acb060ec98a13d5ee87e59ea518b0cd41a1b1ea41d377095
   seconds: 601
-  lost: true
-6D6T integral.discriminant_sequence:
-  hash: 991b41e619bf9a10d95917fa345f8a9f63e64e446e0875e58ba779b78501237b
-  seconds: 2914
   lost: true
 6GYX definite.automorphism_group_generator_morphisms:
   hash: a332067c3323acebab19412853cd6fe51d857eb7d422d8526cea9437a6c6e396
