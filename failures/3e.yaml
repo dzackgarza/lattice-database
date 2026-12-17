@@ -10604,6 +10604,44 @@
     database_revision: 7b2f1514fa7104fc55e43314f43f1855871f0f2e
     research_revision: 92a09c2be6ce017f73e4c8a36d1973519b7953bb
   notes: []
+3T5C integral.primitive_orbits[SO]:
+  disposition: open
+  attempts:
+  - hash: ea96340e03e91b5bbb7c3cdc2c13f8b7400b012aab0afa7d0dac2b0019aabcb0
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - -2
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19395.0
+    recorded_at: 2026-12-17 01:53:02.991458+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/49820761953/attempts/1
+    database_revision: d2833cb60cbca4d584325daaa7a8701721960d3e
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 4DYW definite.automorphism_group_generator_morphisms:
   disposition: open
   attempts:
