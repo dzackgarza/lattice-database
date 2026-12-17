@@ -16353,12 +16353,12 @@
       - 0
       - 12
       - 24
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 1606.0
-    recorded_at: 2026-12-17 17:03:19.018741+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50103578839/attempts/1
-    database_revision: 16619a9ce48db6d368f30b2c8264af2758f5e026
+    seconds: 19368.0
+    recorded_at: 2026-12-17 21:20:43.373047+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50026415681/attempts/1
+    database_revision: 5c8cb10336e3db0668733f5078aac753417f6fe8
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
 3H51 integral.overlattice_count:
