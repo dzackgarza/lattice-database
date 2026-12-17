@@ -11120,3 +11120,41 @@
     database_revision: eefde1c8638dfab559aaf498d832952606ff8518
     research_revision: 44f944d1d3d593c56a890f809c534bb6e2d5e415
   notes: []
+4NBT integral.primitive_orbits[SOtilde]:
+  disposition: open
+  attempts:
+  - hash: 67090241edfb19ea112706c31b03cef75ad84eef231f29389fe8b50da6b3bf66
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 3
+    - - 0
+      - 0
+      - 0
+      - 3
+      - -6
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1611.0
+    recorded_at: 2026-12-17 17:04:41.428619+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50103578839/attempts/1
+    database_revision: 16619a9ce48db6d368f30b2c8264af2758f5e026
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
