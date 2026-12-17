@@ -31909,6 +31909,9 @@
 5E5O form.integer_valued:
   hash: 466dacb2d980c4314d617aaa217c1c8051f4997a6d0140a1e4f7788436756f08
   by: research preamble
+5E5O integral.anisotropic_primes:
+  hash: 822c4020f0f26cb6428e46f6548d2430fbce1cf9740f417b47d80d494b61191b
+  by: research preamble
 5E5O integral.elementary_primes:
   hash: aee4b0f1101927ed3f4582dac0b3be4ec5a748e5f6f68b57a7ce7ef5ff359d20
   by: research preamble
@@ -31917,6 +31920,15 @@
   by: research preamble
 5E5O integral.genus_symbol:
   hash: 7a5c31e74fde1b58987394b9936bf817fdaaf435d43916f819176d200c423df5
+  by: research preamble
+5E5O integral.local_densities:
+  hash: 602b9347c55153c9be68df53a3cce820e39d6e7b8be3a88da470e8738a72761a
+  by: research preamble
+5E5O integral.local_representations:
+  hash: 568277750e3f48827fefd87e5e788af17d452893a189ba987334b09a98b940cb
+  by: research preamble
+5E5O integral.modular_scale:
+  hash: 1e894214e97fd108d21b4b63f867fddb75b27234518975cedaf609ffcccb605d
   by: research preamble
 5E5O integral.overlattice_count:
   hash: f4604f5d5718a4a9fefd7b760e2d7eb65f3d43ab6678dba76a2f2cc9401fa011
