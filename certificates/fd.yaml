@@ -33343,6 +33343,30 @@
 3OCL integral.spinor_genus_count:
   hash: 79746b4f7f5afdd8df42307c2b350e21c7d8a4d92277e82b450b76f7a44be1bd
   by: research preamble
+3ZIC derive:
+  hash: c6e29de4595474d0c39369e035a3c218319690fa98ad394250e0e513e79b19c7
+  by: research preamble
+3ZIC form.integer_valued:
+  hash: a98e7d0ac905b30b7311e8b714d41c0be6325ec71eef2bb4b70b481c139fd6bb
+  by: research preamble
+3ZIC integral.elementary_primes:
+  hash: 75ef7e0d8c5ab48b0f214cb68ad104090ac4511ad1ac01a0c367e422d37c3ea7
+  by: research preamble
+3ZIC integral.genus_class_count:
+  hash: 7004018835cf709427988acf939f61f82a96ee3ed50170d49fb7892d93ef634d
+  by: research preamble
+3ZIC integral.genus_symbol:
+  hash: 4e595b03491bf74b84b34c6437313e8ed6b251a8ffacd429142b14eb177496f0
+  by: research preamble
+3ZIC integral.overlattice_count:
+  hash: f64b09e921995a22cfca33ca4eaf3a1d0d98a2c52ed10ba71061aeaed6ff98e9
+  by: research preamble
+3ZIC integral.spinor_genera:
+  hash: 4aaee399cdb725025e7bb4e8a3941748dd834026586e85df962494c388f5229f
+  by: research preamble
+3ZIC integral.spinor_genus_count:
+  hash: 66a39ba7186b51e5018b7e4242d1f6e0f33e3889c130423bb07a2733008600df
+  by: research preamble
 5X3B derive:
   hash: 7ed018194b1cf1529ea07dedd76658b16a3a62800446794b0c8ed0397b87cfef
   by: research preamble
