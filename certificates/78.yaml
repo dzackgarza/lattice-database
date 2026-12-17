@@ -32227,6 +32227,21 @@
 6736 integral.spinor_genus_count:
   hash: 861c5353ed3b44e6df51bf84162e5f25fc3b0a04ab0fe0b1005dcedf4f8a71ee
   by: research preamble
+6EF5 derive:
+  hash: f17fbd8623be6b11c5139ac7e44e36329dbc10ec35d99151a7dec986418d3d11
+  by: research preamble
+6EF5 form.integer_valued:
+  hash: 6043b031a558fea8f92480a0d2a7c221fd5c5b5847ac15c7d10281d20fb88cd4
+  by: research preamble
+6EF5 integral.elementary_primes:
+  hash: f9a8482480747f47ef0081f5905ba56c82305afa525dfd86218a389679a5e2cf
+  by: research preamble
+6EF5 integral.genus_class_count:
+  hash: 10edde23990986a55e00dd7d9af944534af41d13137002fa10fc71f10af5c4d5
+  by: research preamble
+6EF5 integral.genus_symbol:
+  hash: 1db3484746b9cb424f203db187b83e1fc62abaf315c75f775720951af47d8a9c
+  by: research preamble
 6G36 automorphisms.automorphism_group_generator_morphisms:
   hash: f87bf88172533cd7746a435f5cb3900f3fdb3082231c28b3a20c0eda00cbc6d5
   by: research preamble
