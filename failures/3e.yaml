@@ -10634,12 +10634,12 @@
       - 0
       - 1
       - -2
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 1664.0
-    recorded_at: 2026-12-17 17:03:51.935471+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50103578839/attempts/1
-    database_revision: 16619a9ce48db6d368f30b2c8264af2758f5e026
+    seconds: 19488.0
+    recorded_at: 2026-12-17 21:21:23.946104+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50026415681/attempts/1
+    database_revision: 11aabcbff052e4b65c76f99dca29f30db38ed90f
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
 3T5C integral.primitive_orbits[SO]:
