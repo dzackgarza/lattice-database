@@ -27845,6 +27845,14 @@
 5MIY definite.automorphism_group_order:
   hash: d2c4fc429f41b4a77ae76e4b6fbfdbfeaad43bee0857ecb0a2f407db15f75a68
   seconds: 18379
+5PT5 definite.automorphism_group_generator_morphisms:
+  hash: ed2f632abf33979740eec08080f320f161e91f830476bdd654d5d30062a32f0f
+  seconds: 5113
+  lost: true
+5PT5 definite.automorphism_group_order:
+  hash: 814f0e680953778819c84e832c1e3f7ebde7e4051e1d65c3029dffb1f7705fcb
+  seconds: 5113
+  lost: true
 5RR1 integral.primitive_orbits[SOtilde]:
   hash: 2b2f37ca731c7f2c974be88ea8d147c4f3c85c99adec5cb66a320253d297072a
   seconds: 19709
