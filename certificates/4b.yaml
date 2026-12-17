@@ -32398,6 +32398,9 @@
 4ONP form.integer_valued:
   hash: f1e12db857f7b4f0db8bb98df1c0f1fcae27edc8423931b7eef1197c3b9739bf
   by: research preamble
+4ONP integral.anisotropic_primes:
+  hash: 67e13853e24c579cc7150642e891304e3ffd946a99956ea80322830784fcfc1e
+  by: research preamble
 4ONP integral.elementary_primes:
   hash: f3eb60cbc2b4db0b700c01c936827ff12e9831ebbbb1805be3856f0632fee5c1
   by: research preamble
@@ -32406,6 +32409,15 @@
   by: research preamble
 4ONP integral.genus_symbol:
   hash: b5b59227259716eccdeed7b72721009bcfba6c1bdd4bd3c965732fd1b1c64830
+  by: research preamble
+4ONP integral.local_densities:
+  hash: 288b29901452dde9419d9ecee1aa094d0e7bd4b2e0761344aff1e5da761ada30
+  by: research preamble
+4ONP integral.local_representations:
+  hash: a48897eb1f60ee88ff114fb19fccf9e63464f140f4d823f1f28fd1c8a965cb6e
+  by: research preamble
+4ONP integral.modular_scale:
+  hash: 52558085e045c4a62551dde4715ccaf9011720bf2ec232ba5a87ac519f53c25d
   by: research preamble
 4ONP integral.overlattice_count:
   hash: 63b9858bb8e82d28abc49e8c66bf20a84a7cbd17eb49838e6db3854e6a3c8ef0
