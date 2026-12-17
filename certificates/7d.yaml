@@ -30856,6 +30856,39 @@
 48CO integral.spinor_genus_count:
   hash: c0a5dc9cbdea5d21364c057baf405b697ec833f72d833cd4f629047a076ba81f
   by: research preamble
+4ATX automorphisms.automorphism_group_generator_morphisms:
+  hash: fdb55a0fda95bf94c7fe72688f4a59c1b541a9121eac63b02dd0548b1fe2b67f
+  by: research preamble
+4ATX automorphisms.automorphism_group_order:
+  hash: 72f7ea4d19f0f8661260d292d9cd317492de71299866e4800b718d2aaa84f8e2
+  by: research preamble
+4ATX derive:
+  hash: 45e971d9b497a044162ffc074dfe12b9d335b26d30dd610eed57aae6f27a86ee
+  by: research preamble
+4ATX form.integer_valued:
+  hash: c9c9301c9241d25d3a879771626961c3cfe21184deb8c763c7449d30f49c7cd9
+  by: research preamble
+4ATX integral.elementary_primes:
+  hash: 65ea07496eb05786cd81797bbc297b8cd8ab6ff63c82b4c40ab96613df28310e
+  by: research preamble
+4ATX integral.genus_class_count:
+  hash: 7bed2023ee4e7daa31b3acd2f2e0fbfae142920e5a54b50612e76cdefdec1d04
+  by: research preamble
+4ATX integral.genus_symbol:
+  hash: 3f563b37cb3a064f9f4d826c8b4ab0501ca657f1aadd337a83d86f0d6bd031c8
+  by: research preamble
+4ATX integral.hyperbolic_index:
+  hash: 7223446e226376d58aab097d4cb81414e264c9f24d8453947aca4b3bd7edbab5
+  by: research preamble
+4ATX integral.overlattice_count:
+  hash: 4c66c43bb310b21008d1a58995316cf7093f2d98d2069c5f76eb1187f428b572
+  by: research preamble
+4ATX integral.spinor_genera:
+  hash: 3ecfb24174cb04734e3090425d567472013d1a7aa2d009ff9de34ed09de3efae
+  by: research preamble
+4ATX integral.spinor_genus_count:
+  hash: 711cdcf7e2597291b216bf7f62740ae1e843cc8060a177805e8450dd94755cea
+  by: research preamble
 4R90 automorphisms.automorphism_group_generator_morphisms:
   hash: 44daca885d919a4057e46cf41c1414a9c0ed97f39da15815f2491d932645b6df
   by: research preamble

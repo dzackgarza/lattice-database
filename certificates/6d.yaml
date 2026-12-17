@@ -33250,6 +33250,87 @@
 3I6H integral.spinor_genus_count:
   hash: fcf862e25ddbbff865db4107907b1ad1108c78f2900b8fd686bd65c0f74b05cd
   by: research preamble
+41QR derive:
+  hash: 0f58a68ca7ae89b451417b6f21503d33daf69d18a325aacd6b0364f7bfe57320
+  by: research preamble
+41QR form.integer_valued:
+  hash: ef95df0aa32c81752d1d309287abba8e570700d529b14b05ef3b822ae0241122
+  by: research preamble
+41QR integral.elementary_primes:
+  hash: 29c2cfb52ea33ad67602d54ab3e27e863e061746ba0f21e04a63260d8d2bbbe0
+  by: research preamble
+41QR integral.genus_class_count:
+  hash: 3f46414ab260cd58e08ba1bf32d00f7b7c176bbf73c7d9409d5994db36cf66d6
+  by: research preamble
+41QR integral.genus_symbol:
+  hash: 7f639db9f7faed0a399b1ecf9f6bea639662c895e447f3c33591bb77d74670f9
+  by: research preamble
+41QR integral.overlattice_count:
+  hash: 2d893da2ef9f044eb5f72aed375930a81d7814d7817ddbe79948dbf1d8af9d27
+  by: research preamble
+41QR integral.spinor_genera:
+  hash: 4173911087f97999647063c2d04cec6d5d68c88f10797a9c0a73c5225695784e
+  by: research preamble
+41QR integral.spinor_genus_count:
+  hash: e701d856e0a7a1dd6e95a440a8b185c9f0befcab55975d046562575ac630c6c9
+  by: research preamble
+47PE derive:
+  hash: 71343269997b81ffcaaf49474ad4874a8bf637ee62527cc69faf09852061f6e7
+  by: research preamble
+47PE form.integer_valued:
+  hash: f33c1e33f4ac8712d44fd3010a2752255c702aa74199348a001796c790020b63
+  by: research preamble
+47PE integral.elementary_primes:
+  hash: da2c5d3bd489b9240a7d45c37f7a04f6ebd59ddb2d731f8f3d51c882d448c6ee
+  by: research preamble
+47PE integral.genus_class_count:
+  hash: 5d40347eba050b5e5d7238e714dd86e4af0cde97f60790ea750461a91766ffa0
+  by: research preamble
+47PE integral.genus_symbol:
+  hash: 438f417cff672dda2b8b7844ebd091caae72e808b10ce9528083b18bf6ab1d67
+  by: research preamble
+47PE integral.overlattice_count:
+  hash: 81147873bc07637ac2471f71bdfa3b722a1bed22867255739aab8055c498286b
+  by: research preamble
+47PE integral.spinor_genera:
+  hash: 633dc39b53f3196e311b8329812aa72f572b7806081be0fe015e341bdf6156d5
+  by: research preamble
+47PE integral.spinor_genus_count:
+  hash: be186584ec69860fe4ba4f665025217884ad2390d1fa79b0b0c5e1b257d4bc18
+  by: research preamble
+4KLC automorphisms.automorphism_group_generator_morphisms:
+  hash: feedd28f14d0d58ab40ca68e3a48c526bab151fe358b1e9917ed1d161c014698
+  by: research preamble
+4KLC automorphisms.automorphism_group_order:
+  hash: b2dfa668433705cf2965cfab9e92bc220d73af9c0c7da90e665078f96d910f9c
+  by: research preamble
+4KLC derive:
+  hash: ee8ef5e11273e38a122210518f3fa212eb6a9d95e5c5fc54548f7deb0845c1cc
+  by: research preamble
+4KLC form.integer_valued:
+  hash: 4a0c3b732f44a7d2947232d45b374794030581ecd3e58b766101f494151e69ce
+  by: research preamble
+4KLC integral.elementary_primes:
+  hash: c8b2904be873aff044b1079caf048ae9d338890865fcda263cee85298df595fb
+  by: research preamble
+4KLC integral.genus_class_count:
+  hash: b030cca6801259491ae9abf91bc1d4af6217d7fbc38f9e25144da1aa0207bc32
+  by: research preamble
+4KLC integral.genus_symbol:
+  hash: 63507d3facc6fe9209ac932316d0cf3b7a206b2bf0e2e02b819cb8516da4170f
+  by: research preamble
+4KLC integral.hyperbolic_index:
+  hash: 344693c1ec83b4ae5d437c7e41fe25108d63d8daf5a0d0f7231eb4a259dd5d88
+  by: research preamble
+4KLC integral.overlattice_count:
+  hash: 75d65ac43e3c00578b6dc3958f3f817750d6e20877fd3344daf03294af8915d4
+  by: research preamble
+4KLC integral.spinor_genera:
+  hash: 8778571470b8b871ae55225a2a783f6a715f106ca1b57c757196aeecece1dba1
+  by: research preamble
+4KLC integral.spinor_genus_count:
+  hash: 13eca6891527bc09341fdb5c5b09b615b02b1f49a6715ad5c9a537e6b8006c21
+  by: research preamble
 66SD automorphisms.automorphism_group_generator_morphisms:
   hash: 122112aa2e25cbc0d99a55a6aca4d034f7a52e5b93fd8dd36a78973ff41bfbc4
   by: research preamble
