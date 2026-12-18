@@ -11150,12 +11150,12 @@
       - 0
       - 3
       - -6
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 1635.0
-    recorded_at: 2026-12-18 16:44:30.322494+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50336328320/attempts/1
-    database_revision: 680176f7290edea014f127a9cf91d73850e69938
+    seconds: 19413.0
+    recorded_at: 2026-12-18 21:07:15.495180+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50269496817/attempts/1
+    database_revision: 938de1bed6c51146eb31817d549e0e0d56f2a7b2
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
 4NBT integral.primitive_orbits[SOtilde]:
