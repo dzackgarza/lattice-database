@@ -27780,6 +27780,10 @@
 5E5O integral.primitive_orbits[SOtilde]:
   hash: 30cbcf3f711736dfd238a6a799189138c14ef7d483e67912f1b10fcf5fe25cad
   seconds: 19483
+5ED4 integral.discriminant_sequence:
+  hash: 0e16bb8419843b16bbbf18706b29fb306a05d419028fdbd755d3bbab51358000
+  seconds: 1637
+  lost: true
 5F31 integral.primitive_orbits[O+]:
   hash: fa6b6efeb97ab3def7e11d3304b6a7f62677d27c27b504dd3a23b193e4a0f6fe
   seconds: 19456
