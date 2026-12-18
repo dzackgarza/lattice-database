@@ -27702,6 +27702,10 @@
 4OXG automorphisms.automorphism_group_order:
   hash: 6858ecf3b94b830029c16e7fd5283490ab65870c7b0bfa736c00d86e05858138
   seconds: 19567
+4OXG integral.discriminant_sequence:
+  hash: 5859901f5f75d599f97aa1043979a2883333a95d351980c2664881168237ae29
+  seconds: 15983
+  lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
   seconds: 182
