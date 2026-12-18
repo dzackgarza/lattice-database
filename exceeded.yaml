@@ -27493,13 +27493,6 @@
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
   lost: true
-3IEA worker:
-  hash: 2fdee3f2c1b04b26e3f26f8548297f1de4242b4b28905d3afc929088d484456c
-  seconds: 0
-  lost: true
-  killed_by: memory
-  peak_bytes: 288468992
-  limit_bytes: 1646336409
 3OZ9 integral.discriminant_sequence:
   hash: d0d5f299e4319420d5742bc8b91554fcaebeb185873c0e53df54aef616f455c4
   seconds: 19567
@@ -27521,10 +27514,6 @@
 3T5C integral.primitive_orbits[O+]:
   hash: 1cf57d7ec3959bc92501edb7e6a225622c719eec1821bfbbf99059f6715009e1
   seconds: 19470
-3T5C integral.primitive_orbits[Otilde]:
-  hash: 4f145987dc5eb114db785c57673ea13f2ff3e769dcfe026b8af521c700ad4337
-  seconds: 7063
-  lost: true
 3T5C integral.primitive_orbits[SO+]:
   hash: 23da27895434ebd022aed50de9df1fb733cd183637ccdb40a4b006e482f3b8d3
   seconds: 19488
@@ -27703,7 +27692,7 @@
   seconds: 19567
 4OXG integral.discriminant_sequence:
   hash: 5859901f5f75d599f97aa1043979a2883333a95d351980c2664881168237ae29
-  seconds: 5154
+  seconds: 6945
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
