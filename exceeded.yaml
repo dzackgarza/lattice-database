@@ -27302,10 +27302,6 @@
   hash: c23785fb2868e933073edd1d9beabb40a4a58bbe698ba25b46f03809cd96df7f
   seconds: 12577
   lost: true
-3H0Q integral.discriminant_sequence:
-  hash: b2b72167f709cd7f9f547d7baa44ac04c0be4d556d894f0dbc461f0d5fbdacb5
-  seconds: 6974
-  lost: true
 3H0S integral.discriminant_sequence:
   hash: b890e305938647bc6f9a0c4625692f3ffe37e8524155ff6ba9f544e605b7afc6
   seconds: 1656
@@ -27527,7 +27523,7 @@
   seconds: 19470
 3T5C integral.primitive_orbits[Otilde]:
   hash: 4f145987dc5eb114db785c57673ea13f2ff3e769dcfe026b8af521c700ad4337
-  seconds: 1636
+  seconds: 7063
   lost: true
 3T5C integral.primitive_orbits[SO+]:
   hash: 23da27895434ebd022aed50de9df1fb733cd183637ccdb40a4b006e482f3b8d3
@@ -27837,6 +27833,9 @@
 5FHK integral.primitive_orbits[SO]:
   hash: 4fa460bbe7f537b73b24352bb6c8a3662d164d40e1d44dd5eb8b504b96983a8a
   seconds: 19291
+5FHK integral.primitive_orbits[SOtilde+]:
+  hash: 365a30b61e8dc3f71829c2e249330a7f17a1f80d752d889e350a399d6445e269
+  seconds: 19487
 5FHK integral.primitive_orbits[SOtilde]:
   hash: e8d5097836d2e81799f342dff8758e088ce9cec4273723b24fbaed1124b7c14c
   seconds: 19276
@@ -27865,6 +27864,9 @@
 5KW2 integral.primitive_orbits[SO]:
   hash: d2a0a1d289c31d0c19e72277ec208a271cfe980c39c653b6daeb349cee14adec
   seconds: 19258
+5KW2 integral.primitive_orbits[SOtilde+]:
+  hash: fc0aeb21d5ab2efbb876efc14a48af2f778d9f9c9bf59185cbaf890a6e8ab812
+  seconds: 19368
 5KW2 integral.primitive_orbits[SOtilde]:
   hash: afe2d88603d3804efd93b01d935cfb41fdc733016612d9361134d7a2bc214fee
   seconds: 19391
@@ -27909,12 +27911,6 @@
   hash: a7e8c28a297e772d52198d47a41ec2c894efe14084ebeea87c6863c23695344f
   seconds: 1652
   lost: true
-5ZNM automorphisms.automorphism_group_generator_morphisms:
-  hash: ce040336bf56c90207e21b7baeb81ac2e36d59550649d1ac4e9f3f717729eae8
-  seconds: 18962
-5ZNM automorphisms.automorphism_group_order:
-  hash: 78d16156b3133399fc9d0a1017dbab5c1341a6eb7975b33d796caa5b1d6c9208
-  seconds: 18987
 63X4 definite.automorphism_group_generator_morphisms:
   hash: 6c504c2d2a6705a185a549b4fae85636493162e1418b990978b2745e50221352
   seconds: 19382
