@@ -18226,12 +18226,12 @@
       - 0
       - -3
       - 6
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 1259.0
-    recorded_at: 2026-12-18 16:45:34.328943+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50336328320/attempts/1
-    database_revision: 680176f7290edea014f127a9cf91d73850e69938
+    seconds: 18857.0
+    recorded_at: 2026-12-18 21:07:30.779598+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50269496817/attempts/1
+    database_revision: ddb9a495ed5204788b5cda35c103fde7a273c063
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
 5PX9 definite.automorphism_group_order:
@@ -18275,11 +18275,11 @@
       - 0
       - -3
       - 6
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 1259.0
-    recorded_at: 2026-12-18 16:46:09.359473+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50336328320/attempts/1
-    database_revision: 680176f7290edea014f127a9cf91d73850e69938
+    seconds: 18889.0
+    recorded_at: 2026-12-18 21:08:02.719502+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50269496817/attempts/1
+    database_revision: ddb9a495ed5204788b5cda35c103fde7a273c063
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
