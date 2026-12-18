@@ -27861,14 +27861,6 @@
 5MIY definite.automorphism_group_order:
   hash: d2c4fc429f41b4a77ae76e4b6fbfdbfeaad43bee0857ecb0a2f407db15f75a68
   seconds: 18379
-5PX9 definite.automorphism_group_generator_morphisms:
-  hash: 26a5564acade76f030b21c69ad59dc3d1ba76204460dfd3ca3eef6a2e7ba2dda
-  seconds: 6687
-  lost: true
-5PX9 definite.automorphism_group_order:
-  hash: 8c12f8e9272e140291ae8d19a5dd8d085b07249c17c6a1e774b6e18d551ef2cd
-  seconds: 6687
-  lost: true
 5RR1 integral.primitive_orbits[SOtilde]:
   hash: 2b2f37ca731c7f2c974be88ea8d147c4f3c85c99adec5cb66a320253d297072a
   seconds: 19709
@@ -27921,6 +27913,14 @@
 66NC definite.automorphism_group_order:
   hash: 41e5867437833688acb060ec98a13d5ee87e59ea518b0cd41a1b1ea41d377095
   seconds: 601
+  lost: true
+6EHX definite.automorphism_group_generator_morphisms:
+  hash: 5b816d4ef4aa149254095c0d40c8abe5c7514251fbc70fbd183852887c503394
+  seconds: 8705
+  lost: true
+6EHX definite.automorphism_group_order:
+  hash: ed965bf69c75944f16f7fcbcf579b5bbf641f5d86a0dccef687a93e828c65f37
+  seconds: 8705
   lost: true
 6GYX definite.automorphism_group_generator_morphisms:
   hash: a332067c3323acebab19412853cd6fe51d857eb7d422d8526cea9437a6c6e396
