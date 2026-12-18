@@ -27321,6 +27321,10 @@
 3H32 integral.discriminant_sequence:
   hash: 0e4cead8ce87c2495eb59a2deb3a644f7a4b07237df2a8e45c775711340a1511
   seconds: 19406
+3H4H integral.discriminant_sequence:
+  hash: d3e77e2c266f5696663985d75d2c75349b0cd409550bf886562580e6447bc656
+  seconds: 5184
+  lost: true
 3H4I integral.discriminant_sequence:
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
   seconds: 1326
@@ -27496,9 +27500,6 @@
 3OZ9 integral.discriminant_sequence:
   hash: d0d5f299e4319420d5742bc8b91554fcaebeb185873c0e53df54aef616f455c4
   seconds: 19567
-3OZ9 integral.primitive_orbits[O+]:
-  hash: 26ee516707351613d7aa7bb9d1c1c4f6b245fdd6e43fe759706ae6377cf5241e
-  seconds: 19508
 3OZ9 integral.primitive_orbits[O]:
   hash: 751da86a697ca6452bb392f1acc46e21bc7c0cbb064b77819ba95d6d3cdbf7ab
   seconds: 19375
