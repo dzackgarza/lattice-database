@@ -27500,6 +27500,9 @@
 3OZ9 integral.discriminant_sequence:
   hash: d0d5f299e4319420d5742bc8b91554fcaebeb185873c0e53df54aef616f455c4
   seconds: 19567
+3OZ9 integral.primitive_orbits[O+]:
+  hash: 26ee516707351613d7aa7bb9d1c1c4f6b245fdd6e43fe759706ae6377cf5241e
+  seconds: 19508
 3OZ9 integral.primitive_orbits[O]:
   hash: 751da86a697ca6452bb392f1acc46e21bc7c0cbb064b77819ba95d6d3cdbf7ab
   seconds: 19375
@@ -27730,9 +27733,6 @@
 4VNE integral.primitive_orbits[SO]:
   hash: a71f231083361b034703d8416700044191ec1fd2b8b4782704f7da9cf6fd3730
   seconds: 19317
-4Y5R integral.primitive_orbits[O+]:
-  hash: fad32c09ca877856790f95f03ea3037e4a4d7c1cb4109dc153e1981e7440d305
-  seconds: 19291
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
@@ -27740,6 +27740,10 @@
 52HJ integral.hyperbolic_index:
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
+  lost: true
+552H integral.primitive_orbits[SO]:
+  hash: 16c5ad8a3510ecc8f3df41e4aa48cd8c30146e0a2cc88d38119ff375cf3e7f27
+  seconds: 15880
   lost: true
 56GR automorphisms.automorphism_group_generator_morphisms:
   hash: 9db5522682c7ad24ec9140567c17dec313481c9df48f2acc98b7c52a3273d561
@@ -27835,9 +27839,6 @@
 5FP0 integral.discriminant_sequence:
   hash: 46c036cafa65efc0099e68dc8b075fda9791b361cb421287b3518d819f4eb327
   seconds: 19470
-5FP0 integral.primitive_orbits[O+]:
-  hash: 83b60301693ca651ff48a1bd1e5099eef3fcf282c9e74a03b401eecba6fd0f4c
-  seconds: 19322
 5FP0 integral.primitive_orbits[O]:
   hash: e5d43a46e63e0e61298b05ba9e6f4694db8b60ff22d52bea0a96ff9990c32260
   seconds: 19439
@@ -27860,6 +27861,9 @@
 5KW2 integral.primitive_orbits[SO]:
   hash: d2a0a1d289c31d0c19e72277ec208a271cfe980c39c653b6daeb349cee14adec
   seconds: 19258
+5KW2 integral.primitive_orbits[SOtilde+]:
+  hash: fc0aeb21d5ab2efbb876efc14a48af2f778d9f9c9bf59185cbaf890a6e8ab812
+  seconds: 19368
 5KW2 integral.primitive_orbits[SOtilde]:
   hash: afe2d88603d3804efd93b01d935cfb41fdc733016612d9361134d7a2bc214fee
   seconds: 19391
