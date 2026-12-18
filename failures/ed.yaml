@@ -18185,3 +18185,101 @@
     database_revision: be0b9408cad9308446f61a6dd3582be961771bcc
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
+5PX9 definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 26a5564acade76f030b21c69ad59dc3d1ba76204460dfd3ca3eef6a2e7ba2dda
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1259.0
+    recorded_at: 2026-12-18 16:45:34.328943+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50336328320/attempts/1
+    database_revision: 680176f7290edea014f127a9cf91d73850e69938
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
+5PX9 definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 8c12f8e9272e140291ae8d19a5dd8d085b07249c17c6a1e774b6e18d551ef2cd
+    gram_tensor:
+    - - 2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1259.0
+    recorded_at: 2026-12-18 16:46:09.359473+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50336328320/attempts/1
+    database_revision: 680176f7290edea014f127a9cf91d73850e69938
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []

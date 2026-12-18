@@ -13702,6 +13702,44 @@
     database_revision: 2fb6d732df68f194ea7e1af16ee2c0760eb04e0a
     research_revision: 2f1dced35f3d432d56f9d75631f1927a39812b4d
   notes: []
+3H4H integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: d3e77e2c266f5696663985d75d2c75349b0cd409550bf886562580e6447bc656
+    gram_tensor:
+    - - 7
+      - -1
+      - -2
+      - -2
+      - 0
+    - - -1
+      - 7
+      - -2
+      - -2
+      - 0
+    - - -2
+      - -2
+      - 12
+      - -4
+      - 0
+    - - -2
+      - -2
+      - -4
+      - 12
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 16
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1541.0
+    recorded_at: 2026-12-18 16:43:42.216116+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50336328320/attempts/1
+    database_revision: 680176f7290edea014f127a9cf91d73850e69938
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 3H4H integral.overlattice_count:
   disposition: open
   attempts:

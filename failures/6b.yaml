@@ -13979,6 +13979,44 @@
     database_revision: be0b9408cad9308446f61a6dd3582be961771bcc
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
+4OXG integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: 5859901f5f75d599f97aa1043979a2883333a95d351980c2664881168237ae29
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - -2
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1546.0
+    recorded_at: 2026-12-18 16:44:45.061073+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50336328320/attempts/1
+    database_revision: 680176f7290edea014f127a9cf91d73850e69938
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 4OXG integral.hyperbolic_index:
   disposition: open
   attempts:
