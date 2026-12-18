@@ -19639,6 +19639,9 @@
 1NHR definite.automorphism_group_order:
   hash: 11f79132fbaeed8c12aad2f7b23594fbef1178f015622a09c122c0f374d1dd11
   by: research preamble
+1NHR definite.genus_mass:
+  hash: d11e863fbe8a4c04974a3890d09a9480e1ea7a97cb882abd546dcd74129ea619
+  by: research preamble
 1NHR definite.genus_theta_series:
   hash: b6eb46f39d0fddb72c6aa932a6ce6cb1f6dbfe8888c78100f2bae9ee77016a99
   by: research preamble
@@ -19656,6 +19659,12 @@
   by: research preamble
 1NHR integral.anisotropic_primes:
   hash: 2e1d903b6710cd7213d22e8afb49fbf71d0acacec141dbdc07b07288e9c9fb54
+  by: research preamble
+1NHR integral.discriminant_form:
+  hash: 51134c3a575c358a7eace0d0f52bb0a00e663d1c3297ae3aa54f1d41b7254e35
+  by: research preamble
+1NHR integral.discriminant_orbits:
+  hash: ab00a6c48f6a93b6cc89ede76956636c9323059bf5a1f058a7b19ea61d0bd28f
   by: research preamble
 1NHR integral.discriminant_sequence:
   hash: b3736c6c71dcc2614617e8bf5474e20616d6a9ee57398fa0293ef3d8241fd695
@@ -32659,6 +32668,9 @@
 3H18 definite.automorphism_group_order:
   hash: e61b4cfc720d462bbd3f95860484a2931923ca5f47d6a2a678b0626e2cac665b
   by: research preamble
+3H18 definite.genus_mass:
+  hash: f870a0f3a4c01732a95bfcd39b19c1d0ea4ef0dba7f376f159b04ee99da81016
+  by: research preamble
 3H18 definite.genus_theta_series:
   hash: fd3c331d1591c9e9e602afdc92781c00e0ee5c1022437eacfc260887aee8c066
   by: research preamble
@@ -32676,6 +32688,12 @@
   by: research preamble
 3H18 integral.anisotropic_primes:
   hash: c6267af00f059792f7a1b55d366e2351bfc05e52bed81ed6d578db443930ec72
+  by: research preamble
+3H18 integral.discriminant_form:
+  hash: d9cb568593cb5a463d0b5a6b506fbb2d28e12981fd59d9dfb07adb8b7e1c4f2b
+  by: research preamble
+3H18 integral.discriminant_orbits:
+  hash: 8dab4d322df26598f21f0a43c1f2ae40828660939f74204d3ec45f7e06561f4c
   by: research preamble
 3H18 integral.discriminant_sequence:
   hash: 0b7fcf5dbeb67773b090d0c070555cd55f0ccdcae8dc610847d281f94680c8ba

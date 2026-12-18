@@ -19438,6 +19438,9 @@
 1NI0 definite.automorphism_group_order:
   hash: 667ff7f064006721dcfd1a05cc81f9a74ece766fe98898132a5bc95ee5190a6b
   by: research preamble
+1NI0 definite.genus_mass:
+  hash: c9e66672f7cc2da8d4fefd92ac13928ff3a3126f52231260aa690b4048b5b065
+  by: research preamble
 1NI0 definite.genus_theta_series:
   hash: 5915a5bba9f89f5cb361ad12fff3d588cd7d2955a367fc47eca24230ab3a1f65
   by: research preamble
@@ -19455,6 +19458,12 @@
   by: research preamble
 1NI0 integral.anisotropic_primes:
   hash: 7f3f34dd58dd63dd588f36c83044c8915c5b6445b9c4775986fb538a139a0611
+  by: research preamble
+1NI0 integral.discriminant_form:
+  hash: a8b6937ded77ea357892b46bfd02a403fd42226a3e552eb01bf26a3e4718e4e6
+  by: research preamble
+1NI0 integral.discriminant_orbits:
+  hash: 6dce099933390e810f111f728951920cf324ecefe45e163188fba7159e295b3e
   by: research preamble
 1NI0 integral.discriminant_sequence:
   hash: 57e9d2472893a8a6244425e3628c6712d685d0bd6c1182f66677379e89e02cf8

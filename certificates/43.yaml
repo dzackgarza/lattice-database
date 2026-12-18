@@ -35764,6 +35764,9 @@
 4F7L form.integer_valued:
   hash: 65c27317dd6e4da3ad72a0c3523c6c12cc476b5c3b21fc5de4700a756863b94c
   by: research preamble
+4F7L integral.anisotropic_primes:
+  hash: 06c5b36ca89d0c61918ea2488eddb5be4ca660f81879f4311a4bf9cd19dfaf3f
+  by: research preamble
 4F7L integral.elementary_primes:
   hash: 23d07206f720d080b16caa89eb7d3811adda61c2cddc4f359e1c66ac835761de
   by: research preamble
@@ -35775,6 +35778,15 @@
   by: research preamble
 4F7L integral.hyperbolic_index:
   hash: 2a561075e536d86b2eda9e6098e5a6ed27787284800750189c707ad9eef00e7e
+  by: research preamble
+4F7L integral.local_densities:
+  hash: 28c2eb6aaea793ae431e7cecca30803a151203f8582ad1f9226c9b8759a33862
+  by: research preamble
+4F7L integral.local_representations:
+  hash: f3eac8b5b842e796371a191f3af372e2b94ffe2ace7ca947ff8f79193d2faa11
+  by: research preamble
+4F7L integral.modular_scale:
+  hash: 3f22ad3382d4ad1e6570d745afe2808a00d6e08ad5cc249e8c79eacb91506fb6
   by: research preamble
 4F7L integral.overlattice_count:
   hash: 645d3fcb76caa61a9225e03181065047e622b39ae2a140eac90ffa3036103f33

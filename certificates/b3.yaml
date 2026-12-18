@@ -31948,6 +31948,9 @@
 56GR form.integer_valued:
   hash: f0c5302158cfdfd230d6c1e523f899a67cf8d49b27fd465d4c9c2ee025fbaf8c
   by: research preamble
+56GR integral.anisotropic_primes:
+  hash: f0d891b550ed7bd858bb3e4a110c13072279fe63b4eda57099b660655ff0cad9
+  by: research preamble
 56GR integral.elementary_primes:
   hash: 6c7650bc3191b06c21d9fe234ab338d20b33ab558b41e4ebe3ce2fe0fdc06f82
   by: research preamble
@@ -31956,6 +31959,15 @@
   by: research preamble
 56GR integral.genus_symbol:
   hash: efd1f9d73861da915bb396c666529d6f1367f4aa7a767058787c3cb1b193a93f
+  by: research preamble
+56GR integral.local_densities:
+  hash: f2d2afc575da349df1f25dfdcd4b05213521c2be76f01362516b3f90334cd8df
+  by: research preamble
+56GR integral.local_representations:
+  hash: d5d67db41db8a6b15ef6ea7449adba3ad6a834d900459816d33ed2e43d7534fa
+  by: research preamble
+56GR integral.modular_scale:
+  hash: 58f2b30242b66c55fccd9714e70914f1b8c12e74fc2dfc35794d9137df8b64e2
   by: research preamble
 56GR integral.overlattice_count:
   hash: 66bdb7676763019d2c8c48bbb20307499592a7325f0cc1e9c5c61a3e52279918
