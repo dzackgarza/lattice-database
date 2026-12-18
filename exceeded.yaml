@@ -27321,6 +27321,10 @@
 3H32 integral.discriminant_sequence:
   hash: 0e4cead8ce87c2495eb59a2deb3a644f7a4b07237df2a8e45c775711340a1511
   seconds: 19406
+3H4H integral.discriminant_sequence:
+  hash: d3e77e2c266f5696663985d75d2c75349b0cd409550bf886562580e6447bc656
+  seconds: 15991
+  lost: true
 3H4I integral.discriminant_sequence:
   hash: a16c2aebf54e59c5842d64f650100e91b7b40821befb3cd97601048175e58c75
   seconds: 1326
