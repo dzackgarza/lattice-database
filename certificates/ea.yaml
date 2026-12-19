@@ -30958,6 +30958,30 @@
 3IEF root_span.roots:
   hash: f7910a4dc0b25f4bcc67df78ab888a967f585d32e1202321fe9ac682657cfa0d
   by: research preamble
+4AFF derive:
+  hash: bb5bd578b51d8f1b9b97e1e0f11c3c8a40b3d52fb73e0fc2244bd21dcea8549d
+  by: research preamble
+4AFF form.integer_valued:
+  hash: 4454f93cbff65f0f20ec50d29d29da36c57f97e065b3ba2fc25779932f233e7b
+  by: research preamble
+4AFF integral.elementary_primes:
+  hash: 19b034d3e542db1a155fb9f25344a53b08ecc28b3d95d4ef0837bac3bad54c9d
+  by: research preamble
+4AFF integral.genus_class_count:
+  hash: aed9432da0a6aac0dd53f8b13d6d865a31c252c145202516fd74dc6cef016223
+  by: research preamble
+4AFF integral.genus_symbol:
+  hash: 5af6b1eb1ba78ea255cd748c1b4958e7e34a4606e65cd3e624eec67a1d519365
+  by: research preamble
+4AFF integral.overlattice_count:
+  hash: 333e817f50306ed4d01206bc2be02d55b1eb54af67a4d57ba12b8b3f13b91863
+  by: research preamble
+4AFF integral.spinor_genera:
+  hash: 4db608dad18c8361027ad15c7506c042370c09fff5a7ffdf0c733c40f028f01f
+  by: research preamble
+4AFF integral.spinor_genus_count:
+  hash: 6dc202cbde684096a9d149a8666d8ab75bf9247251a72508181dc721f2fb67a9
+  by: research preamble
 5CZM definite.automorphism_group_generator_morphisms:
   hash: 9c76d4698586e12b8536e58763bad15e291b8d3b37208d129e63d61ea208bc4e
   by: research preamble
