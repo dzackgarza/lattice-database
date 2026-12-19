@@ -27521,6 +27521,10 @@
 3T5C integral.primitive_orbits[O+]:
   hash: 1cf57d7ec3959bc92501edb7e6a225622c719eec1821bfbbf99059f6715009e1
   seconds: 19470
+3T5C integral.primitive_orbits[Otilde+]:
+  hash: 45545324381360b008f3f0e71df978f700adea256d9221981fa215102f32b291
+  seconds: 12509
+  lost: true
 3T5C integral.primitive_orbits[SO+]:
   hash: 23da27895434ebd022aed50de9df1fb733cd183637ccdb40a4b006e482f3b8d3
   seconds: 19488
