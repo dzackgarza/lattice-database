@@ -34000,6 +34000,12 @@
 66I3 integral.spinor_genus_count:
   hash: a19bf98c048129df4da8d089a20a215c8c227a2392e0e2b9685a5850aef3e22b
   by: research preamble
+6FGP automorphisms.automorphism_group_generator_morphisms:
+  hash: 0047ec26cdeba1a90934f2804c281f06f18f896d9cac81dda676e68a00a04fcc
+  by: research preamble
+6FGP automorphisms.automorphism_group_order:
+  hash: c3efdb4e63df37a8a73227085ec0a2a79838503dfd4eef6beeedc9875890e91c
+  by: research preamble
 6FGP derive:
   hash: 2d23f5d95c1ca55fbf70e38cb7247e6e58e0cec7bdb1f7baefb8bab7c1c9791d
   by: research preamble
@@ -34014,6 +34020,9 @@
   by: research preamble
 6FGP integral.genus_symbol:
   hash: aa5af5f671e9ef4296289aa3c0ec7b2233b9dfc028e728c5384b25d1192cad23
+  by: research preamble
+6FGP integral.hyperbolic_index:
+  hash: 7db50b02eb0a3b884082f23c7b3e3d6c350b9b03dc70f994209aef4ca3061854
   by: research preamble
 6FGP integral.overlattice_count:
   hash: be06af56db9ed1082802b958f4c8e17eb75012d6c7951c572ecaaf95bafbf441
