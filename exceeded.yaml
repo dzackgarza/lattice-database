@@ -27577,12 +27577,6 @@
   hash: 257d19e75a546404928945a827b079e962df9c63d283d1fc2fad49efd946b176
   seconds: 1624
   lost: true
-48VI automorphisms.automorphism_group_generator_morphisms:
-  hash: 7f3d31cee30cd2bffc3de617b7cae64b20250f97d29153595554a1d86c0e5da4
-  seconds: 18200
-48VI automorphisms.automorphism_group_order:
-  hash: 718d38fb6e1de48f13378af9d568c28cf11fa872230b5e2f3ff1b146a1138023
-  seconds: 18229
 48YN integral.primitive_orbits[SOtilde]:
   hash: 9e1c166422b378d94310bb7b61abeb33d8e2cd6ec2a08cf2b0a62e00dcdedc04
   seconds: 15073
@@ -27722,9 +27716,6 @@
 4QVG integral.primitive_orbits[O]:
   hash: 3f29478860d61b410fc847f4bb577878250ca829c1d1726ad20efb05ad792ffc
   seconds: 19318
-4QVG integral.primitive_orbits[Otilde+]:
-  hash: 7ba7909176766e8773829783d3c6ebd0cc7ee7e0013f124508144de1924f33b4
-  seconds: 19238
 4VLA integral.primitive_orbits[O]:
   hash: 760c998e6b6b561e30479a316dca7a1133a2457d99cebcfec3afb26f1c831be2
   seconds: 0
@@ -27754,10 +27745,6 @@
 52HJ integral.hyperbolic_index:
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
-  lost: true
-552H integral.primitive_orbits[SO+]:
-  hash: 65e6eaccbf1c3d1e05addbb18ae1e2cd0eac3a3e11e90a31362506b202b02e0f
-  seconds: 17666
   lost: true
 56GR automorphisms.automorphism_group_generator_morphisms:
   hash: 9db5522682c7ad24ec9140567c17dec313481c9df48f2acc98b7c52a3273d561
@@ -27867,9 +27854,6 @@
 5FP0 integral.primitive_orbits[O]:
   hash: e5d43a46e63e0e61298b05ba9e6f4694db8b60ff22d52bea0a96ff9990c32260
   seconds: 19439
-5FP0 integral.primitive_orbits[SO]:
-  hash: 40a3e8ad792165838cc802c3e527db85a487773eb33b6d93bb269a9dd9b17205
-  seconds: 19398
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
@@ -27980,8 +27964,7 @@
   seconds: 18778
 6H6B integral.overlattice_count:
   hash: ee0efd6ba1591fe671b9b6acae4f615367647bf85722f371aee54ff535c547fa
-  seconds: 4402
-  lost: true
+  seconds: 6034
 6ILB definite.automorphism_group_generator_morphisms:
   hash: 2d5fa99e56a22058165ce0dffdc7aaf8b86010058b4f05a16b0010ec5856c102
   seconds: 13488
