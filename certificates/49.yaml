@@ -35560,6 +35560,12 @@
 3IEN integral.spinor_genus_count:
   hash: d9ecf59c7dd4a527ba58613a5c02050c4bdc2973ec46438c9573326dc2ef0544
   by: research preamble
+4XVN automorphisms.automorphism_group_generator_morphisms:
+  hash: 11edb4d6dc965fa405cbff9bcc8822d5e07ae88ec78f5599038a31d50c67044a
+  by: research preamble
+4XVN automorphisms.automorphism_group_order:
+  hash: ba89585628960e812fe703e6ddc9b8403c561c39ec4c2480e91ebc1321965b40
+  by: research preamble
 4XVN derive:
   hash: f0303bc99d7675c9da72b8ca2d444d242332299e200f2c9121ce377b7fc25be7
   by: research preamble

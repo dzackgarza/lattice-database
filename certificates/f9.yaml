@@ -35020,11 +35020,20 @@
 3IFA integral.spinor_genus_count:
   hash: 29b77e6f7109c106183b2664b8608067457200abe22c65336e4788e2be403bb2
   by: research preamble
+3VPR automorphisms.automorphism_group_generator_morphisms:
+  hash: 3147bc2f35ec012d3f5a121e80786453be12e4434c9f51c4bb72be0ff62183e7
+  by: research preamble
+3VPR automorphisms.automorphism_group_order:
+  hash: 61be7c94848eeeaa538dc966fff2c904be2361ac34243e2680ae276cfd05de89
+  by: research preamble
 3VPR derive:
   hash: 0cc40efb9d5cfbfe6254aed471646dd7e4a5f4e4b15013b4fad5923e9c44c364
   by: research preamble
 3VPR form.integer_valued:
   hash: bfc338cd19c8823c6ee49fb50aefdd0b7229aa196b43f91f2bedac38c2951dbf
+  by: research preamble
+3VPR integral.anisotropic_primes:
+  hash: c3405d490cd2e135580ac0b894ce1cd4cc0d491d6052c12d1eadc9d401c325a2
   by: research preamble
 3VPR integral.elementary_primes:
   hash: a90064cbef2ebdfd36a8dde1597c507bab6b02702563a6659a1643116ba39c94
@@ -35035,8 +35044,20 @@
 3VPR integral.genus_symbol:
   hash: f5419a8125eb59a2bf051458a447ba191f54dda77f6ab3ee7d1a74b9ca24fba7
   by: research preamble
+3VPR integral.local_densities:
+  hash: b16ff000a8fceed149212a41db76ef05953f7f40cdfc2d3569994826f90c3850
+  by: research preamble
+3VPR integral.local_representations:
+  hash: 554c53edeff7bd37866e6dbaa2abd28edfdaf2d132c2582f1fb91c23240faaf9
+  by: research preamble
+3VPR integral.modular_scale:
+  hash: f301fa5a6d13663ec9cc6802e87d1bcc675a98be0de96e5ad10ad6c32ce3144d
+  by: research preamble
 3VPR integral.overlattice_count:
   hash: f52eecfde4e3125e77342a582a572e9dfa87afe182de7dca3748eeeef76ac7c1
+  by: research preamble
+3VPR integral.primitive_orbits:
+  hash: da46d28f63edb03e5ece3a74acb31937f12e5db795102364a787ea6fdb26233d
   by: research preamble
 3VPR integral.spinor_genera:
   hash: b4272af41ab079eec6eb0c1c5e327a017065940a05dad55fef7351f93fd89e98
@@ -35056,6 +35077,9 @@
 4NPX form.integer_valued:
   hash: ab117d87b5a68b2891157add727a8ef382ea2da170c1e9263be13f23a411d220
   by: research preamble
+4NPX integral.anisotropic_primes:
+  hash: 7cecf894ee68da884e8638b96d0bf041cb992a5c5f1907c538591112a5aed32f
+  by: research preamble
 4NPX integral.elementary_primes:
   hash: a43191ca342f80a5c347d5c841656e53166a7ae74a2ed9c55f692f4613d4b64d
   by: research preamble
@@ -35068,8 +35092,20 @@
 4NPX integral.hyperbolic_index:
   hash: 09630a894537f46ab73402955fa2b4c63b4024b98cba4f5bd87152f0cd773e79
   by: research preamble
+4NPX integral.local_densities:
+  hash: e8f68306a1b1102eeb98652b63dc853b961c400a93fdde0d612c0b27740c373a
+  by: research preamble
+4NPX integral.local_representations:
+  hash: 07a0052497d580ac398346de96846e1d2fdc1228f0046ae53efae0c55def1e7f
+  by: research preamble
+4NPX integral.modular_scale:
+  hash: 8bcac9ade43eff5f8d7e63a93307faf3568b2aa2ab05ef343d1e3613c8831570
+  by: research preamble
 4NPX integral.overlattice_count:
   hash: 0abee1fa3e4a98c6930e1ff7a2fe4c1903f61b4fa05c7293d2edf4b57d43d4ed
+  by: research preamble
+4NPX integral.primitive_orbits:
+  hash: bf5be75c88cd4c55aba29b06fded9fd8a985bcb230d85865100c905ab2401e5f
   by: research preamble
 4NPX integral.spinor_genera:
   hash: 818fc84c2293ef4e2b3f97b52a9a74e0dac320824cad0b317b37c317b6986ea2

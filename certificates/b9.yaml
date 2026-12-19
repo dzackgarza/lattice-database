@@ -36529,11 +36529,23 @@
 4ZJ1 definite.automorphism_group_order:
   hash: 281eabd8de6ee94513cf7829d9f40292e7e23d8b00f8f84e846285955e9b5efb
   by: research preamble
+4ZJ1 definite.genus_mass:
+  hash: d965003c1e9fac2ff84d11d21224c1f89258164340914bea877abff9f6b4f42b
+  by: research preamble
+4ZJ1 definite.genus_theta_series:
+  hash: cc072241b79511b86805313843fe0884422ce19b08534c08c63244a6537ec08f
+  by: research preamble
+4ZJ1 definite.theta_series_cuspidal_component:
+  hash: 74acca87ca1918c807f1c15b8abdec82f1de55654b98f531b4e50eae91ff5547
+  by: research preamble
 4ZJ1 derive:
   hash: 41f6db81a27facf3739092c9c4b1e4e2d7cf8d40ae74355f12eaf0c4ca0523d3
   by: research preamble
 4ZJ1 form.integer_valued:
   hash: 52b102e01ea78fc9021f897e75bb7d7159c6f5bb32691a81f6f5655f8a086321
+  by: research preamble
+4ZJ1 integral.anisotropic_primes:
+  hash: 8953d14e6726fcd7b217b67eea38a2a84710c256110a333040e043cecfef238e
   by: research preamble
 4ZJ1 integral.discriminant_sequence:
   hash: 248692f321347f169c4e2f0b8a9e36806a75e8ee044052036b1488809f55fbdb
@@ -36550,8 +36562,20 @@
 4ZJ1 integral.hyperbolic_index:
   hash: 53fae53c0d1f8454bd5157eef61107362a04670e2173376c1b997f4fa7306398
   by: research preamble
+4ZJ1 integral.local_densities:
+  hash: e560f091499e533370ecad31f16014939f31016dac3504f5ea442e9b70ed5cbe
+  by: research preamble
+4ZJ1 integral.local_representations:
+  hash: 14a72265f6e21dc7d23bc700b30c40414749f4a99c997e3eaa4ad3b231876364
+  by: research preamble
+4ZJ1 integral.modular_scale:
+  hash: f3b21329c25e871b0272d25069496edbb05694767d44ed67d463d213822aae17
+  by: research preamble
 4ZJ1 integral.overlattice_count:
   hash: 26116d90e36025fa08994829d1f59b6761f97eb79f6f41adde6f091c517de330
+  by: research preamble
+4ZJ1 integral.primitive_orbits:
+  hash: 9fd6695a38d5c2bf74aa7e1805e9b227ee7061fbdb85c60573600659d8a2e851
   by: research preamble
 4ZJ1 integral.spinor_genera:
   hash: b314bd130bb5fbbe931383bda1604439d6909f841a8b5a795c96e719951ee468

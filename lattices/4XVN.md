@@ -11,6 +11,8 @@ certifications:
   integral.overlattice_count: 8f44ebc81ebe084715d6507d386aeeb708ab099bcf2782d9cdeeb95d9c415dac
   integral.spinor_genus_count: 5e45e9af90662885631b01df35b64c38a338d289023a252f6076bc0cc9704dc5
   integral.spinor_genera: 79a62bab65d3969a52926feab2ff64512824f547e645f3bac8ed20f0162545a1
+  automorphisms.automorphism_group_order: ba89585628960e812fe703e6ddc9b8403c561c39ec4c2480e91ebc1321965b40
+  automorphisms.automorphism_group_generator_morphisms: 11edb4d6dc965fa405cbff9bcc8822d5e07ae88ec78f5599038a31d50c67044a
 rank: 5
 gram_tensor:
 - [-1, 0, 0, 0, 0]
@@ -40,9 +42,246 @@ integral:
   genus_class_count: 1
   spinor_genus_count: 1
   spinor_genera: [1]
+automorphisms:
+  automorphism_group_order: aleph0
+  automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10, O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 14, O(L) generator 15, O(L) generator 16, O(L) generator 17, O(L) generator 18, O(L) generator 19, O(L) generator 20, O(L) generator 21, O(L) generator 22, O(L) generator 23, O(L) generator 24, O(L) generator 25, O(L) generator 26]
 indefinite:
   isotropic: true
-morphisms: []
+morphisms:
+- target: 4XVN
+  name: O(L) generator 1
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, 3, -4, 0, 0]
+  - [0, 2, -3, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 2
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, -1, 0, 0, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 3
+  matrix:
+  - [1, 0, 0, 0, 2]
+  - [0, 1, 0, 0, -2]
+  - [0, 0, 1, 0, 0]
+  - [-1, 1, 0, 1, -2]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 4
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 5
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, -2]
+  - [0, 0, -2, 1, 2]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 6
+  matrix:
+  - [1, 0, 0, 0, 2]
+  - [0, 1, 0, 0, 2]
+  - [0, 0, 1, 0, 0]
+  - [-1, -1, 0, 1, -2]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 7
+  matrix:
+  - [0, -1, 0, 0, -4]
+  - [-1, 0, 0, 0, -4]
+  - [0, 0, -1, 0, -4]
+  - [-2, -2, 4, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 8
+  matrix:
+  - [0, -1, 0, 0, 0]
+  - [-1, 0, 0, 0, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 9
+  matrix:
+  - [1, 0, 0, -2, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [-1, 0, 0, 1, -1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 10
+  matrix:
+  - [0, -1, 0, 2, 0]
+  - [-1, 0, 0, 0, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, -1, 0, 1, -1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 11
+  matrix:
+  - [0, 1, 0, 0, 0]
+  - [1, 0, 0, 0, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 12
+  matrix:
+  - [0, 1, 0, 0, 0]
+  - [1, 0, 0, 0, 0]
+  - [0, 0, 1, -2, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, -2, 2, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 13
+  matrix:
+  - [0, 1, 0, 0, 4]
+  - [1, 0, 0, 0, -4]
+  - [0, 0, -1, 0, -4]
+  - [2, -2, 4, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 14
+  matrix:
+  - [0, -1, 0, 0, 0]
+  - [-1, 0, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 15
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 16
+  matrix:
+  - [0, 1, 0, 0, 0]
+  - [1, 0, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 17
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, -1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 18
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, -1, 0, -2, 0]
+  - [0, 0, -1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, -1, 0, -1, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 19
+  matrix:
+  - [3, 0, -4, 0, 0]
+  - [0, -1, 0, 0, 0]
+  - [-2, 0, 3, 0, 0]
+  - [0, 0, 0, -1, 0]
+  - [0, 0, 0, 0, -1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 20
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, 0, -1]
+  - [0, 0, 0, -1, 0]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 21
+  matrix:
+  - [-1, 0, 0, 0, -2]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [-1, 0, 0, 1, -1]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 22
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 23
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, -4, 0]
+  - [0, 0, 1, -2, 0]
+  - [0, -2, 2, 2, -1]
+  - [0, 0, 0, -1, 0]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 24
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, -3, 4, 0, 0]
+  - [0, -2, 3, 0, 0]
+  - [0, 0, 0, 0, -1]
+  - [0, 0, 0, -1, 0]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 25
+  matrix:
+  - [-1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, 0, 1]
+  - [0, 0, 0, 1, 0]
+  scale: 1
+- target: 4XVN
+  name: O(L) generator 26
+  matrix:
+  - [1, 0, 0, 0, 0]
+  - [0, 1, 0, 0, 0]
+  - [0, 0, 1, 0, 0]
+  - [0, 0, 0, 1, 0]
+  - [0, 0, 0, 0, 1]
+  scale: 1
 related:
 - tag: 3ICW
   relation: This presentation is obtained by orthogonal sum of 3ICW, 3ICW, 0002, 3ICZ.

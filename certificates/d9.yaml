@@ -31498,6 +31498,9 @@
 4NBT form.integer_valued:
   hash: 525b8dc73c49c7874d450ff9ee48dc85b1c14e3d911c4e6e384e40373b51bd1c
   by: research preamble
+4NBT integral.anisotropic_primes:
+  hash: c426b7c83c5648aac0ff78e8d60ba4f85398576d4bf9b9f5b1e3ed7d18219011
+  by: research preamble
 4NBT integral.elementary_primes:
   hash: 7e0e5f6796a0bf5b4f0195ebc1001329135d009c7f45b5d6a984145870f10e91
   by: research preamble
@@ -31506,6 +31509,15 @@
   by: research preamble
 4NBT integral.genus_symbol:
   hash: ef0113b329ce59be4eca66687c128cfbb56b4fd51b3937041d79c376c80fb060
+  by: research preamble
+4NBT integral.local_densities:
+  hash: 11b79c54a211f34e4c2e7bf10631729fbe7dabca40021ead75b9939df7c9b2d1
+  by: research preamble
+4NBT integral.local_representations:
+  hash: 604a7626dce0dc44ba7a050c6f4cde57b53091a68ac51b44597e16bc650d4bf6
+  by: research preamble
+4NBT integral.modular_scale:
+  hash: 5a406571d7785fa48438e300c6b01cbc7b752b5e682a2aea78cef5e9a8992d38
   by: research preamble
 4NBT integral.overlattice_count:
   hash: 05327e8fcc6d9f30284c9d6b55245ab52a3283160069034b485249bce608ba6a
