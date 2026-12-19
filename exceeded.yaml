@@ -27944,6 +27944,10 @@
 6EHX definite.automorphism_group_order:
   hash: ed965bf69c75944f16f7fcbcf579b5bbf641f5d86a0dccef687a93e828c65f37
   seconds: 19383
+6EMX integral.overlattice_count:
+  hash: 9647c829dac614c602bc938c2bd34db884fa2d166f75e80cf0f38d15c6ad50ca
+  seconds: 1662
+  lost: true
 6GYX definite.automorphism_group_generator_morphisms:
   hash: a332067c3323acebab19412853cd6fe51d857eb7d422d8526cea9437a6c6e396
   seconds: 18756
