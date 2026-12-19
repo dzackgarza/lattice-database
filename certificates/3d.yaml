@@ -34561,6 +34561,39 @@
 5P8P integral.spinor_genus_count:
   hash: 49f3a8a2651c51bc76414b5e8a990fc9b89d4efcbd601ac90739b9f56b02d2b4
   by: research preamble
+5ROC automorphisms.automorphism_group_generator_morphisms:
+  hash: 29529994efb4c2c3d6061d6fc6977aef255136b60323b6baa172829e9f8b25f6
+  by: research preamble
+5ROC automorphisms.automorphism_group_order:
+  hash: c1219fdb8f07af1d2b9c79f286a1b694458ffbcb72d819b60c2547464e06412f
+  by: research preamble
+5ROC derive:
+  hash: 6f74fb416924d1e8f6204ff2321a5c8bc036c91522f9376bd6c739ae9abb4725
+  by: research preamble
+5ROC form.integer_valued:
+  hash: b0b036bded5d58dde65e8796fccf3ae3b2ae484c47fee2c3e65b793e0d53330e
+  by: research preamble
+5ROC integral.elementary_primes:
+  hash: cac9ac6b29cc41ac7de1425814aa246bb0899a444cbc3d8e9d9c534fddac4121
+  by: research preamble
+5ROC integral.genus_class_count:
+  hash: b352e2720abc9536c44e4d4869115c7210280248447165bcec236c67bcfee0dd
+  by: research preamble
+5ROC integral.genus_symbol:
+  hash: 3db0214f29c2c44cb31449cf8512e81cf57459c3fb19c33ea39f3f1779ac27bf
+  by: research preamble
+5ROC integral.hyperbolic_index:
+  hash: 6b194eb20529d89543b86fa340718ed58ad9320aee5e0539587ad83203d4f63f
+  by: research preamble
+5ROC integral.overlattice_count:
+  hash: dc5398affe80751135e1e84e2024bf16600c95468857cb8e7134528df09844a1
+  by: research preamble
+5ROC integral.spinor_genera:
+  hash: 31920c18951284725c5501a7c9784462f8b1f49cbf6b5229fb94adfb3062e8b8
+  by: research preamble
+5ROC integral.spinor_genus_count:
+  hash: 0ffd5ac38024988db1efde219feae07b77ba7e2143a052d869f416cd341dc726
+  by: research preamble
 64UC automorphisms.automorphism_group_generator_morphisms:
   hash: 8387a13ca89b60300efbc8915f545156a012f4e3001efd859273b329c82d9478
   by: research preamble
