@@ -35971,11 +35971,23 @@
 4Q1S definite.automorphism_group_order:
   hash: 04aa1c3bf48aaefdc053ee35f979838decabd3d113c196b473dac3be8277c0f8
   by: research preamble
+4Q1S definite.genus_mass:
+  hash: 215fcedad2d6826b79f89faa1a48c01b05d203ab7464b39e294917ab87ad6bd8
+  by: research preamble
+4Q1S definite.genus_theta_series:
+  hash: 601b1ab921e7dd850ccd092718a8e00f631f86155c82e30a029d60a8e636c84e
+  by: research preamble
+4Q1S definite.theta_series_cuspidal_component:
+  hash: cc42b2caff33730129cc08ba2a3a23824f5905e2d0bb2074f45ffaa4c74e4628
+  by: research preamble
 4Q1S derive:
   hash: abedc189be22fa9ca729bb3dd45d963b0cf0a3d87e6e9711bbd3de6ccb965b6e
   by: research preamble
 4Q1S form.integer_valued:
   hash: 7ce96db76e727507d8ffe8c2c2978a8fc9a0c8fe74dee996f6e5b72eadeba4d5
+  by: research preamble
+4Q1S integral.anisotropic_primes:
+  hash: a5e776dbb5e42ecc55c9f85fd8025ff242fe87296439a514d5b95d8028433855
   by: research preamble
 4Q1S integral.discriminant_sequence:
   hash: feadd6c141a72d1fccafb1d12c9818d684eb0a1df6bce4b39374a2864595acad
@@ -35992,8 +36004,20 @@
 4Q1S integral.hyperbolic_index:
   hash: 7e96386368e3c90564ddce196e6456ba460d33586640975204cdea6fe76fac40
   by: research preamble
+4Q1S integral.local_densities:
+  hash: 4a8ae48081fda7db799b71c5c289df069c047bf8504a33febb0a7125b1b8665d
+  by: research preamble
+4Q1S integral.local_representations:
+  hash: 6c4bcea80a31b0c1f193e55bf1e7b0e8cb27c46f0d0a5b09e3e051a54551abd5
+  by: research preamble
+4Q1S integral.modular_scale:
+  hash: 8cd1e349985aed6926f0c750dcd8b151d0f01903a5143ecfb4746f875cfd9df5
+  by: research preamble
 4Q1S integral.overlattice_count:
   hash: d77a3ecf55e7e980ac912a37d30697d98e971ba81184260326f19ac219f946de
+  by: research preamble
+4Q1S integral.primitive_orbits:
+  hash: 40ded2bd58d8b30ba3acfad036ef08d8bee3850f28aecbd5c3a5bbaf54b5caae
   by: research preamble
 4Q1S integral.spinor_genera:
   hash: 06cebb03b5c6f524e0fb13cfa1693b139a35f6c1909a2287d2b5b8f390f19cae

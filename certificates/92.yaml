@@ -18046,6 +18046,9 @@
 1NIL definite.automorphism_group_order:
   hash: 6e02e7354b2fe19f96eada9580c1c7e61e02681a731dafe6658a0a9338673160
   by: research preamble
+1NIL definite.genus_mass:
+  hash: 2f6018224fff67993ff4c50c40b00802ad00cc0af77e5ed169a44e1e16ac0c6d
+  by: research preamble
 1NIL definite.genus_theta_series:
   hash: ea161eb2c1752687401286c578cc753f596e7937522ad1fcaea677dd5862cad6
   by: research preamble
@@ -18066,6 +18069,9 @@
   by: research preamble
 1NIL integral.discriminant_form:
   hash: f276c8e95c973ef803bea176af6e10a5606f30a2eee2dbc1174d0b6739424c2a
+  by: research preamble
+1NIL integral.discriminant_orbits:
+  hash: dd536af8a77efddb2d0554491d866e469021e69ecea6de73696baac5eae98ccf
   by: research preamble
 1NIL integral.discriminant_sequence:
   hash: f1c3eafd66eba717f1461c94003aa1a435231729fb60e1767cb4753801ebafb9
