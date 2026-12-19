@@ -14194,6 +14194,44 @@
     database_revision: 0689ef3e239a30c17aecf340025623bbbe4248cd
     research_revision: ac057001e18c827e6eddac665d7bc3df71cef551
   notes: []
+4OXG integral.primitive_orbits[O]:
+  disposition: open
+  attempts:
+  - hash: b90e4a9bf45153a696bc075b3b1fb0c3f1bc92ba68978393f06cc09aea3a16ab
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - -2
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19252.0
+    recorded_at: 2026-12-19 20:42:53.149284+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50470258008/attempts/1
+    database_revision: 5271ca59cfdaa3ed69ed0f3f85006a7b62dea252
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
 5XWX definite.siegel_eisenstein_coefficients:
   disposition: open
   attempts:
