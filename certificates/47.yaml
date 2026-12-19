@@ -18754,6 +18754,9 @@
 1NHO definite.automorphism_group_order:
   hash: 7ee38b68178f01542de744711a55b6cd3dcd5615b68104415b199c62b3768b0f
   by: research preamble
+1NHO definite.genus_mass:
+  hash: a1834323e6eee79ff83e7ea1af825f4c9c66d362c226aba06def97637521e623
+  by: research preamble
 1NHO definite.genus_theta_series:
   hash: c8aec17745d20ccbf2fcdb4f7f5304d0c1b19f65844df3768f36b6dfbcb122ae
   by: research preamble
@@ -18774,6 +18777,9 @@
   by: research preamble
 1NHO integral.discriminant_form:
   hash: a8757ca5f95e2b766f6d7e00111f9c36401897675c56c491b9cc3e5faecde683
+  by: research preamble
+1NHO integral.discriminant_orbits:
+  hash: 42a70c7e67658388a3475b0e7f16ad02ebfd1bf76d4eaf1e70d5b905ff21b708
   by: research preamble
 1NHO integral.discriminant_sequence:
   hash: e4e2dc0a1357ff821831a28fd984bd0c996ea8ff8609881b3214819f5130fd40
@@ -32467,6 +32473,9 @@
 4FB3 form.integer_valued:
   hash: 2a4b3e9af105c6c50b7cf4a78762334973a4b30f11e8a31dfb09dddadc752999
   by: research preamble
+4FB3 integral.anisotropic_primes:
+  hash: 5210db461f80473f0d0cdb67a14d80663bcfbaf8fb250ac61314d5defc3889c7
+  by: research preamble
 4FB3 integral.elementary_primes:
   hash: 675a98bc629e033393f29609343d3576b68e1c47552d63cf44a8551b37e2b019
   by: research preamble
@@ -32478,6 +32487,15 @@
   by: research preamble
 4FB3 integral.hyperbolic_index:
   hash: b788fbf1980a9bfd3ff60f76123b69336b1116de767b4dad26743a1fafefeeb9
+  by: research preamble
+4FB3 integral.local_densities:
+  hash: 1027386256168d7db3c08fa344b33178d7534e97c22efc53c9ce72e301140f4a
+  by: research preamble
+4FB3 integral.local_representations:
+  hash: 03bfa9389aff6c8446f85e0b4785145c67561483378e01883edf2766239373a5
+  by: research preamble
+4FB3 integral.modular_scale:
+  hash: f79f9fd3726c32e4dd4d9069a0aede43c39a543d5197121120f4e1752eb562b7
   by: research preamble
 4FB3 integral.overlattice_count:
   hash: 61adec15a726909aa9b35613ea1f5fa5fee5a3b5b4c2216d43d3fb7ef0cc3905
@@ -32539,6 +32557,9 @@
 5FHK form.integer_valued:
   hash: 4ef6b0c7281304dd28dc1cf45ce22ca89b527e1020733a0c3dce9d4b6fb1ab2f
   by: research preamble
+5FHK integral.anisotropic_primes:
+  hash: 8bfe5c79fcfe57206b04ead74fa92c300940aad32c6676091b319641457d2318
+  by: research preamble
 5FHK integral.elementary_primes:
   hash: c228e67ffb878544b9b76a9a84a9c40f18f854e30bea5382977d516e1f2d1068
   by: research preamble
@@ -32547,6 +32568,15 @@
   by: research preamble
 5FHK integral.genus_symbol:
   hash: 6d24ce8dfaf06958b56361ccbc0feb64f48abc744c1f028c343a7a50587842d2
+  by: research preamble
+5FHK integral.local_densities:
+  hash: 583c8d0ac4ed260a3bc97a66ae2287f84504ddeb19771e4cebad0cd014e2a97f
+  by: research preamble
+5FHK integral.local_representations:
+  hash: 12ed425809b2270019259affcce99350021a24357addadd01ff0492c4f0816f1
+  by: research preamble
+5FHK integral.modular_scale:
+  hash: e718ed36cc7e9212a79430f7bae12ecc3934a90a3a73960d3fdfda5108fd8791
   by: research preamble
 5FHK integral.overlattice_count:
   hash: f7e50602e7a753f0c823606cb3b369bef81514e9d6f0fc86003d165c1a00263b

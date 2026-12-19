@@ -14,6 +14,11 @@ certifications:
   integral.hyperbolic_index: 68b75f7c1e7e8b5efe97b6824c043defb4c4e711a8800bc398f290ef3609d0cd
   automorphisms.automorphism_group_order: 363422a9b52251be91d7ddca0a914581da5f94ebb3908e9d2e0a39bf79c34dbe
   automorphisms.automorphism_group_generator_morphisms: 48d0d047930c29244075331793f382778e2a2c998e6f83b576a6b2b06e93c2de
+  integral.primitive_orbits: e45bc9ea9a3575d3a0f2c23a71a683bb342edda26567c68634a49cd3d5283149
+  integral.modular_scale: 1fd98943f5dda6cf36208fec127a63cfb4bf6ae5333d87d9d7439d81db54a031
+  integral.anisotropic_primes: 0507172bc58281951fa48df1cf64a59ce95740ad903a4a05fc64bf944a227e62
+  integral.local_representations: 38df24d0248b60a3730a9f958b00b25388d7a77f4c07e220ab06917d4879272a
+  integral.local_densities: 6c3a7f937c8ed52cb84f0364d998cede14266ce8991d121c297c66ff966e6a01
 rank: 5
 gram_tensor:
 - [1, 0, 0, 0, 0]
@@ -36,6 +41,7 @@ integral:
   elementary_primes: [2]
   parity: odd
   level: 4
+  modular_scale: false
   discriminant_group: [2, 2, 2, 2]
   overlattice_count: 11
   bad_reduction_primes: [2]
@@ -44,6 +50,44 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 1
+      z: []
+      w: []
+    O+:
+      constant: 1
+      z: []
+      w: []
+    SO:
+      constant: 1
+      z: []
+      w: []
+    SO+:
+      constant: 1
+      z: []
+      w: []
+    Otilde:
+      constant: 6
+      z: []
+      w: []
+    Otilde+:
+      constant: 6
+      z: []
+      w: []
+    SOtilde:
+      constant: 6
+      z: []
+      w: []
+    SOtilde+:
+      constant: 6
+      z: []
+      w: []
+  anisotropic_primes: []
+  local_representations: []
+  local_densities:
+  - prime: 2
+    densities: [1, 1, 3/2, 9/8, 1, 1, 1/2, 9/8]
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10]

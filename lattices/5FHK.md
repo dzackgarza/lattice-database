@@ -11,6 +11,10 @@ certifications:
   integral.overlattice_count: f7e50602e7a753f0c823606cb3b369bef81514e9d6f0fc86003d165c1a00263b
   integral.spinor_genus_count: 9a78281eecc35d267cc3e0cbf1a29ade83698bb6578333852b3a78f65617ca51
   integral.spinor_genera: 20a09c17894b9f80cc735bebff1d9186f46aac00744311f5a64e144e1a5e6f20
+  integral.modular_scale: e718ed36cc7e9212a79430f7bae12ecc3934a90a3a73960d3fdfda5108fd8791
+  integral.anisotropic_primes: 8bfe5c79fcfe57206b04ead74fa92c300940aad32c6676091b319641457d2318
+  integral.local_representations: 12ed425809b2270019259affcce99350021a24357addadd01ff0492c4f0816f1
+  integral.local_densities: 583c8d0ac4ed260a3bc97a66ae2287f84504ddeb19771e4cebad0cd014e2a97f
 rank: 5
 gram_tensor:
 - [-1, 0, 0, 0, 0]
@@ -33,6 +37,7 @@ integral:
   elementary_primes: []
   parity: odd
   level: 6
+  modular_scale: false
   discriminant_group: [2, 6]
   overlattice_count: 4
   bad_reduction_primes: [2, 3]
@@ -40,6 +45,13 @@ integral:
   genus_class_count: 1
   spinor_genus_count: 1
   spinor_genera: [1]
+  anisotropic_primes: []
+  local_representations: []
+  local_densities:
+  - prime: 2
+    densities: [3/2, 3/2, 1/4, 9/16, 3/2, 3/2, 3/4, 9/16]
+  - prime: 3
+    densities: [10/9, 10/9, 20/27, 10/9, 10/9, 22/27, 10/9, 10/9]
 indefinite:
   isotropic: true
 morphisms: []

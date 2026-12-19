@@ -32539,11 +32539,20 @@
 3ICO integral.spinor_genus_count:
   hash: b1150c58dd130e38eb05586885745702ad43f2984de9f6f94ea0a618742ab823
   by: research preamble
+48OA automorphisms.automorphism_group_generator_morphisms:
+  hash: 7cff8fbcc3fe874530e4d1667b7f3d3d7c4cf5751729779d91467abe87ab5a3a
+  by: research preamble
+48OA automorphisms.automorphism_group_order:
+  hash: c89116cec258693194f17bd6ce3c61d3e105328d55f433bcd6742424c2dc89a6
+  by: research preamble
 48OA derive:
   hash: e2bf9d50b8cc4e6f88e46b32899a4abf48e81cde755ac024fcc3d268dd7b7383
   by: research preamble
 48OA form.integer_valued:
   hash: bcb60514ed81ebbc6a08fe66eaf90c3889bf5f57973e42c5722276f881cb5ca7
+  by: research preamble
+48OA integral.anisotropic_primes:
+  hash: 7ac5047bec86723e2b6b2f1ef5ae1a741860dd858a33ec1979f550a9a3c84f90
   by: research preamble
 48OA integral.elementary_primes:
   hash: c9c3dc1541990c6b5a9ae933d0bd432ac58b24c01347a4727cace7af8778cb75
@@ -32554,8 +32563,20 @@
 48OA integral.genus_symbol:
   hash: e0c09035c0873e956fa5c83289446d75ba99fc8208afe89860b38875b02d79a1
   by: research preamble
+48OA integral.local_densities:
+  hash: a967763869446d7b59981f9070f13cd6f14bdf256a7d65ec3d900bc8e18437be
+  by: research preamble
+48OA integral.local_representations:
+  hash: d511ae27999fd48aa30ea24760a145c4f093239eeaee6ec6f81ed1975ec094f3
+  by: research preamble
+48OA integral.modular_scale:
+  hash: 268b36707e985b72081e3b92aab7267d91e15f8afb0aaac4a8032375c2579d13
+  by: research preamble
 48OA integral.overlattice_count:
   hash: 022143fb5cce0f68d4a7afec3e8238e1873f5b93442422a9e72ce21597e0afab
+  by: research preamble
+48OA integral.primitive_orbits:
+  hash: bc3ff68182983c71b7bdb6eebf03872597a0f22428cd1eee57a21110baedd3dc
   by: research preamble
 48OA integral.spinor_genera:
   hash: 5672360f5ddb1bbe25a54b5a76d1dff8421c9c22dc71fbb81cb1b9d6dbd9b035
