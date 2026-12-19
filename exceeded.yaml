@@ -27914,6 +27914,10 @@
 5ZNM automorphisms.automorphism_group_order:
   hash: 78d16156b3133399fc9d0a1017dbab5c1341a6eb7975b33d796caa5b1d6c9208
   seconds: 18987
+5ZNM integral.discriminant_sequence:
+  hash: cbe793f19080379b5ff1923cf8b0a2ff7f539d7df2297a4d8105c0750fd24ff6
+  seconds: 8835
+  lost: true
 63X4 definite.automorphism_group_generator_morphisms:
   hash: 6c504c2d2a6705a185a549b4fae85636493162e1418b990978b2745e50221352
   seconds: 19382
