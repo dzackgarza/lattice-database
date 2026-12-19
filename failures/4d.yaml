@@ -19251,3 +19251,101 @@
     database_revision: 615f31b4998ac87e4bac4707c88bee176d70aabd
     research_revision: 0d4b0ffc15f5f46f30af390f49af3fcebdd47ced
   notes: []
+607Z definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 3585435ba1edf8d36b0b4eb0ed9748f8e2aededb12a489f8b64c8bd30481162e
+    gram_tensor:
+    - - -2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 18569.0
+    recorded_at: 2026-12-19 20:42:31.716747+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50470258008/attempts/1
+    database_revision: 636d55adeb0dd538cbed4e9e09de074e3e1a464a
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
+607Z definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 1f00bc24ebcbe6c19a0fc4fcf9814ec3af90207247a937424af7b3eb8b968944
+    gram_tensor:
+    - - -2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -3
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -3
+      - 6
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 18596.0
+    recorded_at: 2026-12-19 20:42:59.117029+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50470258008/attempts/1
+    database_revision: 636d55adeb0dd538cbed4e9e09de074e3e1a464a
+    research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
+  notes: []
