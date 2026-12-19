@@ -33355,6 +33355,12 @@
 5YJM integral.spinor_genus_count:
   hash: 39bd4a31593236689b0fb88bcf00fa8c35fdc31db4d8c05a648980fa59bec9f7
   by: research preamble
+6EMX automorphisms.automorphism_group_generator_morphisms:
+  hash: 350ceea10674f833089bbc5ef6fbe1dcf00717fce86f7a033e064b330b97794c
+  by: research preamble
+6EMX automorphisms.automorphism_group_order:
+  hash: 4a1d7655d541eb55bc6c382c3bd9defce95f8530bd7eddcb3d07cfbff69b5b28
+  by: research preamble
 6EMX derive:
   hash: c9de1a8616b182107fbbd6e3dcb0a5fd636f097c83b834505cbb8805c4ee776f
   by: research preamble
@@ -33369,4 +33375,16 @@
   by: research preamble
 6EMX integral.genus_symbol:
   hash: 4989f878d57720ac9082dcdfc56a6dc0c42c3ebb0430bcea037d9d5e6bcdd673
+  by: research preamble
+6EMX integral.hyperbolic_index:
+  hash: 919e38988ba4f0280de44350efdf9aa09c9aaa252c8ae64c11663e0a0cea72d8
+  by: research preamble
+6EMX integral.overlattice_count:
+  hash: 07353470adb947cb5643c631b366e56fcd8bc38df31c95316bbffd5ea42d97ff
+  by: research preamble
+6EMX integral.spinor_genera:
+  hash: 959bf8214218ef8bf98d50bde886ec694964af74b79b1b482d3bda582eb41fc2
+  by: research preamble
+6EMX integral.spinor_genus_count:
+  hash: 8a0a7306f17e10d874c36fed8422907830e02faa1b7bb1359637b7887bc441c9
   by: research preamble
