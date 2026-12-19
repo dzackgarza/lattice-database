@@ -32213,6 +32213,9 @@
 4PLK form.integer_valued:
   hash: 6e8d8007432087a9779eef29a3d06d4c7e88c1ef0567813e98c1e89362162e92
   by: research preamble
+4PLK integral.anisotropic_primes:
+  hash: 744115ae9500eb0bf9f651d72c890771fd90d0e9ab13968595781610c68050ec
+  by: research preamble
 4PLK integral.elementary_primes:
   hash: c2efab742938dd548a31978ef11f3556c9799cc1c5c157557af476cc1a42dcae
   by: research preamble
@@ -32225,8 +32228,20 @@
 4PLK integral.hyperbolic_index:
   hash: a09c793cb68035dafa3221440dba3d290e897c583fd0e2509f1fc5d03f9e9181
   by: research preamble
+4PLK integral.local_densities:
+  hash: f5de368c492c536036825185b55b3b1f9ad92d073ab623d63f88f870b2677ca1
+  by: research preamble
+4PLK integral.local_representations:
+  hash: 551329c4b5a3815722a9b5a2ffc3d2b09579632a9dbb57d0f15238a35910b538
+  by: research preamble
+4PLK integral.modular_scale:
+  hash: d6a01a0d4e54a18832fe289491618daca71e5e10f54c3a6c23d215a7146efd67
+  by: research preamble
 4PLK integral.overlattice_count:
   hash: 5753b5be2d8d72713dd4e449d2ab2a43b952d278ff0fe22643354ab0bfbe908b
+  by: research preamble
+4PLK integral.primitive_orbits:
+  hash: 3694f8bb6797f3753e1b414c0d695eaaf66eed40129c06994d61f2b722fe8e31
   by: research preamble
 4PLK integral.spinor_genera:
   hash: cea9f06c75d908a08aa50914e2a26bf88f75180721eafb1ca044999e9af89762
@@ -32234,11 +32249,20 @@
 4PLK integral.spinor_genus_count:
   hash: d7dba849781cf5fdd776d60817aa3b8fb03b7a2fc6b2120bef64bc16f820b032
   by: research preamble
+5HOY automorphisms.automorphism_group_generator_morphisms:
+  hash: 12cbebf76a9d4bfaffdb5c787259e647479cf163e825220056ed07049eff42e2
+  by: research preamble
+5HOY automorphisms.automorphism_group_order:
+  hash: 51bc80b6e07062a60e3f2fb034f1f7070406132cefbce54dbba63a71c563d5b3
+  by: research preamble
 5HOY derive:
   hash: 1c7f22e30af4aad483e61c4bae225e96f093ad816884c8a54758b88d5db71d44
   by: research preamble
 5HOY form.integer_valued:
   hash: 53dae069824919bfbdd172835a4d6648b4be802571f98484c449c65c2e5f8356
+  by: research preamble
+5HOY integral.anisotropic_primes:
+  hash: 22a74c7ec722274d21b011bcdb721b3acab1861d7f252eb1f1c98579510e44c6
   by: research preamble
 5HOY integral.elementary_primes:
   hash: d3c00240b9a87044165e228c1488a2c4df8abe4c9e47c4da914e2cb4290deb86
@@ -32248,6 +32272,15 @@
   by: research preamble
 5HOY integral.genus_symbol:
   hash: 05569172cea31a5cab23f0865332c03b27c9dc598394c96a02c26ab5be2bc6f0
+  by: research preamble
+5HOY integral.local_densities:
+  hash: 408a88f3149a42d9a96a71abc6b674fa6666aa79db52fc46ae661ff49e0ea224
+  by: research preamble
+5HOY integral.local_representations:
+  hash: c9787433698f59dedc7d94d0d2499e025ef277b56e0912bbdde4d71122591d7f
+  by: research preamble
+5HOY integral.modular_scale:
+  hash: 252f13c65e99a16d9e4c2df0c31336cce833936983f64abad71a958e1312db75
   by: research preamble
 5HOY integral.overlattice_count:
   hash: e76b6d0e2ddfb25f91d7975c6cba3ed3c3ba690d973f71bc2e1326cb730a029f

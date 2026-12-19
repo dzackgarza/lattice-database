@@ -35329,6 +35329,9 @@
 3GYM definite.automorphism_group_order:
   hash: 04ad6f0a03cde319b23a133912d633ebac4d90bd1d5e7d1d277c37f4b81ee9b2
   by: research preamble
+3GYM definite.genus_mass:
+  hash: d74694b917aa5c61bc4c0231bc4090a9d53097e84c1d962a84ef62140b6b3922
+  by: research preamble
 3GYM definite.genus_theta_series:
   hash: 37d667b2d1e703bec457e86a028b65d874a9f49e5297ea58187e301d1891933c
   by: research preamble
@@ -35572,6 +35575,9 @@
 4XVN form.integer_valued:
   hash: 3138a0b9ef37d9ec804186785d931b749017574d101e5fc091638a71bb252e2a
   by: research preamble
+4XVN integral.anisotropic_primes:
+  hash: 805c7919fe2e0172367617b470255026214c1b02425b98a6491f685b2db964b8
+  by: research preamble
 4XVN integral.elementary_primes:
   hash: 9edccca42a82108478f64a139d38745161eb64d8efebe1d42173b34e93748ac5
   by: research preamble
@@ -35580,6 +35586,15 @@
   by: research preamble
 4XVN integral.genus_symbol:
   hash: fb856e0eb9575ea56b10f97d7bdc02d84480f58ede67f05594236b1cc4b24d59
+  by: research preamble
+4XVN integral.local_densities:
+  hash: dc1b4e0f691b68f9be6a6b3106488df5c282c87bc81c6d493ea9ff46ab1432d3
+  by: research preamble
+4XVN integral.local_representations:
+  hash: 5be929b5d38571e37c9c8c2f47c4fe6134e020cb86548a401798d91f330951ea
+  by: research preamble
+4XVN integral.modular_scale:
+  hash: 1c203cd14998a5e4f8ea40aa51384f4735dd7c9be5c4cd57ad5ae5071d46a6b9
   by: research preamble
 4XVN integral.overlattice_count:
   hash: 8f44ebc81ebe084715d6507d386aeeb708ab099bcf2782d9cdeeb95d9c415dac
@@ -35683,6 +35698,9 @@
 5GZK form.integer_valued:
   hash: cf666ba6620b62836d6c71babb4aafa845142f29665f8c8a3fec0de18af833ed
   by: research preamble
+5GZK integral.anisotropic_primes:
+  hash: 6bef2eb5d030f4dc55fac10c3fec8c3955d24f6d1e8a58608d1e2eb5aebefa87
+  by: research preamble
 5GZK integral.elementary_primes:
   hash: 9fb58de39d0f2fa2a8a597023c07ebcbdd45ecd7cff973f4d0c6b600d714badc
   by: research preamble
@@ -35695,8 +35713,20 @@
 5GZK integral.hyperbolic_index:
   hash: ca7508a4b04739db4dabf299e3890322d55910a227e4dd633ca7313d7f2b4113
   by: research preamble
+5GZK integral.local_densities:
+  hash: 81bc787de2765252a48d1b507d51d1f90d5525f0ee0ff41956ab3831f92c259a
+  by: research preamble
+5GZK integral.local_representations:
+  hash: 5c4697be43bedcb4efde26a07f447370fb4ba8936be0694a5e73fc3e56329af6
+  by: research preamble
+5GZK integral.modular_scale:
+  hash: 608947de4bb77ed2e08e7ce34c4099c7f6f9e983af186c1ec864c5c6c206fb73
+  by: research preamble
 5GZK integral.overlattice_count:
   hash: 2288c731f5b7197e92b3ccf0c47558472f230b8368b27293d8c4f5c8e7f57a7c
+  by: research preamble
+5GZK integral.primitive_orbits:
+  hash: 63e9f52a2f04aa76d4d9bb6b983b1fb1f98cb494a6bdc02001c90012b6001268
   by: research preamble
 5GZK integral.spinor_genera:
   hash: af3e66ada1de410585118a9fdd652ac9eaac49de2e35ff3eac6e2cb75b66bc28
