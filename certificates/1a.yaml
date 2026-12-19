@@ -34600,6 +34600,39 @@
 4KIT integral.spinor_genus_count:
   hash: 4a73f0dfd30c6bd4ba65d17fad1ac618e64bc66e5f6b2e1a8668385924f4588a
   by: research preamble
+4KIU automorphisms.automorphism_group_generator_morphisms:
+  hash: 105bd0650004dcc7ced24e74e2aa0a82192ac7d86d4f94ca0316ad7778917d61
+  by: research preamble
+4KIU automorphisms.automorphism_group_order:
+  hash: 9c06ad7e92c84a2c22b2914f89cc7b93bc08f5dcbfebb3b84a8056f285faed3e
+  by: research preamble
+4KIU derive:
+  hash: 2668be84b55149fe1637a5ca2f3b42ca520aa9945f006d1928516553e414df51
+  by: research preamble
+4KIU form.integer_valued:
+  hash: 10bf8e539f4124b9efee4b7c3947e1a7f53c706201a5ad843ab5246694dda36f
+  by: research preamble
+4KIU integral.elementary_primes:
+  hash: f2d1892becff9d2d41ab13e7e603cbb1ec5d3e8f2c3fc6da9495ce7995134357
+  by: research preamble
+4KIU integral.genus_class_count:
+  hash: cf1ecf2fe1f7273c58d24c4fc50242ae39422d42d642f44822b356db700aa54c
+  by: research preamble
+4KIU integral.genus_symbol:
+  hash: a6a74de0b049d76fd34d0e930609c4490d78eda1182bb1babfefbbcd83e7efb5
+  by: research preamble
+4KIU integral.hyperbolic_index:
+  hash: 63088b18452b9d0bfb318ffed9559b4c6c996de06a638e8cf09661577ff881bf
+  by: research preamble
+4KIU integral.overlattice_count:
+  hash: eb24a2611eee51c16893e96df31d200d8ba8622b0532ce521a84d452224bd1bc
+  by: research preamble
+4KIU integral.spinor_genera:
+  hash: ae3c21d2e5ce09f988203df507757eb68caa120586ef49acd73a3018e64313eb
+  by: research preamble
+4KIU integral.spinor_genus_count:
+  hash: b169d1be6668cf953f7af49ebd6e81d0bcb447376d5d8bb0aa29b7b72143d20d
+  by: research preamble
 5EXX automorphisms.automorphism_group_generator_morphisms:
   hash: a5e99b05a2a382e09827bf94eafdb433fe310606910069f0d1ad386b7dfb564b
   by: research preamble
