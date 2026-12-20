@@ -27506,6 +27506,9 @@
 3OZ9 integral.primitive_orbits[O]:
   hash: 751da86a697ca6452bb392f1acc46e21bc7c0cbb064b77819ba95d6d3cdbf7ab
   seconds: 19375
+3OZ9 integral.primitive_orbits[SO+]:
+  hash: 103757fe53c1b97b6887525ac315dffb0faf7070b32965768f3f483ec8411ce2
+  seconds: 19632
 3P5J automorphisms.automorphism_group_generator_morphisms:
   hash: d688f931ec6211c5cd692f2106c2bc4447e3e76193186578a70abbeca0eaa811
   seconds: 12490
@@ -27589,9 +27592,6 @@
   hash: 257d19e75a546404928945a827b079e962df9c63d283d1fc2fad49efd946b176
   seconds: 1624
   lost: true
-48VI integral.discriminant_sequence:
-  hash: 408e998cab6bd5b6e24727f91ee4efd85080a8790e6014a2b6c2025bd419c23a
-  seconds: 19559
 48YN integral.primitive_orbits[SOtilde]:
   hash: 9e1c166422b378d94310bb7b61abeb33d8e2cd6ec2a08cf2b0a62e00dcdedc04
   seconds: 15073
@@ -27751,9 +27751,6 @@
 4Y5R integral.primitive_orbits[O+]:
   hash: fad32c09ca877856790f95f03ea3037e4a4d7c1cb4109dc153e1981e7440d305
   seconds: 19291
-4Y5R integral.primitive_orbits[SO+]:
-  hash: c53a5d63ac133af1b2b62132b3f2c4682752e9847d9c814207023ff4767c46a6
-  seconds: 19472
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
@@ -27761,6 +27758,10 @@
 52HJ integral.hyperbolic_index:
   hash: 274205a409c28c0754f6ec6e2a6e32583766bd22135b2c9abda9cb9a94d75342
   seconds: 40
+  lost: true
+552H integral.primitive_orbits[Otilde]:
+  hash: c101c5b95eb9303da04946c10dc0ca8faec2f8419e7d0da9c25568e1ef51d27f
+  seconds: 12278
   lost: true
 552H integral.primitive_orbits[SO+]:
   hash: 65e6eaccbf1c3d1e05addbb18ae1e2cd0eac3a3e11e90a31362506b202b02e0f
@@ -27814,9 +27815,6 @@
 5ED4 integral.discriminant_sequence:
   hash: 0e16bb8419843b16bbbf18706b29fb306a05d419028fdbd755d3bbab51358000
   seconds: 19467
-5ED4 integral.primitive_orbits[O+]:
-  hash: 55736cb63ecfd6a7748829c7c0907dab3ec08d70c0c92ee80b945fdff7cfdace
-  seconds: 19544
 5ED4 integral.primitive_orbits[O]:
   hash: b33c0a74a74ec07c996a221a41beb122b584c0abc22dcf002fb73f4ef789d15d
   seconds: 19461
