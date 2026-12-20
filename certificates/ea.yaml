@@ -31219,6 +31219,12 @@
 5NTJ integral.spinor_genus_count:
   hash: 6d85916be7667fabf1aa83ec7e8419b26176b26d39269b4bfb8f12a4f29b978f
   by: research preamble
+5SWX automorphisms.automorphism_group_generator_morphisms:
+  hash: 74e892401ae96a8cfc257f450690954e35661ea03856cf2c8d4af37d22d6eaef
+  by: research preamble
+5SWX automorphisms.automorphism_group_order:
+  hash: c2af2bf9d95da99d184e088308869047d4185dabeff5949f3dd68197500046cf
+  by: research preamble
 5SWX derive:
   hash: 57a62bea2086106e8efaf41b5d0488691b21fa693f99270a1283125a671191f7
   by: research preamble
@@ -31233,6 +31239,18 @@
   by: research preamble
 5SWX integral.genus_symbol:
   hash: fcd978782f46570c0dff99a5eac2eddb895821fedaf9c006fb109e2ba9977448
+  by: research preamble
+5SWX integral.hyperbolic_index:
+  hash: d729832073608cf553a9b972aa874e555bb3650a5c956ff082a7131daa6ff002
+  by: research preamble
+5SWX integral.overlattice_count:
+  hash: 890f84727722572312772237c2d900e7747abc021684281c1c386d28215c6dbd
+  by: research preamble
+5SWX integral.spinor_genera:
+  hash: f9b650ad8b5f9bf590a7260b85f94b289780cc8feed7c9706748cd8d2e80dd9b
+  by: research preamble
+5SWX integral.spinor_genus_count:
+  hash: 93d70eef9f0d671b97442256d79ad3a7c11393df0f3248fd9da7bd778570f774
   by: research preamble
 5VNN automorphisms.automorphism_group_generator_morphisms:
   hash: 1248e00fd6eb8545938c509a39e1f22978ef9a96eccd06a65c19d62e293c107b
