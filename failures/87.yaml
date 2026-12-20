@@ -11224,6 +11224,44 @@
     database_revision: 52fd4186a456dd5fc4d8e3bce878e1bdb41f16d1
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
+48VI integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: 408e998cab6bd5b6e24727f91ee4efd85080a8790e6014a2b6c2025bd419c23a
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 4
+      - -6
+    - - 0
+      - 0
+      - 0
+      - -6
+      - 12
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19559.0
+    recorded_at: 2026-12-20 15:09:56.491854+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50607779917/attempts/1
+    database_revision: e910c84674e8d5c7a64d80b292e6c8e693415aad
+    research_revision: cac881d127480f6c6451e7fc89768f3eb11bf5c7
+  notes: []
 48VI integral.hyperbolic_index:
   disposition: open
   attempts:
