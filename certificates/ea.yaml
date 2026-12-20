@@ -31219,6 +31219,21 @@
 5NTJ integral.spinor_genus_count:
   hash: 6d85916be7667fabf1aa83ec7e8419b26176b26d39269b4bfb8f12a4f29b978f
   by: research preamble
+5SWX derive:
+  hash: 57a62bea2086106e8efaf41b5d0488691b21fa693f99270a1283125a671191f7
+  by: research preamble
+5SWX form.integer_valued:
+  hash: 7ff0863c35ffc5e366c8cb2efc0501697852315a8140a2135fa7a64ca92661de
+  by: research preamble
+5SWX integral.elementary_primes:
+  hash: 40fb2613f799776fda6ecc69a602727f8e8de5d82db99241a27ff1afed7ec6a7
+  by: research preamble
+5SWX integral.genus_class_count:
+  hash: 1237890d940b3408946343915be74aa164f5a63b94a63e1ef3a9b3b02fe01dfb
+  by: research preamble
+5SWX integral.genus_symbol:
+  hash: fcd978782f46570c0dff99a5eac2eddb895821fedaf9c006fb109e2ba9977448
+  by: research preamble
 5VNN automorphisms.automorphism_group_generator_morphisms:
   hash: 1248e00fd6eb8545938c509a39e1f22978ef9a96eccd06a65c19d62e293c107b
   by: research preamble

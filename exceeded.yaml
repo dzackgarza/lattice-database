@@ -27917,10 +27917,6 @@
   killed_by: memory
   peak_bytes: 13273645056
   limit_bytes: 1675939840
-5OTK integral.overlattice_count:
-  hash: 3ef9769bcec44ed8d72fcb66ac8c86258e0acccdf88d03c44ba13a393bf1a4b5
-  seconds: 395
-  lost: true
 5PX9 definite.automorphism_group_generator_morphisms:
   hash: 26a5564acade76f030b21c69ad59dc3d1ba76204460dfd3ca3eef6a2e7ba2dda
   seconds: 18857
@@ -27930,6 +27926,10 @@
 5RR1 integral.primitive_orbits[SOtilde]:
   hash: 2b2f37ca731c7f2c974be88ea8d147c4f3c85c99adec5cb66a320253d297072a
   seconds: 19709
+5SWX integral.overlattice_count:
+  hash: 266a1bfabd6d244cb8d3282a02fffa5125bca3960e1ba513cb65c5352152b8c6
+  seconds: 93
+  lost: true
 5T70 definite.automorphism_group_generator_morphisms:
   hash: 5e54001a7d2081f638e7e5ee55874019b01b89e4ce3b4083b799844b784fc667
   seconds: 15504

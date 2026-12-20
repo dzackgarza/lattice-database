@@ -33034,6 +33034,12 @@
 5MLC integral.spinor_genus_count:
   hash: 4a2828f6fb8a875f1e205b8b78a0d8e796d550bafa8a2315f95f66d270430df5
   by: research preamble
+5OTK automorphisms.automorphism_group_generator_morphisms:
+  hash: 4ebe2106e5878947e1319474363dd21041c887f2d60ee8949610a4584084fa80
+  by: research preamble
+5OTK automorphisms.automorphism_group_order:
+  hash: bc6319372f2131ca649788bf812f59600d1ac7a337bbb2c5d4ecc1fb2d83aa57
+  by: research preamble
 5OTK derive:
   hash: acc7cccaaf3e594a6b17913fb038cd4207e77022a557e4f598963cabbe013a37
   by: research preamble
@@ -33048,4 +33054,16 @@
   by: research preamble
 5OTK integral.genus_symbol:
   hash: a6d591b9651219152d9acdbdb6ac9ace21234bf1127976d0c3511183469fb487
+  by: research preamble
+5OTK integral.hyperbolic_index:
+  hash: bd353ea2e73c93c9c5fcae94fa422b09d6298970056c1b17b1e23c387348ad4c
+  by: research preamble
+5OTK integral.overlattice_count:
+  hash: f01f54f941b3243401fad15b7ab23328d9c5ebd9c5a4a9a3ea835a2cebc00b5d
+  by: research preamble
+5OTK integral.spinor_genera:
+  hash: d40869d984b94d5df126bad19e79c29bc1e2922dc38f3e7a01f8130a134b09f3
+  by: research preamble
+5OTK integral.spinor_genus_count:
+  hash: 89ba2674020a290783ffe7a4af25ec89cdee5b8fb7db7fca200d96b9f525140e
   by: research preamble
