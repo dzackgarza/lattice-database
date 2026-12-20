@@ -27471,6 +27471,13 @@
   killed_by: memory
   peak_bytes: 312324096
   limit_bytes: 1675943526
+3IDJ worker:
+  hash: b467a8266f75f084ce701a93b1936360d1d7f532f2e7be5e893c2ed2d3a1f750
+  seconds: 0
+  lost: true
+  killed_by: memory
+  peak_bytes: 294772736
+  limit_bytes: 1675939840
 3IDU worker:
   hash: d73ca5120b87f0fbaa701666365849f6e90ddec8f6ee2f417b7d6f7d768540c3
   seconds: 0
