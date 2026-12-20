@@ -12,6 +12,7 @@ certifications:
   integral.spinor_genus_count: 7ec6dbe7c4e372c9a0c08b11e4cf1b30c3b9d2e1efa5e206391c3d0881c789d9
   integral.spinor_genera: 70001b692fcdc0129661263fa4a0165f3c6069e8d8176e027366419067f0072e
   integral.hyperbolic_index: 3f7fc6873419684243ae146a249c3ee097518a458ec812874ab17e8a1080ccf6
+  integral.discriminant_form: 65d36d9e50025c353073aeffdbdf1c8f6c778736de00ba2ff2a0f08e596065a9
 rank: 5
 gram_tensor:
 - [-2, 0, 0, 0, 0]
@@ -42,6 +43,10 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 1
+  discriminant_form:
+    orthogonal_group_order: 12
+    isotropic_classes: 1
+    isotropic_orbits: 1
 indefinite:
   isotropic: true
 morphisms: []
