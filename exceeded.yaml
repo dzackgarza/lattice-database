@@ -27747,7 +27747,7 @@
   lost: true
 552H integral.primitive_orbits[Otilde]:
   hash: c101c5b95eb9303da04946c10dc0ca8faec2f8419e7d0da9c25568e1ef51d27f
-  seconds: 1424
+  seconds: 3244
   lost: true
 552H integral.primitive_orbits[SO+]:
   hash: 65e6eaccbf1c3d1e05addbb18ae1e2cd0eac3a3e11e90a31362506b202b02e0f
@@ -27858,20 +27858,6 @@
 5FP0 integral.primitive_orbits[O]:
   hash: e5d43a46e63e0e61298b05ba9e6f4694db8b60ff22d52bea0a96ff9990c32260
   seconds: 19439
-5I25 definite.automorphism_group_generator_morphisms:
-  hash: c8405ca41c5cf5960d811baa9b176ad839fee01afa5bca338f491f60a0116304
-  seconds: 46
-  lost: true
-  killed_by: memory
-  peak_bytes: 12648984576
-  limit_bytes: 1675939840
-5I25 definite.automorphism_group_order:
-  hash: e803f8c11bcfd2c06f33b5c5ad4ac139a01d3cb75bc5ef37eea48c14d399dbd3
-  seconds: 81
-  lost: true
-  killed_by: memory
-  peak_bytes: 12648984576
-  limit_bytes: 1675939840
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
