@@ -19472,55 +19472,6 @@
     database_revision: fbe131e1903ea50969c6a8d5f7a1299b3ab65961
     research_revision: 98171a342b750bd9a1a1c51f570e9e93c0e37ea0
   notes: []
-3LAP integral.primitive_orbits[SO+]:
-  disposition: open
-  attempts:
-  - hash: 10b084224af2262cc1e53d060ee1aa1610fbb8536fd3bca55eca596d115e7583
-    gram_tensor:
-    - - 1
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-    - - 0
-      - 1
-      - 0
-      - 0
-      - 0
-      - 0
-    - - 0
-      - 0
-      - 1
-      - 0
-      - 0
-      - 0
-    - - 0
-      - 0
-      - 0
-      - -1
-      - 0
-      - 0
-    - - 0
-      - 0
-      - 0
-      - 0
-      - -1
-      - 0
-    - - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - -2
-    reason: worker or runner lost (recovered from exceeded.yaml)
-    stderr: ''
-    seconds: 10497.0
-    recorded_at: 2026-12-21 20:19:22.266978+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/50884727512/attempts/1
-    database_revision: 025c418049ec97d6e63737df751688b4cedc73fb
-    research_revision: cac881d127480f6c6451e7fc89768f3eb11bf5c7
-  notes: []
 3NF2 integral.hyperbolic_index:
   disposition: open
   attempts:
