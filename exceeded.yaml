@@ -28038,6 +28038,10 @@
 64J3 definite.automorphism_group_order:
   hash: 2f2053fa728405e9ea3b6ca7be8b6684676a5000199a1326c9bcd2fc66a8c169
   seconds: 19385
+64KJ integral.discriminant_sequence:
+  hash: 2f2b6c7f15de50e167244dc6b100615b7edf1aae1c69b2f213bfb5d1eec9fbb3
+  seconds: 128
+  lost: true
 66NC definite.automorphism_group_generator_morphisms:
   hash: d045b467b278d99a904875d1903c4d606ba03fa478a85f1dd2e6066c4341ad31
   seconds: 601
