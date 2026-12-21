@@ -33271,3 +33271,93 @@
 5VVR integral.spinor_genus_count:
   hash: 6cb9b3dd5dbcb7ac308d81e8dadfdeabd66f3d9eba87550242c1c98f8b55cfd1
   by: research preamble
+66T4 definite.automorphism_group_generator_morphisms:
+  hash: 6b3f4bb1df574e3b6bcdc576ae39599ba8920c4cf0a16294b6672cabf7406991
+  by: research preamble
+66T4 definite.automorphism_group_order:
+  hash: ee60de2e8d623585ffaa0ded179dd1af0f4688c7da5dccfe296d37707f84ee2e
+  by: research preamble
+66T4 definite.genus_mass:
+  hash: 6a0e7e9da65cc69957c776f7ce90e32100be25e89a459f9c2efbf0155d860e48
+  by: research preamble
+66T4 definite.genus_theta_series:
+  hash: fd0ef7c623d919d8e882102981fce10a05b8931709980b7a1931839a7b29515a
+  by: research preamble
+66T4 definite.theta_series_cuspidal_component:
+  hash: 7ad841400b6216a4f658603c45c9eee185d943d1402250a5e9293726feab45e4
+  by: research preamble
+66T4 derive:
+  hash: 7472476b55dfff77712878632c45e9eee55a74b1112b80309da1ab80737ac9dc
+  by: research preamble
+66T4 form.integer_valued:
+  hash: a83dc85dae6e34011d8aae27a63411cc8c9d6113a280cfa4f5a0843b593c4f7a
+  by: research preamble
+66T4 integral.discriminant_form:
+  hash: 2eef23ed5e1a9c4efe598bf5590a2572ad8b7455f2f1757678f1eb76b64a2123
+  by: research preamble
+66T4 integral.discriminant_orbits:
+  hash: d06aab70f52810f535011610647702945cc489559b7f8323283e760cde2650b8
+  by: research preamble
+66T4 integral.discriminant_sequence:
+  hash: f4a3cf2e9cbc9f04d392200e48ed422285832eb0eb9dc906d0b1ac0b4397b238
+  by: research preamble
+66T4 integral.elementary_primes:
+  hash: 3de7ac52f450478b83bbf4f4a7083dfe2ac5ce5bef92d846d1f47a86162cce85
+  by: research preamble
+66T4 integral.genus_class_count:
+  hash: 4b1afa6bbd789144abc24d154f4b5ce0e44812a63bd78323e89c1a2f6a07fbbd
+  by: research preamble
+66T4 integral.genus_symbol:
+  hash: 343759ee74ce809a426a9f02a3204ebb00fbf79d0e794e5625540ab808319711
+  by: research preamble
+66T4 integral.hyperbolic_index:
+  hash: 94509a70dc50ba1cdc6977d3fc26b2c49d8b950601590f4e2e79304ce6b52e48
+  by: research preamble
+66T4 integral.modular_scale:
+  hash: 263a22b57ad5ac59d79791b376d33ccce7a348c51d845aa0729c4ca2ca2b2768
+  by: research preamble
+66T4 integral.overlattice_count:
+  hash: e0d1a157713b055a8de2d1f6a96c1a90904331e38266d42fa22be29e8f211cfa
+  by: research preamble
+66T4 integral.primitive_orbits:
+  hash: b4b248457f81618ac9a9289300a37b860504e8333ad99545c8d39e0c46279a6d
+  by: research preamble
+66T4 integral.spinor_genera:
+  hash: c5d03734bd543ba4e108654ef5b627fa2557c04d77b7ebf0049f28e75efc8241
+  by: research preamble
+66T4 integral.spinor_genus_count:
+  hash: fe2a0d4673c46288401d0f0f6d45f9a1548c43c2cef93ad8b1c3fae5902e84c0
+  by: research preamble
+67X0 automorphisms.automorphism_group_generator_morphisms:
+  hash: cebd754f935d6a66dce57a2ff1caf77c5ce95f8233e7b289097c6299af8aff2e
+  by: research preamble
+67X0 automorphisms.automorphism_group_order:
+  hash: f9258daea12012bfb2f6738838470c6a71559d80a5860e83ec10b2878f8bd68b
+  by: research preamble
+67X0 derive:
+  hash: 2c147bc7a0e2f37768dc64dd667a0fe48df6c81e8aee7a464b101e8e15653955
+  by: research preamble
+67X0 form.integer_valued:
+  hash: 7031a1a72ee6f6ce91cf58c7370fc61a012e33e46cf40f06a50527489687cbd3
+  by: research preamble
+67X0 integral.elementary_primes:
+  hash: 58b197d6f54e2869fb4897ea791b97869dde2e367a66c63f9429bd5bbfbb525c
+  by: research preamble
+67X0 integral.genus_class_count:
+  hash: ced92cea2bb9102a38adc6ca4ae8e0541a6e511e25e8ea271e12386a8c4cbd24
+  by: research preamble
+67X0 integral.genus_symbol:
+  hash: 678998170a079cdbfac8fb1dad6b25569a0e2aff47a64c941f61ebb983348407
+  by: research preamble
+67X0 integral.hyperbolic_index:
+  hash: e85f1f4ca641c936bcec93eda85e3a67038fb88b61cc5507604192d39714998e
+  by: research preamble
+67X0 integral.overlattice_count:
+  hash: 4e8162452bbc4352c7dbb9b19b653e0b5c9c49c23f8546b775c43df24ec1b4c2
+  by: research preamble
+67X0 integral.spinor_genera:
+  hash: 0d06a66215cb94e6a14963b4268c6bfc617ef722f49010a606f3c491688a9b2b
+  by: research preamble
+67X0 integral.spinor_genus_count:
+  hash: e27292f61e8e1ec3af9090b7e1dfe1a2a9d73c6273f11a71075604740f0dbe7a
+  by: research preamble
