@@ -27534,6 +27534,10 @@
 3T5C integral.primitive_orbits[SO+]:
   hash: 23da27895434ebd022aed50de9df1fb733cd183637ccdb40a4b006e482f3b8d3
   seconds: 19488
+3T5C integral.primitive_orbits[SOtilde+]:
+  hash: a07978b61dd3e1d6abb9d8f8935fa5ed4d5135fc7a42ccd336a6567df33fef68
+  seconds: 12492
+  lost: true
 3T5C integral.primitive_orbits[SOtilde]:
   hash: db9ad1dcd0cde38ed2d58c97da4dd26806b1ff4e2b3252ae6b8e3c9a80eec07a
   seconds: 19623
@@ -27596,9 +27600,6 @@
 48VI integral.discriminant_sequence:
   hash: 408e998cab6bd5b6e24727f91ee4efd85080a8790e6014a2b6c2025bd419c23a
   seconds: 19559
-48VI integral.primitive_orbits[O]:
-  hash: 225a40ee6dcd7afbf59623d9856ba8ab4f645474be2897f9195973d090c0251b
-  seconds: 19593
 48YN integral.primitive_orbits[SOtilde]:
   hash: 9e1c166422b378d94310bb7b61abeb33d8e2cd6ec2a08cf2b0a62e00dcdedc04
   seconds: 15073
