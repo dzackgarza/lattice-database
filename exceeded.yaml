@@ -27594,7 +27594,7 @@
   seconds: 19559
 48VI integral.primitive_orbits[O]:
   hash: 225a40ee6dcd7afbf59623d9856ba8ab4f645474be2897f9195973d090c0251b
-  seconds: 1637
+  seconds: 3452
   lost: true
 48YN integral.primitive_orbits[SOtilde]:
   hash: 9e1c166422b378d94310bb7b61abeb33d8e2cd6ec2a08cf2b0a62e00dcdedc04
@@ -28009,10 +28009,6 @@
 5ZNM integral.discriminant_sequence:
   hash: cbe793f19080379b5ff1923cf8b0a2ff7f539d7df2297a4d8105c0750fd24ff6
   seconds: 19446
-5ZNM integral.primitive_orbits[O+]:
-  hash: 11e91f43bf74c3a260833071292a0ada8865ad1c545bf20aeecbd9351e0b7ab9
-  seconds: 3445
-  lost: true
 5ZNM integral.primitive_orbits[O]:
   hash: c04e21fb694801f8f649776662fdbed430cb405bbbda67d51b56bffcd8473479
   seconds: 19280
