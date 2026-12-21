@@ -27499,13 +27499,6 @@
   killed_by: memory
   peak_bytes: 306155520
   limit_bytes: 1675943116
-3IDY worker:
-  hash: 0a2fc20f565b943e2497c341486b4950004d039af30ac1486dc452a89386f6a6
-  seconds: 0
-  lost: true
-  killed_by: memory
-  peak_bytes: 294588416
-  limit_bytes: 1675939840
 3IEA integral.hyperbolic_index:
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
@@ -27520,6 +27513,9 @@
 3OZ9 integral.primitive_orbits[O]:
   hash: 751da86a697ca6452bb392f1acc46e21bc7c0cbb064b77819ba95d6d3cdbf7ab
   seconds: 19375
+3OZ9 integral.primitive_orbits[Otilde]:
+  hash: 4939591ef99c98d008b84f8a009610512b6b80738b6038b7a89ca23173c46327
+  seconds: 19442
 3P5J automorphisms.automorphism_group_generator_morphisms:
   hash: d688f931ec6211c5cd692f2106c2bc4447e3e76193186578a70abbeca0eaa811
   seconds: 19620
@@ -27528,7 +27524,7 @@
   seconds: 19643
 3P5J integral.discriminant_sequence:
   hash: e5faae2ee281f86e1bfa5f91ed4c62214e6e9022a717dde01508ad529eb2cbae
-  seconds: 16118
+  seconds: 17903
   lost: true
 3T5C automorphisms.automorphism_group_generator_morphisms:
   hash: 350c650bd03f4366b3362c905aa6ac6ca3b51ca815acb4a77cbbce9567c405e4
@@ -27611,9 +27607,6 @@
 48VI integral.discriminant_sequence:
   hash: 408e998cab6bd5b6e24727f91ee4efd85080a8790e6014a2b6c2025bd419c23a
   seconds: 19559
-48VI integral.primitive_orbits[O]:
-  hash: 225a40ee6dcd7afbf59623d9856ba8ab4f645474be2897f9195973d090c0251b
-  seconds: 19593
 48YN integral.primitive_orbits[SOtilde]:
   hash: 9e1c166422b378d94310bb7b61abeb33d8e2cd6ec2a08cf2b0a62e00dcdedc04
   seconds: 15073
@@ -27779,6 +27772,9 @@
 4Y5R integral.primitive_orbits[O+]:
   hash: fad32c09ca877856790f95f03ea3037e4a4d7c1cb4109dc153e1981e7440d305
   seconds: 19291
+4Y5R integral.primitive_orbits[Otilde]:
+  hash: 94688cee7987fb88b572b3419375adccff57283bf48648daceb7efed7a6a65ac
+  seconds: 19394
 4Y5R integral.primitive_orbits[SO+]:
   hash: c53a5d63ac133af1b2b62132b3f2c4682752e9847d9c814207023ff4767c46a6
   seconds: 19472
@@ -28018,9 +28014,6 @@
 5ZNM integral.discriminant_sequence:
   hash: cbe793f19080379b5ff1923cf8b0a2ff7f539d7df2297a4d8105c0750fd24ff6
   seconds: 19446
-5ZNM integral.primitive_orbits[O+]:
-  hash: 11e91f43bf74c3a260833071292a0ada8865ad1c545bf20aeecbd9351e0b7ab9
-  seconds: 19581
 5ZNM integral.primitive_orbits[O]:
   hash: c04e21fb694801f8f649776662fdbed430cb405bbbda67d51b56bffcd8473479
   seconds: 19280
