@@ -31636,6 +31636,9 @@
 3T5C form.integer_valued:
   hash: 4c928f9123eaeb018f4487eb3e0baa99e7e83f9ea37a27e48209b208b1fe7339
   by: research preamble
+3T5C integral.anisotropic_primes:
+  hash: 54e2667d27739d28595e2367c03360315e942273de1eae023da290d0269a5591
+  by: research preamble
 3T5C integral.elementary_primes:
   hash: 88f28c70d1075ceb03f4137312cc8eb2b06608ac67c43c435d38a73ba5d50d9c
   by: research preamble
@@ -31644,6 +31647,15 @@
   by: research preamble
 3T5C integral.genus_symbol:
   hash: 0e5b54d0e11223f3d0201afc48376ec05e4164df92fa0fd40b72e7092e5fb50d
+  by: research preamble
+3T5C integral.local_densities:
+  hash: 3a94ada4d82e0076699843b542d0dbdf3c848b98d936ec23f30b8fcd4b614ace
+  by: research preamble
+3T5C integral.local_representations:
+  hash: 4c31b658f90d6ff2d3e07f7cd046185aefae544cd5999f0a712e8545f107c7ab
+  by: research preamble
+3T5C integral.modular_scale:
+  hash: 62dcf61228d51110962bd9a1b694c072a7463539f5d8e65197b47862393e7541
   by: research preamble
 3T5C integral.overlattice_count:
   hash: f61d5e29c4d591bf67ef89110defd294875ce0918cde7f1555f550da2c3d5c71
