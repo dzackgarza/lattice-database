@@ -27779,6 +27779,10 @@
 552H integral.primitive_orbits[SO+]:
   hash: 65e6eaccbf1c3d1e05addbb18ae1e2cd0eac3a3e11e90a31362506b202b02e0f
   seconds: 19104
+552H integral.primitive_orbits[SOtilde]:
+  hash: 3e25b852f2762b97a6b6bda6deea032874ab8ba2851cb574f5277bffb323f73c
+  seconds: 1484
+  lost: true
 56GR automorphisms.automorphism_group_generator_morphisms:
   hash: 9db5522682c7ad24ec9140567c17dec313481c9df48f2acc98b7c52a3273d561
   seconds: 19345
