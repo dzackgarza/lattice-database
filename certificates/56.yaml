@@ -32389,6 +32389,9 @@
 4QVG form.integer_valued:
   hash: 6ac2792eefddc1c3e5b0d9de9bcd67481c28600a29d0dbe7967380f96934f1c6
   by: research preamble
+4QVG integral.anisotropic_primes:
+  hash: 67f1072b61cfe50401be3e0256f32992ff52f9cf8a0368f98113b405798baf6c
+  by: research preamble
 4QVG integral.elementary_primes:
   hash: 6780a8c7eb11173eae2da6563a3a9fae402e9b8dae4997c8c98a68709fc13b6d
   by: research preamble
@@ -32397,6 +32400,15 @@
   by: research preamble
 4QVG integral.genus_symbol:
   hash: 26ee292690b60bba2094350d9e102180ffd6745257ddbc7077e7db604398753a
+  by: research preamble
+4QVG integral.local_densities:
+  hash: 3ce80c162f187efe4046ef4d78019750cf6afc4ceed65f0a0b2d7b1c572013ef
+  by: research preamble
+4QVG integral.local_representations:
+  hash: e1f101af4cc06691e33f4b3b3faa608add74e0c4620324dbf60b87db22fc4ce6
+  by: research preamble
+4QVG integral.modular_scale:
+  hash: 1387b2aebdf724ee2e0ba37bc3d11d5a1945f9f1bbc139f3e6e3d4693a73b948
   by: research preamble
 4QVG integral.overlattice_count:
   hash: 2e584bd9623e96a22e6a032b33179e98bb21af16f7f20a19af2b3fa0da1eb79e
