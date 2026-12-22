@@ -34363,11 +34363,23 @@
 3H1I definite.genus_mass:
   hash: 3f94de43baacd3e9ea6207f314b1530a8fb428edba0a04ca431820bd76c914e7
   by: research preamble
+3H1I definite.genus_theta_series:
+  hash: abebe5dc59b9f8ea399c461fa33761a0e02080b86a9048f0a4727f6f9a3f1de9
+  by: research preamble
+3H1I definite.siegel_eisenstein_coefficients:
+  hash: ab3ce37f2f6678df29f191515a9c20ec4e788ea776ea6f2607fedcb3e49235df
+  by: research preamble
+3H1I definite.theta_series_cuspidal_component:
+  hash: ca5397dc0d62b7b42c00ce834b4c49e6f9a6e73bb2c188de951530d70e6569d9
+  by: research preamble
 3H1I derive:
   hash: 42021020638f6718021f7fafbf238fed9bdd67cd304801b08783a9605afdd000
   by: research preamble
 3H1I form.integer_valued:
   hash: 151de71b2054e1561e8676ee8c409cba0fe9be1ce4d878e3399e0b42c7bfdcb5
+  by: research preamble
+3H1I integral.anisotropic_primes:
+  hash: da9bfab3e38279dba4e1e0db515a0c9840d8c8074fcc652bffdfe9bf1bb21bb3
   by: research preamble
 3H1I integral.elementary_primes:
   hash: a59bca766994c3cb826fbf9f7a3e0b8f5dcd0ed1c63a1a8dd44ae0e264633fd3
@@ -34380,6 +34392,18 @@
   by: research preamble
 3H1I integral.hyperbolic_index:
   hash: 837ddd5512df4f47904bcb59b62a427c088ef3c7a36d157c0d6c59c1e59737b4
+  by: research preamble
+3H1I integral.local_densities:
+  hash: 7d1e0a156fdfd30e28b9fee9d950e41f7ad0bea35eebfb465bc8de5171545598
+  by: research preamble
+3H1I integral.local_representations:
+  hash: b3bfa1f404883f29299290cdfb07a38acdf3615279dd7dcf67524e2ee462e34b
+  by: research preamble
+3H1I integral.modular_scale:
+  hash: 8fe24ec5650eb2d08a137717a7b99d3e30257ecfba93e62e53d42d0fa3cd44a3
+  by: research preamble
+3H1I integral.primitive_orbits:
+  hash: b9e12b54b086e371d4cb920413970d55d9f3755f52c7696805b3ed08a056fa07
   by: research preamble
 3H1I integral.spinor_genera:
   hash: 940584905f0e2c212fd0238016302cbaddf3e8a1fd625a05c9a7c1c8e4fb943c
