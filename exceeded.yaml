@@ -27732,6 +27732,10 @@
 4QR5 integral.discriminant_sequence:
   hash: e88c3c23e3ab1c6c5cf4f0cb36b148daedbad3408b79fb57662eaf40a05eb26a
   seconds: 19367
+4QR5 integral.primitive_orbits[O+]:
+  hash: 5bb1b97ca8db5883378b9d2709c056a8005ef1a6d13cb08f6bd8729a718e55ff
+  seconds: 1607
+  lost: true
 4QR5 integral.primitive_orbits[O]:
   hash: 2523c130417bca891cca27a6c023141361b42d5316e5049b785801cfa1356774
   seconds: 19128
