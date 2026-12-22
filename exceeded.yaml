@@ -27302,10 +27302,6 @@
   hash: c23785fb2868e933073edd1d9beabb40a4a58bbe698ba25b46f03809cd96df7f
   seconds: 12577
   lost: true
-3GZG integral.discriminant_sequence:
-  hash: c889d107a30d4a44fdbd4e86bf595b527ade3cb258c460c06502025e9ab2aff8
-  seconds: 17796
-  lost: true
 3H0Q integral.discriminant_orbits:
   hash: a5a8ff9c160d04cb510c86718b7e2a4577e2169234acf2711f769247b33587de
   seconds: 19471
@@ -27506,6 +27502,9 @@
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
   lost: true
+3LAP integral.primitive_orbits[Otilde]:
+  hash: 131959fc6aeefc525a77f0c0391c30fdcccf205d9cfba614f547083cb8b7219c
+  seconds: 19338
 3OZ9 integral.discriminant_sequence:
   hash: d0d5f299e4319420d5742bc8b91554fcaebeb185873c0e53df54aef616f455c4
   seconds: 19567
@@ -27834,9 +27833,6 @@
 5ED4 integral.primitive_orbits[O]:
   hash: b33c0a74a74ec07c996a221a41beb122b584c0abc22dcf002fb73f4ef789d15d
   seconds: 19461
-5ED4 integral.primitive_orbits[SO+]:
-  hash: fcf19d68a4d0ce750d9a0227f86ab68b546bb50899176340ad00d5e5297b5cf6
-  seconds: 19603
 5ED4 integral.primitive_orbits[SO]:
   hash: 1b63bdfd1b498d8b374bdb98d4886a9f3ffaf4d41962de9064b9a1654f8385c5
   seconds: 19139
@@ -27891,9 +27887,6 @@
 5FP0 integral.primitive_orbits[O]:
   hash: e5d43a46e63e0e61298b05ba9e6f4694db8b60ff22d52bea0a96ff9990c32260
   seconds: 19439
-5FP0 integral.primitive_orbits[Otilde+]:
-  hash: f7e094621e7e2b4e783f4c6afaaa55a40dfea935a4476f540dd7088ec4aca19f
-  seconds: 19284
 5FP0 integral.primitive_orbits[Otilde]:
   hash: abccf030261e1ce7013e910e1c85b632bda65d606eac3ef50883a522654bf339
   seconds: 19444
@@ -28024,6 +28017,9 @@
 5ZNM integral.primitive_orbits[O]:
   hash: c04e21fb694801f8f649776662fdbed430cb405bbbda67d51b56bffcd8473479
   seconds: 19280
+5ZNM integral.primitive_orbits[SO]:
+  hash: 716485ed8dd34faffe6b66053918e7bb534729427d03712ba73fa847a0a3089c
+  seconds: 19377
 607Z definite.automorphism_group_generator_morphisms:
   hash: 3585435ba1edf8d36b0b4eb0ed9748f8e2aededb12a489f8b64c8bd30481162e
   seconds: 18569
