@@ -27502,13 +27502,6 @@
   killed_by: memory
   peak_bytes: 306155520
   limit_bytes: 1675943116
-3IE4 worker:
-  hash: cacaa10c880735ea6839c11db7ed5ada9fc099efe43f13689e875a8bf365c7aa
-  seconds: 0
-  lost: true
-  killed_by: memory
-  peak_bytes: 292564992
-  limit_bytes: 1675939840
 3IEA integral.hyperbolic_index:
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
@@ -27746,7 +27739,7 @@
   seconds: 19567
 4OXG integral.primitive_orbits[SO+]:
   hash: ee1f449060788709cc2b4c683f91b3c77d1566362330e70b2f1b05eb0e87d003
-  seconds: 8783
+  seconds: 10600
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
@@ -27919,18 +27912,9 @@
 5FP0 integral.primitive_orbits[O]:
   hash: e5d43a46e63e0e61298b05ba9e6f4694db8b60ff22d52bea0a96ff9990c32260
   seconds: 19439
-5FP0 integral.primitive_orbits[Otilde+]:
-  hash: f7e094621e7e2b4e783f4c6afaaa55a40dfea935a4476f540dd7088ec4aca19f
-  seconds: 19284
 5FP0 integral.primitive_orbits[Otilde]:
   hash: abccf030261e1ce7013e910e1c85b632bda65d606eac3ef50883a522654bf339
   seconds: 19444
-5H0Q automorphisms.automorphism_group_generator_morphisms:
-  hash: 644fc42ad8d1bd9ac59f7e291f8b5d0617f40007bc831f2970878ab8171d32a6
-  seconds: 19233
-5H0Q automorphisms.automorphism_group_order:
-  hash: 7c4ef07a8b5e82c4d10000e6422bcbb7bd1154e2ef8e87e9357560ae4044eac4
-  seconds: 19265
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
