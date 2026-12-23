@@ -22616,3 +22616,52 @@
     database_revision: fc1b84ac144318250c9c6a1a452abb65ee50c86b
     research_revision: cac881d127480f6c6451e7fc89768f3eb11bf5c7
   notes: []
+6H7X integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: f744b3d703b13ec8bfbb89d41e5c68e1a14238ab1216c01ee1cee0bcc8a2109f
+    gram_tensor:
+    - - -4
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 2
+      - -4
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 4
+      - -2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 4
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 4
+      - -2
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+      - 4
+    reason: memory exhausted
+    stderr: ''
+    seconds: 6255.360368088002
+    recorded_at: 2026-12-23 20:59:35.110601+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51307865671/attempts/1
+    database_revision: bd13424048d22d438473bcd15d5847b30b120a0c
+    research_revision: bafe00b9ffa251247c62a4cffd15a0bd4f015d8c
+  notes: []
