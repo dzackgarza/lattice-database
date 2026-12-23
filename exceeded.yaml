@@ -27785,6 +27785,10 @@
 4Y5R integral.primitive_orbits[SO+]:
   hash: c53a5d63ac133af1b2b62132b3f2c4682752e9847d9c814207023ff4767c46a6
   seconds: 19472
+4Y5R integral.primitive_orbits[SOtilde]:
+  hash: 78e389cd23e48ea435e522a72c2fdfb0c947997de6ffed251069ab7f5a250e0a
+  seconds: 8796
+  lost: true
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
