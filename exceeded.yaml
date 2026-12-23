@@ -27517,6 +27517,10 @@
 3P5J integral.discriminant_sequence:
   hash: e5faae2ee281f86e1bfa5f91ed4c62214e6e9022a717dde01508ad529eb2cbae
   seconds: 19619
+3P5J integral.primitive_orbits[O+]:
+  hash: 7cdfe90f06475f870290165f0a37643012989f844dc66b5b8c1419b05cd6d2bc
+  seconds: 1608
+  lost: true
 3RUY definite.automorphism_group_generator_morphisms:
   hash: f7e57379f960177851285b962091cfa4ed8e71f0bef46433538e0317dbfcf91c
   seconds: 105
