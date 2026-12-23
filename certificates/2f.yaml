@@ -37582,6 +37582,30 @@
 3QQC integral.spinor_genus_count:
   hash: accdc9e2c43cd6e60e468693ef02d027add8b9689544c978ee919f5e1e8b7756
   by: research preamble
+45HM derive:
+  hash: 2be735d2f25938f69613d3ce656fd715ec53970ed4c2e8fa74f2ab2a3b861117
+  by: research preamble
+45HM form.integer_valued:
+  hash: b7de0e60af108040b5ff1668c57181f090da527364873467e82f5c8db629bb5f
+  by: research preamble
+45HM integral.elementary_primes:
+  hash: 0b124db58c163591b5758fdc9391ca74717f1a1010c93ba6256d83cbc9a840bb
+  by: research preamble
+45HM integral.genus_class_count:
+  hash: 349c447ddc6df2236f63425673c180632c43cf3797661f7ec7c92147fcc3ff8a
+  by: research preamble
+45HM integral.genus_symbol:
+  hash: e52b32f97b4d44db15d28367483395da97b19d13c820c885f3ab7fed6ecb3e76
+  by: research preamble
+45HM integral.overlattice_count:
+  hash: 35558928e45af099f2fa7b31ede7c727d9526e2081e5806115c698fa49585840
+  by: research preamble
+45HM integral.spinor_genera:
+  hash: f57dd5e731c2071886cc660a1e7fb28a9331bd5d39e59f1c508469dc813d4006
+  by: research preamble
+45HM integral.spinor_genus_count:
+  hash: e580dbdf9b9d894bcdbc626ea1013e03748e44fdbee92d467454196af951b63c
+  by: research preamble
 5QR5 derive:
   hash: 8f7ee16df9dcb9876520e2786316daf73c50afb47ec8f550bc095de8b0c870c1
   by: research preamble
