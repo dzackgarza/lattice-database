@@ -27736,6 +27736,10 @@
 4QR5 integral.primitive_orbits[O]:
   hash: 2523c130417bca891cca27a6c023141361b42d5316e5049b785801cfa1356774
   seconds: 19128
+4QR5 integral.primitive_orbits[SO]:
+  hash: b74a906f26cd90b9db91425074ecf8b33c8a2bfc463f5400b5e616f6df67ca7c
+  seconds: 1635
+  lost: true
 4QVG automorphisms.automorphism_group_generator_morphisms:
   hash: daf6c0510e201994ee740b796580d91cbdddab8109d77f997549ebf41b0a9838
   seconds: 19438
