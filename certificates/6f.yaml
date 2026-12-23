@@ -32635,11 +32635,23 @@
 3GZG definite.genus_mass:
   hash: 52473e91b0a3185bd87651eac6d7eabbd4e347211e0a5cac5332ea49ee2aaba2
   by: research preamble
+3GZG definite.genus_theta_series:
+  hash: 08153520d1230b2aec5c3025ca046722d3dd6355512936788ce346fd2f9c497d
+  by: research preamble
+3GZG definite.siegel_eisenstein_coefficients:
+  hash: cf6865fcc876ba2ea747922456611e9f4a38248d8318b8586a80102d99ce9df1
+  by: research preamble
+3GZG definite.theta_series_cuspidal_component:
+  hash: 6f280c7d3ec72724653d650edfe74875a4e2a4d063615fd26cbe6c093f1d9ce9
+  by: research preamble
 3GZG derive:
   hash: e3eed0caee1eaf0999aef7440bbac2cec210bea9869cee9cab6253b9a793d1c8
   by: research preamble
 3GZG form.integer_valued:
   hash: 3d5cc445eb49325affcc921ef6c03bcdaa6ef6fe281c92a5b99eab5a616161d6
+  by: research preamble
+3GZG integral.anisotropic_primes:
+  hash: 5b07191c3ba3101681fafe778db27266fd052be69cc3739527459387f9ea7cd4
   by: research preamble
 3GZG integral.elementary_primes:
   hash: 521a7b25c7ee88bddd867f1d0e6545a2d114042ef97b3eab9992c4bd4d309388
@@ -32652,6 +32664,18 @@
   by: research preamble
 3GZG integral.hyperbolic_index:
   hash: 963a65a81450c4c292c969a52e398a2fb8dd9936d15f83eee44a38aa6dc70479
+  by: research preamble
+3GZG integral.local_densities:
+  hash: 293c5de926d9cecaee3430439f876cfdda41417ac5c0279b843ff79d4f0bc9d2
+  by: research preamble
+3GZG integral.local_representations:
+  hash: f3c85cc6804947928d60defc05382458333751a7b49f2515a237aa6f62835495
+  by: research preamble
+3GZG integral.modular_scale:
+  hash: 2fe1ea29cd351b950e38fa63bcffad649d15902c806355e8c5d44792b9893b9e
+  by: research preamble
+3GZG integral.primitive_orbits:
+  hash: 4f7266286d6b27deb997de5732e2fb5c8f51c2596939b63e21fc3ea2a30b4e0a
   by: research preamble
 3GZG integral.spinor_genera:
   hash: d978cceaf467c7714ef08108369080122082f3e16391de4bcbde7a010530ac23

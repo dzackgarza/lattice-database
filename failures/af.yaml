@@ -11964,6 +11964,104 @@
     database_revision: dde534ecd9d7c61af3800d20eb1635bc7541f38a
     research_revision: 8ef80cd0b704a288754fd4a4a3fc8d16d272434b
   notes: []
+3RUY definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: f7e57379f960177851285b962091cfa4ed8e71f0bef46433538e0317dbfcf91c
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -4
+      - 2
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -4
+    reason: memory exhausted
+    stderr: ''
+    seconds: 105.94668761599996
+    recorded_at: 2026-12-23 16:35:03.399234+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51307865671/attempts/1
+    database_revision: 0f93168dff7cddf4b8b216ead398f2840db63695
+    research_revision: bafe00b9ffa251247c62a4cffd15a0bd4f015d8c
+  notes: []
+3RUY definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 48007a60703360d46467922a379a733b727d85beca7a5218d388b06961c65c60
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -4
+      - 2
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -4
+    reason: memory exhausted
+    stderr: ''
+    seconds: 129.96190594400014
+    recorded_at: 2026-12-23 16:35:25.953504+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51307865671/attempts/1
+    database_revision: 0f93168dff7cddf4b8b216ead398f2840db63695
+    research_revision: bafe00b9ffa251247c62a4cffd15a0bd4f015d8c
+  notes: []
 42GI integral.discriminant_form:
   disposition: open
   attempts:
