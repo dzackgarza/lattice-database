@@ -19513,13 +19513,13 @@
       - 0
       - 0
       - -2
-    reason: worker or runner lost (recovered from exceeded.yaml)
+    reason: certification budget exhausted
     stderr: ''
-    seconds: 3426.0
-    recorded_at: 2026-12-23 17:57:30.395065+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51393618853/attempts/1
-    database_revision: 71227a6a08e2080a0191f9b643b7c0828d1f0936
-    research_revision: 9fe7b960717544853b0fb8c6a870c61cdc21c756
+    seconds: 19258.0
+    recorded_at: 2026-12-23 21:40:56.740826+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51307865671/attempts/1
+    database_revision: b5f360dbf1eac2a0b4a216b5126c09a39f022eef
+    research_revision: bafe00b9ffa251247c62a4cffd15a0bd4f015d8c
   notes: []
 3LAP integral.primitive_orbits[Otilde]:
   disposition: open
