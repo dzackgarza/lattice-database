@@ -12459,6 +12459,104 @@
     database_revision: 0f93168dff7cddf4b8b216ead398f2840db63695
     research_revision: bafe00b9ffa251247c62a4cffd15a0bd4f015d8c
   notes: []
+4G5W definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: e6ade3ad0198de720766b2ed1cd2bb64515a098d2f03f80bd6a44f7f21a01a09
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -4
+      - 2
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -4
+    reason: memory exhausted
+    stderr: ''
+    seconds: 46.53993644000002
+    recorded_at: 2026-12-23 17:52:29.986193+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51307865671/attempts/1
+    database_revision: 0f93168dff7cddf4b8b216ead398f2840db63695
+    research_revision: bafe00b9ffa251247c62a4cffd15a0bd4f015d8c
+  notes: []
+4G5W definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: 94aff2fe5a72eedcf581db370825e65eb2d0d98307f9501017f37b946d5e5f21
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -4
+      - 2
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -4
+    reason: memory exhausted
+    stderr: ''
+    seconds: 72.07542283999919
+    recorded_at: 2026-12-23 17:52:54.177859+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51307865671/attempts/1
+    database_revision: 0f93168dff7cddf4b8b216ead398f2840db63695
+    research_revision: bafe00b9ffa251247c62a4cffd15a0bd4f015d8c
+  notes: []
 5SDR integral.discriminant_sequence:
   disposition: open
   attempts:
