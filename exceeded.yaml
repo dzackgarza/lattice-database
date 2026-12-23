@@ -27852,10 +27852,6 @@
   hash: e5378e409c24f7701e373876b32586a87eb5a9cf04b7ada7350ac466781f0804
   seconds: 0
   lost: true
-592U integral.hyperbolic_index:
-  hash: e3b1e176b1d15fdd272024544a215ab5a245ef157c978c90aa3baf04d09318dc
-  seconds: 151
-  lost: true
 5E5O automorphisms.automorphism_group_generator_morphisms:
   hash: 9ddae87e380bd14744786095445fac41d87eb45c81a92aeb5ed12d6136535be4
   seconds: 19381
@@ -27991,6 +27987,10 @@
   killed_by: memory
   peak_bytes: 13273645056
   limit_bytes: 1675939840
+5NH3 integral.discriminant_sequence:
+  hash: 7a2426751cfe53bf33044f36c7d1960e4725e87d6aa27175c3e5c9b462ef1be2
+  seconds: 0
+  lost: true
 5PX9 definite.automorphism_group_generator_morphisms:
   hash: 26a5564acade76f030b21c69ad59dc3d1ba76204460dfd3ca3eef6a2e7ba2dda
   seconds: 18857
