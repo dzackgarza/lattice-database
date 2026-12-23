@@ -17978,3 +17978,52 @@
     database_revision: 1ff732e12c338807c287d077c656e52336fb425c
     research_revision: cac881d127480f6c6451e7fc89768f3eb11bf5c7
   notes: []
+6EG9 integral.discriminant_sequence:
+  disposition: open
+  attempts:
+  - hash: f92051f3c5a9820fa16c4ed93a20232c36d4a4d85a2b37f37cd87344ad6a359b
+    gram_tensor:
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - -2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -4
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 2
+      - -4
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 4
+      - -2
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -2
+      - 4
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1671.0
+    recorded_at: 2026-12-23 17:58:37.523798+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51393618853/attempts/1
+    database_revision: 71227a6a08e2080a0191f9b643b7c0828d1f0936
+    research_revision: 9fe7b960717544853b0fb8c6a870c61cdc21c756
+  notes: []
