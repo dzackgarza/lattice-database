@@ -27904,6 +27904,10 @@
 5FP0 integral.primitive_orbits[Otilde]:
   hash: abccf030261e1ce7013e910e1c85b632bda65d606eac3ef50883a522654bf339
   seconds: 19444
+5FP0 integral.primitive_orbits[SOtilde]:
+  hash: 71c94a87702c764542deda4072a23e7c3f1ecf708b92dae6c0687b482ec2511c
+  seconds: 1609
+  lost: true
 5H0Q integral.discriminant_sequence:
   hash: 9694e7979a67a3b47c02b951134d0a03cb8d77a63721d6f04bed74fce7a8e163
   seconds: 1602
