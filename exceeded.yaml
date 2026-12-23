@@ -27696,10 +27696,6 @@
 4O1Q automorphisms.automorphism_group_order:
   hash: 351fe420b5b8444c57514c4ccb66d0260cb88fd7af1e963b8609bebe875afdc2
   seconds: 19101
-4O1Q integral.discriminant_sequence:
-  hash: 4f1fd569198f159358fd7c4dea70ceeb680cbd980ea85c8e52152b534802c746
-  seconds: 16093
-  lost: true
 4OEZ automorphisms.automorphism_group_generator_morphisms:
   hash: 87718923f329d6330375f064530195bd21116f30fb49583d8c56092276cf780c
   seconds: 17936
@@ -27959,9 +27955,9 @@
   killed_by: memory
   peak_bytes: 13273645056
   limit_bytes: 1675939840
-5NH3 integral.discriminant_sequence:
-  hash: 7a2426751cfe53bf33044f36c7d1960e4725e87d6aa27175c3e5c9b462ef1be2
-  seconds: 0
+5P1V integral.discriminant_sequence:
+  hash: 66762ea9f6e7d73f747d0adc5482970d1b32124372e1d9284fb804a8d7704509
+  seconds: 611
   lost: true
 5PX9 definite.automorphism_group_generator_morphisms:
   hash: 26a5564acade76f030b21c69ad59dc3d1ba76204460dfd3ca3eef6a2e7ba2dda
