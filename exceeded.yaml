@@ -28113,9 +28113,6 @@
 6GYX definite.automorphism_group_order:
   hash: ac89d91a0ea23754ecbe0f1417e51343b0c47f30d0130c31e9b9b11709c3d499
   seconds: 18778
-6I7Y integral.discriminant_sequence:
-  hash: 1588f0ab5de8ca1c5ba82c6e9709726438f2aede7292be9434c9826c60111f98
-  seconds: 1209
 6I8G integral.discriminant_sequence:
   hash: 42ad5fc272607f65c32697b38d7d5a1faefb67b54f43f966a6b2f8180ef82029
   seconds: 11182
@@ -28126,6 +28123,10 @@
 6ILB definite.automorphism_group_order:
   hash: a2cc0504196bade8d8966c040010e4969c4da7a8d4f9d8ed7bde6db540f5227b
   seconds: 13488
+6IZC integral.overlattice_count:
+  hash: 53f17b4c474e012e9b0fb99aeba965c43967385a843068dade6ec8e6891bf9bb
+  seconds: 1584
+  lost: true
 6J3M definite.automorphism_group_generator_morphisms:
   hash: 39886437c21108f6248c8fe1d5823fd6d706eb9bcee364617fd4e3fe67ee2842
   seconds: 19489
