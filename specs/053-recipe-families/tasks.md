@@ -134,7 +134,7 @@ Budget: 4h
     evidence = {"pending": "Focused test output"}
     goals = []
     description = "Let `latticedb member` accept a construction, evaluate it to its ordered tensor and give the permanent tag."
-    acceptance = "`Line(2)`, `Root(A,1)` and `Scale(2, I(1,0))` give `0002` and digest `affaff1eeafc68eff2de00c941c0cd000391a20a64ced584ebb0221226ad0939`, keep three different encodings, and no file changes. `I(1,1)` and `Sum(Line(1), Line(-1))` give the tag of the tensor `[[1,0],[0,-1]]` and the tensor `[[-1,0],[0,1]]` gives its own tag. Evidence stored through one of two equal addresses is read through the other."
+    acceptance = "`Line(2)`, `Root(A,1)` and `Scale(2, I(1,0))` give `0002` and digest `affaff1eeafc68eff2de00c941c0cd000391a20a64ced584ebb0221226ad0939`, keep three different encodings, and no file changes. `I(1,1)` and `Sum(Line(1), Line(-1))` give the tag of the tensor `[[1,0],[0,-1]]` and the tensor `[[-1,0],[0,1]]`, which no record states, gives no tag. Evidence stored through one of two equal addresses is read through the other."
 
 - [ ] T011 id = "T011"
     order = 10
@@ -163,7 +163,7 @@ Budget: 4h
     evidence = {"pending": "Focused test output"}
     goals = []
     description = "Give `LatticeFamily` named parameters with constraints and a construction, state the three OG6 families in that form, and add the families `Root` by type, `I(p,q)`, `II(p,q)` and polarized K3."
-    acceptance = "The first ten members of each OG6 family equal those of the present templates. The K3 member `d = 3` has the exact ordered tensor of rank 19. Inadmissible parameters are refused by name."
+    acceptance = "The first ten members of each OG6 family equal those of the present templates. The K3 member `d = 3` has the exact ordered tensor of rank 21 and signature (2, 19). Inadmissible parameters are refused by name."
 
 - [ ] T013 id = "T013"
     order = 12
