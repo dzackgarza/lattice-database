@@ -22822,8 +22822,14 @@
 2N75 definite.genus_theta_series:
   hash: 1c66f15d83db3ee9bf14968577ca87718fa7292edc038bb271e135decdccb4c8
   by: research preamble
+2N75 definite.regular:
+  hash: 287ad1ebbc1b9f60c76e503a9c248b70a15e2b38f9746b30cf6a5fa17245e770
+  by: research preamble
 2N75 definite.siegel_eisenstein_coefficients:
   hash: 83324e637bb20949a7a4cd3ece6edaec615c54b0c493104ba08a15dafae8e8f8
+  by: research preamble
+2N75 definite.spinor_regular:
+  hash: 9f4191018471bc0a2020db08b59b8a75928072cd353c82343fe98faa6f37571e
   by: research preamble
 2N75 definite.theta_series_cuspidal_component:
   hash: 4787626d198ecf61e1582a7171f85ea603bc9b1bd4d6d602b0d73ed427a960e0
