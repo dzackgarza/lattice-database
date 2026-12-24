@@ -23,6 +23,13 @@ jobs:
       matrix:
         part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 12
     timeout-minutes: 60
     defaults:
       run:
@@ -44,6 +51,10 @@ jobs:
         uses: ./.github/actions/sage
         with:
           check-site-links: 'true'
+      # The runner puts a service in a network of the job, where its name is its key above
+      # (https://docs.github.com/en/actions/tutorials/use-containerized-services/use-docker-service-containers).
+      - name: Connect the Sage environment to the database server
+        run: docker network connect "${{ job.services.postgres.network }}" sage-env
       - name: Run this part of the lattice database tests, including Sage sessions and source intake
         run: |
           last=$((4 * ${{ matrix.part }}))
@@ -52,6 +63,7 @@ jobs:
             sage-env /sage/.venv/bin/python \
             -c "'import sage.all, sys, pytest; sys.exit(pytest.main(sys.argv[1:]))'" \
             -p qc_sage_session -p qc_unique_inventory --durations=20 --continue-on-collection-errors \
+            --postgresql-host postgres --postgresql-password postgres --postgresql-dbname "tests_{}" \
             --splits 64 --splitting-algorithm least_duration \
             --group {} tests ::: $(seq $((last - 3)) "$last")
       - name: Stop the Sage environment

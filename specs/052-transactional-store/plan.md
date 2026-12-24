@@ -12,28 +12,33 @@ PostgreSQL, as #52 names it. Certification has up to six shards that write at on
 
 ## Schema
 
+[`schema.sql`](../../src/latticedb/store/schema.sql) is the schema. The round trip of T004 settled its tables:
+
 | Table | Key | Content |
 | --- | --- | --- |
-| `lattice` | `tag` | Rank, digest of the canonical tensor (unique), tensor encoding, name, LaTeX, aliases, and the authored fields |
-| `value` | `tag`, `block`, `field` | One stored value as `json`; matrices as encoded bytes |
-| `certificate` | `name` | Digest as 32 bytes, provenance reference |
-| `provenance` | `id` | The distinct provenance records, each stored once |
-| `citation` | `tag`, field | The certificate that a value cites, with a foreign key |
-| `computation` | `name` | Disposition (open, retry, resolved) and notes |
-| `attempt` | `id` | Computation, input digest and tensor, reason, standard error, seconds, start and end, run URL, database and research revisions, lost, cause of the end, peak and limit of memory |
-| `arithmetic_group_value` | slug, field | Computed values of `arithmetic-groups/`, with their citations |
-| `relation` | `tag`, position | Related tag and the sentence of the relation |
+| `lattice` | `tag` | Name, LaTeX, aliases, families, rank, the encoded Gram tensor, the digest of its canonical string (unique), and the generated sentences on its origin |
+| `result` | `tag`, field | One stored value with its certificate: the value as `json`, its matrices as encoded bytes, the digest as 32 bytes, and a reference to the provenance |
+| `field` | `id` | The distinct names of values and steps, such as `integral.genus_symbol` or `derive` |
+| `provenance` | `id` | The distinct statements of the program or the citation behind a certificate |
+| `relation`, `reference`, `morphism` | `tag`, position | The links and sources of a record, in the order of its card |
+| `computation` | `tag`, field | Disposition (open, retry, resolved) and notes of a computation that failed |
+| `attempt` | `id` | One run without a stored result: input digest, tensor, reason, standard error, seconds, time, run URL, database and research revisions, lost, cause of the end, peak and limit of memory |
+| `trace` | `id` | The distinct texts of standard error |
 | `retired` | `tag` | Reason and the tag that replaces it |
-| `morphism` | `id` | Source and target tag, rectangular matrix, scale, name, witness fields |
-| `reference` | `tag`, position | Citation and locator |
+
+A certificate is a part of the row of its value, because the ledger and the citations of the cards correspond one to one: 2,850,806 of each. The database therefore cannot hold a value with a digest and without a provenance, or two digests for one name. A step without a value of its own, such as `derive`, has a row with a certificate only.
+
+The computed values of `arithmetic-groups/<slug>.md` that have a certificate are rows of `result` with the field `arithmetic-group.<slug>.<name>`. The authored text of these files and their values without a certificate stay in Git.
+
+A matrix in a value is replaced in the `json` text by `{"matrix": i}` and stored as entry `i` of an array of encoded matrices (053, FR-010). `json` keeps the text of a value, so integers of arbitrary size and the order of keys survive; `jsonb` would sort the keys that the pages iterate. The digest of a value is defined on compact sorted JSON, so it can be checked from the stored value. The names of the fields of a block are columns of rows, so the order in which one card lists them is not kept; the export writes the order of `card_serialization`. An absent list and an empty list are one value, as they are for the readers of the cards.
+
+An exceeded entry is an `attempt` without a reason. A partial unique index permits one for each computation. Its triage adds the reason, the tensor, the standard error and the time to the same row.
 
 A morphism or a relation may name a member of a sum family that has no row. The import therefore checks its target against the rows and the families, and the schema has no foreign key there.
 
-Hand-written prose (`notes/<TAG>.md`), the authored text of `arithmetic-groups/`, the families, the other catalogues and `sources/` stay in Git; only values that certification writes move.
+Hand-written prose (`notes/<TAG>.md`), the authored text of `arithmetic-groups/`, the families, the other catalogues and `sources/` stay in Git; only values that certification writes move. The import recognizes the sentences that `seed.py` and the generators write, stores them as `lattice.origin`, and writes every other prose text whole to `notes/`.
 
-`json` keeps the text of a value, so integers of arbitrary size and the order of keys survive; `jsonb` would sort the keys that the pages iterate. The digest of a value is defined on compact sorted JSON, so it can be checked from the stored value. The import detects duplicate keys before a value reaches the database.
-
-The tables, columns and types are settled by the round trip of T004 and T005 against real records; a field of `model.py` without a place in the table above gets one there.
+The import reads the 256 certificate groups in parallel, collects every problem of the corpus, and commits one transaction only when there is none. The YAML loader refuses a duplicate key before a value reaches the database.
 
 A worker claims a computation by inserting an attempt and holding an advisory lock of its session on the computation. PostgreSQL releases that lock when it ends the session, so an open attempt whose lock is free is a lost runner. The worker that takes the lock over marks the older attempt as lost and inserts its own. A completion updates its own attempt under the condition that it is still open, in the transaction that stores the result; if no row changes, the transaction is rolled back, so a stale owner cannot replace a later completion. A worker that reconnects takes the lock again and continues its attempt only while that attempt is still open. TCP keepalives, a setting of the server, end the session of a vanished runner.
 

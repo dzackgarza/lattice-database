@@ -11,6 +11,7 @@ dependencies = [
     "jinja2>=3.1",
     "cyclopts>=3",
     "cypari2>=2.2.4",
+    "psycopg[binary]>=3.3",
     "markdown-it-py>=4.2.0",
     "pydantic-core",
     "MarkupSafe",
@@ -33,6 +34,7 @@ allow-direct-references = true
 [dependency-groups]
 dev = [
     "pytest>=8",
+    "pytest-postgresql>=8",
     "pytest-split>=0.10",
     "pytest-timeout>=2.4",
     "types-PyYAML>=6",
