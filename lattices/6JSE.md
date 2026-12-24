@@ -186,6 +186,7 @@ references:
   url: https://github.com/StevellM/DefLatDB/blob/971d6880923b203f73bb164a478ce4074b13becd/data/main/3.3.10.10.I%5B%7B1%7D%5E%7B-2%7D%7B2%7D%5E%7B1%7D%5D_%7B3%7D%7B5%7D%5E%7B-1%7D
 ---
 
-The research preamble enumerated this Gram presentation. The integral isometry recorded on card `6JSD` identifies it with DefLatDB genus `3.3.10.10.I[{1}^{-2}{2}^{1}]_{3}{5}^{-1}`, class 1.
+The research preamble enumerated this Gram presentation.
+The integral isometry recorded on card `6JSD` identifies it with DefLatDB genus `3.3.10.10.I[{1}^{-2}{2}^{1}]_{3}{5}^{-1}`, class 1.
 
 The class number and automorphism group order are inherited from the isometric lattice `6JSD`.
