@@ -23758,8 +23758,14 @@
 2RHV definite.genus_theta_series:
   hash: 31dfd140bb78487cba75819e11dd64464041b63944307708f3035cfd48d13583
   by: research preamble
+2RHV definite.regular:
+  hash: 2862ae458eb3e8a59a92515e1556cd9965cc6b83eb9802b3dc19ac31369fcfce
+  by: research preamble
 2RHV definite.siegel_eisenstein_coefficients:
   hash: ea4ba55a6ebb78cd9f370a8b8ba740dc8ed41fe70795e27e6e6bb35d6ea01c33
+  by: research preamble
+2RHV definite.spinor_regular:
+  hash: 42a23e38b4c61f16d04d4f6e6b100ca3bbfa5d5d09fdfd563502f8e1fcdefdbd
   by: research preamble
 2RHV definite.theta_series_cuspidal_component:
   hash: 26fb2cae463882308553e7b03d79540a121c9030885011c1040bd99ccb7d5eda

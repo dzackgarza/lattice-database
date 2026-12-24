@@ -23233,8 +23233,14 @@
 2QPH definite.genus_theta_series:
   hash: b7f035b2d917e648f0865dcdaf4d10b5833b633b44a56bb29335d47744c92a5e
   by: research preamble
+2QPH definite.regular:
+  hash: d82d14c6b023a9b2688d3a8592b236efcf66fa23cc48c68a6722fb2f26bb04ed
+  by: research preamble
 2QPH definite.siegel_eisenstein_coefficients:
   hash: c3e2ac9a3cb227d5257fbf2bf0738794cd459a2ea908cbf83bec0d651defc5d2
+  by: research preamble
+2QPH definite.spinor_regular:
+  hash: 5d160df846054744039b06521e9bcf9f641495d49b760a6b1f68cbde924938c4
   by: research preamble
 2QPH definite.theta_series_cuspidal_component:
   hash: 3343b715268bdda6a6f33a35138fd8c6b5514e677fd5115df68a97625ac9af08

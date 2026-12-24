@@ -24331,8 +24331,14 @@
 2RFE definite.genus_theta_series:
   hash: 43cb2ddae5e55432a1f6a1a4dc275d8622707de4b88145d22828bcb00751d3f1
   by: research preamble
+2RFE definite.regular:
+  hash: a12a562b723044717e1be19353c7e7ee4f32ad857eebe67377330b935c6e5ae9
+  by: research preamble
 2RFE definite.siegel_eisenstein_coefficients:
   hash: 8984bccefb6bab0aa965acc59c1efac09a9f1f94e9f3932841512f0c06a7d776
+  by: research preamble
+2RFE definite.spinor_regular:
+  hash: edcf841bcd3fe5689916820b06a87ec57524c4cc99a306bb3fe1a730158f40c3
   by: research preamble
 2RFE definite.theta_series_cuspidal_component:
   hash: 5405b0fd438a2ac568339d7f32bbf7c8e3f0c84b03465ea4a6fc00dbde63bc3d

@@ -26710,8 +26710,14 @@
 2REO definite.genus_theta_series:
   hash: baa74e0ffc11d49d8bb96b1ba97de67ea060e2e0a92a240d5d0e0b8ea1d45d0e
   by: research preamble
+2REO definite.regular:
+  hash: 042d0baadcb1c792803302a346ce5d7f5c7db0e4479e3965c7a699005b5fc075
+  by: research preamble
 2REO definite.siegel_eisenstein_coefficients:
   hash: d54d20ffc9565cc4e9bc501befed94da958ab413923f2ce48533267a158c4883
+  by: research preamble
+2REO definite.spinor_regular:
+  hash: aebfd9f53e74651716fc99ce0adce5955bc2f67f13cbe6bcedea7f46bfbee9d6
   by: research preamble
 2REO definite.theta_series_cuspidal_component:
   hash: ddf2138603b07879221477001da8916fa408cff4a14f4c73e6782de19ca5bbf4

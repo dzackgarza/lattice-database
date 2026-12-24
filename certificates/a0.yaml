@@ -22489,8 +22489,14 @@
 2RDY definite.genus_theta_series:
   hash: 56680b4204b399db7c1b805f3002763548ceac868ce90deca63d89863fb6d78d
   by: research preamble
+2RDY definite.regular:
+  hash: a7e7cc980394e2cd3259652072477f8b3c3cc8f0dee28f7735d3f6a0e7773118
+  by: research preamble
 2RDY definite.siegel_eisenstein_coefficients:
   hash: 35615703db0d8074902a504c8988bd33c8033d436ffe9a30ac95f99bef1a1080
+  by: research preamble
+2RDY definite.spinor_regular:
+  hash: 316b46519fbf80a6334077078e827b7a7b9a8d9c0135045d625025409499cb73
   by: research preamble
 2RDY definite.theta_series_cuspidal_component:
   hash: 9bd6ef008f3f7b063865c82c2b1bc688a7b90d24f17575003c71ec86d17511f7

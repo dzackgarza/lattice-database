@@ -23500,8 +23500,14 @@
 2RRT definite.genus_theta_series:
   hash: f7b236c7519dcf4ab78c73bef90df19076926f7877e7f3965aeb83f4cedecc27
   by: research preamble
+2RRT definite.regular:
+  hash: dcbb2ce5298c37ec8e5d2c7dc65f103c43d1d364533b3e3cbb28a69c37aab2c5
+  by: research preamble
 2RRT definite.siegel_eisenstein_coefficients:
   hash: c2f085eeffad95a27dc0f67b84e51540323e0515c416dbf214a1180d7a53c2a8
+  by: research preamble
+2RRT definite.spinor_regular:
+  hash: f6e448aa407558f8455a9517cf6decf696a1fce0b27523c6b83383f5c18ce523
   by: research preamble
 2RRT definite.theta_series_cuspidal_component:
   hash: 11a9056caa5445329005127e3e1bbe324e28439a323da7ff50237d3c606842bd

@@ -27145,8 +27145,14 @@
 2RKJ definite.genus_theta_series:
   hash: 0a7dbf2dadca841bee53a0760fd3effdc94dd78cbbfc133b04d84eef007427e8
   by: research preamble
+2RKJ definite.regular:
+  hash: 2cbca0a6013fdb8f0427872bf9b4c529159e71b9003a7b52fcd36b1d745b3fb2
+  by: research preamble
 2RKJ definite.siegel_eisenstein_coefficients:
   hash: 586261e42d63e68b32948adfd9c2bf5cb51abf896452deb2dd3259821c0a86a9
+  by: research preamble
+2RKJ definite.spinor_regular:
+  hash: 3ddb966afe9a0db5cbec7360a0180a7589f3030e9f72a0784662201e4cbb7d77
   by: research preamble
 2RKJ definite.theta_series_cuspidal_component:
   hash: 4512b7c64dd911e55354c31b61b4266350f150e5e9528fb6bb15f34e8d3f4c2a

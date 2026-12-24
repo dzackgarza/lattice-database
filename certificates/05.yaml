@@ -23566,8 +23566,14 @@
 2RHB definite.genus_theta_series:
   hash: de6f8702f5874e177eeb4d2a9d67a9a739fe1f14526fb625eff6a650c43abbff
   by: research preamble
+2RHB definite.regular:
+  hash: 7a8840174804759005d1638b6fabea19357403b16cb97dcab33d6d73a97677e3
+  by: research preamble
 2RHB definite.siegel_eisenstein_coefficients:
   hash: cb76ac4f36d541ed6bebda89426dfc8c0d64dba18b51cc5a44f635740b2c0d39
+  by: research preamble
+2RHB definite.spinor_regular:
+  hash: 3b61885b14ef69e2e561d532d2981ddc4562a6913b6da03be015663ec77ff042
   by: research preamble
 2RHB definite.theta_series_cuspidal_component:
   hash: 1d840830d15b13c84d4bd9847dd86134f03599251663d2595bd894e86d2ea6ca

@@ -21193,8 +21193,14 @@
 2RPI definite.genus_theta_series:
   hash: c3ff52c96bb5418927bbbe620a3008437296ff8396c5f1b3c6c8e2a4e32ec29f
   by: research preamble
+2RPI definite.regular:
+  hash: f9849e6aa635cd9ea1c3660b9622faf1919413dc192e05b93bfdf99587c2e946
+  by: research preamble
 2RPI definite.siegel_eisenstein_coefficients:
   hash: 8d17608d29cc879633e7385dbd8618ae6e14ae5f11e65b01de6611fe75c6d4b7
+  by: research preamble
+2RPI definite.spinor_regular:
+  hash: 53d6ac8c20642af4719a9199e9a1e146e3f4e662ba7f234c71d61b2a160d65b7
   by: research preamble
 2RPI definite.theta_series_cuspidal_component:
   hash: 0f4e5f2c04b5dfdf53fc15a7892be2f476a1b6972cc3878052977ad29f175e17
