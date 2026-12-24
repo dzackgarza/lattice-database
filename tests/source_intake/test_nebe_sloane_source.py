@@ -180,8 +180,10 @@ def test_nebe_sloane_reads_the_full_matrix_of_shimada_86() -> None:
     integers = ZZ
     rationals = QQ
     module = integers.free_module(entry.dimension)
-    values = Modules(rationals).restriction_of_scalars(integers.fraction_field_map())(rationals)
-    formed = FormModules(integers)(module.bilinear_hom_space(values)(entry.gram_tensor))
+    # The values are the rational numbers restricted to the integers, each entry an element of that
+    # module (`records.rational_gram`), as `records.derive` states the form of a card.
+    values = Modules(rationals).restriction_of_scalars(integers.fraction_field_map())(rationals.regular_module())
+    formed = FormModules(integers)(module.bilinear_hom_space(values)(records.rational_gram(entry.gram_tensor)))
     # Inertia needs ordered scalar values, so it is read on the rational extension.
     signature = Lattices(rationals)(entry.gram_tensor).signature_pair()
     assert (int(signature.first()), int(signature.second()), 0) == (86, 0, 0)

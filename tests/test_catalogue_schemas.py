@@ -201,7 +201,13 @@ def test_the_coble_card_and_its_group_cards_state_only_their_defining_data() -> 
         group = ArithmeticGroup.model_validate(frontmatter.load(str(ROOT / "arithmetic-groups" / f"{slug}.md")).metadata)
         assert group.lattice == "6JRR"
         assert group.ambient_lie_group == "o-2-9"
-        assert group.data.reference is None, "no source states these values; a computation does"
+        # A source states the three orbit counts and a computation of this card states the index and
+        # the generators, so the citation is there exactly for the counts and says so.
+        counts = (group.data.line_orbits, group.data.plane_orbits, group.data.flag_orbits)
+        assert (group.data.reference is not None) == any(count is not None for count in counts), "the citation of a group card is of its orbit counts"
+        if group.data.reference is not None:
+            assert None not in counts
+            assert "the three orbit counts only" in group.data.reference.citation, "no source states the index or the generators; a computation does"
         # A stated value is one a completed computation of this card establishes, and an absent one
         # claims nothing: `latticedb certify --tag 6JRR` fills them, so neither state is pinned here.
         for short in ("index_in_orthogonal_group", "generator_morphisms"):
