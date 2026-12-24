@@ -24046,8 +24046,14 @@
 2NWC definite.genus_theta_series:
   hash: a7826ebb1f5d53dfaaed9117f1a3929f49b234820e5526fe8b4ee712dfd0ab06
   by: research preamble
+2NWC definite.regular:
+  hash: 881d8dadcc3f0fb3f486af4c4f894181ad7c37f4c126e62356745ac23601be35
+  by: research preamble
 2NWC definite.siegel_eisenstein_coefficients:
   hash: ec875b65c6a1b065817c58e89941de00cbd9eef2310275188000157ef6133a20
+  by: research preamble
+2NWC definite.spinor_regular:
+  hash: c5587428d01cf71dbeefec563b91259fc68a50cfaa76651a708591be0f80a669
   by: research preamble
 2NWC definite.theta_series_cuspidal_component:
   hash: 7ba8e8c802e44ab24880c848f5283cf1950eb9cfcc1d4b0595cbed58f0bcb555
