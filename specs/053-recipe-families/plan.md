@@ -6,7 +6,7 @@
 
 | Step | Issue | Result | Tracked bytes and checkout | Full clone | Site |
 | --- | --- | --- | --- | --- | --- |
-| 0 | #52, T002 | Contradictory and duplicate records are repaired with their evidence | Unchanged | Unchanged | Two pages become aliases |
+| 0 | #52, T002 | Contradictory and duplicate records are repaired with their evidence | Unchanged | Unchanged | The pages of `6JRX` and `6JRY` become pages that name the kept record and link to it |
 | 1 | #53 | One family record replaces 140,252 cards and 1,177,904 generated links | Smaller | Unchanged | Same pages |
 | 2 | #53 | One exact encoding of constructions and matrices | Unchanged | Unchanged | Unchanged |
 | 3 | #52 | PostgreSQL holds records, certificates and attempts; Git holds code and sources | Smaller: about 1.89 GB of generated data leaves the tree | Stops growing with each certification push | Same pages, built from the database |
@@ -32,8 +32,10 @@ Every size is measured at a named commit with these commands, before and after a
 | `.git` of a clone with depth 1 | `du -s --block-size=1 .git` | 487,981,056 bytes |
 | Repository with history, as GitHub reports it | `gh api repos/dzackgarza/lattice-database --jq .size` | 1,448,507 KB |
 | Published site artifact, compressed (built from `fffa5476`) | `gh api repos/dzackgarza/lattice-database/actions/artifacts?name=github-pages` | 210,975,938 bytes |
+| Published site, uncompressed, without the pages of the weighted graphs | `site.write_cards` for four shards of `site.evenly`, then `site.write_lists`; the bytes of all files, summed | 3,628,637,061 bytes, 302,772 files, of which 302,506 are pages of lattices |
+| `lattices.json` | the same build | 219,372,562 bytes |
 
-The uncompressed site, its number of files and the size of `lattices.json` are measured by T001, which builds the site from the baseline, since the runner's artifact store is not readable from every agent host.
+The uncompressed site was built from the baseline with the Python packages and the pandoc release that `.github/actions/site-tools` pins. The pages of the weighted graphs need Sage, do not depend on the storage of the lattices, and are left out of both measurements.
 
 ## Design
 

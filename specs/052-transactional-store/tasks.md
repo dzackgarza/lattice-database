@@ -26,7 +26,7 @@ Budget: 1h
 
 ### Unit 2: T002
 
-Paths: src/latticedb/corpus.py, src/latticedb/cli.py, src/latticedb/seed.py, tests/, lattices/, certificates/, retired-tags.yaml, gram-index.json
+Paths: src/latticedb/corpus.py, src/latticedb/cli.py, src/latticedb/seed.py, src/latticedb/site.py, src/latticedb/publish.py, src/latticedb/templates/, tests/, lattices/, certificates/, retired-tags.yaml, gram-index.json
 Budget: 4h
 
 - [ ] T002 id = "T002"
@@ -35,8 +35,8 @@ Budget: 4h
     requirements = ["FR-002", "FR-005"]
     evidence = {"pending": "Focused test output, a report for each pair, and one verification run"}
     goals = []
-    description = "With the certification workflows disabled, correct `deduplicate` so that it moves each value that the kept card lacks with its certificate, citation and provenance, treats an empty list as absent, and keeps the retired names as aliases. Join `6JRX` to `0289` and `6JRY` to `028A` with it. Restore the 127 certificates that twelve cards cite and the ledger lacks from the commits that held them; where no commit holds one, remove the citation so that the value is certified again."
-    acceptance = "For each pair the report lists values, digests, provenance, citations, morphisms, names and prose before and after, and nothing is lost. No two records state the same ordered tensor, every citation of a card names a ledger entry whose digest matches its value, both retired tags resolve to the kept ones, and verification reports no contradiction for these cards."
+    description = "With the certification workflows disabled, correct `deduplicate` so that it moves each value that the kept card lacks with its certificate, citation and provenance, treats an empty list as absent, and keeps the retired names as aliases. Give the site a page at the address of each retired tag whose entry names the card that states the same tensor, with a link to that card, so that no published address is lost. Join `6JRX` to `0289` and `6JRY` to `028A` with it. Restore the 127 certificates that twelve cards cite and the ledger lacks from the commits that held them; where no commit holds one, remove the citation so that the value is certified again."
+    acceptance = "For each pair the report lists values, digests, provenance, citations, morphisms, names and prose before and after, and nothing is lost. No two records state the same ordered tensor, every citation of a card names a ledger entry whose digest matches its value, both retired tags resolve to the kept ones, `tag/6JRX.html` and `tag/6JRY.html` exist and link to them, and verification reports no contradiction for these cards."
 
 ### Unit 3: T003, T004
 

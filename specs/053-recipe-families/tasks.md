@@ -15,11 +15,11 @@ Acceptance: `just test-file tests/test_sum_family.py`
 Paths: specs/053-recipe-families/plan.md
 Budget: 2h
 
-- [ ] T001 id = "T001"
+- [x] T001 id = "T001"
     order = 0
     prerequisites = []
     requirements = ["FR-008"]
-    evidence = {"pending": "Site size, file count and lattices.json size of the baseline"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Measurements"}
     goals = []
     description = "Build the site from the baseline commit with `latticedb.publish` and add its uncompressed bytes, number of files and the bytes of `lattices.json` to the table of plan.md."
     acceptance = "plan.md states the three numbers with the commit and the command that gave them."
