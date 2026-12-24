@@ -27,7 +27,7 @@ jobs:
       # The image takes 5 to 8 minutes to arrive, so the pull runs beside the checkouts; the
       # `docker run` of the provisioning action joins it.
       - name: Start the pull of the Sage image
-        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop > "$RUNNER_TEMP/pull.log" 2>&1 &
+        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop-ci > "$RUNNER_TEMP/pull.log" 2>&1 &
       - name: Check out (actions/checkout v4)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check out the shared Sage pytest collector
@@ -63,7 +63,7 @@ jobs:
       # The image takes 5 to 8 minutes to arrive, so the pull runs beside the checkouts; the
       # `docker run` of the provisioning action joins it.
       - name: Start the pull of the Sage image
-        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop > "$RUNNER_TEMP/pull.log" 2>&1 &
+        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop-ci > "$RUNNER_TEMP/pull.log" 2>&1 &
       - name: Check out (actions/checkout v4)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check out the shared Sage pytest collector

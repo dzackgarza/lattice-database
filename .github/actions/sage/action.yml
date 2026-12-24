@@ -31,6 +31,8 @@ runs:
         key: ${{ runner.os }}-sage-env-uv-${{ hashFiles('pyproject.toml', 'research/pyproject.toml', '.github/actions/sage/*.txt') }}-${{ steps.week.outputs.name }}
         restore-keys: ${{ runner.os }}-sage-env-uv-
       id: uv-cache
+    # `develop-ci` is `develop` without Lean and Mathlib, which nothing here imports. The unpacked
+    # `develop` can fill the disk of the runner (run 51548344085).
     - name: Start the canonical research Sage environment
       run: |-
         mkdir -p "$RUNNER_TEMP/julia" "$RUNNER_TEMP/uv"
@@ -42,7 +44,7 @@ runs:
           --env UV_CACHE_DIR=/uv-cache \
           --env UV_LINK_MODE=copy \
           --workdir "$GITHUB_WORKSPACE" \
-          ghcr.io/dzackgarza/sage:develop sleep infinity
+          ghcr.io/dzackgarza/sage:develop-ci sleep infinity
         docker exec -i -w "$GITHUB_WORKSPACE" sage-env \
           /sage/.venv/bin/python -c \
           'import sys, sage.version, sage.all, sage.interfaces.maxima_lib; assert sys.version_info >= (3, 14); print(sys.version); print(sage.version.version)'
