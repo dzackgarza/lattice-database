@@ -1,18 +1,12 @@
 ---
 slug: og6-polarized-split
 name: Polarized OG6 lattices, split case
-parameter: d
-minimum: 1
+parameters:
+  d:
+    minimum: 1
+construction: Sum((II(1, 1), 2), (Line(-2), 2), Line(-2*d))
 rank: 7
 signature: [2, 5]
-gram_template:
-- [0, 1, 0, 0, 0, 0, 0]
-- [1, 0, 0, 0, 0, 0, 0]
-- [0, 0, 0, 1, 0, 0, 0]
-- [0, 0, 1, 0, 0, 0, 0]
-- [0, 0, 0, 0, -2, 0, 0]
-- [0, 0, 0, 0, 0, -2, 0]
-- [0, 0, 0, 0, 0, 0, "-2*d"]
 ---
 
 $\Lambda_h(d) = U^2 \oplus A_1(-1)^2 \oplus \langle -2d \rangle$ for $d \geq 1$: the orthogonal complement in $\Lambda = U^3 \oplus A_1(-1)^2$ of a polarization $h$ with $b(h, h) = 2d$ and divisibility $1$.

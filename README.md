@@ -33,7 +33,7 @@ The site is served locally at <http://lattice-database.localhost/>, and publishe
 | `lie-groups/<slug>.md` | One Lie group as its own mathematical object; real orthogonal groups use canonical cards `o-p-q` with `p <= q` |
 | `arithmetic-groups/<slug>.md` | One arithmetic subgroup attached to a lattice, with its ambient Lie group and parent arithmetic group when applicable |
 | `genera/` | Genus records with representative isometry classes and mass |
-| `lattice-families/<slug>.md` | One infinite parameterized family of lattices whose Gram matrix is a function of one integer parameter, with rank, signature and cited prose; or one family of the orthogonal sums of a list of lattices, with the permanent tags of its members |
+| `lattice-families/<slug>.md` | One infinite family of lattices given by one construction in named integer parameters, with rank, signature and cited prose; or one family of the orthogonal sums of a list of lattices, with the permanent tags of its members |
 | `lattice-polytopes/`, `toric-varieties/` | Based lattice polytopes, polar duals and normal-fan toric varieties |
 | `geometric-maps/`, `moduli-problems/` | Geometric maps, fibrations and specified moduli problems |
 | `integral-local-systems/`, `picard-fuchs-operators/` | Integral monodromy and period operators with geometric realizations |
@@ -147,7 +147,7 @@ These records remain distinct from the lattice, geometric object and geometric f
 | --- | --- |
 | `arithmetic-groups/<slug>.md` | One stored arithmetic subgroup $\Gamma\leq O(L)$, including standard subgroups (`O`, `SO`, `O+`, `SO+`, `Otilde`, `SOtilde`, `Otilde+`, `SOtilde+`) or named subgroups such as $\Gamma_{\mathrm{En},2}$. Its generators name self-isometries stored on the lattice card, and `index_in_orthogonal_group` is its index in $O(L)$; `latticedb certify` computes both for a card that states a `standard_name`, and a source-stated value is certified by its citation. It may also state relators, abstract structure, order, parent, a stabilized object, a hyperbolic chamber, orbit representatives, and the counts `line_orbits`, `plane_orbits` and `flag_orbits` of its orbits of primitive isotropic lines, of primitive isotropic planes and of isotropic flags (a flag count requires both counts it joins). |
 | `genera/` | Signature, determinant, parity, genus symbol, representative lattice tags, class number, completeness and rational mass. For a complete list with known group orders, verification asks the preamble to compare the mass with $\sum 1/|O(L_i)|$. |
-| `lattice-families/`, one parameter | Parameter name and minimum, rank, signature, and `gram_template`, the family's Gram matrix as a function of the parameter, whose entries are integers or integer arithmetic in the parameter; the schema checks only the syntax of those entries and the shape and symmetry of the matrix. Mathematical claims about the resulting family belong to a preamble-owned family construction, not to lattice-db. |
+| `lattice-families/`, named parameters | Named integer `parameters` with their bounds, `constraints` such as `(p - q) % 8 == 0`, and the `construction` of a member, such as `Sum((II(1, 1), 2), (Line(-2), 2), Line(-2*d))`, whose integers are arithmetic in the parameters. `rank` and `signature` can be arithmetic in the parameters too. The schema checks the syntax, and that each parameter occurs. A member is named by the slug and its parameters, and has no tag unless a record states its tensor. |
 | `lattice-families/`, orthogonal sums | The blocks, the bounds and the permanent tags of the members ("Families of orthogonal sums" below) |
 | `lattice-polytopes/` | Vertices in a based free abelian group, ambient rank, source identifier, reflexivity, polar dual, and optional Delaunay sphere tied to a quadratic lattice. A toric ambient lattice is not the quadratic lattice of a lattice record. |
 | `toric-varieties/` | A polytope and its normal fan, with optional subdivision rays. |
@@ -401,6 +401,10 @@ A member is a nondecreasing sequence of positions in `blocks`. The members are i
 A command that stores a value of a member, such as `certify`, writes the card `lattices/<TAG>.md` with the generated record and the new value. The family still gives its tag. A card that Git tracks and the worktree lacks is an error, never a generated record.
 
 `latticedb member standard-sums 0002=3 0012=1` prints the member with three copies of `0002` and one of `0012`: its blocks, its Gram tensor and its permanent tag. Without blocks the command lists members, from `--from`, at most `--count` of them, and with `--containing TAG` only those that contain a block.
+
+`latticedb member k3-polarized d=3` prints the member of a family with parameters. `latticedb member root-a --from 2 --count 3` lists its members, those with the least sum of parameters first, and `--maximum-rank` bounds them by the rank; a family without a last member needs one of the two bounds.
+`latticedb member "Sum((II(1, 1), 2), Scale(-1, Root(E, 8)), Line(-6))"` prints the lattice of any construction, with its exact encoding.
+The answer names the permanent tag when a record states the same ordered Gram tensor, and with it the certifications of that record. The command never writes a record: the lattice of an address needs no tag.
 
 ## Tags
 

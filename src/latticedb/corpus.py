@@ -312,7 +312,7 @@ def _lattice_families(paths: Iterable[Path], found: list[str]) -> tuple[tuple[Ca
     for path in paths:
         document = read_card(path)
         try:
-            if "blocks" in document.metadata:
+            if SumFamily.states(document.metadata):
                 sums.append(CatalogueEntry(SumFamily.model_validate(document.metadata), document.content, path))
             else:
                 parametric.append(CatalogueEntry(LatticeFamily.model_validate(document.metadata), document.content, path))

@@ -118,29 +118,29 @@ Acceptance: `just test-file tests/test_presentation.py`
 Paths: src/latticedb/presentation.py, src/latticedb/cli.py, tests/test_presentation.py, pyproject.toml, .github/actions/site-tools/requirements.txt, specs/053-recipe-families/plan.md
 Budget: 4h
 
-- [ ] T009 id = "T009"
+- [x] T009 id = "T009"
     order = 8
     prerequisites = ["T008"]
     requirements = ["FR-010"]
-    evidence = {"pending": "Focused test output"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the constructions and the families"}
     goals = []
     description = "Add the typed constructions and the symmetric and rectangular forms of plan.md with their expansion to ordered tensors, written by `cbor2` in its deterministic mode."
     acceptance = "All fixtures of #53 round trip exactly, including `2^53+1`, `2^64`, `-(2^64+1)`, a rational with a large denominator, a zero form of rank 3 and a rectangular matrix; `II(3, 19)` has 4 bytes; and each construction's tensor equals that of the preamble."
 
-- [ ] T010 id = "T010"
+- [x] T010 id = "T010"
     order = 9
     prerequisites = ["T009"]
     requirements = ["FR-003", "FR-010"]
-    evidence = {"pending": "Focused test output"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the constructions and the families"}
     goals = []
     description = "Let `latticedb member` accept a construction, evaluate it to its ordered tensor and give the permanent tag."
-    acceptance = "`Line(2)`, `Root(A,1)` and `Scale(2, I(1,0))` give `0002` and digest `affaff1eeafc68eff2de00c941c0cd000391a20a64ced584ebb0221226ad0939`, keep three different encodings, and no file changes. `I(1,1)` and `Sum(Line(1), Line(-1))` give the tag of the tensor `[[1,0],[0,-1]]` and the tensor `[[-1,0],[0,1]]` gives its own tag. Evidence stored through one of two equal addresses is read through the other."
+    acceptance = "`Line(2)`, `Root(A,1)` and `Scale(2, I(1,0))` give `0002` and digest `affaff1eeafc68eff2de00c941c0cd000391a20a64ced584ebb0221226ad0939`, keep three different encodings, and no file changes. `I(1,1)` and `Sum(Line(1), Line(-1))` give the tag of the tensor `[[1,0],[0,-1]]` and the tensor `[[-1,0],[0,1]]`, which no record states, gives no tag. Evidence stored through one of two equal addresses is read through the other."
 
-- [ ] T011 id = "T011"
+- [x] T011 id = "T011"
     order = 10
     prerequisites = ["T009"]
     requirements = ["FR-010"]
-    evidence = {"pending": "Size and equality report"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Measurements"}
     goals = []
     description = "Encode every Gram tensor and every matrix field of the corpus, first for the cards named in T002 and T004 and then for all, compare the decoded components with the stored ones, and add the bytes before and after to plan.md."
     acceptance = "Every component is equal, and plan.md states the encoded bytes for tensors and for matrix fields."
@@ -156,20 +156,20 @@ Acceptance: `just test-file tests/test_lattice_families.py`
 Paths: src/latticedb/catalogues.py, src/latticedb/cli.py, lattice-families/, README.md, AGENTS.md, tests/test_lattice_families.py, tests/test_catalogue_schemas.py
 Budget: 4h
 
-- [ ] T012 id = "T012"
+- [x] T012 id = "T012"
     order = 11
     prerequisites = ["T010"]
     requirements = ["FR-011"]
-    evidence = {"pending": "Focused test output"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the constructions and the families"}
     goals = []
     description = "Give `LatticeFamily` named parameters with constraints and a construction, state the three OG6 families in that form, and add the families `Root` by type, `I(p,q)`, `II(p,q)` and polarized K3."
-    acceptance = "The first ten members of each OG6 family equal those of the present templates. The K3 member `d = 3` has the exact ordered tensor of rank 19. Inadmissible parameters are refused by name."
+    acceptance = "The first ten members of each OG6 family equal those of the present templates. The K3 member `d = 3` has the exact ordered tensor of rank 21 and signature (2, 19). Inadmissible parameters are refused by name."
 
-- [ ] T013 id = "T013"
+- [x] T013 id = "T013"
     order = 12
     prerequisites = ["T012"]
     requirements = ["FR-003", "FR-011"]
-    evidence = {"pending": "Focused test output"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the constructions and the families"}
     goals = []
     description = "List a window of a family by bounded rank or parameters and give the tag of each member that has a record."
     acceptance = "The windows of rank at most 8 of `Root`, `I` and `II` and the windows of the first ten parameters of K3 and the OG6 families have exactly the admissible members, `Root(A,1)` gives `0002`, and no file changes."
@@ -179,11 +179,11 @@ Budget: 4h
 Paths: specs/053-recipe-families/plan.md
 Budget: 2h
 
-- [ ] T014 id = "T014"
+- [x] T014 id = "T014"
     order = 13
     prerequisites = ["T013"]
     requirements = ["FR-012"]
-    evidence = {"pending": "Counts and bytes for two windows"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Measurements"}
     goals = []
     description = "Build the site of a small corpus with an untagged sum family of 32 blocks at two rank bounds, and add the tracked bytes, the number of HTML pages, the bytes of `lattices.json` and the lookup time to plan.md."
     acceptance = "The three sizes are equal at both bounds apart from the digits of the bound, and the lookup reads one member of more than nine million without the others."

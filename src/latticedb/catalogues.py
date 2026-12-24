@@ -5,14 +5,24 @@ are coordinates in the bases named by their parent records. Source claims belong
 the Markdown prose with BibTeX citations.
 """
 
-import ast
+from collections.abc import Iterator, Mapping, Sequence
 from hashlib import sha256
+from itertools import count, takewhile
 from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 from pydantic_core import PydanticCustomError
 
-from latticedb.model import GroupData, OrbitGroup, Rational, Record, Reference, Slug, Tag
+from latticedb import presentation
+from latticedb.model import (
+    GroupData,
+    OrbitGroup,
+    Rational,
+    Record,
+    Reference,
+    Slug,
+    Tag,
+)
 
 
 class CatalogueRecord(Record):
@@ -120,90 +130,101 @@ class LatticeGenus(CatalogueRecord):
         return self
 
 
-def _expression_value(node: ast.AST, parameter: str, value: int) -> int:
-    """The value of an entry of `gram_template`: integer arithmetic in `parameter`."""
-    match node:
-        case ast.Expression():
-            return _expression_value(node.body, parameter, value)
-        case ast.Constant(value=int() as integer) if not isinstance(integer, bool):
-            return integer
-        case ast.Name() if node.id == parameter:
-            return value
-        case ast.BinOp() if isinstance(node.op, (ast.Add, ast.Sub, ast.Mult)):
-            left = _expression_value(node.left, parameter, value)
-            right = _expression_value(node.right, parameter, value)
-            if isinstance(node.op, ast.Add):
-                return left + right
-            if isinstance(node.op, ast.Sub):
-                return left - right
-            return left * right
-        case ast.UnaryOp() if isinstance(node.op, (ast.USub, ast.UAdd)):
-            operand = _expression_value(node.operand, parameter, value)
-            return -operand if isinstance(node.op, ast.USub) else operand
-    raise PydanticCustomError(
-        "family_expression",
-        "an entry of gram_template is an integer or integer arithmetic in the parameter",
-    )
+class Bounds(Record):
+    """The integers that a parameter of a family takes: from `minimum` on, up to `maximum` when there is one."""
+
+    minimum: int
+    maximum: int | None = None
 
 
 class LatticeFamily(CatalogueRecord):
-    """An infinite parameterized family of lattices whose Gram matrix is a function of one integer parameter.
+    """A family of lattices given by one construction whose integers are arithmetic in named parameters.
 
-    For each integer `n >= minimum` the family holds the lattice whose Gram
-    matrix is `gram_template` with `parameter` replaced by `n`. The entries of
-    `gram_template` are integers or integer arithmetic in the parameter.
+    A member is named by the slug and its parameters. It has no tag and no card of its own: its tensor
+    decides which record it is, if there is one. `rank` and `signature` can be arithmetic in the
+    parameters too, and `rank` does not fall when a parameter grows.
     """
 
     name: str = Field(min_length=1)
-    parameter: str = Field(min_length=1)
-    minimum: int
-    rank: Annotated[int, Field(gt=0)]
-    signature: Annotated[tuple[int, int], Field(strict=False)]
-    gram_template: Annotated[
-        tuple[Annotated[tuple[int | str, ...], Field(strict=False)], ...],
-        Field(strict=False),
-    ]
+    parameters: Annotated[dict[str, Bounds], Field(min_length=1)]
+    constraints: Annotated[tuple[str, ...], Field(strict=False)] = ()
+    construction: str
+    rank: int | str
+    signature: Annotated[tuple[int | str, int | str], Field(strict=False)]
 
     @model_validator(mode="after")
-    def check_template(self) -> Self:
-        if not self.parameter.isidentifier():
-            raise PydanticCustomError("family_parameter", "the parameter is an identifier")
-        rows = self.gram_template
-        if len(rows) != self.rank or any(len(row) != self.rank for row in rows):
-            raise PydanticCustomError("family_shape", "gram_template has rank rows of rank components")
-        seen = False
-        for row in rows:
-            for entry in row:
-                if isinstance(entry, str):
-                    seen = True
-                if isinstance(entry, bool):
-                    raise PydanticCustomError(
-                        "family_expression",
-                        "an entry of gram_template is an integer or integer arithmetic in the parameter",
-                    )
-                if isinstance(entry, str):
-                    try:
-                        tree = ast.parse(entry, mode="eval")
-                    except SyntaxError:
-                        raise PydanticCustomError(
-                            "family_expression",
-                            "an entry of gram_template is an integer or integer arithmetic in the parameter",
-                        ) from None
-                    names = {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
-                    if names != {self.parameter}:
-                        raise PydanticCustomError(
-                            "family_parameter",
-                            "each expression in gram_template names the parameter and nothing else",
-                        )
-                    _expression_value(tree, self.parameter, self.minimum)
-        if not seen:
-            raise PydanticCustomError(
-                "family_parameter",
-                "the parameter occurs in gram_template",
-            )
-        if any(rows[i][j] != rows[j][i] for i in range(self.rank) for j in range(self.rank)):
-            raise PydanticCustomError("family_symmetric", "gram_template is a symmetric tensor")
+    def check_expressions(self) -> Self:
+        if not all(name.isidentifier() for name in self.parameters):
+            raise PydanticCustomError("family_parameter", "a parameter is an identifier")
+        expressions = (self.construction, self.rank, *self.signature, *self.constraints)
+        try:
+            unknown = set().union(*map(presentation.names, expressions)) - set(self.parameters)
+            least = {name: bounds.minimum for name, bounds in self.parameters.items()}
+            for text in (self.rank, *self.signature):
+                presentation.evaluate(text, dict.fromkeys(unknown, 0) | least)
+            admitted = [presentation.holds(text, dict.fromkeys(unknown, 0) | least) for text in self.constraints]
+            if not unknown and all(admitted):
+                presentation.parse(self.construction, least)
+        except ValueError as error:
+            raise PydanticCustomError("family_expression", "{error}", {"error": str(error)}) from None
+        if unknown:
+            raise PydanticCustomError("family_parameter", "{names} is not a parameter of the family", {"names": ", ".join(sorted(unknown))})
+        if presentation.names(self.construction) != set(self.parameters):
+            raise PydanticCustomError("family_parameter", "each parameter occurs in the construction")
         return self
+
+    def refusal(self, values: Mapping[str, int]) -> str | None:
+        """Why `values` name no member, or `None` when they name one."""
+        if set(values) != set(self.parameters):
+            return f"{self.slug} has the parameters {', '.join(self.parameters)}"
+        for name, bounds in self.parameters.items():
+            if values[name] < bounds.minimum or (bounds.maximum is not None and values[name] > bounds.maximum):
+                return f"{name} = {values[name]} is out of the bounds of {self.slug}"
+        return next((f"{self.slug} needs {text}" for text in self.constraints if not presentation.holds(text, values)), None)
+
+    def member(self, values: Mapping[str, int]) -> presentation.Construction:
+        """The construction of the member with these parameters."""
+        refusal = self.refusal(values)
+        if refusal is not None:
+            raise ValueError(refusal)
+        return presentation.parse(self.construction, values)
+
+    def window(self, maximum_rank: int | None = None) -> Iterator[dict[str, int]]:
+        """The parameters of the members, those with the least sum of parameters first; with `maximum_rank`, of rank at most that."""
+        least = {name: bounds.minimum for name, bounds in self.parameters.items()}
+        spans = [None if bounds.maximum is None else bounds.maximum - bounds.minimum for bounds in self.parameters.values()]
+        if maximum_rank is not None:
+            spans = [self._span(name, span, least, maximum_rank) for name, span in zip(least, spans, strict=True)]
+        if -1 in spans:
+            return
+        bounded = [span for span in spans if span is not None]
+        totals = count() if len(bounded) < len(spans) else range(sum(bounded) + 1)
+        for total in totals:
+            for steps in _compositions(total, spans):
+                values = {name: value + step for (name, value), step in zip(least.items(), steps, strict=True)}
+                if self.refusal(values) is None and (maximum_rank is None or presentation.evaluate(self.rank, values) <= maximum_rank):
+                    yield values
+
+    def _span(self, name: str, span: int | None, least: Mapping[str, int], maximum_rank: int) -> int:
+        """How far `name` can grow above its minimum while the rank is at most `maximum_rank` and the others are least; -1 when no value fits."""
+        ranks = (presentation.evaluate(self.rank, {**least, name: least[name] + step}) for step in count())
+        if span is None and next(ranks) == next(ranks):
+            raise ValueError(f"the rank does not bound the parameter {name} of {self.slug}")
+        steps = count() if span is None else range(span + 1)
+        return sum(1 for _ in takewhile(lambda step: presentation.evaluate(self.rank, {**least, name: least[name] + step}) <= maximum_rank, steps)) - 1
+
+
+def _compositions(total: int, spans: Sequence[int | None]) -> Iterator[tuple[int, ...]]:
+    """The tuples of nonnegative integers within `spans` with the sum `total`, in descending lexicographic order."""
+    first, *later = spans
+    greatest = total if first is None else min(total, first)
+    if not later:
+        if greatest == total:
+            yield (total,)
+        return
+    for step in range(greatest, -1, -1):
+        for rest in _compositions(total - step, later):
+            yield (step, *rest)
 
 
 class SumFamily(CatalogueRecord):
@@ -223,6 +244,11 @@ class SumFamily(CatalogueRecord):
     maximum_rank: Annotated[int, Field(gt=0)]
     tags: Annotated[tuple[Annotated[tuple[Tag, Annotated[int, Field(gt=0)]], Field(strict=False)], ...], Field(strict=False)] | None = None
     cards: Annotated[tuple[Tag, ...], Field(strict=False)] = ()
+
+    @staticmethod
+    def states(fields: Mapping[str, object]) -> bool:
+        """Whether a record of `lattice-families/` with these fields is a family of sums, not one with parameters."""
+        return "blocks" in fields
 
     @model_validator(mode="after")
     def check_blocks(self) -> Self:

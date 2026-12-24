@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Catalogue of lattices: one markdown file per lattice, validated metadata, static site"
 requires-python = ">=3.14"
 dependencies = [
+    "cbor2>=6.0",
     "pydantic>=2.11",
     "pyyaml>=6.0.3",
     "python-frontmatter>=1.1",
