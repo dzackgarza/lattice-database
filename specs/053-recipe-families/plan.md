@@ -1,0 +1,114 @@
+# Implementation Plan: Store recipe-only lattices as one family record
+
+**Branch**: main | **Date**: 2026-12-24 | **Spec**: [spec.md](spec.md)
+
+## Order of #53 and #52
+
+| Step | Issue | Result | Tracked bytes and checkout | Full clone | Site |
+| --- | --- | --- | --- | --- | --- |
+| 0 | #52, T002 | Contradictory and duplicate records are repaired with their evidence | Unchanged | Unchanged | Two pages become aliases |
+| 1 | #53 | One family record replaces 140,252 cards and 1,177,904 generated links | Smaller | Unchanged | Same pages |
+| 2 | #53 | One exact encoding of constructions and matrices | Unchanged | Unchanged | Unchanged |
+| 3 | #52 | PostgreSQL holds records, certificates and attempts; Git holds code and sources | Smaller: about 1.89 GB of generated data leaves the tree | Stops growing with each certification push | Same pages, built from the database |
+| 4 | #52 | Published history without the generated data | Unchanged | Smaller | Unchanged |
+
+Step 0 comes first, because a move of records that contradict their certificates cannot be verified. #53 comes before the new store for three reasons. It needs no server. It removes data that must not be imported: #52 says that a move of inflated records into another store does not replace #53. Its family record is source material that stays in Git after #52. Step 2 comes before step 3 because the database stores that encoding.
+
+Step 4 rewrites published history. That cannot be undone for existing clones, so it is prepared and measured, and it runs only after the owner's explicit yes.
+
+## Measurements
+
+Every size is measured at a named commit with these commands, before and after a step.
+
+| Quantity | Command | `89582335`, 2026-12-24 |
+| --- | --- | --- |
+| Tracked bytes and files | `git ls-tree -r -l HEAD`, summed | 1,954,636,151 bytes, 303,874 files |
+| `lattices/` | the same, by directory | 1,288,538,726 bytes, 302,506 files |
+| `certificates/` | | 372,699,782 bytes, 256 files |
+| `failures/` | | 226,633,578 bytes, 256 files |
+| `gram-index.json` | | 41,849,069 bytes |
+| `sources/` | | 17,880,346 bytes |
+| Fresh checkout without `.git` | `du -s --block-size=1 --exclude=.git` | 2,691,944,448 bytes |
+| `.git` of a clone with depth 1 | `du -s --block-size=1 .git` | 487,981,056 bytes |
+| Repository with history, as GitHub reports it | `gh api repos/dzackgarza/lattice-database --jq .size` | 1,448,507 KB |
+| Published site artifact, compressed (built from `fffa5476`) | `gh api repos/dzackgarza/lattice-database/actions/artifacts?name=github-pages` | 210,975,938 bytes |
+
+The uncompressed site, its number of files and the size of `lattices.json` are measured by T001, which builds the site from the baseline, since the runner's artifact store is not readable from every agent host.
+
+## Design
+
+### The family record
+
+`lattice-families/standard-sums.md` holds the record. `catalogues.py` gains `SumFamily` beside `LatticeFamily`, and the directory admits both. #53 asks for the existing family model to be generalized; the two shapes share the directory, the slug rule and the loader, and a template in one integer parameter is not forced into a rule over blocks.
+
+- `blocks`: the 80 permanent tags in the order in which the generator visits them. This order is the one that the stored bases already have.
+- `minimum_length: 2` and `maximum_rank: 10`.
+- `cards`: the tags of the runs whose members have a card of their own when the record is written. Certification does not change this list. A listed tag without its file is an error, and so is a tag whose path is in Git's index and not in the worktree.
+- `tags`: 222 pairs of a first tag and a length. Their lengths add up to the number of members. A family whose members have no permanent tags omits this field.
+
+The slug names one fixed rule: its blocks, bounds and order never change. The generator with other bounds or blocks writes another record without `tags`. Only the present family has tags, because its members were published with them.
+
+The enumeration is the generator's: a member of length at least 2 comes before its extensions, and extensions run through the blocks from the last chosen one onward. Counting uses the recurrence of #53 in this order. Let `N(i, R, l)` be the number of members that extend a prefix of `l` blocks by blocks from `i` onward of total rank at most `R`. Then `N(i, R, l) = N(i+1, R, l)` when `r_i > R`, and otherwise `N(i, R, l) = N(i+1, R, l) + e(l+1) + N(i, R - r_i, l+1)`, where `e(m)` is 1 when `m` is an admitted length and 0 otherwise. `N` is 0 when `i` is past the last block or `l` equals the maximum length. The integers have arbitrary size. The members that contain block `j` correspond to the members of the rule with one copy of `j` reserved: length and rank bounds fall by one and by `r_j`, a member of the reduced rule is sorted together with `j`, and no member appears twice. Both directions between ordinal and multiplicities, and between ordinal and tag, follow from the count table and a binary search in the runs.
+
+### Resolution
+
+`corpus.read_card(path)` is already the only parser of cards, and every writer reads a card before it writes it back. It gains the fallback: when the file does not exist and the family holds the tag, it returns the generated document. `genus.store` compares its result with the text of the file; it compares with the document that it read instead, so the first value of a member writes the card. `corpus.tags`, `cards`, `load`, `lattices`, `next_tag`, `label`, `stated_targets`, `gram_index` and `stored_gram_index` use the same resolution in place of directory listings, and so do the direct uses of card files in `cli.py`, `genus.py`, `deflatdb.py`, `summands.py`, `seed.py`, `site.py`, `publish.py`, `checks/`, `lookup.sage` and the cache key of `pages.yml`.
+
+`gram-index.json` leaves out every tag of the family, with or without a card, so storing first evidence does not change the index. The index covers the corpus when its tags and the family's tags together are the tags of the corpus. `lookup.sage` gives a card without the family's links; its function for related records asks the family as the site does. The lookup of a tensor is one function, used by `latticedb new`, `duplicates`, the seeds, `deflatdb`, the card writer of the generators and `checks`. It tries the index and then the family, by splitting the tensor into its diagonal blocks. All 80 blocks are indecomposable as ordered matrices, so this split is unique; loading the family checks that property.
+
+Rejected: a cache of generated cards on disk, which is the present state under another name; a generated-file step before each command, which would put 140,252 files back into every checkout that runs a command.
+
+### Links
+
+The site and any other reader of links ask the family for the summands of a member and for the members that contain a block. The relation sentences are the ones that the generator writes today. The page of a lattice lists authored links first and then the derived ones in tag order.
+
+### Migration
+
+A one-time program, run from a commit and deleted in the next one, reads each sum card and removes it when its document equals the generated one after the generated links are taken out. On every other card it removes only the entries that the family gives. The comparison program reads the baseline commit through `git cat-file` and the new tree through `corpus`, and compares each field of each record. It runs first on the members of rank at most 2, then of rank at most 4, then on everything.
+
+Certification runs of up to sixteen shards push to main every half hour from checkouts that still hold the removed cards. `persist.sh` leaves out a card that main retired but pushes its certificate, so a run that crosses the migration would lose the value. The migration therefore disables the workflows `certify.yml`, `certify-searches.yml` and `format.yml`, which also writes cards, waits until their active runs end, runs on that main, pushes, and enables them again. If main moved in between, the migration runs again on the new main.
+
+After the migration two workflows can write the first evidence of the same member. Neither side has a base version, and `card_merge` refuses the empty base that Git's protocol passes in that case. It then reads an empty base as a card without fields, which merges the two cards key by key. `genus.store` always writes `morphisms`, also when it has none, so a merge without a base must not let an empty list replace a filled one: an absent list and an empty list are the same thing for the merge, and two filled lists of morphisms are joined by target, name and matrix.
+
+The migration program and the comparison program live in `scripts/recipe-migration/` for one commit and are deleted in the next.
+
+### Encoding
+
+`latticedb.presentation` holds the typed constructions and the explicit forms, and `cbor2`, an established codec, writes them in the deterministic encoding of RFC 8949, section 4.2, with bignums. An encoding is an array whose first entry is the opcode. The opcodes are fixed; a changed meaning takes a new opcode, so the opcode is the version.
+
+| Opcode | Form | Arguments |
+| --- | --- | --- |
+| 0 | `Root` | type letter, rank |
+| 1 | `I` | p, q |
+| 2 | `II` | p, q |
+| 3 | `Line` | numerator, or numerator and denominator |
+| 4 | `Scale` | n, construction |
+| 5 | `Sum` | alternating construction and positive multiplicity, in order; equal neighbours are joined |
+| 6 | Permanent tag | tag; a construction on the stored presentation of that record |
+| 8 | Dense symmetric | rank, denominator, upper triangle by rows with the diagonal |
+| 9 | Sparse symmetric | rank, denominator, flat list of gap and nonzero numerator |
+| 10 | Dense rectangular | rows, columns, denominator, entries by rows |
+| 11 | Sparse rectangular | rows, columns, denominator, flat list of gap and nonzero numerator |
+
+The denominator is the least positive common one, and 1 for integers. Positions are numbered from 0 in the order of the dense form. A gap is the number of zero positions between a nonzero entry and the previous one, or the start, so the first gap is the position of the first nonzero entry. The writer stores the shorter of the dense and the sparse form and the dense one when they are equally long. Rational pairs per entry, which #53 names as an alternative, get an opcode only if T011 finds tensors for which they are shorter.
+
+`Root` uses the simple roots in the order of Bourbaki, which is also Sage's, and the symmetric form of the root lattice in the preamble's normalization, as the preamble's construction returns it; the tests compare every type of rank at most 8. `I(p, q)` is diagonal with p entries 1 and then q entries -1. `II(p, q)` is min(p, q) copies of `U = [[0,1],[1,0]]` and then |p - q|/8 copies of `E8`, scaled by -1 when q > p. An address in a family or a construction is evaluated to its ordered tensor; the encoding never takes part in the hash of a certificate.
+
+### Parametric families
+
+`LatticeFamily` gets `parameters`, a map from names to their minimum, `constraints`, a list of congruences and inequalities between integer polynomials in them, and `construction`, a construction whose integer arguments may be such polynomials. The parser that admits the entries of `gram_template` today admits these polynomials. `rank` and `signature` become such polynomials too: `Root(A, r)` has rank r, and `I(p, q)` has rank p + q. The template stays as the explicit form of a construction, so the block `[[-2,1],[1,-2t]]` of the OG6 families is an explicit matrix with polynomial entries. `latticedb member FAMILY NAME=VALUE...` prints the recipe, the exact tensor and the tag if there is one; for a sum family it takes `TAG*MULTIPLICITY` terms; `--from` and `--count` list a window, and `--containing TAG` restricts it. The site gets no page for a member without a tag.
+
+### Packaging
+
+#53 names compressed blocks with a SQLite locator as the baseline for records that must exist. #52 decides the store of those records, so this packaging is not built. The compressed export of 052 is measured in its place.
+
+## Constitution Check
+
+- **L2**: no invariant is computed. The expansion of stored blocks is decoding; tests compare it with the preamble's `orthogonal_sum`.
+- **L4** says one lattice, one card, and AGENTS.md says that a relation is a `related` entry of each record. Both change for family members. The constitution goes to version 2.0.0, because a principle is redefined.
+- **L5, L6**: certification still reaches every member, and evidence keeps its name.
+- **E1, E2**: the tests use rank at most 4 and the counting fixture of #53. The complete comparison runs once, on the real corpus.
+
+## Verification
+
+`just test-file tests/test_sum_family.py` for counting, windows, order, tags, resolution, first evidence and links on a small corpus; `tests/test_construction_corpus.py` for the generator against the preamble; `just verify` and the site build on the migrated corpus in CI; the comparison program on all records.
