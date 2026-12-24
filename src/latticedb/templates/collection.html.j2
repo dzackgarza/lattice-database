@@ -20,12 +20,12 @@
       <tbody>
         {% for entry in page.members %}
         <tr>
-          <td><a class="tag" href="{{ root }}tag/{{ entry.lattice.tag }}.html">{{ entry.lattice.tag }}</a></td>
-          <td>\({{ entry.lattice.latex }}\)</td>
-          <td class="numeric">{{ entry.lattice.rank }}</td>
-          <td>({{ entry.lattice.signature[0] }}, {{ entry.lattice.signature[1] }})</td>
-          <td class="numeric">{{ entry.lattice.determinant }}</td>
-          <td class="member-properties">{% for property in properties(entry.lattice) %}<span class="chip">{{ property }}</span> {% endfor %}</td>
+          <td><a class="tag" href="{{ root }}tag/{{ entry.tag }}.html">{{ entry.tag }}</a></td>
+          <td>\({{ entry.latex }}\)</td>
+          <td class="numeric">{{ entry.rank }}</td>
+          <td>{{ entry.signature }}</td>
+          <td class="numeric">{{ entry.determinant }}</td>
+          <td class="member-properties">{% for property in entry.properties %}<span class="chip">{{ property }}</span> {% endfor %}</td>
         </tr>
         {% endfor %}
       </tbody>

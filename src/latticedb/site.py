@@ -11,12 +11,17 @@ checks.relations.problems reports absent targets against the full corpus.
 """
 
 import json
+import multiprocessing
 import re
 import shutil
 import subprocess
-from collections.abc import Iterator
-from dataclasses import dataclass
+from bisect import bisect_left
+from collections import Counter
+from collections.abc import Iterable, Iterator, Mapping, Sequence
+from concurrent.futures import ProcessPoolExecutor
+from dataclasses import dataclass, field
 from importlib.resources import files
+from itertools import accumulate
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -24,14 +29,17 @@ import frontmatter
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 from markdown_it import MarkdownIt
 from markupsafe import Markup, escape
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, TypeAdapter
 
 from latticedb.catalogues import ArithmeticGroup, LieGroup
 from latticedb.collection_query import Cell as Cell
 from latticedb.collection_query import Collection as Collection
 from latticedb.collection_query import Row as Row
 from latticedb.collection_query import matches_collection
-from latticedb.corpus import Entry, load, read_card
+from latticedb.corpus import CorpusInvalid, label, load, morphism_sources, read_card, stated_targets
+from latticedb.corpus import catalogues as catalogues_of
+from latticedb.corpus import lattices as lattices_of
+from latticedb.corpus import tags as tags_of
 from latticedb.geometric import HermitianSymmetricSpace, ProjectiveComplexVariety, RiemannianSymmetricSpace
 from latticedb.model import (
     Automorphisms,
@@ -158,7 +166,7 @@ class CollectionPage:
     slug: str
     collection: Collection
     prose: str
-    members: tuple[Entry, ...]
+    members: tuple[Row, ...]
 
 
 def inline_markup(text: str) -> Markup:
@@ -285,17 +293,15 @@ def row(lattice: Lattice, lattices: dict[str, Lattice]) -> Row:
     }
 
 
-def collections(directory: Path, entries: tuple[Entry, ...]) -> tuple[CollectionPage, ...]:
-    lattices = {entry.lattice.tag: entry.lattice for entry in entries}
-    rows = {tag: row(lattice, lattices) for tag, lattice in lattices.items()}
-    keys = set(next(iter(rows.values())))
+def collections(directory: Path, rows: Sequence[Row], every_lattice: bool = True) -> tuple[CollectionPage, ...]:
+    """The pages of `pages/`. `rows` holds the row of every lattice of the site unless `every_lattice` is false."""
     pages = []
     for path in sorted(directory.glob("*.md")):
         document = read_card(path)
         collection = Collection.model_validate(document.metadata)
-        assert set(collection.where) <= keys, f"{path}: unknown row keys {sorted(set(collection.where) - keys)}"
-        members = tuple(entry for entry in entries if matches_collection(rows[entry.lattice.tag], collection))
-        assert members, f"{path}: no lattice satisfies the conditions"
+        assert set(collection.where) <= set(rows[0]), f"{path}: unknown row keys {sorted(set(collection.where) - set(rows[0]))}"
+        members = tuple(entry for entry in rows if matches_collection(entry, collection))
+        assert members or not every_lattice, f"{path}: no lattice satisfies the conditions"
         pages.append(CollectionPage(path.stem, collection, document.content, members))
     return tuple(pages)
 
@@ -310,13 +316,13 @@ def articles(directory: Path) -> tuple[ArticlePage, ...]:
     return tuple(sorted(pages, key=lambda page: page.article.order))
 
 
-def check_links(target: Path) -> None:
-    """Validate all generated HTML, including local assets and fragments, offline."""
+def check_links(target: Path, pages: Sequence[str] = ("**/*.html",)) -> None:
+    """Validate the generated HTML that `pages` selects, including local assets and fragments, offline."""
     target = target.resolve()
     subprocess.run(
         [
             "lychee", "--offline", "--no-ignore", "--hidden", "--include-fragments",
-            "--root-dir", str(target), "--index-files", "index.html", "**/*.html",
+            "--root-dir", str(target), "--index-files", "index.html", *pages,
         ],
         cwd=target,
         check=True,
@@ -337,24 +343,25 @@ def database_query(collection: Collection) -> str | None:
     return urlencode(parameters) if len(parameters) == len(collection.where) else None
 
 
-def markdown_to_html(texts: list[str], bibliography: Path | None = None) -> list[Markup]:
-    """HTML for each Markdown text. TeX stays as `\\(...\\)` for MathJax."""
+def markdown_to_html(texts: Sequence[str], bibliography: Path | None = None) -> list[Markup]:
+    """HTML for each Markdown text. TeX stays as `\\(...\\)` for MathJax.
+
+    One pandoc process converts all the texts that cite nothing: a process for each text spent 50 ms
+    a text on its start. A text with citations keeps its own process, because its bibliography lists
+    the works of that text.
+    """
+    if bibliography is not None:
+        command = ["pandoc", "--from=markdown", "--to=html", "--mathjax", "--citeproc", "--fail-if-warnings", f"--bibliography={bibliography}"]
+        return [Markup(subprocess.run(command, input=text, capture_output=True, text=True, check=True).stdout) for text in texts]
     local_markdown = MarkdownIt("commonmark")
-
-    def convert(text: str) -> Markup:
-        if bibliography is None and text.startswith(("Source entry `", "Catalogue of Lattices archive entry `")):
-            return Markup(local_markdown.render(text))
-        command = ["pandoc", "--from=markdown", "--to=html", "--mathjax"]
-        if bibliography is not None:
-            command += [
-                "--citeproc",
-                "--fail-if-warnings",
-                f"--bibliography={bibliography}",
-            ]
-        done = subprocess.run(command, input=text, capture_output=True, text=True, check=True)
-        return Markup(done.stdout)
-
-    return [convert(text) for text in texts]
+    local = [text.startswith(("Source entry `", "Catalogue of Lattices archive entry `")) for text in texts]
+    remaining = [text for text, is_local in zip(texts, local, strict=True) if not is_local]
+    converted: Iterator[str] = iter(())
+    if remaining:
+        script = str(files("latticedb") / "markdown.lua")
+        done = subprocess.run(["pandoc", "lua", script], input=json.dumps(remaining), stdout=subprocess.PIPE, text=True, check=True)
+        converted = iter(TypeAdapter(list[str]).validate_json(done.stdout))
+    return [Markup(local_markdown.render(text) if is_local else next(converted)) for text, is_local in zip(texts, local, strict=True)]
 
 
 def fields() -> Iterator[tuple[str, str | None, type[BaseModel]]]:
@@ -402,16 +409,14 @@ def fields() -> Iterator[tuple[str, str | None, type[BaseModel]]]:
 def orthogonal_groups(
     target: Path,
     environment: Environment,
-    lattices: dict[str, Lattice],
+    orthogonal_group_of: Mapping[str, str],
     groups: dict[str, LieGroup],
     arithmetic_groups: dict[str, ArithmeticGroup],
 ) -> None:
     """Write the Lie-group index from explicit lattice -> arithmetic -> Lie-group links."""
     counts: dict[tuple[int, int], int] = {}
-    for lattice in lattices.values():
-        if lattice.orthogonal_group is None:
-            continue
-        arithmetic = arithmetic_groups.get(lattice.orthogonal_group)
+    for slug in orthogonal_group_of.values():
+        arithmetic = arithmetic_groups.get(slug)
         if arithmetic is None:
             continue
         ambient = groups.get(arithmetic.ambient_lie_group)
@@ -439,17 +444,29 @@ def orthogonal_groups(
     (target / "lie-groups.html").write_text(rendered)
 
 
-def build(root: Path, target: Path) -> int:
-    """Write the site for the corpus under `root` to `target`. Returns the number of lattices."""
-    if shutil.which("lychee") is None:
-        raise RuntimeError("Site publication requires lychee on PATH")
-    print("site: load the corpus", flush=True)
-    corpus = load(root)
-    entries = corpus.entries
-    pages = collections(root / "pages", entries)
-    theory = articles(root / "theory")
-    by_tag = {entry.lattice.tag: entry for entry in entries}
-    lattices = {tag: entry.lattice for tag, entry in by_tag.items()}
+@dataclass(frozen=True)
+class CardRequest:
+    """The pages of consecutive lattices, which one process writes."""
+
+    root: Path
+    target: Path
+    cards: tuple[tuple[str | None, str, str | None], ...]
+    """For each page, the tag before it, its tag and the tag after it."""
+    sources: Mapping[str, tuple[str, ...]]
+    """`corpus.morphism_sources`."""
+    total: int
+
+
+@dataclass(frozen=True)
+class Listing:
+    """What the pages that list lattices read of them."""
+
+    rows: tuple[Row, ...] = ()
+    orthogonal_groups: Mapping[str, str] = field(default_factory=dict)
+    """Tag -> slug of the arithmetic group that the card names as $O(L)$."""
+
+
+def _environment(total: int) -> Environment:
     environment = Environment(
         loader=PackageLoader("latticedb"),
         autoescape=select_autoescape(["html", "j2"]),
@@ -475,125 +492,224 @@ def build(root: Path, target: Path) -> int:
         block_tex=block_tex,
         properties=properties,
         definiteness_label=DEFINITENESS_LABEL,
-        collections=pages,
-        theory=theory,
-        families=corpus.families,
-        total=len(entries),
+        total=total,
     )
+    return environment
 
-    if target.exists():
-        assert (target / "lattices.json").exists(), f"{target} exists and is not a site that this command built"
-        shutil.rmtree(target)
-    (target / "tag").mkdir(parents=True)
-    (target / "collection").mkdir()
-    (target / "theory").mkdir()
-    (target / "lie-group").mkdir()
-    (target / "arithmetic-group").mkdir()
-    shutil.copytree(str(files("latticedb") / "assets"), target / "assets")
 
-    ranks: list[int | None] = [*sorted({entry.lattice.rank for entry in entries if entry.lattice.rank is not None})]
-    if any(entry.lattice.rank is None for entry in entries):
-        ranks.append(None)
-    by_rank = {rank: [entry for entry in entries if entry.lattice.rank == rank] for rank in ranks}
-    geometric = corpus.geometric
-    geometric_families = corpus.geometric_families
-    graphs = corpus.graphs
-    lie_groups = {entry.value.slug: entry.value for entry in corpus.lie_groups}
-    arithmetic_groups = {entry.value.slug: entry.value for entry in corpus.arithmetic_groups}
-    print("site: convert the prose", flush=True)
-    prose = markdown_to_html([entry.prose for entry in entries] + [page.prose for page in pages] + [page.prose for page in theory])
-    lattice_page = environment.get_template("lattice.html.j2")
-    print("site: render the lattice pages", flush=True)
-    incoming_by_tag: dict[str, list[tuple[Lattice, Morphism]]] = {}
-    for source in lattices.values():
-        for morphism in source.morphisms:
-            incoming_by_tag.setdefault(morphism.target, []).append((source, morphism))
-    for index, entry in enumerate(entries):
+def _summands(lattice: Lattice) -> set[str]:
+    span = lattice.root_span
+    return {summand.tag for summand in span.summands} if span is not None and span.summands is not None else set()
+
+
+def _write_cards(request: CardRequest) -> tuple[Listing, tuple[str, ...]]:
+    """Write the requested pages. Returns what the other pages list, and the problems of the cards that were read."""
+    root, sources = request.root, request.sources
+    own = [tag for _, tag, _ in request.cards]
+    directory = root / "lattices"
+    try:
+        entries = lattices_of(root, own)
+        read = set[str]().union(*(_summands(entry.lattice) for entry in entries), *(sources.get(tag, ()) for tag in own))
+        others = lattices_of(root, (tag for tag in read.difference(own) if (directory / f"{tag}.md").exists()))
+    except CorpusInvalid as error:
+        return Listing(), error.problems
+    lattices = {entry.lattice.tag: entry.lattice for entry in (*entries, *others)}
+    quoted = {tag for before, _, after in request.cards for tag in (before, after) if tag is not None}
+    for entry in entries:
         lattice = entry.lattice
+        targets = [morphism.target for morphism in lattice.morphisms]
+        assert list(stated_targets(entry.path)) == targets, f"{entry.path}: the text scan does not find the morphism targets {targets}"
+        assert label(root, lattice.tag) == (lattice.tag, lattice.latex), f"{entry.path}: the text scan does not find the latex {lattice.latex!r}"
+        quoted.update(targets, (link.tag for link in lattice.related))
+    labels = {tag: label(root, tag) for tag in quoted if (directory / f"{tag}.md").exists()}
+    catalogues = catalogues_of(root)
+    lie_groups = {entry.value.slug: entry.value for entry in catalogues.lie_groups}
+    arithmetic_groups = {entry.value.slug: entry.value for entry in catalogues.arithmetic_groups}
+    varieties = [entry.geometric for entry in catalogues.geometric if isinstance(entry.geometric, ProjectiveComplexVariety)]
+    environment = _environment(request.total)
+    environment.globals.update(families=catalogues.families)
+    page = environment.get_template("lattice.html.j2")
+    prose = markdown_to_html([entry.prose for entry in entries])
+    for (before, tag, after), rendered_prose in zip(request.cards, prose, strict=True):
+        lattice = lattices[tag]
         components = json.dumps([[int(value) if value.denominator == 1 else str(value) for value in components_row] for components_row in lattice.gram_tensor or ()])
-        (target / "tag" / f"{lattice.tag}.html").write_text(
-            lattice_page.render(
+        incoming = [
+            (lattices[source], morphism)
+            for source in sorted({*sources.get(tag, ()), tag})
+            for morphism in lattices[source].morphisms
+            if morphism.target == tag
+        ]
+        orthogonal_group = arithmetic_groups.get(lattice.orthogonal_group) if lattice.orthogonal_group is not None else None
+        (request.target / "tag" / f"{tag}.html").write_text(
+            page.render(
                 root="../",
                 lattice=lattice,
                 nullity=lattice.nullity,
-                prose=prose[index],
+                prose=rendered_prose,
                 components_text=components.replace('"', ""),
-                related=[(by_tag[related.tag].lattice, related.relation) for related in lattice.related if related.tag in by_tag],
+                related=[(labels[related.tag], related.relation) for related in lattice.related if related.tag in labels],
                 span_name=root_span_name(lattice, lattices),
                 span_summands=span_summands(lattice, lattices),
                 span_images=summand_images(lattice, lattices),
-                lattices=lattices,
-                incoming_morphisms=incoming_by_tag.get(lattice.tag, ()),
+                incoming_morphisms=incoming,
                 outgoing_morphisms=[
-                    (morphism, lattices[morphism.target], matrix_tex(morphism), matrix_text(morphism)) for morphism in lattice.morphisms if morphism.target in lattices
+                    (morphism, labels[morphism.target], matrix_tex(morphism), matrix_text(morphism)) for morphism in lattice.morphisms if morphism.target in labels
                 ],
-                geometric_objects=[
-                    entry.geometric
-                    for entry in geometric
-                    if isinstance(entry.geometric, ProjectiveComplexVariety) and any(link.tag == lattice.tag for link in entry.geometric.cohomology_lattices)
-                ],
-                ambient_lie_group=(
-                    lie_groups.get(arithmetic_groups[lattice.orthogonal_group].ambient_lie_group)
-                    if lattice.orthogonal_group is not None and lattice.orthogonal_group in arithmetic_groups
-                    else None
-                ),
-                orthogonal_group=(arithmetic_groups.get(lattice.orthogonal_group) if lattice.orthogonal_group is not None else None),
+                geometric_objects=[variety for variety in varieties if any(link.tag == tag for link in variety.cohomology_lattices)],
+                ambient_lie_group=lie_groups.get(orthogonal_group.ambient_lie_group) if orthogonal_group is not None else None,
+                orthogonal_group=orthogonal_group,
                 arithmetic_groups=[arithmetic_groups[slug] for slug in lattice.arithmetic_groups if slug in arithmetic_groups],
-                subgroup_latex={slug: arithmetic_groups[slug].latex for slug in arithmetic_groups if arithmetic_groups[slug].lattice == lattice.tag},
-                previous=entries[index - 1].lattice if index > 0 else None,
-                following=entries[index + 1].lattice if index + 1 < len(entries) else None,
+                subgroup_latex={slug: group.latex for slug, group in arithmetic_groups.items() if group.lattice == tag},
+                previous=labels[before] if before is not None else None,
+                following=labels[after] if after is not None else None,
             )
         )
-    print("site: render the collection, theory and catalogue pages", flush=True)
-    collection_page = environment.get_template("collection.html.j2")
-    for index, page in enumerate(pages):
-        html = collection_page.render(
-            root="../",
-            page=page,
-            prose=prose[len(entries) + index],
-            query=database_query(page.collection),
+    listing = Listing(
+        tuple(row(entry.lattice, lattices) for entry in entries),
+        {entry.lattice.tag: entry.lattice.orthogonal_group for entry in entries if entry.lattice.orthogonal_group is not None},
+    )
+    return listing, ()
+
+
+REQUESTS = 48
+"""How many requests share the pages of one run, so that the processors finish together."""
+
+
+def evenly(root: Path, tags: Sequence[str], count: int) -> list[Sequence[str]]:
+    """`tags` cut into at most `count` runs of consecutive tags that take about the same time.
+
+    The time of a page grows with its card, and one card of 29 MB outweighs 5,000 usual ones. The
+    constant is the time that a page takes whatever its card holds, in bytes of card.
+    """
+    ends = list(accumulate((root / "lattices" / f"{tag}.md").stat().st_size + 4096 for tag in tags))
+    runs = [
+        tags[bisect_left(ends, ends[-1] * index / count) if index else 0 : bisect_left(ends, ends[-1] * (index + 1) / count) if index + 1 < count else None]
+        for index in range(count if ends else 0)
+    ]
+    return [run for run in runs if run]
+
+
+def write_cards(root: Path, target: Path, wanted: Iterable[str], sources: Mapping[str, tuple[str, ...]]) -> Listing:
+    """Write `tag/<TAG>.html` for each tag of `wanted`, with one process for each processor.
+
+    Raises `CorpusInvalid` with the problems of every card that was read.
+    """
+    every = tags_of(root)
+    position = {tag: index for index, tag in enumerate(every)}
+    chosen = sorted(set(wanted))
+    requests = [
+        CardRequest(
+            root,
+            target,
+            tuple((every[index - 1] if index > 0 else None, every[index], every[index + 1] if index + 1 < len(every) else None) for index in map(position.__getitem__, run)),
+            sources,
+            len(every),
         )
+        for run in evenly(root, chosen, min(REQUESTS, len(chosen) // 100 + 1))
+    ]
+    if len(requests) < 2:
+        written = [_write_cards(request) for request in requests]
+    else:
+        with ProcessPoolExecutor(mp_context=multiprocessing.get_context("spawn")) as pool:
+            written = list(pool.map(_write_cards, requests))
+    problems = tuple(dict.fromkeys(problem for _, found in written for problem in found))
+    if problems:
+        raise CorpusInvalid(problems)
+    return Listing(
+        tuple(entry for listing, _ in written for entry in listing.rows),
+        {tag: group for listing, _ in written for tag, group in listing.orthogonal_groups.items()},
+    )
+
+
+def write_graphs(root: Path, target: Path) -> None:
+    """Write the pages of `graphs/`, whose diagram classes the preamble answers. Every catalogue is read, so a record without the shape of its schema is reported."""
+    corpus = load(root, tags=())
+    environment = _environment(len(tags_of(root)))
+    (target / "graphs").mkdir(parents=True)
+    prose = markdown_to_html([entry.prose for entry in corpus.graphs], root / "geometric-bibliography.bib")
+    page = environment.get_template("graph.html.j2")
+    for entry, rendered_prose in zip(corpus.graphs, prose, strict=True):
+        objects = [
+            other.geometric
+            for other in corpus.geometric
+            if isinstance(other.geometric, (RiemannianSymmetricSpace, HermitianSymmetricSpace)) and entry.graph.slug in other.geometric.diagrams
+        ]
+        (target / "graphs" / f"{entry.graph.slug}.html").write_text(page.render(root="../", graph=entry.graph, objects=objects, prose=rendered_prose))
+    (target / "graphs.html").write_text(environment.get_template("graphs.html.j2").render(root="./", graphs=corpus.graphs))
+
+
+def catalogue_tags(root: Path) -> set[str]:
+    """The lattices that a geometric object or an arithmetic group names, whose rows the pages of these catalogues read."""
+    catalogues = catalogues_of(root)
+    named = {entry.value.lattice for entry in catalogues.arithmetic_groups}
+    for entry in catalogues.geometric:
+        if isinstance(entry.geometric, ProjectiveComplexVariety):
+            named.update(link.tag for link in entry.geometric.cohomology_lattices)
+    return {tag for tag in named if (root / "lattices" / f"{tag}.md").exists()}
+
+
+def write_lists(root: Path, target: Path, listing: Listing, every_lattice: bool = True) -> None:
+    """Write every page but those of the lattices and the graphs, the assets, and `lattices.json`.
+
+    `listing` holds every lattice of the site. A part of the site that needs these pages only as the
+    targets of its links passes the lattices it has, with `every_lattice` false.
+    """
+    rows = sorted(listing.rows, key=lambda entry: str(entry["tag"]))
+    by_tag = {str(entry["tag"]): entry for entry in rows}
+    catalogues = catalogues_of(root)
+    geometric, geometric_families = catalogues.geometric, catalogues.geometric_families
+    lie_groups = {entry.value.slug: entry.value for entry in catalogues.lie_groups}
+    arithmetic_groups = {entry.value.slug: entry.value for entry in catalogues.arithmetic_groups}
+    pages = collections(root / "pages", rows, every_lattice)
+    theory = articles(root / "theory")
+    environment = _environment(len(tags_of(root)))
+    environment.globals.update(collections=pages, theory=theory, families=catalogues.families)
+    for name in ("collection", "theory", "lie-group", "arithmetic-group", "geometric-objects", "geometric-families"):
+        (target / name).mkdir(parents=True)
+    shutil.copytree(str(files("latticedb") / "assets"), target / "assets")
+
+    by_rank: dict[int | None, list[Row]] = {rank: [] for rank in sorted({entry["rank"] for entry in rows if entry["rank"] is not None})}
+    for entry in rows:
+        by_rank.setdefault(entry["rank"], []).append(entry)
+    print("site: render the collection, theory and catalogue pages", flush=True)
+    prose = markdown_to_html([page.prose for page in pages] + [page.prose for page in theory])
+    collection_page = environment.get_template("collection.html.j2")
+    for page, rendered_prose in zip(pages, prose[: len(pages)], strict=True):
+        html = collection_page.render(root="../", page=page, prose=rendered_prose, query=database_query(page.collection))
         (target / "collection" / f"{page.slug}.html").write_text(html)
     article_page = environment.get_template("article.html.j2")
-    for index, article in enumerate(theory):
-        html = article_page.render(
-            root="../",
-            page=article,
-            prose=prose[len(entries) + len(pages) + index],
-        )
-        (target / "theory" / f"{article.slug}.html").write_text(html)
+    for article, rendered_prose in zip(theory, prose[len(pages) :], strict=True):
+        (target / "theory" / f"{article.slug}.html").write_text(article_page.render(root="../", page=article, prose=rendered_prose))
     (target / "theory.html").write_text(environment.get_template("theory.html.j2").render(root="./"))
-    orthogonal_groups(target, environment, lattices, lie_groups, arithmetic_groups)
-    lie_group_prose = markdown_to_html([entry.prose for entry in corpus.lie_groups])
+    orthogonal_groups(target, environment, listing.orthogonal_groups, lie_groups, arithmetic_groups)
+    lie_group_prose = markdown_to_html([entry.prose for entry in catalogues.lie_groups])
     lie_group_page = environment.get_template("lie-group.html.j2")
-    for lie_entry, rendered_prose in zip(corpus.lie_groups, lie_group_prose, strict=True):
+    for lie_entry, rendered_prose in zip(catalogues.lie_groups, lie_group_prose, strict=True):
         group = lie_entry.value
-        member_lattices = [
-            lattice
-            for lattice in lattices.values()
-            if lattice.orthogonal_group is not None
-            and lattice.orthogonal_group in arithmetic_groups
-            and arithmetic_groups[lattice.orthogonal_group].ambient_lie_group == group.slug
+        members = [
+            by_tag[tag]
+            for tag, slug in sorted(listing.orthogonal_groups.items())
+            if slug in arithmetic_groups and arithmetic_groups[slug].ambient_lie_group == group.slug
         ]
         (target / "lie-group" / f"{group.slug}.html").write_text(
             lie_group_page.render(
                 root="../",
                 group=group,
                 prose=rendered_prose,
-                lattices=member_lattices,
+                lattices=members,
                 lie_groups=lie_groups,
             )
         )
-    arithmetic_prose = markdown_to_html([entry.prose for entry in corpus.arithmetic_groups])
+    arithmetic_prose = markdown_to_html([entry.prose for entry in catalogues.arithmetic_groups])
     arithmetic_group_page = environment.get_template("arithmetic-group.html.j2")
-    for arithmetic_entry, rendered_prose in zip(corpus.arithmetic_groups, arithmetic_prose, strict=True):
+    for arithmetic_entry, rendered_prose in zip(catalogues.arithmetic_groups, arithmetic_prose, strict=True):
         arithmetic_group = arithmetic_entry.value
         (target / "arithmetic-group" / f"{arithmetic_group.slug}.html").write_text(
             arithmetic_group_page.render(
                 root="../",
                 group=arithmetic_group,
                 prose=rendered_prose,
-                lattice=lattices[arithmetic_group.lattice],
+                lattice=by_tag[arithmetic_group.lattice],
                 ambient=lie_groups[arithmetic_group.ambient_lie_group],
                 parent=arithmetic_groups.get(arithmetic_group.parent_group) if arithmetic_group.parent_group else None,
             )
@@ -612,7 +728,6 @@ def build(root: Path, target: Path) -> int:
             has_k3=any(entry.geometric.slug == "k3-surface" for entry in geometric),
         )
     )
-    (target / "geometric-objects").mkdir()
     bibliography = root / "geometric-bibliography.bib"
     geometric_prose = markdown_to_html([entry.prose for entry in geometric], bibliography)
     variety_page = environment.get_template("geometric-object.html.j2")
@@ -620,7 +735,7 @@ def build(root: Path, target: Path) -> int:
     for geometric_entry, rendered_prose in zip(geometric, geometric_prose, strict=True):
         record = geometric_entry.geometric
         if isinstance(record, ProjectiveComplexVariety):
-            rows = [
+            diamond = [
                 [
                     record.hodge_number(p, degree - p)
                     for p in range(
@@ -633,15 +748,14 @@ def build(root: Path, target: Path) -> int:
             html = variety_page.render(
                 root="../",
                 geometric=record,
-                rows=rows,
-                lattices=lattices,
+                rows=diamond,
+                lattices=by_tag,
                 families={entry.family.slug: entry.family for entry in geometric_families},
                 prose=rendered_prose,
             )
         else:
             html = space_page.render(root="../", geometric=record, prose=rendered_prose)
         (target / "geometric-objects" / f"{record.slug}.html").write_text(html)
-    (target / "geometric-families").mkdir()
     family_prose = markdown_to_html([entry.prose for entry in geometric_families], bibliography)
     family_page = environment.get_template("geometric-family.html.j2")
     for family_entry, rendered_prose in zip(geometric_families, family_prose, strict=True):
@@ -651,39 +765,42 @@ def build(root: Path, target: Path) -> int:
     (target / "geometric-objects.html").write_text(
         environment.get_template("geometric-objects.html.j2").render(root="./", geometric=geometric, geometric_families=geometric_families)
     )
-    (target / "graphs").mkdir()
-    graph_prose = markdown_to_html([entry.prose for entry in graphs], bibliography)
-    graph_page = environment.get_template("graph.html.j2")
-    for graph_entry, rendered_prose in zip(graphs, graph_prose, strict=True):
-        graph = graph_entry.graph
-        objects = [
-            entry.geometric
-            for entry in geometric
-            if isinstance(entry.geometric, (RiemannianSymmetricSpace, HermitianSymmetricSpace)) and graph.slug in entry.geometric.diagrams
-        ]
-        (target / "graphs" / f"{graph.slug}.html").write_text(graph_page.render(root="../", graph=graph, objects=objects, prose=rendered_prose))
-    (target / "graphs.html").write_text(environment.get_template("graphs.html.j2").render(root="./", graphs=graphs))
     models = [(heading, key, model.__doc__, list(model.model_fields.items())) for heading, key, model in fields()]
     print("site: write the index pages and lattices.json", flush=True)
     (target / "index.html").write_text(environment.get_template("index.html.j2").render(root="./", by_rank=by_rank))
     (target / "tags.html").write_text(environment.get_template("tags.html.j2").render(root="./", by_rank=by_rank))
     (target / "database.html").write_text(environment.get_template("database.html.j2").render(root="./"))
-    family_counts = {family: sum(family in entry.lattice.families for entry in entries) for family in corpus.families}
-    fields_page = environment.get_template("fields.html.j2")
+    family_counts = Counter(family for entry in rows for family in entry["families"])
     (target / "fields.html").write_text(
-        fields_page.render(
+        environment.get_template("fields.html.j2").render(
             root="./",
             models=models,
             property_meanings=PROPERTY_MEANINGS,
-            family_counts=family_counts,
+            family_counts={family: family_counts[family] for family in catalogues.families},
         )
     )
-    (target / "lattices.json").write_text(
-        json.dumps(
-            {"rows": [row(entry.lattice, lattices) for entry in entries]},
-            separators=(",", ":"),
-        )
-    )
+    (target / "lattices.json").write_text(json.dumps({"rows": rows}, separators=(",", ":")))
+
+
+def require_checker() -> None:
+    if shutil.which("lychee") is None:
+        raise RuntimeError("Site publication requires lychee on PATH")
+
+
+def build(root: Path, target: Path) -> int:
+    """Write the site for the corpus under `root` to `target`. Returns the number of lattices."""
+    require_checker()
+    every = tags_of(root)
+    if not every:
+        raise CorpusInvalid((f"{root / 'lattices'}: no records",))
+    if target.exists():
+        assert (target / "lattices.json").exists(), f"{target} exists and is not a site that this command built"
+        shutil.rmtree(target)
+    (target / "tag").mkdir(parents=True)
+    print("site: render the lattice pages", flush=True)
+    listing = write_cards(root, target, every, morphism_sources(root))
+    write_lists(root, target, listing)
+    write_graphs(root, target)
     print("site: check the links", flush=True)
     check_links(target)
-    return len(entries)
+    return len(every)

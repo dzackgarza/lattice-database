@@ -1,0 +1,29 @@
+name: Site tools
+description: Install what renders and checks the pages that ask Sage nothing. `site-python` runs Python with it.
+runs:
+  using: composite
+  steps:
+    - name: Install uv
+      uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
+      # The default cache-dependency-glob walks every file of the checkout and overflows
+      # the action's stack; there is no lockfile for a cache key to hash.
+      with:
+        enable-cache: false
+    # The zeta functions of a quadric come from the preamble, whose module for them imports no Sage.
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      with:
+        repository: dzackgarza/sage-extensions
+        path: sage-extensions
+        sparse-checkout: src
+    - name: Install the Python packages of the site, pandoc and the pinned offline link checker
+      run: |
+        uv venv --quiet --python 3.14 "$RUNNER_TEMP/site-venv"
+        uv pip install --quiet --python "$RUNNER_TEMP/site-venv/bin/python" --requirements .github/actions/site-tools/requirements.txt
+        sudo ln --symbolic "$RUNNER_TEMP/site-venv/bin/python" /usr/local/bin/site-python
+        sudo apt-get install --yes --quiet pandoc
+        pandoc --version | head -1
+        archive="$RUNNER_TEMP/lychee.tar.gz"
+        curl --fail --silent --show-error --location --retry 5 --output "$archive" https://github.com/lycheeverse/lychee/releases/download/lychee-v0.23.0/lychee-x86_64-unknown-linux-musl.tar.gz
+        echo "5538440d2c69a45a0a09983271e5dee0c2fe7137d8035d25b2632e10a66a090a  $archive" | sha256sum --check -
+        sudo tar -xzf "$archive" -C /usr/local/bin lychee
+      shell: bash

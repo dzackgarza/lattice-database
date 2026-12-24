@@ -22,6 +22,7 @@ import re
 from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
+from typing import TYPE_CHECKING, NamedTuple
 
 import frontmatter
 import yaml
@@ -42,10 +43,13 @@ from latticedb.catalogues import (
     ToricVariety,
 )
 from latticedb.geometric import GeometricFamily, GeometricObject
-from latticedb.graphs import WeightedGraph
 from latticedb.model import Family, GramTensor, Lattice, Tag, Yaml
 
+if TYPE_CHECKING:
+    from latticedb.graphs import WeightedGraph
+
 _CARD_METADATA = TypeAdapter(dict[str, Yaml])
+_LABEL = TypeAdapter(dict[str, str])
 
 
 class _CardYaml(YAMLHandler):
@@ -179,6 +183,50 @@ def _catalogue[Value: CatalogueRecord](root: Path, directory: str, schema: type[
     return tuple(entries)
 
 
+def _lattices(paths: Iterable[Path], found: list[str]) -> tuple[Entry, ...]:
+    """Every record of `paths` that has the shape of `Lattice`."""
+    entries: list[Entry] = []
+    for path in paths:
+        document = read_card(path)
+        try:
+            entries.append(Entry(Lattice.model_validate(document.metadata), document.content, path))
+        except ValidationError as error:
+            found.extend(_record_problems(path, error))
+    return tuple(entries)
+
+
+def _families(root: Path, found: list[str]) -> Families:
+    path = root / FAMILIES_FILE
+    try:
+        return TypeAdapter(Families).validate_python(yaml.safe_load(path.read_text()))
+    except ValidationError as error:
+        found.extend(_record_problems(path, error))
+        return {}
+
+
+def _geometric(root: Path, found: list[str]) -> tuple[GeometricEntry, ...]:
+    entries: list[GeometricEntry] = []
+    adapter = TypeAdapter(GeometricObject)
+    for path in sorted((root / "geometric-objects").glob("*.md")):
+        document = read_card(path)
+        try:
+            entries.append(GeometricEntry(adapter.validate_python(document.metadata), document.content, path))
+        except ValidationError as error:
+            found.extend(_record_problems(path, error))
+    return tuple(entries)
+
+
+def _geometric_families(root: Path, found: list[str]) -> tuple[GeometricFamilyEntry, ...]:
+    entries: list[GeometricFamilyEntry] = []
+    for path in sorted((root / "geometric-families").glob("*.md")):
+        document = read_card(path)
+        try:
+            entries.append(GeometricFamilyEntry(GeometricFamily.model_validate(document.metadata), document.content, path))
+        except ValidationError as error:
+            found.extend(_record_problems(path, error))
+    return tuple(entries)
+
+
 def tags(root: Path) -> tuple[str, ...]:
     """Every stored tag, in order, without reading a card: a certification shard selects its own."""
     return tuple(path.stem for path in sorted((root / "lattices").glob("*.md")))
@@ -235,16 +283,12 @@ def load(root: Path, tags: Iterable[str] | None = None) -> Corpus:
 
     Raises `CorpusInvalid` with all problems when a file does not have the shape of its schema.
     """
-    entries: list[Entry] = []
+    from latticedb.graphs import WeightedGraph
+
     found: list[str] = []
-    families: Families = {}
+    families = _families(root, found)
     retired: Retired = {}
-    families_path = root / FAMILIES_FILE
     retired_path = root / RETIRED_FILE
-    try:
-        families = TypeAdapter(Families).validate_python(yaml.safe_load(families_path.read_text()))
-    except ValidationError as error:
-        found.extend(_record_problems(families_path, error))
     try:
         retired = TypeAdapter(Retired).validate_python(yaml.safe_load(retired_path.read_text()) or {})
     except ValidationError as error:
@@ -258,40 +302,9 @@ def load(root: Path, tags: Iterable[str] | None = None) -> Corpus:
             found.append(f"{directory}: no card of {sorted(chosen - {path.stem for path in paths})}")
     elif not paths:
         found.append(f"{directory}: no records")
-    for path in paths:
-        document = read_card(path)
-        try:
-            lattice = Lattice.model_validate(document.metadata)
-            entries.append(Entry(lattice, document.content, path))
-        except ValidationError as error:
-            found.extend(_record_problems(path, error))
-    geometric: list[GeometricEntry] = []
-    geometric_adapter = TypeAdapter(GeometricObject)
-    for path in sorted((root / "geometric-objects").glob("*.md")):
-        document = read_card(path)
-        try:
-            geometric.append(
-                GeometricEntry(
-                    geometric_adapter.validate_python(document.metadata),
-                    document.content,
-                    path,
-                )
-            )
-        except ValidationError as error:
-            found.extend(_record_problems(path, error))
-    geometric_families: list[GeometricFamilyEntry] = []
-    for path in sorted((root / "geometric-families").glob("*.md")):
-        document = read_card(path)
-        try:
-            geometric_families.append(
-                GeometricFamilyEntry(
-                    GeometricFamily.model_validate(document.metadata),
-                    document.content,
-                    path,
-                )
-            )
-        except ValidationError as error:
-            found.extend(_record_problems(path, error))
+    entries = _lattices(paths, found)
+    geometric = _geometric(root, found)
+    geometric_families = _geometric_families(root, found)
     graphs: list[GraphEntry] = []
     for path in sorted((root / "graphs").glob("*.md")):
         document = read_card(path)
@@ -310,11 +323,11 @@ def load(root: Path, tags: Iterable[str] | None = None) -> Corpus:
     explicit_genera = _catalogue(root, "genera", LatticeGenus, found)
     source_genera = tuple(CatalogueEntry(value, "", root / deflatdb.MANIFEST) for value in deflatdb.genera(root)) if (root / deflatdb.MANIFEST).is_file() else ()
     loaded = Corpus(
-        tuple(entries),
+        entries,
         families,
         retired,
-        tuple(geometric),
-        tuple(geometric_families),
+        geometric,
+        geometric_families,
         tuple(graphs),
         explicit_genera + source_genera,
         _catalogue(root, "lattice-polytopes", LatticePolytope, found),
@@ -330,6 +343,82 @@ def load(root: Path, tags: Iterable[str] | None = None) -> Corpus:
     if found:
         raise CorpusInvalid(tuple(found))
     return loaded
+
+
+@dataclass(frozen=True)
+class Catalogues:
+    """The catalogues that the lattice pages quote. Reading them needs neither the lattice cards nor the preamble."""
+
+    families: Families
+    geometric: tuple[GeometricEntry, ...]
+    geometric_families: tuple[GeometricFamilyEntry, ...]
+    lie_groups: tuple[CatalogueEntry[LieGroup], ...]
+    arithmetic_groups: tuple[CatalogueEntry[ArithmeticGroup], ...]
+
+
+def catalogues(root: Path) -> Catalogues:
+    """The catalogues that the lattice pages quote, as `load` gives them."""
+    found: list[str] = []
+    loaded = Catalogues(
+        _families(root, found),
+        _geometric(root, found),
+        _geometric_families(root, found),
+        _catalogue(root, "lie-groups", LieGroup, found),
+        _catalogue(root, "arithmetic-groups", ArithmeticGroup, found),
+    )
+    if found:
+        raise CorpusInvalid(tuple(found))
+    return loaded
+
+
+def lattices(root: Path, tags: Iterable[str]) -> tuple[Entry, ...]:
+    """The lattice cards of `tags` alone, in tag order. Raises `CorpusInvalid` with all their problems."""
+    found: list[str] = []
+    entries = _lattices((root / "lattices" / f"{tag}.md" for tag in sorted(set(tags))), found)
+    if found:
+        raise CorpusInvalid(tuple(found))
+    return entries
+
+
+_MORPHISMS = re.compile(r"^morphisms:\n((?:[ -].*\n)+)", re.MULTILINE)
+_MORPHISM_TARGET = re.compile(r"^(?:- |  )target: *[\"']?([0-9A-Z]+)", re.MULTILINE)
+
+
+def stated_targets(path: Path) -> tuple[str, ...]:
+    """The codomain of each morphism of a card, read as text, as `_stated_gram` reads the Gram tensor."""
+    block = _MORPHISMS.search(path.read_text())
+    return tuple(_MORPHISM_TARGET.findall(block.group(1))) if block else ()
+
+
+_LATEX = re.compile(r"^latex:.*\n(?: .*\n)*", re.MULTILINE)
+
+
+class Label(NamedTuple):
+    """What a page quotes of a lattice that it links to."""
+
+    tag: str
+    latex: str
+
+
+def label(root: Path, tag: str) -> Label:
+    """The label of a card, with the YAML of `latex` alone parsed.
+
+    The page of a genus with 58,000 stated classes quotes the label of each, so a complete parse of
+    every quoted card would cost more than the page.
+    """
+    stated = _LATEX.search((root / "lattices" / f"{tag}.md").read_text())
+    assert stated is not None, f"lattices/{tag}.md: no `latex`"
+    return Label(tag, _LABEL.validate_python(yaml.load(stated.group(), Loader=yaml.CSafeLoader))["latex"])
+
+
+def morphism_sources(root: Path) -> dict[str, tuple[str, ...]]:
+    """Tag -> the tags of the other cards that store a morphism to it, in tag order."""
+    sources: dict[str, dict[str, None]] = {}
+    for tag in tags(root):
+        for target in stated_targets(root / "lattices" / f"{tag}.md"):
+            if target != tag:
+                sources.setdefault(target, {})[tag] = None
+    return {target: tuple(found) for target, found in sources.items()}
 
 
 def next_tag(root: Path) -> str:
