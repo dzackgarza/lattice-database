@@ -111,6 +111,12 @@ def check(*, changed: Path, root: Root = Path(), scratch: Path = Path("_check"))
 
 
 @app.command
+def count(*, root: Root = Path()) -> None:
+    """Print the number of lattices of the corpus, with and without a card."""
+    print(len(corpus.tags(root)))
+
+
+@app.command
 def graphs(output: Path, *, root: Root = Path()) -> None:
     """Write the pages of the weighted graphs to `output`."""
     site.write_graphs(root, output)

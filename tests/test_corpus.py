@@ -365,13 +365,13 @@ PARTS = 16
 
 
 def stored_tags() -> list[str]:
-    """The tag of every shipped card, in order."""
-    return sorted(path.stem for path in (ROOT / "lattices").glob("*.md"))
+    """The tag of every lattice of the corpus, in order."""
+    return list(corpus.tags(ROOT))
 
 
 def test_the_corpus_ships_its_cards() -> None:
     tags = stored_tags()
-    assert len(tags) > 300_000, f"{len(tags)} cards shipped"
+    assert len(tags) > 300_000, f"{len(tags)} lattices stored"
     assert "0128" in tags
 
 
@@ -388,5 +388,5 @@ def test_the_stored_corpus_loads_through_the_reader_that_every_workflow_starts_w
     in exactly one part.
     """
     tags = stored_tags()[part::PARTS]
-    loaded = corpus.load(ROOT, tags=tags)
+    loaded = corpus.load(ROOT, tags)
     assert [entry.lattice.tag for entry in loaded.entries] == tags

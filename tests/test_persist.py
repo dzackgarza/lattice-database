@@ -162,6 +162,27 @@ def test_a_tick_keeps_its_progress_where_main_retired_a_path(tmp_path: Path) -> 
     assert not (main / "failures" / f"{ledger}.yaml").exists(), "the retired path stays retired"
 
 
+def test_two_shards_that_each_write_the_first_card_of_a_lattice_merge_their_values(tmp_path: Path) -> None:
+    """A member of a family of orthogonal sums has no card until a run stores a value, so no base holds one (#53)."""
+    origin, first, second = repository(tmp_path)
+    for root, label, field, value in ((first, "0/2", "integral", {"parity": "odd"}), (second, "1/2", "definite", {"minimum": 1})):
+        metadata = {"tag": "0003", "gram_tensor": [[1, 0], [0, 1]], "certifications": {field: label}, field: value}
+        (root / "lattices" / "0003.md").write_text("---\n" + yaml.safe_dump(metadata, sort_keys=False) + "---\n\nA sum.\n")
+        persist(root, label)
+
+    main = tmp_path / "main"
+    git(tmp_path, "clone", "-q", str(origin), "main")
+    head, prose = (main / "lattices" / "0003.md").read_text().removeprefix("---\n").split("---\n")
+    assert yaml.safe_load(head) == {
+        "tag": "0003",
+        "gram_tensor": [[1, 0], [0, 1]],
+        "certifications": {"integral": "0/2", "definite": "1/2"},
+        "integral": {"parity": "odd"},
+        "definite": {"minimum": 1},
+    }
+    assert prose.strip() == "A sum."
+
+
 def test_a_path_that_cannot_be_merged_is_this_shards_failure(tmp_path: Path) -> None:
     """A merge the drivers cannot do is named as this shard's, and nothing is rewritten by it."""
     origin, first, second = repository(tmp_path)

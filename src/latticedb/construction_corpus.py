@@ -1,14 +1,16 @@
 """Author cards for Gram presentations constructed from known lattice specimens.
 
 The preamble supplies every lattice construction and the resulting Gram tensor.
-This module assigns cards, joins repeated tensors, and records construction links.
+This module assigns cards, joins repeated tensors, and records construction links. The orthogonal
+sums of the standard lattices are the exception: one family record in `lattice-families/` states
+their rule, and `latticedb.sum_family` gives the members.
 """
 
 from __future__ import annotations
 
 from collections import defaultdict
 from dataclasses import dataclass
-from itertools import islice
+from itertools import chain, count, islice
 from pathlib import Path
 from shutil import disk_usage
 from typing import Iterable
@@ -17,19 +19,25 @@ from sage_extensions.categories.lattices import Lattices
 from sage_extensions.categories.lattice_morphisms import LatticeEmbeddingMethods
 from sage_extensions.rings import ZZ
 
-from latticedb import corpus, records
-from latticedb.model import Yaml
+from latticedb import corpus, records, storage
+from latticedb.card_serialization import catalogue_text
+from latticedb.model import GramTensor, Yaml
+from latticedb.sum_family import tag_number
 
 
 _MIN_FREE_BYTES = 2 * 1024**3
 
+SHORTEST_SUM = 2
+"""An orthogonal sum has at least two summands."""
+
 
 @dataclass(frozen=True)
 class PopulationResult:
-    """Numbers of newly authored and already held Gram presentations."""
+    """Numbers of newly authored and already held Gram presentations, and the family record that a run wrote."""
 
     new_cards: int
     existing_cards: int
+    new_family: str | None = None
 
 
 def _gram_rows(lattice: Lattices.ParentMethods) -> list[list[int]]:
@@ -38,21 +46,13 @@ def _gram_rows(lattice: Lattices.ParentMethods) -> list[list[int]]:
     return [[int(gram[row, column]) for column in range(rank)] for row in range(rank)]
 
 
-def _tag_at(value: int) -> str:
-    digits = []
-    while value:
-        value, digit = divmod(value, len(corpus.TAG_ALPHABET))
-        digits.append(corpus.TAG_ALPHABET[digit])
-    return "".join(reversed(digits)).zfill(4)
-
-
 class _CardWriter:
     def __init__(self, root: Path) -> None:
         self.root = root
-        self.grams = corpus.gram_index(root)
+        self.tensors = corpus.tensors(root)
         self.index = corpus._read_index(root)
         assert self.index is not None
-        self.next_number = int(corpus.next_tag(root), len(corpus.TAG_ALPHABET))
+        self.next_number = corpus.tag_number(corpus.next_tag(root))
         self.new_cards = 0
         self.existing_cards = 0
         self.pending_relations: dict[str, set[tuple[str, str]]] = defaultdict(set)
@@ -63,10 +63,12 @@ class _CardWriter:
         gram = records.gram_tensor(rows)
         key = corpus.gram_key(gram)
         construction = f"{operation} of {', '.join(parents)}" if parents else operation
-        held = self.grams.get(key)
+        held = self.tensors.tags(gram)
         if held:
             tag = held[0]
             self.existing_cards += 1
+            if tag in self._sums_of(gram, construction):
+                return tag
             for parent in set(parents):
                 if parent != tag:
                     self.pending_relations[tag].add((parent, f"This presentation is obtained by {construction}."))
@@ -75,7 +77,7 @@ class _CardWriter:
 
         if self.new_cards % 128 == 0 and disk_usage(self.root).free < _MIN_FREE_BYTES:
             raise OSError("construction corpus stopped before the filesystem fell below 2 GiB free")
-        tag = _tag_at(self.next_number)
+        tag = corpus.tag_at(self.next_number)
         self.next_number += 1
         distinct_parents = tuple(dict.fromkeys(parent for parent in parents if parent != tag))
         related: list[dict[str, str]] = [
@@ -91,10 +93,10 @@ class _CardWriter:
             "related": related,
         }
         prose = f"The selected Gram tensor is obtained by {construction}."
-        path = self.root / "lattices" / f"{tag}.md"
+        path = corpus.card_path(self.root, tag)
         with path.open("x") as output:
             output.write(records.record_text(metadata, prose))
-        self.grams[key] = [tag]
+        self.tensors.grams[key] = [tag]
         self.index.grams[key] = [tag]
         self.new_cards += 1
         for parent in distinct_parents:
@@ -104,9 +106,13 @@ class _CardWriter:
             print(f"{self.new_cards} construction cards authored", flush=True)
         return tag
 
+    def _sums_of(self, gram: GramTensor, construction: str) -> set[str | None]:
+        """The tags of the members with this tensor whose family gives the links of this very construction."""
+        return {sums.tag(member) for sums, member in self.tensors.members(gram) if sums.construction(member) == construction}
+
     def flush(self) -> None:
         for tag in self.pending_relations.keys() | self.pending_morphisms.keys():
-            path = self.root / "lattices" / f"{tag}.md"
+            path = corpus.card_path(self.root, tag)
             document = corpus.read_card(path)
             metadata = corpus.front_matter(document)
             related = list(metadata.get("related", []))
@@ -124,7 +130,7 @@ class _CardWriter:
                     existing_maps.add(key)
             if morphisms:
                 metadata["morphisms"] = morphisms
-            path.write_text(records.record_text(metadata, document.content))
+            corpus.write_card(path, metadata, document.content)
         self.pending_relations.clear()
         self.pending_morphisms.clear()
         corpus.save_index(self.root, self.index)
@@ -229,36 +235,48 @@ def populate_standard_sums(
     max_rank: int,
     max_content: int,
 ) -> PopulationResult:
-    """Store the twists and unordered orthogonal sums of known untwisted indecomposables.
+    """Store the twists of known untwisted indecomposables, and the family record of their unordered orthogonal sums.
 
     The supplied seed family is the preamble's known objects of the property
     category. The caller chooses a finite rank and content; this does not claim
     to enumerate every object of that category. A completed run is idempotent.
+    A family record states one fixed rule, so other bounds or blocks give a new
+    record, whose members have no tags.
     """
     if max_rank < 1 or max_content < 1:
         raise ValueError("max_rank and max_content must be positive")
-    category = Lattices(ZZ)
     writer = _CardWriter(root)
     try:
         variants = _standard_variants(writer, seeds, max_rank, max_content)
-
-        def extend(start: int, factors: tuple[Lattices.ParentMethods, ...], tags: tuple[str, ...], rank: int) -> None:
-            for index in range(start, len(variants)):
-                lattice, tag = variants[index]
-                new_rank = rank + int(lattice.module_rank())
-                if new_rank > max_rank:
-                    continue
-                new_factors = (*factors, lattice)
-                new_tags = (*tags, tag)
-                if factors:
-                    result = category.orthogonal_sum(new_factors)
-                    writer.add(result, "orthogonal sum", new_tags)
-                extend(index, new_factors, new_tags, new_rank)
-
-        extend(0, (), (), 0)
     finally:
         writer.flush()
-    return PopulationResult(writer.new_cards, writer.existing_cards)
+    blocks = tuple(tag for _, tag in variants)
+    held = [sums.record for sums in corpus.sum_families(root)]
+    rule = (blocks, SHORTEST_SUM, None, max_rank)
+    if not blocks or rule in [(record.blocks, record.minimum_length, record.maximum_length, record.maximum_rank) for record in held]:
+        return PopulationResult(writer.new_cards, writer.existing_cards)
+    slug = _free_slug(root, f"standard-sums-rank-{max_rank}-content-{max_content}")
+    record: dict[str, Yaml] = {
+        "slug": slug,
+        "name": f"Orthogonal sums of {len(blocks)} standard lattices of rank at most {max_rank}",
+        "blocks": list(blocks),
+        "minimum_length": SHORTEST_SUM,
+        "maximum_rank": max_rank,
+    }
+    prose = (
+        "Each member is the orthogonal sum of at least two of the blocks, with repetition and in the order of the list, "
+        f"of total rank at most {max_rank}, and its Gram tensor is the block-diagonal one in that order. "
+        f"The blocks are the standard indecomposable lattices of the preamble and their small twists, of form content at most {max_content}."
+    )
+    (root / corpus.LATTICE_FAMILIES).mkdir(exist_ok=True)
+    storage.write_text(root / corpus.LATTICE_FAMILIES / f"{slug}.md", catalogue_text(record, prose))
+    return PopulationResult(writer.new_cards, writer.existing_cards, slug)
+
+
+def _free_slug(root: Path, name: str) -> str:
+    """The name, or the name with the least number that no family record has taken."""
+    taken = {path.stem for path in (root / corpus.LATTICE_FAMILIES).glob("*.md")}
+    return next(slug for slug in chain([name], (f"{name}-{number}" for number in count(2))) if slug not in taken)
 
 
 def populate_standard_products(
@@ -336,14 +354,14 @@ def populate_overlattices_of_cards(
     category = Lattices(ZZ)
     selected: list[tuple[int, str, list[list[int]]]] = []
     for tag in set(tags):
-        metadata = corpus.front_matter(corpus.read_card(root / "lattices" / f"{tag}.md"))
+        metadata = corpus.front_matter(corpus.read_card(corpus.card_path(root, tag)))
         gram = metadata.get("gram_tensor")
         if gram is None:
             continue
         rank = len(gram)
         if rank <= max_rank:
             selected.append((rank, tag, gram))
-    selected.sort(key=lambda entry: (entry[0], int(entry[1], len(corpus.TAG_ALPHABET))))
+    selected.sort(key=lambda entry: (entry[0], tag_number(entry[1])))
     if max_sources is not None:
         selected = selected[:max_sources]
 

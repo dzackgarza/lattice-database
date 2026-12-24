@@ -90,19 +90,38 @@ def _merged_value(original: object, mine: object, other: object) -> object:
     return other
 
 
+def _merged_morphisms(base: Yaml, ours: Yaml, theirs: Yaml) -> Yaml:
+    """The morphisms of `ours` and `theirs`: a side's new entry joins, and an entry of `base` that a side dropped leaves.
+
+    An absent list and an empty one state the same thing, and two entries are one morphism when they
+    agree in every field.
+    """
+    before, mine, other = (list(side) if isinstance(side, list) else [] for side in (base, ours, theirs))
+    kept = [entry for entry in mine if entry in other or entry not in before]
+    return [*kept, *(entry for entry in other if entry not in mine and entry not in before)]
+
+
 def merge(base: Mapping[str, Yaml], ours: Mapping[str, Yaml], theirs: Mapping[str, Yaml]) -> FrontMatter:
     """The three-way merge of one card's metadata, one key at a time at every depth."""
     merged: FrontMatter = {}
     for key in _order(ours, theirs, base):
-        value = _merged_value(base.get(key, _ABSENT), ours.get(key, _ABSENT), theirs.get(key, _ABSENT))
+        value = (
+            _merged_morphisms(base.get(key), ours.get(key), theirs.get(key))
+            if key == "morphisms"
+            else _merged_value(base.get(key, _ABSENT), ours.get(key, _ABSENT), theirs.get(key, _ABSENT))
+        )
         if value is not _ABSENT:
             merged[key] = cast(Yaml, value)
     return merged
 
 
 def merge_text(base: str, ours: str, theirs: str) -> str:
-    """The text of the card that merges the changes of `ours` and `theirs` over `base`."""
-    base_metadata, base_prose = read(base, name="base")
+    """The text of the card that merges the changes of `ours` and `theirs` over `base`.
+
+    An empty `base` is a card that neither side started from: two runs that each store the first
+    evidence of one member of a family of orthogonal sums both write its card anew.
+    """
+    base_metadata, base_prose = read(base, name="base") if base else ({}, "")
     ours_metadata, ours_prose = read(ours, name="ours")
     theirs_metadata, theirs_prose = read(theirs, name="theirs")
     metadata = merge(base_metadata, ours_metadata, theirs_metadata)

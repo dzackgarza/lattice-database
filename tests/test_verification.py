@@ -128,7 +128,7 @@ def test_a_shard_reads_the_cards_its_own_cards_name(tmp_path: Path) -> None:
     shard = next(s for s in (SHARDING, (1, 2)) if in_shard("0001", s))
     closure = checks.shard_closure(tmp_path, tags, ("0001",))
     assert "0002" in closure, closure
-    loaded = corpus.load(tmp_path, tags=closure)
+    loaded = corpus.load(tmp_path, closure)
     assert {entry.lattice.tag for entry in loaded.entries} == set(closure)
     problems = checks.one_shard(tmp_path, shard)[1]
     assert not any("is not in the corpus" in problem for problem in problems), problems
@@ -157,18 +157,17 @@ def test_a_duplicate_gram_tensor_is_reported_across_shards_from_the_index(tmp_pa
     plain = {"rank": 1, "gram_tensor": [[2]], "integral": {"parity": "even"}}
     write_named_card(tmp_path, "0001", plain)
     write_named_card(tmp_path, "0002", plain)
-    loaded = corpus.load(tmp_path)
-    assert checks.records.duplicate_gram_problems(tmp_path, loaded, frozenset({"0001"})) == [
+    assert checks.records.duplicate_gram_problems(tmp_path, frozenset({"0001"})) == [
         "cards 0001, 0002 state one Gram tensor; a lattice has one card"
     ]
-    assert checks.records.duplicate_gram_problems(tmp_path, loaded, frozenset({"0003"})) == []
+    assert checks.records.duplicate_gram_problems(tmp_path, frozenset({"0003"})) == []
     # A read-only check may not build or repair the index, and the fallback is the cards it was given.
     assert corpus.stored_gram_index(tmp_path) is None or isinstance(corpus.stored_gram_index(tmp_path), dict)
     index = tmp_path / "gram-index.json"
     if index.exists():
         index.unlink()
     assert corpus.stored_gram_index(tmp_path) is None
-    assert checks.records.duplicate_gram_problems(tmp_path, loaded, frozenset({"0001"})) == [
+    assert checks.records.duplicate_gram_problems(tmp_path, frozenset({"0001"})) == [
         "cards 0001, 0002 state one Gram tensor; a lattice has one card"
     ]
     assert not index.exists(), "a verification check wrote the durable index"

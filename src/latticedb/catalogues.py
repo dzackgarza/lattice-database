@@ -206,6 +206,33 @@ class LatticeFamily(CatalogueRecord):
         return self
 
 
+class SumFamily(CatalogueRecord):
+    """The orthogonal sums of an ordered list of indecomposable lattices, stated once instead of one card each.
+
+    A member is a nondecreasing sequence of `blocks` whose length and rank are within the bounds; its
+    Gram tensor is the block-diagonal one in that order. The slug names this rule, so its blocks,
+    bounds and order never change. `tags` gives the members in the order of `latticedb.sum_family`
+    their permanent tags, as runs of consecutive tags; a family without it has members without tags.
+    `cards` names the tags of the runs that had a card of their own when the record was written.
+    """
+
+    name: str = Field(min_length=1)
+    blocks: Annotated[tuple[Tag, ...], Field(strict=False, min_length=1)]
+    minimum_length: Annotated[int, Field(ge=1)]
+    maximum_length: Annotated[int, Field(ge=1)] | None = None
+    maximum_rank: Annotated[int, Field(gt=0)]
+    tags: Annotated[tuple[Annotated[tuple[Tag, Annotated[int, Field(gt=0)]], Field(strict=False)], ...], Field(strict=False)] | None = None
+    cards: Annotated[tuple[Tag, ...], Field(strict=False)] = ()
+
+    @model_validator(mode="after")
+    def check_blocks(self) -> Self:
+        if len(set(self.blocks)) != len(self.blocks):
+            raise PydanticCustomError("family_blocks", "each block is stated once")
+        if self.maximum_length is not None and self.maximum_length < self.minimum_length:
+            raise PydanticCustomError("family_length", "maximum_length is at least minimum_length")
+        return self
+
+
 class LatticePolytope(CatalogueRecord):
     """A lattice polytope in a based free abelian group, separate from a quadratic lattice."""
 
