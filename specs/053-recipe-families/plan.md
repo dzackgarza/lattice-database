@@ -4,13 +4,13 @@
 
 ## Order of #53 and #52
 
-| Step | Issue | Result | Tracked bytes and checkout | Full clone | Site |
+| Step | Issue | Result | Tracked bytes and checkout | Full clone | Site | T008 |
 | --- | --- | --- | --- | --- | --- |
-| 0 | #52, T002 | Contradictory and duplicate records are repaired with their evidence | Unchanged | Unchanged | The pages of `6JRX` and `6JRY` become pages that name the kept record and link to it |
-| 1 | #53 | One family record replaces 140,252 cards and 1,177,904 generated links | Smaller | Unchanged | Same pages |
-| 2 | #53 | One exact encoding of constructions and matrices | Unchanged | Unchanged | Unchanged |
-| 3 | #52 | PostgreSQL holds records, certificates and attempts; Git holds code and sources | Smaller: about 1.89 GB of generated data leaves the tree | Stops growing with each certification push | Same pages, built from the database |
-| 4 | #52 | Published history without the generated data | Unchanged | Smaller | Unchanged |
+| 0 | #52, T002 | Contradictory and duplicate records are repaired with their evidence | Unchanged | Unchanged | The pages of `6JRX` and `6JRY` become pages that name the kept record and link to it | T008 |
+| 1 | #53 | One family record replaces 140,252 cards and 1,177,904 generated links | Smaller | Unchanged | Same pages | T008 |
+| 2 | #53 | One exact encoding of constructions and matrices | Unchanged | Unchanged | Unchanged | T008 |
+| 3 | #52 | PostgreSQL holds records, certificates and attempts; Git holds code and sources | Smaller: about 1.89 GB of generated data leaves the tree | Stops growing with each certification push | Same pages, built from the database | T008 |
+| 4 | #52 | Published history without the generated data | Unchanged | Smaller | Unchanged | T008 |
 
 Step 0 comes first, because a move of records that contradict their certificates cannot be verified. #53 comes before the new store for three reasons. It needs no server. It removes data that must not be imported: #52 says that a move of inflated records into another store does not replace #53. Its family record is source material that stays in Git after #52. Step 2 comes before step 3 because the database stores that encoding.
 
@@ -20,20 +20,20 @@ Step 4 rewrites published history. That cannot be undone for existing clones, so
 
 Every size is measured at a named commit with these commands, before and after a step.
 
-| Quantity | Command | `89582335`, 2026-12-24 |
-| --- | --- | --- |
-| Tracked bytes and files | `git ls-tree -r -l HEAD`, summed | 1,954,636,151 bytes, 303,874 files |
-| `lattices/` | the same, by directory | 1,288,538,726 bytes, 302,506 files |
-| `certificates/` | | 372,699,782 bytes, 256 files |
-| `failures/` | | 226,633,578 bytes, 256 files |
-| `gram-index.json` | | 41,849,069 bytes |
-| `sources/` | | 17,880,346 bytes |
-| Fresh checkout without `.git` | `du -s --block-size=1 --exclude=.git` | 2,691,944,448 bytes |
-| `.git` of a clone with depth 1 | `du -s --block-size=1 .git` | 487,981,056 bytes |
-| Repository with history, as GitHub reports it | `gh api repos/dzackgarza/lattice-database --jq .size` | 1,448,507 KB |
-| Published site artifact, compressed (built from `fffa5476`) | `gh api repos/dzackgarza/lattice-database/actions/artifacts?name=github-pages` | 210,975,938 bytes |
-| Published site, uncompressed, without the pages of the weighted graphs | `site.write_cards` for four shards of `site.evenly`, then `site.write_lists`; the bytes of all files, summed | 3,628,637,061 bytes, 302,772 files, of which 302,506 are pages of lattices |
-| `lattices.json` | the same build | 219,372,562 bytes |
+| Quantity | Command | `89582335`, 2026-12-24 | `afb566f0`, after the migration |
+| --- | --- | --- | --- |
+| Tracked bytes and files | `git ls-tree -r -l HEAD`, summed | 1,954,636,151 bytes, 303,874 files | 1,721,030,499 bytes, 163,658 files |
+| `lattices/` | the same, by directory | 1,288,538,726 bytes, 302,506 files | 1,084,987,290 bytes, 162,275 files |
+| `certificates/` | | 372,699,782 bytes, 256 files | 372,716,236 bytes, 256 files |
+| `failures/` | | 226,633,578 bytes, 256 files | 226,633,578 bytes, 256 files |
+| `gram-index.json` | | 41,849,069 bytes | 11,607,078 bytes |
+| `sources/` | | 17,880,346 bytes | 17,880,346 bytes |
+| Fresh checkout without `.git` | `du -s --block-size=1 --exclude=.git` | 2,691,944,448 bytes | 2,014,695,424 bytes |
+| `.git` of a clone with depth 1 | `du -s --block-size=1 .git` | 487,981,056 bytes | 437,465,088 bytes |
+| Repository with history, as GitHub reports it | `gh api repos/dzackgarza/lattice-database --jq .size` | 1,448,507 KB | T008 |
+| Published site artifact, compressed (built from `fffa5476`) | `gh api repos/dzackgarza/lattice-database/actions/artifacts?name=github-pages` | 210,975,938 bytes | T008 |
+| Published site, uncompressed, without the pages of the weighted graphs | `site.write_cards` for four shards of `site.evenly`, then `site.write_lists`; the bytes of all files, summed | 3,628,637,061 bytes, 302,772 files, of which 302,506 are pages of lattices | T008 |
+| `lattices.json` | the same build | 219,372,562 bytes | T008 |
 
 The uncompressed site was built from the baseline with the Python packages and the pandoc release that `.github/actions/site-tools` pins. The pages of the weighted graphs need Sage, do not depend on the storage of the lattices, and are left out of both measurements.
 
@@ -68,11 +68,19 @@ The site and any other reader of links ask the family for the summands of a memb
 
 A one-time program, run from a commit and deleted in the next one, reads each sum card and removes it when its document equals the generated one after the generated links are taken out. On every other card it removes only the entries that the family gives. The comparison program reads the baseline commit through `git cat-file` and the new tree through `corpus`, and compares each field of each record. It runs first on the members of rank at most 2, then of rank at most 4, then on everything.
 
-Certification runs of up to sixteen shards push to main every half hour from checkouts that still hold the removed cards. `persist.sh` leaves out a card that main retired but pushes its certificate, so a run that crosses the migration would lose the value. The migration therefore disables the workflows `certify.yml`, `certify-searches.yml` and `format.yml`, which also writes cards, waits until their active runs end, runs on that main, pushes, and enables them again. If main moved in between, the migration runs again on the new main.
+Certification runs of up to sixteen shards push to main every half hour from checkouts that still hold the removed cards. `persist.sh` leaves out a card that main retired but pushes its certificate, so a run that stores a value on a removed card and crosses the migration would lose the value. Such a run has to compute a field of a card that the migration removes, and it logs that computation in `exceeded.yaml` when it starts. Before the push, none of the 126,675 cards that certification changed since 2026-12-21 and no entry of `exceeded.yaml` was one of the 140,229 removed cards, and the eight running shards were at long orbit rows of kept cards. The migration was therefore pushed as one fast-forward with the workflows enabled, and shards that start later check out the migrated main. The search for a certificate without a card repeats when the last shard of the old checkout has ended.
 
 After the migration two workflows can write the first evidence of the same member. Neither side has a base version, and `card_merge` refuses the empty base that Git's protocol passes in that case. It then reads an empty base as a card without fields, which merges the two cards key by key. `genus.store` always writes `morphisms`, also when it has none, so a merge without a base must not let an empty list replace a filled one: an absent list and an empty list are the same thing for the merge, and two filled lists of morphisms are joined by target, name and matrix.
 
-The migration program and the comparison program live in `scripts/recipe-migration/` for one commit and are deleted in the next.
+The migration program and the comparison program are in `scripts/recipe-migration/` of the commit `afb566f0` and are deleted in the next one.
+
+### Result of the migration
+
+- The full suite passed on the migrated tree in the Sage container: run 51611863742, parts 1 to 11 and 13 to 16. In part 12, `test_independent_benchmark` expected no page for a retired tag whose tensor another record states. The site now writes that page, and the test expects it since `afb566f0`.
+- The comparison program compared every record with the parent commit and reported no difference in tags, tensors, values, citations, morphisms, prose, certificates, failure attempts and exceeded entries. It reported each error that was planted for a test.
+- 140,229 cards were removed. 162,275 remain, and the family record gives the members without a card.
+- 407 sampled pages are equal to the pages of the baseline, apart from the order of the entries of the list of related lattices.
+- Twelve cards cited 127 certificates that the ledger had lost. They were restored from the Git history with the cited digests. `6JRX` and `6JRY` stated the tensors of `0289` and `028A` and were joined to them.
 
 ### Encoding
 
