@@ -10,8 +10,6 @@ from types import FrameType
 from typing import Annotated, Literal
 from urllib.request import Request, urlopen
 
-import frontmatter
-import yaml
 from cyclopts import App, Parameter
 from pydantic import TypeAdapter
 
@@ -24,6 +22,7 @@ from latticedb import (
     deflatdb,
     failures,
     genus,
+    joins,
     keyed_merge,
     records,
     regular_ternaries,
@@ -31,7 +30,9 @@ from latticedb import (
     site,
     summands,
 )
-from latticedb.model import GramTensor, Lattice, Yaml
+from latticedb.card_serialization import rational
+from latticedb.model import GramTensor, Yaml
+from latticedb.sum_family import tag_number
 
 SERVED = Path("/var/www/static-sites/lattice-database")
 ADDRESS = "http://127.0.0.1/"
@@ -63,7 +64,7 @@ def _refuse(found: list[str]) -> None:
 def _author(root: Root, declared: dict[str, Yaml], prose: str) -> Path:
     """Write a new card with a filename-only tag allocation."""
     tag = corpus.next_tag(root)
-    path = root / "lattices" / f"{tag}.md"
+    path = corpus.card_path(root, tag)
     with path.open("x") as output:
         output.write(records.record_text({"tag": tag, **declared}, prose))
     return path
@@ -98,11 +99,11 @@ def new(
     except AssertionError as error:
         print(f"--gram: {error}", file=sys.stderr)
         sys.exit(1)
-    key = corpus.gram_key(parsed)
-    index = corpus.gram_index(root)
-    if index.get(key):
+    tensors = corpus.tensors(root)
+    stated = tensors.tags(parsed)
+    if stated:
         print(
-            f"gram_tensor: the corpus already holds this tensor at {' '.join(index[key])}",
+            f"gram_tensor: the corpus already holds this tensor at {' '.join(stated)}",
             file=sys.stderr,
         )
         sys.exit(1)
@@ -116,7 +117,7 @@ def new(
         "references": [{"citation": citation} for citation in reference],
     }
     path = _author(root, declared, prose)
-    corpus.append_index(root, path.stem, parsed)
+    tensors.append(path.stem, parsed)
     print(path)
 
 
@@ -126,7 +127,7 @@ def populate_standard_sums(
     max_rank: Annotated[int, Parameter(help="Largest rank of an authored construction (default: 10).")] = 10,
     max_content: Annotated[int, Parameter(help="Largest absolute form content after scaling (default: 2).")] = 2,
 ) -> None:
-    """Author Gram presentations of all canonical sums of known untwisted indecomposables and their small twists."""
+    """Author the small twists of known untwisted indecomposables and the family record of all their canonical sums."""
     from sage_extensions.categories.lattices import Lattices
     from sage_extensions.rings import ZZ
 
@@ -138,6 +139,36 @@ def populate_standard_sums(
         root, seeds, max_rank=max_rank, max_content=max_content
     )
     print(f"{result.new_cards} cards authored; {result.existing_cards} presentations already held")
+    if result.new_family is not None:
+        print(f"{corpus.LATTICE_FAMILIES}/{result.new_family}.md states a new family")
+
+
+@app.command
+def member(
+    family: Annotated[str, Parameter(help="The slug of a family of orthogonal sums of `lattice-families/`.")],
+    *blocks: Annotated[str, Parameter(help="A summand with its number of copies, `0002=3`. Without one, the command lists members.")],
+    containing: Annotated[str | None, Parameter(help="List only the members that contain this block.")] = None,
+    start: Annotated[int, Parameter(name="--from", help="Leave out this many members of the list.")] = 0,
+    count: Annotated[int | None, Parameter(help="The number of members to list; without it, all that remain.")] = None,
+    root: Root = Path(),
+) -> None:
+    """Print members of a family of orthogonal sums, one JSON object per line: the summands, the Gram tensor and the permanent tag, if there is one."""
+    try:
+        sums = corpus.sum_family(root, family)
+        if blocks:
+            copies = {tag: int(number) for tag, _, number in (block.partition("=") for block in blocks)}
+            chosen = iter([sums.member(copies)])
+        elif containing is not None:
+            chosen = sums.rule.holding(sums.position(containing), start, count)
+        else:
+            chosen = sums.rule.window(start, count)
+        tensors = corpus.tensors(root)
+        for found in chosen:
+            gram = sums.gram(found)
+            tags = tensors.tags(gram)
+            print(json.dumps({"family": family, "blocks": dict(sums.multiplicities(found)), "tag": tags[0] if tags else None, "gram_tensor": [[rational(value) for value in row] for row in gram]}))
+    except (KeyError, ValueError) as error:
+        _refuse([str(error.args[0])])
 
 
 @app.command(name="populate-construction-prefix")
@@ -196,14 +227,9 @@ def populate_overlattices(
     """Author proper integral overlattices of selected existing cards."""
     from latticedb import construction_corpus
 
-    radix = len(corpus.TAG_ALPHABET)
-    start = int(start_tag, radix)
-    end = None if end_tag is None else int(end_tag, radix)
-    tags = (
-        path.stem for path in (root / "lattices").glob("*.md")
-        if int(path.stem, radix) >= start
-        and (end is None or int(path.stem, radix) <= end)
-    )
+    start = tag_number(start_tag)
+    end = None if end_tag is None else tag_number(end_tag)
+    tags = (tag for tag in corpus.tags(root) if tag_number(tag) >= start and (end is None or tag_number(tag) <= end))
     result = construction_corpus.populate_overlattices_of_cards(
         root, tags, max_rank=max_rank, max_content=max_content,
         max_sources=max_sources, max_inclusions_per_source=max_inclusions_per_source,
@@ -245,20 +271,18 @@ def regular_ternaries_seed(root: Root = Path()) -> None:
     A form whose exact Gram tensor a card already states gets the value and the
     citation on that card, so the corpus still records each tensor once.
     """
-    index = corpus.gram_index(root)
+    tensors = corpus.tensors(root)
     held = certificates.load(root)
     written = 0
     for entry in regular_ternaries.entries():
         gram = TypeAdapter(GramTensor).validate_python(entry.gram_tensor)
-        key = corpus.gram_key(gram)
-        if key not in index:
+        if not tensors.tags(gram):
             path = _author(root, *regular_ternaries.record(entry))
-            corpus.append_index(root, path.stem, gram)
-            index[key] = [path.stem]
+            tensors.append(path.stem, gram)
             written += 1
-        for tag in index[key]:
+        for tag in tensors.tags(gram):
             for field, reference in entry.certified.items():
-                genus.cite(root / "lattices" / f"{tag}.md", field, entry.proved, reference, held)
+                genus.cite(corpus.card_path(root, tag), field, entry.proved, reference, held)
     certificates.save(root, held)
     print(f"{written} lattice cards written; {len(regular_ternaries.entries())} table rows certified by citation")
 
@@ -289,7 +313,7 @@ def morphism(
     root: Root = Path(),
 ) -> None:
     """Author a morphism on the source lattice card."""
-    path = root / "lattices" / f"{source}.md"
+    path = corpus.card_path(root, source)
     document = corpus.read_card(path)
     added: dict[str, Yaml] = {
         "target": target,
@@ -305,7 +329,7 @@ def morphism(
     metadata = corpus.front_matter(document)
     existing = TypeAdapter(list[dict[str, Yaml]]).validate_python(metadata.get("morphisms", []))
     metadata["morphisms"] = [*existing, added]
-    path.write_text(records.record_text(metadata, document.content))
+    corpus.write_card(path, metadata, document.content)
     print(path)
 
 
@@ -343,63 +367,32 @@ def verify(
 @app.command
 def duplicates(root: Root = Path()) -> None:
     """List the tags that share a Gram tensor, without changing lattice cards."""
-    index = corpus.gram_index(root)
-    found = {gram: tags for gram, tags in index.items() if len(tags) > 1}
-    for tags in found.values():
+    found = corpus.tensors(root).repeated()
+    for tags in found:
         print(f"{' '.join(tags)}")
     if found:
         print(
-            f"{sum(len(tags) for tags in found.values())} cards share a Gram tensor",
+            f"{sum(len(tags) for tags in found)} cards share a Gram tensor",
             file=sys.stderr,
         )
         sys.exit(1)
-    print(f"{sum(len(tags) for tags in index.values())} lattice cards have distinct Gram tensors")
+    print(f"{len(corpus.tags(root))} lattice records have distinct Gram tensors")
 
 
 @app.command
 def deduplicate(root: Root = Path()) -> None:
-    """Merge every card into the earliest card that states its Gram tensor, and retire its tag.
+    """Join every record into the earliest record of its Gram tensor, retire its tag, and report what moved.
 
-    The merged card's references, families, related lattices and prose join the
-    earliest card, whose stated values they must agree with. Its certificates
-    leave `certificates/`: a value it certified is already on the earliest
-    card under that card's own certificate.
+    Values that both records state must agree. The kept record takes the values, names, citations,
+    morphisms and prose that it lacks, and a certificate of each value that only the retired record
+    certified. `retired-tags.yaml` names the record that keeps them.
     """
-    visible: tuple[str, ...] = tag
-    if not visible and (index, count) != (0, 1):
-        visible = tuple(name for name in corpus.tags(root) if genus.in_shard(name, (index, count)))
-    if visible:
-        loaded = corpus.cards(root, visible)
-        held = certificates.load(root, visible)
-    else:
-        loaded = corpus.load(root)
-        held = certificates.load(root)
-    retired: corpus.Retired = {}
-    for tags in corpus.duplicate_grams(loaded.entries).values():
-        earliest, *later = sorted(tags)
-        survivor = root / "lattices" / f"{earliest}.md"
-        kept = corpus.front_matter(corpus.read_card(survivor))
-        for tag in later:
-            path = root / "lattices" / f"{tag}.md"
-            document = corpus.read_card(path)
-            fields = corpus.front_matter(document)
-            cited = fields.get("certifications")
-            for certified in cited if isinstance(cited, dict) else {}:
-                block, _, field = certified.partition(".")
-                stated = kept.get(block)
-                assert certified == "derive" or (isinstance(stated, dict) and stated.get(field) is not None), (
-                    f"{tag}: {certified} is certified and {earliest} does not state it"
-                )
-            seed.attach(survivor, fields, document.content.strip())
-            path.unlink()
-            for name in [name for name in held if name.startswith(f"{tag} ")]:
-                del held[name]
-            retired[tag] = f"{fields['name']}; its Gram tensor is stated by lattice card {earliest}"
-    certificates.save(root, held)
-    with (root / corpus.RETIRED_FILE).open("a") as output:
-        output.write(yaml.safe_dump(retired, sort_keys=False, allow_unicode=True, width=100000) if retired else "")
-    corpus.gram_index(root)
-    print(f"{len(retired)} cards merged into the earliest card that states their Gram tensor")
+    joined = joins.run(root)
+    for pair in joined:
+        print(f"{pair.retired} joins {pair.kept}: {', '.join(pair.moved)}")
+        for certificate in pair.certificates:
+            print(f"  {certificate.field}: certificate {certificate.before} reissued as {certificate.after}, by {certificate.by}")
+    print(f"{len(joined)} records joined the earliest record of their Gram tensor")
 
 
 @app.command
@@ -418,13 +411,9 @@ def enrich(
         lattice = entry.lattice
         if lattice.gram_tensor is None or (selected and lattice.tag not in selected):
             continue
-        text = entry.path.read_text()
-        document = frontmatter.loads(text)
-        metadata = corpus.front_matter(document)
-        derived = records.derive(metadata)
-        updated = records.record_text(derived, document.content)
-        if updated != text:
-            entry.path.write_text(updated)
+        document = corpus.read_card(entry.path)
+        derived = records.derive(corpus.front_matter(document))
+        if corpus.write_card(entry.path, derived, document.content):
             print(f"{entry.path}: derived values written")
 
 
@@ -561,15 +550,15 @@ def deflatdb_members(
     label: str, *, start: int = 1, limit: int = 20, source: Path | None = None, root: Root = Path(),
 ) -> None:
     """Read a contiguous window of exact source representatives."""
-    index = deflatdb._indexed_grams(root)
-    print(json.dumps([deflatdb.member_payload(member, index) for member in deflatdb.members(root, label, source, start=start, limit=limit)]))
+    tensors = deflatdb._tensors(root)
+    print(json.dumps([deflatdb.member_payload(member, tensors) for member in deflatdb.members(root, label, source, start=start, limit=limit)]))
 
 
 @deflatdb_app.command(name="member")
 def deflatdb_member(label: str, ordinal: int, *, source: Path | None = None, root: Root = Path()) -> None:
     """Read one exact source representative by its one-based ordinal."""
     member = deflatdb.members(root, label, source, start=ordinal, limit=1)[0]
-    print(json.dumps(deflatdb.member_payload(member, deflatdb._indexed_grams(root))))
+    print(json.dumps(deflatdb.member_payload(member, deflatdb._tensors(root))))
 
 
 @deflatdb_app.command(name="materialize")
@@ -577,10 +566,10 @@ def deflatdb_materialize(
     label: str, ordinal: int, *, limit: int = 1, source: Path | None = None, root: Root = Path(),
 ) -> None:
     """Attach source provenance or write ordinary cards for selected representatives."""
-    index = deflatdb._indexed_grams(root, writing=True)
+    tensors = deflatdb._tensors(root, writing=True)
     result = []
     for member in deflatdb.members(root, label, source, start=ordinal, limit=limit):
-        tag, conflicts = deflatdb.materialize(root, member, index=index)
+        tag, conflicts = deflatdb.materialize(root, member, tensors=tensors)
         result.append({"ordinal": member.ordinal, "tag": tag, "conflicts": conflicts})
     print(json.dumps(result))
 
@@ -601,11 +590,11 @@ def deflatdb_lookup(
         print("null")
         return
     entry, scale, selected = result
-    index = deflatdb._indexed_grams(root)
+    tensors = deflatdb._tensors(root)
     rows = []
     for member, lattice in selected:
         matrix = deflatdb._serialized_gram(lattice)
-        rows.append({**deflatdb.member_payload(member, {}), "gram_tensor": matrix, "existing_tags": index.get(deflatdb._gram_key(matrix), []), "reference": member.reference(scale), "signature": [entry.signature[0], 0] if scale > 0 else [0, entry.signature[0]], "determinant": records.rational(records._fraction_of(lattice.determinant()))})
+        rows.append({**deflatdb.member_payload(member, tensors), "gram_tensor": matrix, "existing_tags": deflatdb.existing_tags(tensors, matrix), "reference": member.reference(scale), "signature": [entry.signature[0], 0] if scale > 0 else [0, entry.signature[0]], "determinant": records.rational(records._fraction_of(lattice.determinant()))})
     print(json.dumps({"genus": entry.model_dump(mode="json"), "scale": str(scale), "representatives": rows}))
 
 

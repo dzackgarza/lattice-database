@@ -55,13 +55,14 @@ jobs:
       - name: Start the pull of the Sage image
         run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop-ci > "$RUNNER_TEMP/pull.log" 2>&1 &
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./.github/actions/site-tools
       # The pages depend on the catalogues, on this package and on the preamble in the image. The
       # image takes most of the time of this job, so a site with the same inputs reuses its pages.
       - name: Name the inputs of these pages
         id: inputs
         run: |
           echo "image=$(docker buildx imagetools inspect ghcr.io/dzackgarza/sage:develop-ci --format '{{.Manifest.Digest}}')" >> "$GITHUB_OUTPUT"
-          echo "total=$(find lattices -name '*.md' | wc -l)" >> "$GITHUB_OUTPUT"
+          echo "total=$(site-python -m latticedb.publish count)" >> "$GITHUB_OUTPUT"
       - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
         id: cache
         with:

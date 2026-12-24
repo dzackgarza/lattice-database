@@ -70,6 +70,7 @@ def test_verification_index_requires_stated_scale(tmp_path, scale: int | None) -
         operators=(),
         moduli_problems=(),
         lattice_families=(),
+        sum_families=(),
         lie_groups=(),
         arithmetic_groups=(),
     )

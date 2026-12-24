@@ -76,6 +76,7 @@ def problems(*rows: dict, key: str = "O") -> list[str]:
         operators=(),
         moduli_problems=(),
         lattice_families=(),
+        sum_families=(),
         lie_groups=(),
         arithmetic_groups=(),
     )

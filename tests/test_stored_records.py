@@ -48,6 +48,7 @@ def these_cards() -> corpus.Corpus:
         operators=(),
         moduli_problems=(),
         lattice_families=(),
+        sum_families=(),
         lie_groups=(),
         arithmetic_groups=(),
     )

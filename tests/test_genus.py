@@ -405,7 +405,7 @@ def test_a_field_is_withheld_only_when_the_card_cannot_store_it() -> None:
     assert genus.applies("discriminant_orbits", indefinite), "hyperbolic index 1 is the owner's to refuse"
     assert genus.applies("discriminant_form", indefinite), "the hyperbolic plane's discriminant group is trivial"
     assert genus.applies("discriminant_form", Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "3F4F.md")).metadata)), "|A_L| = 4323 is a cost of the call, not a block the card lacks"
-    assert genus.applies("discriminant_form", Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "6JRX.md")).metadata)), "the corrected period lattice of degree 2 has |A_L| = 2"
+    assert genus.applies("discriminant_form", Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "0289.md")).metadata)), "the corrected period lattice of degree 2 has |A_L| = 2"
 
     assert not genus.applies("roots", definite), "a definite card states its roots in `definite.roots`"
     assert not genus.applies("regular", indefinite), "an indefinite card has no `definite` block"

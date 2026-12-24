@@ -8,12 +8,11 @@ of the returned typed embeddings, and writes new morphism records.
 
 from pathlib import Path
 
-import frontmatter
 from sage_extensions.categories.lattices import Lattices
 from sage_extensions.rings import ZZ
 from pydantic import TypeAdapter
 
-from latticedb import corpus, records
+from latticedb import corpus
 from latticedb.corpus import Corpus
 from latticedb.model import Tag, Yaml
 
@@ -64,11 +63,11 @@ def store(root: Path, loaded: Corpus) -> list[str]:
         new.setdefault(source_entry.lattice.tag, []).append(morphism)
 
     for source, morphisms in new.items():
-        path = root / "lattices" / f"{source}.md"
+        path = corpus.card_path(root, source)
         document = corpus.read_card(path)
         metadata = corpus.front_matter(document)
         stored = TypeAdapter(list[dict[str, Yaml]]).validate_python(metadata.get("morphisms", []))
         metadata["morphisms"] = [*stored, *morphisms]
-        path.write_text(records.record_text(metadata, document.content))
+        corpus.write_card(path, metadata, document.content)
     print(f"{sum(len(morphisms) for morphisms in new.values())} preamble-computed embeddings written to {len(new)} source lattice cards")
     return []

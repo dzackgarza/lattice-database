@@ -42,8 +42,8 @@ _QQ_AS_ZZ_MODULE = Modules(QQ).restriction_of_scalars(ZZ.fraction_field_map())(Q
 
 @pytest.fixture(scope="module")
 def paths() -> dict[str, Path]:
-    """The card of each tag. A path costs tens of bytes; the card it names costs far more."""
-    return {path.stem: path for path in sorted((REPOSITORY / "lattices").glob("*.md"))}
+    """The path of each tag's record. A path costs tens of bytes; the record it names costs far more."""
+    return {tag: corpus.card_path(REPOSITORY, tag) for tag in corpus.tags(REPOSITORY)}
 
 
 def _metadata(path: Path) -> dict[str, Yaml]:

@@ -25,7 +25,6 @@ from itertools import accumulate
 from pathlib import Path
 from urllib.parse import urlencode
 
-import frontmatter
 from jinja2 import Environment, PackageLoader, StrictUndefined, select_autoescape
 from markdown_it import MarkdownIt
 from markupsafe import Markup, escape
@@ -36,7 +35,7 @@ from latticedb.collection_query import Cell as Cell
 from latticedb.collection_query import Collection as Collection
 from latticedb.collection_query import Row as Row
 from latticedb.collection_query import matches_collection
-from latticedb.corpus import CorpusInvalid, label, load, morphism_sources, read_card, stated_targets
+from latticedb.corpus import CorpusInvalid, card_path, holds, label, load, morphism_sources, read_card, related, stated_targets, successors
 from latticedb.corpus import catalogues as catalogues_of
 from latticedb.corpus import lattices as lattices_of
 from latticedb.corpus import tags as tags_of
@@ -506,22 +505,22 @@ def _write_cards(request: CardRequest) -> tuple[Listing, tuple[str, ...]]:
     """Write the requested pages. Returns what the other pages list, and the problems of the cards that were read."""
     root, sources = request.root, request.sources
     own = [tag for _, tag, _ in request.cards]
-    directory = root / "lattices"
     try:
         entries = lattices_of(root, own)
         read = set[str]().union(*(_summands(entry.lattice) for entry in entries), *(sources.get(tag, ()) for tag in own))
-        others = lattices_of(root, (tag for tag in read.difference(own) if (directory / f"{tag}.md").exists()))
+        others = lattices_of(root, (tag for tag in read.difference(own) if holds(root, tag)))
     except CorpusInvalid as error:
         return Listing(), error.problems
     lattices = {entry.lattice.tag: entry.lattice for entry in (*entries, *others)}
+    links = {entry.lattice.tag: related(root, entry.lattice) for entry in entries}
     quoted = {tag for before, _, after in request.cards for tag in (before, after) if tag is not None}
     for entry in entries:
         lattice = entry.lattice
         targets = [morphism.target for morphism in lattice.morphisms]
         assert list(stated_targets(entry.path)) == targets, f"{entry.path}: the text scan does not find the morphism targets {targets}"
         assert label(root, lattice.tag) == (lattice.tag, lattice.latex), f"{entry.path}: the text scan does not find the latex {lattice.latex!r}"
-        quoted.update(targets, (link.tag for link in lattice.related))
-    labels = {tag: label(root, tag) for tag in quoted if (directory / f"{tag}.md").exists()}
+        quoted.update(targets, (link.tag for link in links[lattice.tag]))
+    labels = {tag: label(root, tag) for tag in quoted if holds(root, tag)}
     catalogues = catalogues_of(root)
     lie_groups = {entry.value.slug: entry.value for entry in catalogues.lie_groups}
     arithmetic_groups = {entry.value.slug: entry.value for entry in catalogues.arithmetic_groups}
@@ -547,7 +546,7 @@ def _write_cards(request: CardRequest) -> tuple[Listing, tuple[str, ...]]:
                 nullity=lattice.nullity,
                 prose=rendered_prose,
                 components_text=components.replace('"', ""),
-                related=[(labels[related.tag], related.relation) for related in lattice.related if related.tag in labels],
+                related=[(labels[link.tag], link.relation) for link in links[tag] if link.tag in labels],
                 span_name=root_span_name(lattice, lattices),
                 span_summands=span_summands(lattice, lattices),
                 span_images=summand_images(lattice, lattices),
@@ -579,9 +578,11 @@ def evenly(root: Path, tags: Sequence[str], count: int) -> list[Sequence[str]]:
     """`tags` cut into at most `count` runs of consecutive tags that take about the same time.
 
     The time of a page grows with its card, and one card of 29 MB outweighs 5,000 usual ones. The
-    constant is the time that a page takes whatever its card holds, in bytes of card.
+    constant is the time that a page takes whatever its card holds, in bytes of card. A lattice that a
+    family gives has no card of its own.
     """
-    ends = list(accumulate((root / "lattices" / f"{tag}.md").stat().st_size + 4096 for tag in tags))
+    paths = (card_path(root, tag) for tag in tags)
+    ends = list(accumulate((path.stat().st_size if path.exists() else 0) + 4096 for path in paths))
     runs = [
         tags[bisect_left(ends, ends[-1] * index / count) if index else 0 : bisect_left(ends, ends[-1] * (index + 1) / count) if index + 1 < count else None]
         for index in range(count if ends else 0)
@@ -623,7 +624,7 @@ def write_cards(root: Path, target: Path, wanted: Iterable[str], sources: Mappin
 
 def write_graphs(root: Path, target: Path) -> None:
     """Write the pages of `graphs/`, whose diagram classes the preamble answers. Every catalogue is read, so a record without the shape of its schema is reported."""
-    corpus = load(root, tags=())
+    corpus = load(root, ())
     environment = _environment(len(tags_of(root)))
     (target / "graphs").mkdir(parents=True)
     prose = markdown_to_html([entry.prose for entry in corpus.graphs], root / "geometric-bibliography.bib")
@@ -645,7 +646,7 @@ def catalogue_tags(root: Path) -> set[str]:
     for entry in catalogues.geometric:
         if isinstance(entry.geometric, ProjectiveComplexVariety):
             named.update(link.tag for link in entry.geometric.cohomology_lattices)
-    return {tag for tag in named if (root / "lattices" / f"{tag}.md").exists()}
+    return {tag for tag in named if holds(root, tag)}
 
 
 def write_lists(root: Path, target: Path, listing: Listing, every_lattice: bool = True) -> None:
@@ -769,6 +770,10 @@ def write_lists(root: Path, target: Path, listing: Listing, every_lattice: bool 
     print("site: write the index pages and lattices.json", flush=True)
     (target / "index.html").write_text(environment.get_template("index.html.j2").render(root="./", by_rank=by_rank))
     (target / "tags.html").write_text(environment.get_template("tags.html.j2").render(root="./", by_rank=by_rank))
+    retired = environment.get_template("retired.html.j2")
+    for tag, (name, kept) in successors(root).items():
+        if kept in by_tag:
+            (target / "tag" / f"{tag}.html").write_text(retired.render(root="../", tag=tag, name=name, kept=by_tag[kept]))
     (target / "database.html").write_text(environment.get_template("database.html.j2").render(root="./"))
     family_counts = Counter(family for entry in rows for family in entry["families"])
     (target / "fields.html").write_text(

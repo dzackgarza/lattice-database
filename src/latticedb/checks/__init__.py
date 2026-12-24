@@ -47,7 +47,7 @@ def run(root: Path, shard: tuple[int, int] | None = None) -> tuple[int, list[str
     """
     if shard is not None:
         return one_shard(root, shard)
-    count = len(list((root / "lattices").glob("*.md")))
+    count = len(corpus.tags(root))
     shards = max(1, min(SHARDS, count))
     verified = 0
     found: dict[str, None] = {}
@@ -124,7 +124,8 @@ def shard_closure(root: Path, tags: frozenset[str], cards: tuple[str, ...]) -> t
     The checks compare records with the records they name, so a narrowed read has to be closed under naming or the
     absence of a named card reads as a reference problem. The catalogues are read whole in every shard and name the
     lattices they belong to (`arithmetic-groups/`, `geometric-objects/`, `graphs/`, `lattice-families/`), so their
-    targets are part of the closure of every shard; a card's own references are read from its front matter, which is
+    targets are part of the closure of every shard; a family of orthogonal sums names its blocks, and its runs of tags
+    are its members, which no check of the family reads. A card's own references are read from its front matter, which is
     the same read `corpus.tags` makes. The closure is transitive: a named card naming a third one is loaded, and its
     own references are then checked by this shard as well, harmlessly and in every shard that reads it.
     """
@@ -132,10 +133,13 @@ def shard_closure(root: Path, tags: frozenset[str], cards: tuple[str, ...]) -> t
     frontier = list(cards)
     for directory in CATALOGUE_DIRECTORIES:
         for path in sorted((root / directory).glob("*.md")):
-            reached |= referenced_tags(corpus.front_matter(corpus.read_card(path)), tags)
+            fields = corpus.front_matter(corpus.read_card(path))
+            if "blocks" in fields:
+                fields = {"blocks": fields["blocks"]}
+            reached |= referenced_tags(fields, tags)
     while frontier:
         tag = frontier.pop()
-        path = root / "lattices" / f"{tag}.md"
+        path = corpus.card_path(root, tag)
         if not path.exists():
             continue
         for named in referenced_tags(corpus.front_matter(corpus.read_card(path)), tags):
@@ -157,11 +161,12 @@ def one_shard(root: Path, shard: tuple[int, int]) -> tuple[int, list[str]]:
     tags = frozenset(corpus.tags(root))
     cards = tuple(sorted(tag for tag in tags if genus.in_shard(tag, shard)))
     closure = shard_closure(root, tags, cards)
-    loaded = corpus.load(root, tags=closure)
+    loaded = corpus.load(root, closure)
     held = certificates.load(root, tags=closure)
     selected = frozenset(cards)
     problems = [
-        *records.duplicate_gram_problems(root, loaded, selected),
+        *records.duplicate_gram_problems(root, selected),
+        *records.member_problems(root, loaded, selected),
         *records.problems(loaded, held, selected),
         *relations.problems(loaded, root, selected, tags),
         *catalogues.problems(loaded),

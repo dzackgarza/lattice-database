@@ -32,7 +32,9 @@ runs:
         restore-keys: ${{ runner.os }}-sage-env-uv-
       id: uv-cache
     # `develop-ci` is `develop` without Lean and Mathlib, which nothing here imports. The unpacked
-    # `develop` can fill the disk of the runner (run 51548344085).
+    # `develop` can fill the disk of the runner (run 51548344085). The user of the container does not
+    # own the checkout, and the record reader asks Git which cards are tracked, so Git gets the
+    # checkout as a safe directory.
     - name: Start the canonical research Sage environment
       run: |-
         mkdir -p "$RUNNER_TEMP/julia" "$RUNNER_TEMP/uv"
@@ -43,6 +45,9 @@ runs:
           --volume "$RUNNER_TEMP/uv:/uv-cache" \
           --env UV_CACHE_DIR=/uv-cache \
           --env UV_LINK_MODE=copy \
+          --env GIT_CONFIG_COUNT=1 \
+          --env GIT_CONFIG_KEY_0=safe.directory \
+          --env "GIT_CONFIG_VALUE_0=$GITHUB_WORKSPACE" \
           --workdir "$GITHUB_WORKSPACE" \
           ghcr.io/dzackgarza/sage:develop-ci sleep infinity
         docker exec -i -w "$GITHUB_WORKSPACE" sage-env \

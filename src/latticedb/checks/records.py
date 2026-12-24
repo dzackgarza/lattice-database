@@ -4,19 +4,17 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import frontmatter
-
 from latticedb import certificates, corpus, genus, records
 from latticedb.certificates import Certificates
 from latticedb.corpus import Corpus
 
 
-def duplicate_gram_messages(index: dict[str, list[str]], cards: frozenset[str] | None = None) -> list[str]:
+def duplicate_gram_messages(groups: list[list[str]], cards: frozenset[str] | None = None) -> list[str]:
     """One problem per group of tags stating one Gram tensor, for the groups a card of `cards` belongs to."""
     return [
         f"cards {', '.join(sorted(tags))} state one Gram tensor; a lattice has one card"
-        for tags in index.values()
-        if len(tags) > 1 and (cards is None or not cards.isdisjoint(tags))
+        for tags in groups
+        if (cards is None or not cards.isdisjoint(tags))
     ]
 
 
@@ -30,10 +28,10 @@ def shared_gram_problems(loaded: Corpus, cards: frozenset[str] | None = None) ->
     for entry in loaded.entries:
         if entry.lattice.gram_tensor is not None:
             index[corpus.gram_key(entry.lattice.gram_tensor)].append(entry.lattice.tag)
-    return duplicate_gram_messages(index, cards)
+    return duplicate_gram_messages([tags for tags in index.values() if len(tags) > 1], cards)
 
 
-def duplicate_gram_problems(root: Path, loaded: Corpus, cards: frozenset[str] | None = None) -> list[str]:
+def duplicate_gram_problems(root: Path, cards: frozenset[str] | None = None) -> list[str]:
     """One problem per Gram tensor stated by more than one card, from the durable index when it covers the corpus.
 
     `corpus.stored_gram_index` states every card's tensor without loading the cards and without writing, so a shard of
@@ -44,16 +42,26 @@ def duplicate_gram_problems(root: Path, loaded: Corpus, cards: frozenset[str] | 
     """
     index = corpus.stored_gram_index(root)
     if index is not None:
-        return duplicate_gram_messages(index, cards)
+        return duplicate_gram_messages(corpus.Tensors(root, index).repeated(), cards)
     # No durable index covers the cards on disk — a fixture corpus, or a stale file. The check is corpus-wide, so it
     # reads every card's Gram tensor from the front matter rather than only the cards this shard happens to hold: a
     # duplicate whose two cards sit in different shards would otherwise be reported by neither.
     scanned: dict[str, list[str]] = {}
-    for path in sorted((root / "lattices").glob("*.md")):
+    for tag, path in corpus.indexed_paths(root).items():
         gram = corpus.front_matter(corpus.read_card(path)).get("gram_tensor")
         if gram is not None:
-            scanned.setdefault(corpus.gram_key(gram), []).append(path.stem)
-    return duplicate_gram_messages(scanned, cards)
+            scanned.setdefault(corpus.gram_key(records.gram_tensor(gram)), []).append(tag)
+    return duplicate_gram_messages(corpus.Tensors(root, scanned).repeated(), cards)
+
+
+def member_problems(root: Path, loaded: Corpus, cards: frozenset[str]) -> list[str]:
+    """The cards of `cards` whose tag a family of orthogonal sums gives to a member with another Gram tensor."""
+    return [
+        f"{entry.path}: {corpus.LATTICE_FAMILIES}/{sums.record.slug}.md gives this tag to the {sums.construction(member)}, and the card states another Gram tensor"
+        for sums in corpus.sum_families(root)
+        for entry in loaded.entries
+        if entry.lattice.tag in cards and (member := sums.of_tag(entry.lattice.tag)) is not None and entry.lattice.gram_tensor != sums.gram(member)
+    ]
 
 
 def problems(loaded: Corpus, held: Certificates, cards: frozenset[str] | None = None) -> list[str]:

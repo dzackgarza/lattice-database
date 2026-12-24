@@ -330,6 +330,36 @@ def test_the_corpus_loads_lattice_families_and_checks_their_slugs(tmp_path: Path
     assert [problem for problem in checks.report(tmp_path) if "lattice-families" in problem] == []
 
 
+def test_the_checks_name_a_card_that_contradicts_its_family_of_sums(tmp_path: Path) -> None:
+    """0094 is E8 and 0016 is U; the family gives the tags 1000, 1001 and 1002 to E8 + E8, E8 + U and U + U."""
+    (tmp_path / "lattices").mkdir()
+    for tag in ("0016", "0094"):
+        (tmp_path / "lattices" / f"{tag}.md").symlink_to(ROOT / "lattices" / f"{tag}.md")
+    (tmp_path / corpus.FAMILIES_FILE).symlink_to(ROOT / corpus.FAMILIES_FILE)
+    (tmp_path / corpus.RETIRED_FILE).symlink_to(ROOT / corpus.RETIRED_FILE)
+    (tmp_path / "lattice-families").mkdir()
+    record = {
+        "name": "Sums of two of E8 and U",
+        "slug": "sums-of-two",
+        "blocks": ["0094", "0016"],
+        "minimum_length": 2,
+        "maximum_length": 2,
+        "maximum_rank": 16,
+        "tags": [["1000", 3]],
+        "cards": ["1002"],
+    }
+    (tmp_path / "lattice-families" / "sums-of-two.md").write_text("---\n" + yaml.safe_dump(record, sort_keys=False) + "---\n")
+    member = corpus.card_path(tmp_path, "1002")
+    with pytest.raises(corpus.CorpusInvalid, match="1002"):
+        corpus.load(tmp_path)
+    fields = {"tag": "1002", "name": "two planes", "latex": "U^2", "rank": 2, "gram_tensor": [[0, 2], [2, 0]]}
+    member.write_text("---\n" + yaml.safe_dump(fields, default_flow_style=None, sort_keys=False) + "---\n")
+    assert len(corpus.load(tmp_path).entries) == 5
+    assert [problem for problem in checks.report(tmp_path) if "gives this tag to" in problem] == [
+        f"{member}: lattice-families/sums-of-two.md gives this tag to the orthogonal sum of 0016, 0016, and the card states another Gram tensor"
+    ]
+
+
 @pytest.mark.parametrize("literal", ["True", "False", "1.5", "'2'", "None"])
 def test_family_expression_parser_refuses_noninteger_literals(literal: str) -> None:
     with pytest.raises(ValidationError, match="integer arithmetic"):

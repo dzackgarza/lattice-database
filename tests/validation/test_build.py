@@ -23,6 +23,7 @@ import pytest
 from markupsafe import escape
 
 from latticedb import corpus, site
+from latticedb.card_serialization import record_text
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 NAMED = {"0001", "0016", "0036", "0094", "0110", "0120", "0124", "0128", "0150", "0151", "0233", "029J"}
@@ -33,18 +34,18 @@ FILES = (corpus.FAMILIES_FILE, corpus.RETIRED_FILE, "geometric-bibliography.bib"
 
 def _bounded_tags() -> set[str]:
     """The cards the bounded corpus holds: the named ones, what their morphisms reach, and the group cards' lattices."""
-    tags = {tag for tag in NAMED if (ROOT / "lattices" / f"{tag}.md").exists()}
+    tags = {tag for tag in NAMED if corpus.holds(ROOT, tag)}
     for directory in ("arithmetic-groups", "lie-groups"):
         for card in (ROOT / directory).glob("*.md"):
             named = frontmatter.load(str(card)).metadata.get("lattice")
-            if isinstance(named, str) and (ROOT / "lattices" / f"{named}.md").exists():
+            if isinstance(named, str) and corpus.holds(ROOT, named):
                 tags.add(named)
     pending = list(tags)
     while pending:
-        metadata = frontmatter.load(str(ROOT / "lattices" / f"{pending.pop()}.md")).metadata
+        metadata = corpus.read_card(corpus.card_path(ROOT, pending.pop())).metadata
         for morphism in metadata.get("morphisms") or ():
             target = morphism.get("target")
-            if isinstance(target, str) and target not in tags and (ROOT / "lattices" / f"{target}.md").exists():
+            if isinstance(target, str) and target not in tags and corpus.holds(ROOT, target):
                 tags.add(target)
                 pending.append(target)
     return tags
@@ -52,11 +53,15 @@ def _bounded_tags() -> set[str]:
 
 @pytest.fixture(scope="module")
 def root(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """A corpus holding the cards this module's assertions need, and the parts of the tree they link to."""
+    """A corpus holding the cards this module's assertions need, and the parts of the tree they link to.
+
+    A family of sums names every one of its members, so the bounded corpus holds the members it needs as cards.
+    """
     directory = tmp_path_factory.mktemp("corpus")
     (directory / "lattices").mkdir()
     for tag in sorted(_bounded_tags()):
-        shutil.copy(ROOT / "lattices" / f"{tag}.md", directory / "lattices")
+        document = corpus.read_card(corpus.card_path(ROOT, tag))
+        corpus.card_path(directory, tag).write_text(record_text(corpus.front_matter(document), document.content))
     for name in FILES:
         shutil.copy(ROOT / name, directory / name)
     (directory / "pages").mkdir()
@@ -64,6 +69,8 @@ def root(tmp_path_factory: pytest.TempPathFactory) -> Path:
         shutil.copy(ROOT / "pages" / name, directory / "pages" / name)
     for name in DIRECTORIES:
         shutil.copytree(ROOT / name, directory / name)
+    for sums in corpus.sum_families(ROOT):
+        (directory / "lattice-families" / f"{sums.record.slug}.md").unlink()
     return directory
 
 
@@ -90,10 +97,20 @@ def sections(built: Path, tag: str) -> set[str]:
     return {block for block in ("integral", "definite", "indefinite", "hyperbolic") if f'<h2 id="{block}">' in html}
 
 
-def test_the_database_has_one_row_and_one_page_for_each_record(built: Path, rows: dict[str, site.Row], loaded: corpus.Corpus) -> None:
+def test_the_database_has_one_row_for_each_record_and_a_page_for_each_record_and_joined_tag(
+    built: Path, rows: dict[str, site.Row], loaded: corpus.Corpus
+) -> None:
     tags = {entry.lattice.tag for entry in loaded.entries}
+    joined = {tag for tag, entry in loaded.retired.items() if entry.rpartition(corpus.STATED_BY)[2] in tags}
     assert set(rows) == tags
-    assert {path.stem for path in (built / "tag").glob("*.html")} == tags
+    assert {path.stem for path in (built / "tag").glob("*.html")} == tags | joined
+
+
+def test_the_page_of_a_joined_tag_links_the_record_that_states_its_lattice(built: Path) -> None:
+    """The tag 3EQ4 was a second record of <1>, whose record is 0001."""
+    html = (built / "tag" / "3EQ4.html").read_text()
+    assert '<a href="../tag/0001.html">' in html
+    assert "watson 1:1" in html
 
 
 def test_the_row_of_e8_states_its_invariants(rows: dict[str, site.Row]) -> None:
