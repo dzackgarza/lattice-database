@@ -27502,6 +27502,10 @@
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
   lost: true
+3LAP integral.primitive_orbits[SOtilde]:
+  hash: 6c299984f67094cd521202aafd484fe91f8605df5d90545f8798f8d60190d16e
+  seconds: 12510
+  lost: true
 3OZ9 integral.discriminant_sequence:
   hash: d0d5f299e4319420d5742bc8b91554fcaebeb185873c0e53df54aef616f455c4
   seconds: 19567
@@ -27753,6 +27757,10 @@
 4QR5 integral.primitive_orbits[O]:
   hash: 2523c130417bca891cca27a6c023141361b42d5316e5049b785801cfa1356774
   seconds: 19128
+4QR5 integral.primitive_orbits[SO+]:
+  hash: 34d690d238d4aaccab6ad116698c0316b1c34ce5a5a588026de665f7fa3afba4
+  seconds: 17829
+  lost: true
 4QR5 integral.primitive_orbits[SO]:
   hash: b74a906f26cd90b9db91425074ecf8b33c8a2bfc463f5400b5e616f6df67ca7c
   seconds: 19463
@@ -27862,9 +27870,6 @@
 5ED4 integral.primitive_orbits[O]:
   hash: b33c0a74a74ec07c996a221a41beb122b584c0abc22dcf002fb73f4ef789d15d
   seconds: 19461
-5ED4 integral.primitive_orbits[Otilde+]:
-  hash: 54e03505769fc05e01becf5f647bd9377bc1c721fdfc070ebd31bb53208d8009
-  seconds: 19548
 5ED4 integral.primitive_orbits[SO]:
   hash: 1b63bdfd1b498d8b374bdb98d4886a9f3ffaf4d41962de9064b9a1654f8385c5
   seconds: 19139
@@ -27922,9 +27927,6 @@
 5FP0 integral.primitive_orbits[Otilde]:
   hash: abccf030261e1ce7013e910e1c85b632bda65d606eac3ef50883a522654bf339
   seconds: 19444
-5FP0 integral.primitive_orbits[SOtilde+]:
-  hash: 1d1d2bd20379a652dbb52b35188a54340a297bd10c6dfb6d7d1708b7db5e75f2
-  seconds: 19525
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0
@@ -28046,9 +28048,6 @@
 5ZNM integral.primitive_orbits[O]:
   hash: c04e21fb694801f8f649776662fdbed430cb405bbbda67d51b56bffcd8473479
   seconds: 19280
-5ZNM integral.primitive_orbits[Otilde]:
-  hash: 99f07f4d3d3fe2a031082254067099b49a541f383e1387e8056248c754ad7a7e
-  seconds: 19449
 5ZNM integral.primitive_orbits[SO]:
   hash: 716485ed8dd34faffe6b66053918e7bb534729427d03712ba73fa847a0a3089c
   seconds: 19377
@@ -28112,8 +28111,7 @@
   seconds: 18778
 6I7Y integral.discriminant_sequence:
   hash: 1588f0ab5de8ca1c5ba82c6e9709726438f2aede7292be9434c9826c60111f98
-  seconds: 10648
-  lost: true
+  seconds: 1209
 6ILB definite.automorphism_group_generator_morphisms:
   hash: 2d5fa99e56a22058165ce0dffdc7aaf8b86010058b4f05a16b0010ec5856c102
   seconds: 13488
