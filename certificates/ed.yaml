@@ -24559,8 +24559,14 @@
 2S7X definite.genus_theta_series:
   hash: fdb406e256c27d9d3bbba8d154233624d289b6ab22196ebc686bbc2ba246efe1
   by: research preamble
+2S7X definite.regular:
+  hash: 1fa68bac66a6e9950d0f1ef3df9d821e26ae7aa11c9879bcde86eef15a0d78cc
+  by: research preamble
 2S7X definite.siegel_eisenstein_coefficients:
   hash: 5d34b79b93929c943a03585892c3ef73d8556e37829d9c7cb20d5e7f8c49ee09
+  by: research preamble
+2S7X definite.spinor_regular:
+  hash: 8f3f1c719e4b4ddacc0808c6c5d5fbf3712c2740a4495c2a666aedea7af61a7b
   by: research preamble
 2S7X definite.theta_series_cuspidal_component:
   hash: 07477fc8d755fa84eae9dbbedf05b4cc78042d8648bef4e7202d329c09cb27dc

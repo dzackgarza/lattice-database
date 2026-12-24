@@ -22564,8 +22564,14 @@
 2RVZ definite.genus_theta_series:
   hash: 477968cb5128ef26a975e744d597e2ca0ae5b7189e3f24d8c16348a47ec1eda0
   by: research preamble
+2RVZ definite.regular:
+  hash: a1bcabfdb47845b3c5238f98644d8e74d3abe0f8b4c50e10013794103c9d19ab
+  by: research preamble
 2RVZ definite.siegel_eisenstein_coefficients:
   hash: d1184b044910d76ac4301411f47bb2f85774be2974e943b052ed56027909dfbd
+  by: research preamble
+2RVZ definite.spinor_regular:
+  hash: 87705939af0d18dfca653e1ac46a9e62038db44ae1f8a791fb0f79a2fe91d923
   by: research preamble
 2RVZ definite.theta_series_cuspidal_component:
   hash: dfc78efbf56cdf5cef5b7a4bdea731ebdae388b5b8e6bcc85b043d7c9cdd141c

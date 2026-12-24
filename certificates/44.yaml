@@ -25867,8 +25867,14 @@
 2RW8 definite.genus_theta_series:
   hash: 061fc4667be3552c547f03788a9ecc8e57a3520ccdc338a767c11668204d8f26
   by: research preamble
+2RW8 definite.regular:
+  hash: 75179588bc5178b320c236ef480a8b434d1ee0cfbcb405e449f61897c006fda9
+  by: research preamble
 2RW8 definite.siegel_eisenstein_coefficients:
   hash: 88b7202c8bce8f2351faaaae970fa44a54dd3675ca68b1e75a4b10ed962e9c62
+  by: research preamble
+2RW8 definite.spinor_regular:
+  hash: b0c34b13374919871e9b55b0c2691a0179c4739ebd94828f6d2c2294a9445d7c
   by: research preamble
 2RW8 definite.theta_series_cuspidal_component:
   hash: d071e04e32d34001f8b1ef62523e25f49d03a344cb16bbb71defa0f55faad0d8
