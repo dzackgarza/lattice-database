@@ -24079,8 +24079,14 @@
 2PUP definite.genus_theta_series:
   hash: aa5431bc530ec60a4eaef922a1f704dd2e86cf0e7110aedb07904ed5a7dc5584
   by: research preamble
+2PUP definite.regular:
+  hash: 666b640af97cce5ce7ab75938d3b6d52d3314aadf041c4d919e9c18263ee418f
+  by: research preamble
 2PUP definite.siegel_eisenstein_coefficients:
   hash: b0cedb15841fc0c8164b5678e3925df89ea5530b01ae64e02a3db117e2606622
+  by: research preamble
+2PUP definite.spinor_regular:
+  hash: 11cb13cae1756cf4ee995696d8e56b0c492d7531e2153ff2a788224284c467d2
   by: research preamble
 2PUP definite.theta_series_cuspidal_component:
   hash: 756eda8c6cfd5250caaae647a5c5953bd358d2790153e6dae708f601f1d6dc49
