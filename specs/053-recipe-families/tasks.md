@@ -29,20 +29,20 @@ Budget: 2h
 Paths: src/latticedb/catalogues.py, src/latticedb/sum_family.py, src/latticedb/corpus.py, src/latticedb/genus.py, src/latticedb/cli.py, src/latticedb/deflatdb.py, src/latticedb/summands.py, src/latticedb/seed.py, src/latticedb/card_merge.py, src/latticedb/checks/, src/latticedb/construction_corpus.py, lookup.sage, .github/workflows/pages.yml, README.md, tests/test_sum_family.py, tests/test_catalogue_schemas.py, tests/test_persist.py
 Budget: 4h
 
-- [ ] T002 id = "T002"
+- [x] T002 id = "T002"
     order = 1
     prerequisites = []
     requirements = ["FR-001", "FR-002"]
-    evidence = {"pending": "Focused test output"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the migration"}
     goals = []
     description = "Add the `SumFamily` record beside `LatticeFamily` in `lattice-families/`, with ordered blocks, minimum and optional maximum length, maximum rank and tag runs, and the module that counts members and converts between ordinal, multiplicities and tag without constructing other members."
     acceptance = "For the sums of rank at most 4 of the four lattices `0001`, `3ICW`, `0002` and `3ICX`, count, order and both conversions equal a direct enumeration, and so do each window and the members that contain a given block. The fixture of 32 blocks gives 9,888,366 members and ordinal 4,944,182 is `[1, 16, 17, 18, 24, 29, 29, 29]`. A record whose runs do not cover its members, repeat a tag, or whose block is decomposable as an ordered matrix is refused."
 
-- [ ] T003 id = "T003"
+- [x] T003 id = "T003"
     order = 2
     prerequisites = ["T002"]
     requirements = ["FR-003", "FR-004", "FR-006", "FR-013", "FR-014"]
-    evidence = {"pending": "Focused test output"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the migration"}
     goals = []
     description = "Resolve a tag from its card or, without a card, from the family, in `corpus.read_card`, `tags`, `cards`, `load`, `lattices`, `label`, `stated_targets`, `next_tag`, `gram_index` and `stored_gram_index`; look a tensor up through the index and then the family; change the remaining direct uses of card files in genus.py, cli.py, deflatdb.py, summands.py, seed.py, checks, lookup.sage and the cache key of pages.yml to that resolution. Leave every tag of the family out of the Gram index. Use one tensor lookup in `latticedb new`, `duplicates`, the seeds, deflatdb.py, the card writer and checks. Let `card_merge` read an empty base as a card without fields, as plan.md says for morphisms, and let `genus.certify` write a card only when its document changed."
     acceptance = "On a corpus with the cards of the blocks and no card of a sum, every reader gives the document that the present generator writes, without its generated links. `genus.store` for a member writes one card with its tag, reading it again gives that value, and the Gram index stays valid and unchanged. A member's tensor resolves to its tag and `[[2]]` to `0002` with its certificate digest of #53, and no file changes. In `tests/test_persist.py`, two shards that store different fields as the first evidence of one member both land, in both orders, and the generator morphisms of one of them stay. `latticedb new` refuses a member's tensor and names its tag. Verification reports a card outside the family with a member's tensor, a card in a run with a wrong tensor, a listed card without its file, and a tracked card that a sparse worktree lacks."
@@ -52,20 +52,20 @@ Budget: 4h
 Paths: src/latticedb/site.py, src/latticedb/publish.py, src/latticedb/checks/, src/latticedb/cli.py, src/latticedb/construction_corpus.py, README.md, tests/test_construction_corpus.py, tests/test_sum_family.py
 Budget: 4h
 
-- [ ] T004 id = "T004"
+- [x] T004 id = "T004"
     order = 3
     prerequisites = ["T003"]
     requirements = ["FR-004", "FR-008"]
-    evidence = {"pending": "Rendered pages of the slice compared"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the migration"}
     goals = []
     description = "Give the pages and the shard selection the family's links and members. Authored links come first and derived links follow in tag order."
     acceptance = "The pages of `0001`, `0002`, `0012`, `4COM` and of the first and last member are equal to the pages built from the baseline cards, apart from the order of the entries of the list of related lattices."
 
-- [ ] T005 id = "T005"
+- [x] T005 id = "T005"
     order = 4
     prerequisites = ["T003"]
     requirements = ["FR-007", "FR-012", "FR-014"]
-    evidence = {"pending": "Focused test output in the Sage container"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the migration"}
     goals = []
     description = "Make `populate_standard_sums` write the family record: it orders the variants as today, leaves a record with the same bounds and blocks unchanged, and writes another bound or block list as a new record without tags. The other generators keep their cards, take members of the family as parents and join a result to a member with its tensor. Add `latticedb member` with block multiplicities, `--from`, `--count` and `--containing`, and let `latticedb new` give a member without a tag its card."
     acceptance = "Two runs with the same bounds change nothing after the first. With a fixed list of blocks, raising the rank bound from 2 to 3 adds one record and no card, tag, index entry or page, and `latticedb member` gives the recipe and tensor of a new member. That member becomes a card with the next free tag when it is added, and an overlattice whose tensor is a member's joins it. Each member's tensor equals the tensor of the preamble's `orthogonal_sum`."
@@ -75,11 +75,11 @@ Budget: 4h
 Paths: lattices/, lattice-families/standard-sums.md, gram-index.json, scripts/recipe-migration/, tests/, AGENTS.md, README.md, HANDOFF.md, .specify/memory/constitution.md, tests/
 Budget: 4h
 
-- [ ] T006 id = "T006"
+- [x] T006 id = "T006"
     order = 5
     prerequisites = ["T004", "T005"]
     requirements = ["FR-005"]
-    evidence = {"pending": "Comparison report of the slice and of the whole corpus"}
+    evidence = {"file": "specs/053-recipe-families/plan.md, section Result of the migration"}
     goals = []
     description = "Write the family record from the corpus, remove each recipe-only sum card and each generated link, and compare every field of every record with the baseline commit: first members of rank at most 2, then at most 4, then all records."
     acceptance = "The comparison reports no difference except the place of generated links, for tags, tensors, values, citations, morphisms, prose, certificates, failure attempts and exceeded entries."
@@ -88,10 +88,10 @@ Budget: 4h
     order = 6
     prerequisites = ["T006", "dzackgarza/lattice-database#52:T002"]
     requirements = ["FR-006", "FR-009"]
-    evidence = {"pending": "The commit on main and the first certification push after it"}
+    evidence = {"pending": "The search for a certificate without a record after the last shard of the old checkout"}
     goals = []
-    description = "Disable `certify.yml`, `certify-searches.yml` and `format.yml` and wait until their active runs end. The wait is not part of the budget. Run T006 on that main, amend AGENTS.md, README.md, HANDOFF.md and the constitution (version 2.0.0) to the family form in the same commit, push it, enable the workflows, and delete `scripts/recipe-migration/` in the next commit."
-    acceptance = "No workflow that writes cards is active while the migration lands, the comparison with the parent commit reports no difference, the workflows are enabled again, and main has no migration program."
+    description = "Check that no active certification computes a field of a card that the migration removes. Run T006 on that main, amend AGENTS.md, README.md, HANDOFF.md and the constitution (version 2.0.0) to the family form in the same commit, push it, and delete `scripts/recipe-migration/` in the next commit."
+    acceptance = "No active certification computes a field of a removed card while the migration lands, the comparison with the parent commit reports no difference, every certificate on main has its record when the last run of the old checkout has ended, and main has no migration program."
 
 ### Unit 5: T008
 
