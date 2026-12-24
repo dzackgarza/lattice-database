@@ -14270,6 +14270,44 @@
     database_revision: 5271ca59cfdaa3ed69ed0f3f85006a7b62dea252
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
+4OXG integral.primitive_orbits[Otilde+]:
+  disposition: open
+  attempts:
+  - hash: ce46a2b4c4c073276cf816010bff6d8f683748faadd9d01c3b36f5b6e7238d5c
+    gram_tensor:
+    - - 1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -2
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -2
+      - 1
+    - - 0
+      - 0
+      - 0
+      - 1
+      - -2
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1603.0
+    recorded_at: 2026-12-24 17:53:10.247781+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51632918135/attempts/1
+    database_revision: 2ea90a8064fa1c760b50e0dc93480812312b951d
+    research_revision: a2bb7d73dc7aee3614da3d8d7efc49fbca73c8d2
+  notes: []
 4OXG integral.primitive_orbits[Otilde]:
   disposition: open
   attempts:
