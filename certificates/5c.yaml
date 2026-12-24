@@ -29791,14 +29791,8 @@
 3GFT definite.genus_theta_series:
   hash: 77317c28e4ff0f6253ed73dd913fb643c227ed1ed68fd36f9a920bd795d823b2
   by: research preamble
-3GFT definite.regular:
-  hash: 7db8851ed2f7f51584ebd0e75c98f1586a51579663873c5ac32bb627c9ba8db1
-  by: research preamble
 3GFT definite.siegel_eisenstein_coefficients:
   hash: 59c132199ef07e778d2e8b63050cf85dedaa2083f38fe031a908b27d0103cf52
-  by: research preamble
-3GFT definite.spinor_regular:
-  hash: c5e17cdb738618cd18a1a0b0ac6fe0caf1c31b4bc9725a555c7125a3da4c30da
   by: research preamble
 3GFT definite.theta_series_cuspidal_component:
   hash: 59e3a51129109a6833aaeb5a5068d93482271f7d8ef2292f92aa15040cc9a54c
@@ -30100,6 +30094,9 @@
 4OBW form.integer_valued:
   hash: 0a095cc0093e2505c2ec54b5f5fc014c4fb4231b33b5ed0248450b80c5335228
   by: research preamble
+4OBW integral.anisotropic_primes:
+  hash: cd018e57679c8a7e742454241304cac52a90bbdc3e1d5705588e979ad9862ede
+  by: research preamble
 4OBW integral.elementary_primes:
   hash: 5e036ab0eed11ce66246aa901eabe0a5f824e9528c1b5f223b7be770a08b6e70
   by: research preamble
@@ -30112,8 +30109,20 @@
 4OBW integral.hyperbolic_index:
   hash: 34ef6710949538eba177e0db65d90aeb8c60bebc98db65e32a6359aadcced718
   by: research preamble
+4OBW integral.local_densities:
+  hash: bd48308a1608a7ab4eb0c7c36f029a8bf657766a3765881db50039221fd1210a
+  by: research preamble
+4OBW integral.local_representations:
+  hash: 1733ab9252dac70c78ae2a77560e1f7ab31ac0884c36f9782938ea5bc4b9014d
+  by: research preamble
+4OBW integral.modular_scale:
+  hash: f1c513e2253a4c0902515b372d47466e371bc4caf6cc12d951d52de01fcda852
+  by: research preamble
 4OBW integral.overlattice_count:
   hash: 2b22cef5b8617552b638a583b307ce81c6acbf7ff88507273a07a4e09e1e6b08
+  by: research preamble
+4OBW integral.primitive_orbits:
+  hash: 46b5dc4310d87c70d9fb3131e1b35f45824b8825732d4b90ebb76ab16b0c788e
   by: research preamble
 4OBW integral.spinor_genera:
   hash: a635c04639d2106dabdaf7862b71e8f5de629804a0baa44b9776f8c54c76b298
