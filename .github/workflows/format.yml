@@ -11,33 +11,71 @@ concurrency:
   group: format
   cancel-in-progress: false
 jobs:
+  # One pass over the 302,506 cards took 106 minutes in one process (run 51344684678). Every card
+  # belongs to exactly one shard, and a shard formats its cards in one process per processor.
   format-cards:
+    name: format-cards (${{ matrix.shard }}/6)
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install uv
         uses: astral-sh/setup-uv@c18668ad3cf93ea998bef934396af7bb5c839dc7 # v10.2.0
-        # The default cache-dependency-glob walks all 161k files of the checkout and overflows
+        # The default cache-dependency-glob walks every file of the checkout and overflows
         # the action's stack; there is no lockfile for a cache key to hash.
         with:
           enable-cache: false
       - name: Install just
         run: sudo apt-get install --yes just
+      # flowmark reads the attributes that its pandoc fork writes, so this tag and checksum are the
+      # ones in flowmark's own justfile. An older tag fails on every card that holds a pipe table.
       - name: Install pandoc-flowmark (pinned)
         run: |
-          tag=flowmark-3.10.2-4
-          curl -sSL -o /tmp/pandoc-flowmark.tar.gz "https://github.com/dzackgarza/pandoc/releases/download/$tag/$tag-linux-amd64.tar.gz"
-          echo "50ce56aa651ce19e94a7c9f2d0376f3b09510396659f5e39a56fff9f3a83d2a9  /tmp/pandoc-flowmark.tar.gz" | sha256sum -c -
+          tag=flowmark-3.10.2-8
+          curl --fail --silent --show-error --location --retry 5 -o /tmp/pandoc-flowmark.tar.gz "https://github.com/dzackgarza/pandoc/releases/download/$tag/$tag-linux-amd64.tar.gz"
+          echo "32994040e7f7f9d419afa213781ae4e8373ef778ec438f1c0dfb9b745073899a  /tmp/pandoc-flowmark.tar.gz" | sha256sum -c -
           tar xzf /tmp/pandoc-flowmark.tar.gz -C /tmp
           sudo install -m755 "/tmp/$tag-linux-amd64/pandoc-flowmark" /usr/local/bin/pandoc-flowmark
           pandoc-flowmark --version | head -1
-      - run: just format-cards
+      - run: just format-cards ${{ matrix.shard }}/6
+      - name: Record the cards this shard changed
+        run: |
+          git diff --stat -- lattices | tail -1
+          git diff --binary -- lattices > "$RUNNER_TEMP/cards-${{ matrix.shard }}.patch"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: cards-${{ matrix.shard }}
+          path: ${{ runner.temp }}/cards-${{ matrix.shard }}.patch
+          retention-days: 7
+  commit:
+    needs: format-cards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          pattern: cards-*
+          path: ${{ runner.temp }}/cards
+          merge-multiple: true
       - name: Commit the formatted cards
         run: |
-          git add lattices
-          if git diff --cached --quiet; then
-            exit 0
-          fi
-          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
-            commit -m "Format lattice cards"
-          git push
+          # certify pushes to main while this job runs: a refused push is applied again on the new head.
+          for attempt in 1 2 3 4 5; do
+            find "$RUNNER_TEMP/cards" -name '*.patch' -size +0 -exec git apply --index {} +
+            if git diff --cached --quiet; then
+              exit 0
+            fi
+            git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com \
+              commit --quiet -m "Format lattice cards"
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch --depth=1 origin main
+            git reset --quiet --hard FETCH_HEAD
+          done
+          exit 1

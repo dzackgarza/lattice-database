@@ -85,10 +85,15 @@ retry-computation *ARGS:
 verify:
     just _latticedb verify
 
-[doc("Format the cards with the commit gate's Markdown formatter; run nightly by format.yml")]
+[doc("Format the cards with the commit gate's Markdown formatter; format.yml runs it nightly, one shard K/N of the cards per job")]
 [private]
-format-cards:
-    git ls-files -z lattices | xargs -0 uvx --from 'git+https://github.com/dzackgarza/flowmark.git' flowmark --inplace --nobackup --semantic --no-respect-gitignore
+format-cards shard="1/1":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    git ls-files -z lattices \
+        | split --separator='\0' --number='r/{{ shard }}' \
+        | xargs --null --max-procs="$(nproc)" --max-args=2000 \
+            uvx --from 'git+https://github.com/dzackgarza/flowmark.git' flowmark --inplace --nobackup --semantic --no-respect-gitignore
 
 [doc("Build the site into _site/")]
 [private]
