@@ -46,6 +46,18 @@ def hold_certificates(root: Path, tag: str, withhold: tuple[str, ...] = ()) -> N
     certificates.save(root, held, tags=[tag])
 
 
+def hold_failures(root: Path, tags: tuple[str, ...]) -> failures.Failures:
+    """Copy the failures this corpus has recorded for `tags` into the fixture's root.
+
+    The owner refuses some fields of a card: a spinor genus is defined there in rank at least three,
+    and 0012 and 0016 have rank two. The first run that meets a refusal records it in `failures/`,
+    and later runs do not ask again (#8), so a fixture of these cards holds those records too.
+    """
+    held = {computation: failure for computation, failure in failures.load(REPOSITORY).items() if computation.split(" ", 1)[0] in tags}
+    failures.save(root, held)
+    return held
+
+
 def test_an_early_termination_does_not_blacklist_a_computation_for_a_whole_job(tmp_path: Path) -> None:
     prepare_card(tmp_path, "0016")
     # The roots of U span an index-two sublattice. The preamble's semi-decision
@@ -104,9 +116,10 @@ def test_finishing_a_previously_interrupted_computation_clears_its_log(tmp_path:
     lattice = loaded.entries[0].lattice
     computation = genus.name("0012", "genus_class_count")
     hold_certificates(tmp_path, "0012", withhold=(computation,))
+    failed = hold_failures(tmp_path, ("0012",))
     exceeded.save(tmp_path, {computation: exceeded.Interruption(hash=exceeded.input_hash(computation, lattice), seconds=1)})
     # The card's other values are certified and this one is pending, so the queue asks for it alone.
-    assert [request["fields"] for request in genus.requests(loaded, certificates.load(tmp_path), exceeded.load(tmp_path), ("0012",))] == [["genus_class_count"]]
+    assert [request["fields"] for request in genus.requests(loaded, certificates.load(tmp_path), exceeded.load(tmp_path), ("0012",), failed=failed)] == [["genus_class_count"]]
     genus.certify(tmp_path, loaded, certificates.load(tmp_path), ("0012",), time.time() + 300)
     assert exceeded.load(tmp_path) == {}
     assert computation in certificates.load(tmp_path)
@@ -132,6 +145,7 @@ def test_a_search_that_never_ends_does_not_hold_back_other_cards(tmp_path: Path)
     # A cut root search on U is resumed first; its semi-decision never returns.
     log = {genus.name("0016", field): exceeded.Interruption(hash=exceeded.input_hash(genus.name("0016", field), lattices["0016"]), seconds=60) for field in ("roots", "norms")}
     exceeded.save(tmp_path, log)
+    hold_failures(tmp_path, ("0012", "0016"))
     genus.certify(tmp_path, loaded, {}, (), time.time() + 150, workers=2)
     held = certificates.load(tmp_path)
     assert genus.name("0012", "genus_symbol") in held
