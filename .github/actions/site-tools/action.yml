@@ -19,7 +19,9 @@ runs:
       run: |
         uv venv --quiet --python 3.14 "$RUNNER_TEMP/site-venv"
         uv pip install --quiet --python "$RUNNER_TEMP/site-venv/bin/python" --requirements .github/actions/site-tools/requirements.txt
-        sudo ln --symbolic "$RUNNER_TEMP/site-venv/bin/python" /usr/local/bin/site-python
+        # A link would not do: Python looks for its environment beside the path it is started by.
+        printf '#!/bin/sh\nexec "%s" "$@"\n' "$RUNNER_TEMP/site-venv/bin/python" | sudo tee /usr/local/bin/site-python > /dev/null
+        sudo chmod +x /usr/local/bin/site-python
         sudo apt-get install --yes --quiet pandoc
         pandoc --version | head -1
         archive="$RUNNER_TEMP/lychee.tar.gz"
