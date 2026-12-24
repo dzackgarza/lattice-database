@@ -9,7 +9,7 @@ import yaml
 from pydantic import TypeAdapter, ValidationError
 
 from latticedb import certificates, checks, corpus, records
-from latticedb.catalogues import ArithmeticGroup, LatticeFamily, LieGroup
+from latticedb.catalogues import ArithmeticGroup, LieGroup
 from latticedb.geometric import GeometricObject
 
 ROOT = Path(__file__).parent.parent
@@ -240,74 +240,6 @@ def test_dual_lattice_data_lives_on_the_owning_lattice_card() -> None:
     assert "dual is stored on lattice card 0012" in retired["0017"]
 
 
-def _family(**overrides: object) -> dict[str, object]:
-    """The split OG6 family with overrides applied."""
-    record: dict[str, object] = {
-        "slug": "og6-polarized-split",
-        "name": "Polarized OG6 lattices, split case",
-        "parameter": "d",
-        "minimum": 1,
-        "rank": 7,
-        "signature": [2, 5],
-        "gram_template": [
-            [0, 1, 0, 0, 0, 0, 0],
-            [1, 0, 0, 0, 0, 0, 0],
-            [0, 0, 0, 1, 0, 0, 0],
-            [0, 0, 1, 0, 0, 0, 0],
-            [0, 0, 0, 0, -2, 0, 0],
-            [0, 0, 0, 0, 0, -2, 0],
-            [0, 0, 0, 0, 0, 0, "-2*d"],
-        ],
-    }
-    record.update(overrides)
-    return record
-
-
-def test_the_shipped_lattice_families_validate() -> None:
-    for slug in (
-        "og6-polarized-split",
-        "og6-polarized-nonsplit-4t-1",
-        "og6-polarized-nonsplit-4t-2",
-    ):
-        document = frontmatter.load(str(ROOT / "lattice-families" / f"{slug}.md"))
-        family = LatticeFamily.model_validate(document.metadata)
-        assert (family.rank, tuple(family.signature)) == (7, (2, 5))
-
-
-def test_a_lattice_family_rejects_a_malformed_template() -> None:
-    base = _family()
-    # Not square.
-    with pytest.raises(ValidationError, match="rank rows"):
-        LatticeFamily.model_validate(base | {"gram_template": base["gram_template"][:6]})
-    # Not symmetric.
-    rows = [list(row) for row in base["gram_template"]]
-    rows[0][1] = 0
-    with pytest.raises(ValidationError, match="symmetric"):
-        LatticeFamily.model_validate(base | {"gram_template": rows})
-    # An unknown name.
-    rows = [list(row) for row in base["gram_template"]]
-    rows[6][6] = "-2*e"
-    with pytest.raises(ValidationError, match="nothing else"):
-        LatticeFamily.model_validate(base | {"gram_template": rows})
-    # Not arithmetic.
-    rows = [list(row) for row in base["gram_template"]]
-    rows[6][6] = "2**d"
-    with pytest.raises(ValidationError, match="integer arithmetic"):
-        LatticeFamily.model_validate(base | {"gram_template": rows})
-    # The parameter never occurs.
-    plain = [[0 if value == "-2*d" else value for value in row] for row in base["gram_template"]]
-    with pytest.raises(ValidationError, match="occurs in gram_template"):
-        LatticeFamily.model_validate(base | {"gram_template": plain})
-    # Mathematical claims are accepted by the schema and checked through the preamble in CI.
-    rows = [list(row) for row in base["gram_template"]]
-    rows[6][6] = "0*d"
-    LatticeFamily.model_validate(base | {"gram_template": rows})
-    LatticeFamily.model_validate(base | {"signature": [3, 4]})
-    # The parameter is not an identifier.
-    with pytest.raises(ValidationError, match="identifier"):
-        LatticeFamily.model_validate(base | {"parameter": "2d"})
-
-
 def test_the_corpus_loads_lattice_families_and_checks_their_slugs(tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     (tmp_path / "lattices" / "0012.md").symlink_to(ROOT / "lattices" / "0012.md")
@@ -358,14 +290,3 @@ def test_the_checks_name_a_card_that_contradicts_its_family_of_sums(tmp_path: Pa
     assert [problem for problem in checks.report(tmp_path) if "gives this tag to" in problem] == [
         f"{member}: lattice-families/sums-of-two.md gives this tag to the orthogonal sum of 0016, 0016, and the card states another Gram tensor"
     ]
-
-
-@pytest.mark.parametrize("literal", ["True", "False", "1.5", "'2'", "None"])
-def test_family_expression_parser_refuses_noninteger_literals(literal: str) -> None:
-    with pytest.raises(ValidationError, match="integer arithmetic"):
-        LatticeFamily.model_validate(_family(rank=1, signature=[1, 0], gram_template=[[f"d + {literal}"]]))
-
-
-def test_family_expression_parser_accepts_integer_literals() -> None:
-    family = LatticeFamily.model_validate(_family(rank=1, signature=[1, 0], gram_template=[["d + 2"]]))
-    assert family.gram_template == (("d + 2",),)

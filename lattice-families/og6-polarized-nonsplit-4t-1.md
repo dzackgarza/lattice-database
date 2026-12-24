@@ -1,18 +1,12 @@
 ---
 slug: og6-polarized-nonsplit-4t-1
 name: Polarized OG6 lattices, non-split case d = 4t - 1
-parameter: t
-minimum: 1
+parameters:
+  t:
+    minimum: 1
+construction: Sum((II(1, 1), 2), Line(-2), Gram([[-2, 1], [1, -2*t]]))
 rank: 7
 signature: [2, 5]
-gram_template:
-- [0, 1, 0, 0, 0, 0, 0]
-- [1, 0, 0, 0, 0, 0, 0]
-- [0, 0, 0, 1, 0, 0, 0]
-- [0, 0, 1, 0, 0, 0, 0]
-- [0, 0, 0, 0, -2, 0, 0]
-- [0, 0, 0, 0, 0, -2, 1]
-- [0, 0, 0, 0, 0, 1, "-2*t"]
 ---
 
 $\Lambda_h(t) = U^2 \oplus \langle -2 \rangle \oplus \left[\begin{smallmatrix}-2&1\\1&-2t\end{smallmatrix}\right]$ for $t \geq 1$: the orthogonal complement in $\Lambda = U^3 \oplus A_1(-1)^2$ of a polarization $h$ with $b(h, h) = 2d$ and divisibility $2$, where $d = 4t - 1$.

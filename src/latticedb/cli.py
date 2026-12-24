@@ -14,6 +14,7 @@ from cyclopts import App, Parameter
 from pydantic import TypeAdapter
 
 from latticedb import (
+    addresses,
     bulk_index,
     bulk_sources,
     certificates,
@@ -30,7 +31,6 @@ from latticedb import (
     site,
     summands,
 )
-from latticedb.card_serialization import rational
 from latticedb.model import GramTensor, Yaml
 from latticedb.sum_family import tag_number
 
@@ -145,28 +145,25 @@ def populate_standard_sums(
 
 @app.command
 def member(
-    family: Annotated[str, Parameter(help="The slug of a family of orthogonal sums of `lattice-families/`.")],
-    *blocks: Annotated[str, Parameter(help="A summand with its number of copies, `0002=3`. Without one, the command lists members.")],
+    address: Annotated[str, Parameter(help="A construction such as `Sum((II(1, 1), 2), Line(-6))`, or the slug of a family of `lattice-families/`.")],
+    *values: Annotated[str, Parameter(help="A summand with its number of copies, `0002=3`, or a parameter with its value, `d=3`. Without one, the command lists members.")],
     containing: Annotated[str | None, Parameter(help="List only the members that contain this block.")] = None,
     start: Annotated[int, Parameter(name="--from", help="Leave out this many members of the list.")] = 0,
     count: Annotated[int | None, Parameter(help="The number of members to list; without it, all that remain.")] = None,
+    maximum_rank: Annotated[int | None, Parameter(help="List only the members of at most this rank of a family with parameters.")] = None,
     root: Root = Path(),
 ) -> None:
-    """Print members of a family of orthogonal sums, one JSON object per line: the summands, the Gram tensor and the permanent tag, if there is one."""
+    """Print the lattice of a construction, or members of a family, one JSON object per line: its address, its Gram tensor and its permanent tag, if there is one. One lattice comes with the certifications of its record."""
     try:
-        sums = corpus.sum_family(root, family)
-        if blocks:
-            copies = {tag: int(number) for tag, _, number in (block.partition("=") for block in blocks)}
-            chosen = iter([sums.member(copies)])
-        elif containing is not None:
-            chosen = sums.rule.holding(sums.position(containing), start, count)
+        held = addresses.Addresses(root)
+        if "(" in address:
+            found = iter([held.construction(address)])
+        elif values:
+            found = iter([held.member(address, addresses.multiplicities(values))])
         else:
-            chosen = sums.rule.window(start, count)
-        tensors = corpus.tensors(root)
-        for found in chosen:
-            gram = sums.gram(found)
-            tags = tensors.tags(gram)
-            print(json.dumps({"family": family, "blocks": dict(sums.multiplicities(found)), "tag": tags[0] if tags else None, "gram_tensor": [[rational(value) for value in row] for row in gram]}))
+            found = held.window(address, containing=containing, start=start, count=count, maximum_rank=maximum_rank)
+        for lattice in found:
+            print(json.dumps(lattice))
     except (KeyError, ValueError) as error:
         _refuse([str(error.args[0])])
 
