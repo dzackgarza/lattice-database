@@ -1,8 +1,22 @@
 name: pages
 'on':
+  # A change to these files alone changes no page of the site: `latticedb.site` reads none of them.
   push:
     branches:
       - main
+    paths:
+      - '**'
+      - '!.github/workflows/**'
+      - '.github/workflows/pages.yml'
+      - '!.specify/**'
+      - '!archive/**'
+      - '!specs/**'
+      - '!tests/**'
+      - '!AGENTS.md'
+      - '!CLAUDE.md'
+      - '!CONTRIBUTING.md'
+      - '!HANDOFF.md'
+      - '!TODO.md'
   workflow_dispatch: null
   workflow_run:
     workflows:
