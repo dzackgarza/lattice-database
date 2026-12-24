@@ -21475,8 +21475,14 @@
 2P38 definite.genus_theta_series:
   hash: fb8ce6ceac3e95517486e9db86e142f214c27b2fe912ce22f23af43766794a0a
   by: research preamble
+2P38 definite.regular:
+  hash: 5148f12385daab3575307861bd4bf0a25c983683c12da67ca97d40e3f1714f86
+  by: research preamble
 2P38 definite.siegel_eisenstein_coefficients:
   hash: 282d6419590d34acf9d9d7fb1968310d2a5fc172699f1a285482b3e4a7a1f110
+  by: research preamble
+2P38 definite.spinor_regular:
+  hash: df78da34640b7aafbe404e12493d70c5fd3a9c7e6b8be93481bd27366f0317b2
   by: research preamble
 2P38 definite.theta_series_cuspidal_component:
   hash: c0bd5c8e2c42480119bf89e403fede18cf2f43d06a351423d7a7292e3f2b0859

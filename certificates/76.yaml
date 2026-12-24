@@ -21802,8 +21802,14 @@
 2P5G definite.genus_theta_series:
   hash: 937ff4c257cdc13cf5ecb5595d7224dd2cbb440fb324eca25c2da5006cd1325d
   by: research preamble
+2P5G definite.regular:
+  hash: 0a44d5b009af575b1aa714ee6819795526e7478cefa480fff9ff33ee36807468
+  by: research preamble
 2P5G definite.siegel_eisenstein_coefficients:
   hash: 43d9dc4fbc9a675b44db0b805b298c2e2e35499f49db067729686527db00cb1b
+  by: research preamble
+2P5G definite.spinor_regular:
+  hash: 99747b04678e954fa2dc3c45ea894cc1371634560f405733ee2614a3c73f62c9
   by: research preamble
 2P5G definite.theta_series_cuspidal_component:
   hash: 2e88ecdab4d6075c06ef36518848ba336c2e0bd71f53245124e505fda41b101e

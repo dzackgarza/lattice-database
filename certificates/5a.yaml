@@ -24010,8 +24010,14 @@
 2PCF definite.genus_theta_series:
   hash: fb35c87d77febf3803aaef83ac2e5a4beb34bbbad5e5e2204506a24cae14feb7
   by: research preamble
+2PCF definite.regular:
+  hash: a72827b35e3f091e7f33c28b7b3425ca34e928647153544256428aaa22e30364
+  by: research preamble
 2PCF definite.siegel_eisenstein_coefficients:
   hash: 053e899fac40e201eaee965abcfa184bc8eef6503a584db66fb4b97df08008f9
+  by: research preamble
+2PCF definite.spinor_regular:
+  hash: 23ed57add94bc70740800ec8190214b6d7f49fd7a91efae8c23850fd0d44569f
   by: research preamble
 2PCF definite.theta_series_cuspidal_component:
   hash: 3aa26d36210401448fe11fcbf4c761b870f10a907eb99cf2ff2c118c9e359af6

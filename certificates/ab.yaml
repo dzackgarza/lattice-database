@@ -24928,8 +24928,14 @@
 2R66 definite.genus_theta_series:
   hash: 78acd77e96d9d3adbec8e069a0b28cd97dba8fe80b5601581d08239b15913e99
   by: research preamble
+2R66 definite.regular:
+  hash: 39e6f3802d382b1b36b9b68d45d8885de0099ab66542149797c06ac7c2c43f81
+  by: research preamble
 2R66 definite.siegel_eisenstein_coefficients:
   hash: be22362cc87fe13f23a81505b33a9b04c54c3297340d9f9343a49676ecf41159
+  by: research preamble
+2R66 definite.spinor_regular:
+  hash: f70964bf52ce3c4f66ee705912e2757bd3ab4a9185b150581474a77776478fda
   by: research preamble
 2R66 definite.theta_series_cuspidal_component:
   hash: 05a015bbd5b837975f91533730fca32df265871dae1f8841f97f8aae7c7a0441

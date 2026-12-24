@@ -21514,8 +21514,14 @@
 2P0Z definite.genus_theta_series:
   hash: 8e6fd3c6b542a5890ab7d0019f0d513d83d73be9e7c961021fb91ff2d8eebe75
   by: research preamble
+2P0Z definite.regular:
+  hash: f409abfbed0343689e2c87e86d82c92c8c282a928d5a4e7e5889c4469318f0d2
+  by: research preamble
 2P0Z definite.siegel_eisenstein_coefficients:
   hash: f9e3a59be619769eb475dd845c6e0dc62587547111629dd7f6d4163469e48525
+  by: research preamble
+2P0Z definite.spinor_regular:
+  hash: 0ba9215b9f3a272829448dd53c23ceba2c9172c6f260c49ec82f2ed545c992d1
   by: research preamble
 2P0Z definite.theta_series_cuspidal_component:
   hash: bf6139de83320e1ce42fee5c9bd45e74e6989eae5625b32dd82d264871c57e93
