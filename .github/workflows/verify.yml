@@ -69,7 +69,9 @@ jobs:
     needs: plan
     strategy:
       fail-fast: false
-      max-parallel: 8
+      # Shards of 40 to 50 minutes, four at a time, take about three hours. The rest of the
+      # account's runners stay free for the push checks of every repository.
+      max-parallel: 4
       matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
     env:
       SHARDS: 16
