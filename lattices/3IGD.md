@@ -20,14 +20,6 @@ related:
   relation: This presentation contributes to 3IGE by scaling the form by 2 of 3IGD.
 - tag: 3IGF
   relation: This presentation contributes to 3IGF by scaling the form by -2 of 3IGD.
-- tag: 4RF5
-  relation: This presentation contributes to 4RF5 by orthogonal sum of 0001, 3IGD.
-- tag: 5IF2
-  relation: This presentation contributes to 5IF2 by orthogonal sum of 3ICW, 3IGD.
-- tag: 5Y8G
-  relation: This presentation contributes to 5Y8G by orthogonal sum of 0002, 3IGD.
-- tag: '6771'
-  relation: This presentation contributes to 6771 by orthogonal sum of 3ICX, 3IGD.
 ---
 
 The selected Gram tensor is obtained by the named standard construction.

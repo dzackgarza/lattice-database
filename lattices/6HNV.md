@@ -248,11 +248,6 @@ morphisms:
   - [-11, 13, -6, 12, -12]
   - [11, -13, 7, -11, 12]
   scale: 1
-related:
-- tag: 3ID1
-  relation: This presentation is obtained by orthogonal sum of 3ID1, 3ID9.
-- tag: 3ID9
-  relation: This presentation is obtained by orthogonal sum of 3ID1, 3ID9.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 3ID1, 3ID9.

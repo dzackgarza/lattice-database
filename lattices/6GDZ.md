@@ -147,11 +147,6 @@ integral:
 indefinite:
   isotropic: false
 morphisms: []
-related:
-- tag: '0012'
-  relation: This presentation is obtained by orthogonal sum of 0012, 3ID1.
-- tag: 3ID1
-  relation: This presentation is obtained by orthogonal sum of 0012, 3ID1.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 0012, 3ID1.

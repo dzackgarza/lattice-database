@@ -48,11 +48,6 @@ integral:
 indefinite:
   isotropic: true
 morphisms: []
-related:
-- tag: 3ID3
-  relation: This presentation is obtained by orthogonal sum of 3ID3, 3IF7.
-- tag: 3IF7
-  relation: This presentation is obtained by orthogonal sum of 3ID3, 3IF7.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 3ID3, 3IF7.

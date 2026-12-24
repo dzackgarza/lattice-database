@@ -143,11 +143,6 @@ morphisms:
   - [0, 0, 1, 0, 0, 0]
   - [0, 0, 0, 1, 0, 0]
   scale: 1
-related:
-- tag: 3ICY
-  relation: This presentation is obtained by orthogonal sum of 3ICY, 3ID4, 3ID4.
-- tag: 3ID4
-  relation: This presentation is obtained by orthogonal sum of 3ICY, 3ID4, 3ID4.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 3ICY, 3ID4, 3ID4.
