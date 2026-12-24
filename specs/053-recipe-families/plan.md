@@ -37,6 +37,36 @@ Every size is measured at a named commit with these commands, before and after a
 
 The uncompressed site was built from the baseline with the Python packages and the pandoc release that `.github/actions/site-tools` pins. The pages of the weighted graphs need Sage, do not depend on the storage of the lattices, and are left out of both measurements.
 
+Every explicit matrix of the records that the migration leaves was written in three forms, each decoded from the encoding and compared with the record. Bytes are those of the matrix alone, without its key.
+
+| Field | Matrices | YAML of the card | Compact JSON | Exact encoding |
+| --- | --- | --- | --- | --- |
+| All | 2,549,742 | 252,856,869 | 202,706,115 | 115,917,768 |
+| `integral.discriminant_sequence`, `quotient_multiplication` | 113,143 | 156,619,756 | 125,202,175 | 82,349,032 |
+| Matrices of morphisms | 330,788 | 25,897,366 | | 6,369,090 |
+| `dual_gram_tensor` | 126,700 | 15,055,157 | | 2,760,438 |
+| `coset_representatives` | 671,780 | 14,225,687 | | 7,961,502 |
+| `gram_tensor` | 162,186 | 12,344,056 | | 2,811,729 |
+| `minimal_vectors` | 125,311 | 7,007,237 | | 1,848,784 |
+
+Of the Gram tensors and the dual Gram tensors, 126,575 have a denominator above 1. One common denominator per tensor takes 2,754,199 bytes for them, and a pair of numerator and denominator per entry takes 5,653,093. Pairs are shorter for 379 tensors, by 856 bytes in total. The files keep the readable form of the matrices; the encoding is what the store of 052 holds, and a construction in a family record is the readable form of a recipe.
+
+A corpus of 289 cards, which is the closure of the first 32 blocks of the family `standard-sums` under their links, was given one more family: the sums of those 32 blocks with at least 2 terms and no tags. Its rank bound was 8 in one copy and 16 in the other.
+
+| Quantity | Bound 8 | Bound 16 |
+| --- | --- | --- |
+| Members | 22,497 | 12,413,547 |
+| Bytes of the records | 6,550,164 | 6,550,165 |
+| HTML pages of lattices | 289 | 289 |
+| Files of the site | 326 | 326 |
+| Bytes of the site | 22,455,019 | 22,455,019 |
+| Bytes of `lattices.json` | 231,161 | 231,161 |
+| Seconds to load the family | 0.067 | 0.066 |
+| Seconds from a name to its tensor and tag | 0.0006 | 0.0006 |
+| Seconds from a tensor to its member | 0.00002 | 0.00005 |
+
+The two sites are equal byte for byte. The one byte between the records is the second digit of the bound.
+
 ## Design
 
 ### The family record
@@ -66,7 +96,7 @@ The site and any other reader of links ask the family for the summands of a memb
 
 ### Migration
 
-A one-time program, run from a commit and deleted in the next one, reads each sum card and removes it when its document equals the generated one after the generated links are taken out. On every other card it removes only the entries that the family gives. The comparison program reads the baseline commit through `git cat-file` and the new tree through `corpus`, and compares each field of each record. It runs first on the members of rank at most 2, then of rank at most 4, then on everything.
+A one-time program, run from a commit and deleted in the next one, reads each sum card and removes it when its document equals the generated one after the generated links are taken out. A card of which a computation has an attempt in `failures/` or `exceeded.yaml` stays too, because its triage is about that card. On every other card it removes only the entries that the family gives. The comparison program reads the baseline commit through `git cat-file` and the new tree through `corpus`, and compares each field of each record. It runs first on the members of rank at most 2, then of rank at most 4, then on everything.
 
 Certification runs of up to sixteen shards push to main every half hour from checkouts that still hold the removed cards. `persist.sh` leaves out a card that main retired but pushes its certificate, so a run that crosses the migration would lose the value. The migration therefore disables the workflows `certify.yml`, `certify-searches.yml` and `format.yml`, which also writes cards, waits until their active runs end, runs on that main, pushes, and enables them again. If main moved in between, the migration runs again on the new main.
 
@@ -92,13 +122,13 @@ The migration program and the comparison program live in `scripts/recipe-migrati
 | 10 | Dense rectangular | rows, columns, denominator, entries by rows |
 | 11 | Sparse rectangular | rows, columns, denominator, flat list of gap and nonzero numerator |
 
-The denominator is the least positive common one, and 1 for integers. Positions are numbered from 0 in the order of the dense form. A gap is the number of zero positions between a nonzero entry and the previous one, or the start, so the first gap is the position of the first nonzero entry. The writer stores the shorter of the dense and the sparse form and the dense one when they are equally long. Rational pairs per entry, which #53 names as an alternative, get an opcode only if T011 finds tensors for which they are shorter.
+The denominator is the least positive common one, and 1 for integers. Positions are numbered from 0 in the order of the dense form. A gap is the number of zero positions between a nonzero entry and the previous one, or the start, so the first gap is the position of the first nonzero entry. The writer stores the shorter of the dense and the sparse form and the dense one when they are equally long. #53 names rational pairs per entry as an alternative. The measurement above finds them shorter for 379 of 126,575 tensors with a denominator, by 856 bytes in total, so they get no opcode.
 
-`Root` uses the simple roots in the order of Bourbaki, which is also Sage's, and the symmetric form of the root lattice in the preamble's normalization, as the preamble's construction returns it; the tests compare every type of rank at most 8. `I(p, q)` is diagonal with p entries 1 and then q entries -1. `II(p, q)` is min(p, q) copies of `U = [[0,1],[1,0]]` and then |p - q|/8 copies of `E8`, scaled by -1 when q > p. An address in a family or a construction is evaluated to its ordered tensor; the encoding never takes part in the hash of a certificate.
+`Root` uses the simple roots and the root lengths of the preamble's root lattice, in its order. For `E` that order is the chain and then the simple root joined to its third member, not the order of Bourbaki. The preamble's root lattices are negative definite, and `Root` is the positive definite form, so it is the preamble's times -1; `Scale(-1, Root(E, 8))` is the preamble's `E8`. The tests compare every type of rank at most 8. `I(p, q)` is diagonal with p entries 1 and then q entries -1. `II(p, q)` is min(p, q) copies of `U = [[0,1],[1,0]]` and then |p - q|/8 copies of `E8`, scaled by -1 when q > p. An address in a family or a construction is evaluated to its ordered tensor; the encoding never takes part in the hash of a certificate.
 
 ### Parametric families
 
-`LatticeFamily` gets `parameters`, a map from names to their minimum, `constraints`, a list of congruences and inequalities between integer polynomials in them, and `construction`, a construction whose integer arguments may be such polynomials. The parser that admits the entries of `gram_template` today admits these polynomials. `rank` and `signature` become such polynomials too: `Root(A, r)` has rank r, and `I(p, q)` has rank p + q. The template stays as the explicit form of a construction, so the block `[[-2,1],[1,-2t]]` of the OG6 families is an explicit matrix with polynomial entries. `latticedb member FAMILY NAME=VALUE...` prints the recipe, the exact tensor and the tag if there is one; for a sum family it takes `TAG*MULTIPLICITY` terms; `--from` and `--count` list a window, and `--containing TAG` restricts it. The site gets no page for a member without a tag.
+`LatticeFamily` gets `parameters`, a map from names to their minimum and an optional maximum, `constraints`, a list of congruences and inequalities between integer polynomials in them, and `construction`, a construction whose integer arguments may be such polynomials. The parser that admits the entries of `gram_template` today admits these polynomials. `rank` and `signature` become such polynomials too: `Root(A, r)` has rank r, and `I(p, q)` has rank p + q. An explicit matrix is one form of a construction, so the block `[[-2,1],[1,-2t]]` of the OG6 families is an explicit matrix with polynomial entries. `latticedb member FAMILY NAME=VALUE...` prints the recipe, the exact tensor and the tag if there is one; for a sum family it takes `TAG=MULTIPLICITY` terms, and a first argument with a parenthesis is a construction; `--from`, `--count` and `--maximum-rank` list a window, those members with the least sum of parameters first, and `--containing TAG` restricts it. The site gets no page for a member without a tag.
 
 ### Packaging
 
