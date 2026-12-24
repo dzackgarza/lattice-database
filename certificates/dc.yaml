@@ -29548,11 +29548,26 @@
 40CP definite.automorphism_group_order:
   hash: 511ce96cb2aa27f54eeace554a7d66ee6aa4b29b474e7e69e61b8c8e03d96825
   by: research preamble
+40CP definite.genus_mass:
+  hash: 148c645b01aa1df2592b7c585db473847f753b4aad7ddc8390298e4ac534d7e9
+  by: research preamble
+40CP definite.genus_theta_series:
+  hash: bdea3e319f6ae278b9e1b6b46695211f3ab9c76dc759cc63d8139cb9ad99a52a
+  by: research preamble
+40CP definite.siegel_eisenstein_coefficients:
+  hash: 2c383debc05ea1cea36eb35aa6d03e75740a19024bc2f57450918cc52939c488
+  by: research preamble
+40CP definite.theta_series_cuspidal_component:
+  hash: 33fbbcef1b26a69a287762946fd68cfa10770afe94279107576e7efe6a299455
+  by: research preamble
 40CP derive:
   hash: 77ce71b656a13dc8e6ddb1dd5bc30b6d53a4f5d5abf87e9aa1e90091da41c39d
   by: research preamble
 40CP form.integer_valued:
   hash: 3b36cf0730baa75c33946d72b3cfadfd9192a3a40d73600ff4ec381755d42df0
+  by: research preamble
+40CP integral.anisotropic_primes:
+  hash: 70f7882e67f23cf2058dd1f4bba01a970b0bae64f6ff1dc051e87cc69e03bb55
   by: research preamble
 40CP integral.discriminant_sequence:
   hash: 1f67aa7ad0789a9e7eb890b5bb9e842dc1c5f5393f427b0711614f613f19086a
@@ -29569,8 +29584,20 @@
 40CP integral.hyperbolic_index:
   hash: d66eac3edce56ed36a2adba4adcc59762edd26fc1a76d73ab103e4967f716259
   by: research preamble
+40CP integral.local_densities:
+  hash: 8c048bb918ba83ed5920d1efab95451f32c9019da7e18c956835ecb6f9cc96c0
+  by: research preamble
+40CP integral.local_representations:
+  hash: 15128877d92733cdba8a5c431f3e76663fb928fe88c56d25192615a68cc3a9d5
+  by: research preamble
+40CP integral.modular_scale:
+  hash: 4a47b203055acb98ccaec337fc8894944d5a47c4878bc4e4242f018b4ac0039a
+  by: research preamble
 40CP integral.overlattice_count:
   hash: e6537c825a3764d02151919491b0493786ca71f72e665fda0ddf1dd9c3cd8514
+  by: research preamble
+40CP integral.primitive_orbits:
+  hash: fdbaef8c620321e33e23804d68bd77a32f1d5eff5ce7809725ee8d416d9d0c94
   by: research preamble
 40CP integral.spinor_genera:
   hash: 597e11452952766da42ba07e7ad86f3c7a5c01323acedf58ca7f937bf6890991
@@ -29590,6 +29617,9 @@
 5E80 form.integer_valued:
   hash: 4bd7ea1425a34c29b8f1f1570f305ba1208af35fbe774d7744519caabf0ec9b1
   by: research preamble
+5E80 integral.anisotropic_primes:
+  hash: c18993bd6d830d6b9ef509e7649f32bd82fe576d211a67ab7861a56c9f72a301
+  by: research preamble
 5E80 integral.elementary_primes:
   hash: 41d4c65be6608cbde1919a287c7ea57fc03abe7ea70247da8f0c79a85599ebf2
   by: research preamble
@@ -29602,8 +29632,20 @@
 5E80 integral.hyperbolic_index:
   hash: 29b79bfa497d04c9aaaf7e23d6cb14965be4682d256c620b21797e473def5798
   by: research preamble
+5E80 integral.local_densities:
+  hash: e272ccba1f433b3134288b1dd6fabf5545c0d40fe6b72adf19e20fe86608ba2c
+  by: research preamble
+5E80 integral.local_representations:
+  hash: 33ce6a2a24fc911ceae8b6a4e4d4370866df74e65cacc3b2829d4e8e0b440079
+  by: research preamble
+5E80 integral.modular_scale:
+  hash: 599b352d3acf1e83b6f9c9fc0b6b7058f38178be7d17119084f4e1a1e9f27ea4
+  by: research preamble
 5E80 integral.overlattice_count:
   hash: fc4c3c563ac085354f291cedaf97c01755af746cb48101f845514111175d6362
+  by: research preamble
+5E80 integral.primitive_orbits:
+  hash: fa610ea0935720280e4555ca91be9506a88cc615c8118a27d567e47f91368077
   by: research preamble
 5E80 integral.spinor_genera:
   hash: a016e69186f16d0dba96daaed1adda0b17060475362f507d981b95c36de4fb8f

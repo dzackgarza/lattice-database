@@ -30070,6 +30070,9 @@
 5WSY definite.automorphism_group_order:
   hash: 9c3c0b2bc829f38ea2f9ffc319c387c38bf53b5f63c70188290faedebd530147
   by: research preamble
+5WSY definite.genus_mass:
+  hash: 0b4328be45edb2af47e26ba8e54676b31c86014eb08eab25a96a3b7c3883beb5
+  by: research preamble
 5WSY definite.genus_theta_series:
   hash: 4473045fcfc03766a2ae5498201660cb1640a88b45ac1780966e531b6ac7256a
   by: research preamble
@@ -30090,6 +30093,9 @@
   by: research preamble
 5WSY integral.discriminant_form:
   hash: 4914f938409aacd62e902c5e7d2da6c1cfc2a0127a838ad338aba2281e79f1c2
+  by: research preamble
+5WSY integral.discriminant_orbits:
+  hash: 4b64ec07e86cf922e1b6390e78413d890117591e6e94318c6b123efd498bf853
   by: research preamble
 5WSY integral.discriminant_sequence:
   hash: e729f29e9b0cf4349b2a6268f91afee35eea323a489403f21a478d9d728655b5

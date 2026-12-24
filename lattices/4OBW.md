@@ -14,6 +14,11 @@ certifications:
   integral.hyperbolic_index: 34ef6710949538eba177e0db65d90aeb8c60bebc98db65e32a6359aadcced718
   automorphisms.automorphism_group_order: 481afc99846ebf2ea13aa039590f08e8cfb15d960994aff14f9498fa957870d1
   automorphisms.automorphism_group_generator_morphisms: ddf3b61aa896829213742a19f586930a936971b6cd4b946e7f12a8d3b13ef2d5
+  integral.primitive_orbits: 46b5dc4310d87c70d9fb3131e1b35f45824b8825732d4b90ebb76ab16b0c788e
+  integral.modular_scale: f1c513e2253a4c0902515b372d47466e371bc4caf6cc12d951d52de01fcda852
+  integral.anisotropic_primes: cd018e57679c8a7e742454241304cac52a90bbdc3e1d5705588e979ad9862ede
+  integral.local_representations: 1733ab9252dac70c78ae2a77560e1f7ab31ac0884c36f9782938ea5bc4b9014d
+  integral.local_densities: bd48308a1608a7ab4eb0c7c36f029a8bf657766a3765881db50039221fd1210a
 rank: 5
 gram_tensor:
 - [1, 0, 0, 0, 0]
@@ -36,6 +41,7 @@ integral:
   elementary_primes: [2]
   parity: odd
   level: 2
+  modular_scale: false
   discriminant_group: [2, 2, 2, 2]
   overlattice_count: 31
   bad_reduction_primes: [2]
@@ -44,6 +50,62 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 0
+  primitive_orbits:
+    O:
+      constant: 1
+      z: []
+      w: []
+    O+:
+      constant: 1
+      z: []
+      w: []
+    SO:
+      constant: 1
+      z: []
+      w: []
+    SO+:
+      constant: 1
+      z: []
+      w: []
+    Otilde:
+      constant: 15
+      z: []
+      w: []
+    Otilde+:
+      constant: 15
+      z: []
+      w: []
+    SOtilde:
+      constant: 15
+      z: []
+      w: []
+    SOtilde+:
+      constant: 15
+      z: []
+      w: []
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 0
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 0
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 3
+    - representative: 6
+      least_valuation: 3
+    - representative: 10
+      least_valuation: 3
+    - representative: 14
+      least_valuation: 3
+  local_densities:
+  - prime: 2
+    densities: [5/2, 0, 0, 35/16, 3/2, 0, 0, 15/8]
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10, O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 14, O(L) generator 15, O(L) generator 16, O(L) generator 17, O(L) generator 18, O(L) generator 19]
