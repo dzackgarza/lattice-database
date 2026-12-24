@@ -22,7 +22,11 @@ runs:
         # A link would not do: Python looks for its environment beside the path it is started by.
         printf '#!/bin/sh\nexec "%s" "$@"\n' "$RUNNER_TEMP/site-venv/bin/python" | sudo tee /usr/local/bin/site-python > /dev/null
         sudo chmod +x /usr/local/bin/site-python
-        sudo apt-get install --yes --quiet pandoc
+        # The release of pandoc that the runner's package mirror also has; the mirror has served it at 22 kB/s.
+        pandoc="$RUNNER_TEMP/pandoc.tar.gz"
+        curl --fail --silent --show-error --location --retry 5 --output "$pandoc" https://github.com/jgm/pandoc/releases/download/3.7.0.2/pandoc-3.7.0.2-linux-amd64.tar.gz
+        echo "8f8f67fdd540b6519326b0ac49d5c55c5d5d15e43920e80a086e02c8aff83268  $pandoc" | sha256sum --check -
+        sudo tar -xzf "$pandoc" -C /usr/local/bin --strip-components 2 pandoc-3.7.0.2/bin/pandoc
         pandoc --version | head -1
         archive="$RUNNER_TEMP/lychee.tar.gz"
         curl --fail --silent --show-error --location --retry 5 --output "$archive" https://github.com/lycheeverse/lychee/releases/download/lychee-v0.23.0/lychee-x86_64-unknown-linux-musl.tar.gz
