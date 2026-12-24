@@ -23101,14 +23101,8 @@
 2P1B definite.genus_theta_series:
   hash: 02aa9fb54c2d28adefee6d0f90bd56347899481cb1bc09ef80de9ea5471f5364
   by: research preamble
-2P1B definite.regular:
-  hash: 890ad880a7a00a0a8c8d0e9183d5e0d3a1a18f35ae0261d1fbc584beeb3e4de5
-  by: research preamble
 2P1B definite.siegel_eisenstein_coefficients:
   hash: 7acbaf473976fa09402690eea1292035e3d4f8a8c354fac8b2ab4e7062ced610
-  by: research preamble
-2P1B definite.spinor_regular:
-  hash: 1554e9563a90e629850770ea08f812130a3012f92d4da50c2e05dad01a6d1029
   by: research preamble
 2P1B definite.theta_series_cuspidal_component:
   hash: 9fe9efa6c40c427c733a45bda832abe44be7196a97acfb475edcc242a60fe75f
@@ -23170,14 +23164,8 @@
 2P6E definite.genus_theta_series:
   hash: 5107da66a8d68fa984565c7a9bfc9dcb79b2a0410d7b5ef7a41646ddf616a4e8
   by: research preamble
-2P6E definite.regular:
-  hash: 23d2e33da6b9c89185eb06ca4f7b9803b63472373ddf033c7ea84345766ee10e
-  by: research preamble
 2P6E definite.siegel_eisenstein_coefficients:
   hash: 646e93d867d1533fa5226ef06c10ea3e4b9ac9dedc1d50ed66c516856b3fd85c
-  by: research preamble
-2P6E definite.spinor_regular:
-  hash: 0bea9cb52b062616342de80fddae944da2c75b99e7675ca6f9c8cc4e91773001
   by: research preamble
 2P6E definite.theta_series_cuspidal_component:
   hash: 2b4d39b2893fa4c6d9fca8e2235f367d9a1e53fea58fc8ae61ad92d427fcca58
@@ -23239,14 +23227,8 @@
 2P7Q definite.genus_theta_series:
   hash: 46157af9f88feaf9a42c6899a205aebce9f06c8c14dc179565dc0c6a361a69c5
   by: research preamble
-2P7Q definite.regular:
-  hash: 519adbe0cf29e668ece46ac6ecaa47d64006fd54f83df9a8e7c5c1767a7d12c5
-  by: research preamble
 2P7Q definite.siegel_eisenstein_coefficients:
   hash: 68b03b3685a033165b756afd1b04830b490f70ed05a5807d5c8d8e2fec12e0cf
-  by: research preamble
-2P7Q definite.spinor_regular:
-  hash: 8040982c3a73d6b28a8e98e1316730da8791bf9d8f449d758cf00a79d9cba0ab
   by: research preamble
 2P7Q definite.theta_series_cuspidal_component:
   hash: 00e55e954d6ce9301eef46497884c42ea91493fd48ee3ddcef553b313edc972a
@@ -23728,14 +23710,8 @@
 2R53 definite.genus_theta_series:
   hash: 22af2bcf6226c674e29463209e500cf8e1e46b931fac9615327e76fa1e372ca9
   by: research preamble
-2R53 definite.regular:
-  hash: 203c7378ed980712096f0e7bcac1c1d0c89d206c601402accbad76d75ef215b3
-  by: research preamble
 2R53 definite.siegel_eisenstein_coefficients:
   hash: 81cc84220d767e24bd488dcd54135d568b3a06fec53d17d35a71d85277fcc6a2
-  by: research preamble
-2R53 definite.spinor_regular:
-  hash: 65a1d7a845eaf687fa95268c91daaf55abbf6fd28fbbb4a1db9782405fb09ded
   by: research preamble
 2R53 definite.theta_series_cuspidal_component:
   hash: 8115cc7ef544e45c16e63cb420be521718a991e149467ad3c45d43ae452d940f
@@ -32527,11 +32503,32 @@
 6I8G definite.genus_mass:
   hash: c4c648660781b79c4890662f7d168592841cbce00e8d118913dd32d4ab7825af
   by: research preamble
+6I8G definite.genus_theta_series:
+  hash: 382620279e3a029dff559fdefefcfdede9edc6f30b85a16348700350ffd8bcc7
+  by: research preamble
+6I8G definite.siegel_eisenstein_coefficients:
+  hash: 55ccc5f4dc6973da5afaae6dba52508ae5dde14411c15c9ad91cdf413d82113d
+  by: research preamble
+6I8G definite.theta_series_cuspidal_component:
+  hash: f9bd46c5a8a1f38b4421f264e8a209525ace9f06f69053805878c297686f5286
+  by: research preamble
 6I8G derive:
   hash: 42ac68c7409cb84b56ced0e1e921d4b3137a449c3ab140da9b9783ad701ccebc
   by: research preamble
 6I8G form.integer_valued:
   hash: b68e10e5c42158a991afb0874a30da303ceafbdbed2c64ab0b3b7de1f3a7a16b
+  by: research preamble
+6I8G integral.anisotropic_primes:
+  hash: 9b263e499bacf61e45f739a0aee7b01e7d0d8477f7ce459a97956fbb0655ee31
+  by: research preamble
+6I8G integral.discriminant_form:
+  hash: e5e83811da43a098e7ef4068137ec832863b97247dcee365362543e0c99c0451
+  by: research preamble
+6I8G integral.discriminant_orbits:
+  hash: e604549653bcb2dd5d5b5777ea0421a2f8b78b040fa44d3c22f8de274f93a8d4
+  by: research preamble
+6I8G integral.discriminant_sequence:
+  hash: 201bb4602be5c895963e6a5af19486e06e042e275f27890184c51743644043bf
   by: research preamble
 6I8G integral.elementary_primes:
   hash: 42d9b2c74085107a1c9b073bf4028d610254bcf7576341a90480719948cf5138
@@ -32545,8 +32542,20 @@
 6I8G integral.hyperbolic_index:
   hash: b6a3cafc438d0b15448dcb727111eb1a972c01038aaf486fab26f183058364c4
   by: research preamble
+6I8G integral.local_densities:
+  hash: 6d2b3e0beed462edf9201e0bc3c2dcf0c57d6c8614d5774653c8c1dfab79342c
+  by: research preamble
+6I8G integral.local_representations:
+  hash: efd8f4ca4bbc864d5b43a9aca9b7312b4382d7775667309aa00abf303d2e03b6
+  by: research preamble
+6I8G integral.modular_scale:
+  hash: 33e689af0f94c984ee816bb48e2544cb22cdccc35b8cfe4192a76343b757a342
+  by: research preamble
 6I8G integral.overlattice_count:
   hash: 38a466ed61e03ee90bb6dc4843631252841a7081f017058f190dcfd60c0a7fbe
+  by: research preamble
+6I8G integral.primitive_orbits:
+  hash: 8a4c9aa855cea68bc695234be4ae9c8d3cefb0bfd531e17b31b437497ba427c8
   by: research preamble
 6I8G integral.spinor_genera:
   hash: 68d07e60dc7dd876b4ea20f0e2131c62fe7161f8d23ff61de192ebb3a791d4b6
