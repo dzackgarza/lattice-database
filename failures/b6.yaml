@@ -8483,6 +8483,44 @@
     database_revision: 14217be0b06293a263cc14a64e7b56183f0f56ab
     research_revision: 5a7ea9fbadef1e55d89ff044f2ddb2f9182571d8
   notes: []
+5H0Q integral.primitive_orbits[O]:
+  disposition: open
+  attempts:
+  - hash: 43c5b5a291ffdc9016dee734dc81eee517fb9d5d6f5bd17810b65cf887f3ed77
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - -1
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -4
+      - 6
+    - - 0
+      - 0
+      - 0
+      - 6
+      - -12
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19453.0
+    recorded_at: 2026-12-24 16:20:43.938498+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51566847376/attempts/1
+    database_revision: fffa5476a43fc87a684c189d2478d4a37d37f56c
+    research_revision: dc5cf53ba2da5c0baea4b1da8df0f670af995f1a
+  notes: []
 6JSD definite.siegel_eisenstein_coefficients:
   disposition: open
   attempts:
