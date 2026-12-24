@@ -27603,10 +27603,6 @@
 48VI integral.primitive_orbits[O]:
   hash: 225a40ee6dcd7afbf59623d9856ba8ab4f645474be2897f9195973d090c0251b
   seconds: 19593
-48VI integral.primitive_orbits[SO+]:
-  hash: 080e9b51ce2ca05e6ea5f9ff37d9a025dd048fe3a6e726dea8971d7f59ab3d07
-  seconds: 17885
-  lost: true
 48VI integral.primitive_orbits[SO]:
   hash: a5a4f0f055ee4f566e0fb52f3c91c02d2a78ec8e208ae890eff4c7f033eb02b7
   seconds: 19408
@@ -27789,6 +27785,9 @@
 4Y5R integral.primitive_orbits[SO+]:
   hash: c53a5d63ac133af1b2b62132b3f2c4682752e9847d9c814207023ff4767c46a6
   seconds: 19472
+4Y5R integral.primitive_orbits[SOtilde+]:
+  hash: 6791ce470e75388abf0b8292bfca422e1da1558dc456a4edf8174921e79008e5
+  seconds: 19499
 4ZLQ integral.primitive_orbits[Otilde+]:
   hash: f950fe8eda4a26616d1fa203f6b9d971752b7796263a18613b89c46566b1912d
   seconds: 0
