@@ -15627,6 +15627,104 @@
     database_revision: a3e70ae5c80a025f197e55889689007a6286325d
     research_revision: 0d4b0ffc15f5f46f30af390f49af3fcebdd47ced
   notes: []
+60IT definite.automorphism_group_generator_morphisms:
+  disposition: open
+  attempts:
+  - hash: 26f1a26d2a6cfcdc7cf7d290b351e9ffbf1b5e6105dbf90d9ce73fc402cc7d87
+    gram_tensor:
+    - - -2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -1
+      - 2
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19393.0
+    recorded_at: 2026-12-24 22:37:54.822722+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51566847376/attempts/1
+    database_revision: 7c704fd161fdf88da4382d0f158d9dd74bd51077
+    research_revision: a2bb7d73dc7aee3614da3d8d7efc49fbca73c8d2
+  notes: []
+60IT definite.automorphism_group_order:
+  disposition: open
+  attempts:
+  - hash: c56cfb94bf10cce070247fa9f7281568b79d88fadf3ad47f4b525dbe73e19ecf
+    gram_tensor:
+    - - -2
+      - 0
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - -2
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -1
+      - 0
+      - 0
+    - - 0
+      - 0
+      - -1
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - 0
+      - 2
+      - -1
+    - - 0
+      - 0
+      - 0
+      - 0
+      - -1
+      - 2
+    reason: certification budget exhausted
+    stderr: ''
+    seconds: 19421.0
+    recorded_at: 2026-12-24 22:38:24.357727+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51566847376/attempts/1
+    database_revision: 7c704fd161fdf88da4382d0f158d9dd74bd51077
+    research_revision: a2bb7d73dc7aee3614da3d8d7efc49fbca73c8d2
+  notes: []
 63EA integral.discriminant_sequence:
   disposition: open
   attempts:
