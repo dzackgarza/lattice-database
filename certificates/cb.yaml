@@ -24613,8 +24613,14 @@
 2SLX definite.genus_theta_series:
   hash: aed54bc2136f516ad3a5644c0c9c3ac682852fa6d9f0b4435e5e0ee6c20c6c6f
   by: research preamble
+2SLX definite.regular:
+  hash: 4d9a632403efa94bbe91d15fc577925f7906460319f4254162ae131b55e86450
+  by: research preamble
 2SLX definite.siegel_eisenstein_coefficients:
   hash: 63ddb19809cd685ebb46f2e77f948d2be6fce9d5ac74d6923eec4dd65825cccc
+  by: research preamble
+2SLX definite.spinor_regular:
+  hash: a6b4a225c5b286ecfb034e0aab60e9eabddc3f8684ec83667e36b0f55d19c79a
   by: research preamble
 2SLX definite.theta_series_cuspidal_component:
   hash: 690c51d6530d37c6032d3c397daeb53f4fcf42e68016daa8df52a9db33ff5ef8

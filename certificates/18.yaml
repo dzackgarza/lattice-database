@@ -30625,8 +30625,14 @@
 3GE0 definite.genus_theta_series:
   hash: 29a1c5423f72164365b72373c810e15dd4981b0d7b1ff6abab0ad903e32944dd
   by: research preamble
+3GE0 definite.regular:
+  hash: 5d6f4ae5bb2608867f413353dbf935a715e3d29e674fd56cdbcaa894814e6a03
+  by: research preamble
 3GE0 definite.siegel_eisenstein_coefficients:
   hash: dc271313dfa3a90da34f37e484f9d6ea9ab11fd6f2785aa9c05b917a1b35e971
+  by: research preamble
+3GE0 definite.spinor_regular:
+  hash: fa351ecdf061c380ca8362f58b086457543c840349ecb69b8d8788d38fc70c8c
   by: research preamble
 3GE0 definite.theta_series_cuspidal_component:
   hash: 2b1dfea3108020a3804850c6e1a09d8399e02da8012cdd0447080faf2ab4a4aa

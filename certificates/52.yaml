@@ -27235,8 +27235,14 @@
 2SP9 definite.genus_theta_series:
   hash: 6ba635d51f90987b94fd34c6a7f694d277c5b53b371340150f7915fec4843808
   by: research preamble
+2SP9 definite.regular:
+  hash: 205421c4bf61bb73dc8252d55f87c6d592cb84887c0f913111f0b18c9d3efb3f
+  by: research preamble
 2SP9 definite.siegel_eisenstein_coefficients:
   hash: 14e49b6e9fe0af5c8940d34247282556337a7be23a47fbc08274be0ac8422154
+  by: research preamble
+2SP9 definite.spinor_regular:
+  hash: a470c8972f74eba0a08d412c7e385b406d88b952499ffa4bcceea9ed3446648e
   by: research preamble
 2SP9 definite.theta_series_cuspidal_component:
   hash: deea605fc771744c27d24e40e9c63cfb87c4f53f8f27811aab4bc8c41193179d

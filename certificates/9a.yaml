@@ -23287,8 +23287,14 @@
 2SMR definite.genus_theta_series:
   hash: ea208c84d88b8d04590550c95ec1ab9b57b4b4aed6c3fcf5499f414d4b7bda59
   by: research preamble
+2SMR definite.regular:
+  hash: 7209e210a0961718b6919554e21b13bb300ebc908d52b2b017e5dd9edba30f6b
+  by: research preamble
 2SMR definite.siegel_eisenstein_coefficients:
   hash: f8f32365d244fd5f05e10068ae7d37033757536ecd169ec39b6c5a0d097bfb84
+  by: research preamble
+2SMR definite.spinor_regular:
+  hash: 5672af01a7c726c2cf4108e8fd349df096515265457787dd46cab7d9d06a4e4e
   by: research preamble
 2SMR definite.theta_series_cuspidal_component:
   hash: f82267f3c6c618a677d06b4e8e2f95f81f3c33de80edda1a7c6b8e4a882d99e1

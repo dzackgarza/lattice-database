@@ -22234,8 +22234,14 @@
 2SQ8 definite.genus_theta_series:
   hash: 44e19f740c00492862086b9517d6bd840d9edef80571a6e7f474813aaf68b4bf
   by: research preamble
+2SQ8 definite.regular:
+  hash: 6ee679b76e42049f0a123c5bf5806b68b27cae5acd768a40548854538fd9bbfc
+  by: research preamble
 2SQ8 definite.siegel_eisenstein_coefficients:
   hash: 5c05272cf6a4d587febec9c5580aaa42a1a9dcafe7932726d461e62f27933b0b
+  by: research preamble
+2SQ8 definite.spinor_regular:
+  hash: 56857128f059dc1372007caabf89552508b42edb0a01aac584cbc79d025232e7
   by: research preamble
 2SQ8 definite.theta_series_cuspidal_component:
   hash: 9cc0de06e3c4aac4b347684908acc71098fd7a7274384ccad37252c3580fd113

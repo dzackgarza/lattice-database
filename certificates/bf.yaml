@@ -24868,8 +24868,14 @@
 2SPN definite.genus_theta_series:
   hash: e97c19a54eb55a99d40d0a6f6b9030546ca0e50a5ca01ddf827f20dca9445a4d
   by: research preamble
+2SPN definite.regular:
+  hash: 790c482233a011b2e0dc8c771ead736be2ea03ff21ab7d5a0cbb9296fa13c0e4
+  by: research preamble
 2SPN definite.siegel_eisenstein_coefficients:
   hash: b09aaeb36dcb6e14d1143a1a4c2ef417fce5d446ab445ee361cb61689299a211
+  by: research preamble
+2SPN definite.spinor_regular:
+  hash: 93e6563237bd728e2305d7592853467ddeda1a5c9c6031be1710c369a362511e
   by: research preamble
 2SPN definite.theta_series_cuspidal_component:
   hash: 0e03ac6ba14f7cffa065faee909c759d88f8c6bf1c144702fa16a66b603e5ca6

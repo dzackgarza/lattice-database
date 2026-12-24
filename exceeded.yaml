@@ -7634,10 +7634,9 @@
   hash: 415a8ddad5836ec21252d54cdbed3fb4c6e964d8667e7f91a82ef04dc6dab27b
   seconds: 6
   lost: true
-2SM7 definite.regular:
-  hash: 8926002cd3fb2090426664cc3ca4d8d26ee75d96327f939e243ce4b383322210
-  seconds: 0
-  lost: true
+2SQP definite.regular:
+  hash: 358886b5c521f6b035d567a8a3d52565e9ba14d33b0175f24c10de8e5b9bfe32
+  seconds: 36
 2SSZ integral.discriminant_form:
   hash: 3b5b932aa09b8f31e9d9beee483ecc2dbc8de6cdc9c503131c1407a28c1967f8
   seconds: 26
@@ -27761,12 +27760,6 @@
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
   seconds: 182
   lost: true
-4QA1 automorphisms.automorphism_group_generator_morphisms:
-  hash: c00b561795e9f5a78f760302eeb5ebfd6b8a01ac916511e5a75734edd8afde17
-  seconds: 18819
-4QA1 automorphisms.automorphism_group_order:
-  hash: 39a396eb30f69a4596f3939b34167ac7d2201ce2d3fe7cbdb7fd02003192b8a9
-  seconds: 18841
 4QR5 integral.discriminant_sequence:
   hash: e88c3c23e3ab1c6c5cf4f0cb36b148daedbad3408b79fb57662eaf40a05eb26a
   seconds: 19367
@@ -28078,12 +28071,6 @@
 607Z definite.automorphism_group_order:
   hash: 1f00bc24ebcbe6c19a0fc4fcf9814ec3af90207247a937424af7b3eb8b968944
   seconds: 18596
-60IT definite.automorphism_group_generator_morphisms:
-  hash: 26f1a26d2a6cfcdc7cf7d290b351e9ffbf1b5e6105dbf90d9ce73fc402cc7d87
-  seconds: 19393
-60IT definite.automorphism_group_order:
-  hash: c56cfb94bf10cce070247fa9f7281568b79d88fadf3ad47f4b525dbe73e19ecf
-  seconds: 19421
 63X4 definite.automorphism_group_generator_morphisms:
   hash: 6c504c2d2a6705a185a549b4fae85636493162e1418b990978b2745e50221352
   seconds: 19382
@@ -28141,9 +28128,6 @@
 6ILB definite.automorphism_group_order:
   hash: a2cc0504196bade8d8966c040010e4969c4da7a8d4f9d8ed7bde6db540f5227b
   seconds: 13488
-6IZC integral.overlattice_count:
-  hash: 53f17b4c474e012e9b0fb99aeba965c43967385a843068dade6ec8e6891bf9bb
-  seconds: 8634
 6J3M definite.automorphism_group_generator_morphisms:
   hash: 39886437c21108f6248c8fe1d5823fd6d706eb9bcee364617fd4e3fe67ee2842
   seconds: 19489

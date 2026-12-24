@@ -37561,8 +37561,14 @@
 3GBT definite.genus_theta_series:
   hash: 19ca5499c443a60940743a2da0df2fd5d1956910851ba808940d75ebb4484d3b
   by: research preamble
+3GBT definite.regular:
+  hash: a20edca37f1216d2ec5bd00b7a4b9bd084143ef44286ffcaf6ba10aa5bd1a398
+  by: research preamble
 3GBT definite.siegel_eisenstein_coefficients:
   hash: 018697273bb10b9c12a91c35c1f1119a8ecb090dc9e35c960f35a1b46fecb115
+  by: research preamble
+3GBT definite.spinor_regular:
+  hash: 3448be86122f6a5b3a2fb0720d8261de53e4cef315b542f2d75cda48fc1ae712
   by: research preamble
 3GBT definite.theta_series_cuspidal_component:
   hash: 4ec56e50d29fad66354038ed275c8ebb98cd9bc1077d358d9f302c37758dce6d

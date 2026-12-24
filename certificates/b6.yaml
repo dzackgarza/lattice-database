@@ -25027,8 +25027,14 @@
 2SNL definite.genus_theta_series:
   hash: 6a34dd0624f1d76951ecdc9597a6bc5f5e8110b62c7bb29f2a56d754f87f6361
   by: research preamble
+2SNL definite.regular:
+  hash: 9048db29e18171ad7d6c81939fe4dbf0059691aabebf107d7cff6037c9fb70f8
+  by: research preamble
 2SNL definite.siegel_eisenstein_coefficients:
   hash: dbe67b94a4762b8e782d677db0ca8d231cb7f9ff8f2173f61eadc80e20c30843
+  by: research preamble
+2SNL definite.spinor_regular:
+  hash: 2a166793e54349d0f4382ede570d0a15a061ec0a9924fb9b31c9b1c33685672d
   by: research preamble
 2SNL definite.theta_series_cuspidal_component:
   hash: 52c11927a84f88f2d66b4bc1a7e1b929edc3410cfa42bf86b23c8a8b1e23b73a

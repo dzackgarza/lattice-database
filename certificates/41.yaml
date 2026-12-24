@@ -26515,8 +26515,14 @@
 2SNZ definite.genus_theta_series:
   hash: 5ae287c5b5094578067a4276c93a8aae4509132c56312b0598d2c8fc8e0a9532
   by: research preamble
+2SNZ definite.regular:
+  hash: 4fd61aeacee3fb07012d440bf00931bc9a58e6a56073dc850afe7acab7848d61
+  by: research preamble
 2SNZ definite.siegel_eisenstein_coefficients:
   hash: f159629ce69db93dba24fb875000cbd60b6c7ce19fd37469a1fe64ad6172abc1
+  by: research preamble
+2SNZ definite.spinor_regular:
+  hash: 5d9d647488c56ab7ea524792218cec9f1cbf1fc3cc2a89c05b7681991dad495f
   by: research preamble
 2SNZ definite.theta_series_cuspidal_component:
   hash: 6788655df8ccbde733318c0209d3b18447d69ef81fd98b0891a84fc5aa65a78a

@@ -24430,8 +24430,14 @@
 2SOI definite.genus_theta_series:
   hash: b151f992a26e8813be26b2b6e346fb8e159a4af7e65695e70e18866350d8dba8
   by: research preamble
+2SOI definite.regular:
+  hash: fac32e0ffd836e7b7afbfc7387e2b2994a77c3417faec6f0cc4fb26e11e887e8
+  by: research preamble
 2SOI definite.siegel_eisenstein_coefficients:
   hash: 68b6ba35bd4fefcdea5fbbc8012d9eec874040ce7139ddfb0ab3ccc0f61223b2
+  by: research preamble
+2SOI definite.spinor_regular:
+  hash: 279f881161de285824fe0f2fd342f816e45254293e4e18a2f0d100dd2ef82c73
   by: research preamble
 2SOI definite.theta_series_cuspidal_component:
   hash: 89ed999a101b61a989c50032cfb31617481db548660e2096b1e5e8e6cda41650

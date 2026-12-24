@@ -23689,8 +23689,14 @@
 2SNP definite.genus_theta_series:
   hash: 2fb9430dd3e923b3d261abab31c33f1d2b5e0ebd74264bf0486866d63a414b4a
   by: research preamble
+2SNP definite.regular:
+  hash: 879e5c727688db03a874169cfbb45b0b9a60396104dcffee5b7983d9dfd3601e
+  by: research preamble
 2SNP definite.siegel_eisenstein_coefficients:
   hash: 94e844de49e01c136fbb50aec443725fbbf8a06a0e7f0d3169fbd18bfab686a4
+  by: research preamble
+2SNP definite.spinor_regular:
+  hash: cb975b289611502d0851ec1d77915773e75023a4312d69725cf3fe6a54213d0b
   by: research preamble
 2SNP definite.theta_series_cuspidal_component:
   hash: a38d55afac713a321535e8d8da65328e941adda1388de483bb83bdbfa500ba4c

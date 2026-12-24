@@ -27898,8 +27898,14 @@
 2SLO definite.genus_theta_series:
   hash: 2cc45679c6c8fc2868fb26b33d18a72daa0ee74e31221b3e0ba499ef92306652
   by: research preamble
+2SLO definite.regular:
+  hash: 2ae08a396c2d44aea5594f44b431312c9f7ae86912072e310c418d31ed24b85c
+  by: research preamble
 2SLO definite.siegel_eisenstein_coefficients:
   hash: 417f5ea5df2bfd5efd817c1d0b58b4a6adfe65829a653c081da1fd32f37b3949
+  by: research preamble
+2SLO definite.spinor_regular:
+  hash: 1dd81bd8a9e59cae311d776cd572381980550c85b1d59e0c314a7a4d9c41cc25
   by: research preamble
 2SLO definite.theta_series_cuspidal_component:
   hash: 6d7583c969ef72613f28f73509509f1e18c0a6b0f3a1c68be86306616a8a9084
