@@ -726,11 +726,11 @@ Lychee checks all generated HTML pages, including local assets and HTML anchors,
 Card reads use PyYAML's LibYAML safe parser; the shared CI environment installs its native wheel so corpus loading does not consume the computation budget.
 The nightly workflow provisions the bridge's Oscar project, saves completed values even after a computation failure or timeout, and triggers a site build when it finishes.
 
-The scheduled complete-suite workflow runs the database tests first without fail-fast, retaining
+The scheduled complete-suite workflow divides the database tests over sixteen jobs with
+[pytest-split](https://jerry-git.github.io/pytest-split/), without fail-fast, retaining
 certificate-reference coverage (`tests/test_stored_records.py`, #5 and #21) even when stale
 preamble imports fail collection. The `--continue-on-collection-errors` option does not make
-collection failures successful. The owner-contract suite runs afterward regardless of the first
-suite's result, against sage-extensions main (the owner installed through research's shim).
+collection failures successful. The owner-contract suite runs in a job of its own, against sage-extensions main (the owner installed through research's shim).
 Its timing recorder needs the exact checkout's Git HEAD: the root container uses
 `safe.directory` through Git's environment config, checks the toplevel to exclude an enclosing
 repository, and verifies HEAD (#29). Julia bridge startup occurs before pytest, so initialization

@@ -6,15 +6,16 @@ it.  Algorithms and constructor contracts are tested at their preamble owners.
 
 Each check reads the cards one file at a time: this corpus's 302,504 validated card models cost
 about 7.5 GiB, and a check needs each card only for the length of its own morphisms, root span or
-monodromy. The morphism check also runs in fresh processes, one chunk of cards each, because the
+monodromy. The morphism and root-span checks are divided into `PARTS` parts of the cards, one test
+each, so that CI runs them side by side. The morphism check also runs each part in a fresh process, because the
 preamble keeps every structure it constructs for the life of the process: constructing the stored
 morphisms of 302,504 cards in one process reaches about 19 GiB and the runner kills it, while a
-chunk of 38,000 reaches about 3 GiB. `latticedb verify` splits the same way for the same reason
+part of 38,000 reaches about 3 GiB. `latticedb verify` splits the same way for the same reason
 (`latticedb/checks/__init__.py`).
 
 The assertions are the ones this file always made — every stored morphism states its scale, every
 endpoint constructs, and every root-span embedding and monodromy generator constructs as the
-preamble's morphism or automorphism — and a chunk that dies is a failure, never a pass: its exit
+preamble's morphism or automorphism — and a part that dies is a failure, never a pass: its exit
 status is part of the verdict.
 """
 
@@ -22,7 +23,6 @@ import json
 import subprocess
 import sys
 import traceback
-from concurrent.futures import ThreadPoolExecutor
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -77,22 +77,24 @@ def _local_systems() -> Iterator[IntegralLocalSystem]:
         yield IntegralLocalSystem.model_validate(corpus.read_card(path).metadata)
 
 
-WORKERS = 8
-"""How many chunks the morphism check is split into, each in a process of its own."""
+PARTS = 32
+"""How many parts the whole-corpus checks are divided into, each a test of its own."""
 
-CONCURRENCY = 2
-"""How many chunks run at once: a chunk of these cards peaks near 3 GiB, so two stay well inside a
-runner's memory while halving the wall time of a check that constructs half a million morphisms."""
+
+def _part(paths: dict[str, Path], part: int) -> list[str]:
+    """The tags of one part. Every card is in exactly one part."""
+    return sorted(paths)[part::PARTS]
+
 
 _WORKER = """
 import json, runpy, sys
 module = runpy.run_path(sys.argv[1])
 print(json.dumps(module["_construct"](json.loads(sys.stdin.read()))))
 """
-"""The worker that constructs one chunk: this file's own `_construct`, in a process of its own.
+"""The worker that constructs one part: this file's own `_construct`, in a process of its own.
 
-The chunk arrives on standard input: a chunk of this corpus is tens of thousands of tags, which is
-more than one argument may carry.
+The part arrives on standard input: a part of this corpus is thousands of tags, which is more than
+one argument should carry.
 """
 
 
@@ -118,39 +120,35 @@ def _construct(tags: list[str]) -> list[str]:
     return failures
 
 
-def test_stored_lattice_morphisms_construct_in_the_preamble(paths: dict[str, Path]) -> None:
+@pytest.mark.parametrize("part", range(PARTS))
+def test_stored_lattice_morphisms_construct_in_the_preamble(paths: dict[str, Path], part: int) -> None:
     """Every card's morphisms state their scale, and their endpoints and images construct.
 
-    The cards are constructed in `WORKERS` chunks, each in a process of its own, and the test fails
-    on any assertion any chunk raises and on any chunk that ends without reporting its chunk.
+    The part is constructed in a process of its own, and the test fails on any assertion that process
+    raises and when it ends without reporting its part.
     """
-    tags = sorted(paths)
-    size = -(-len(tags) // WORKERS)
-    chunks = [tags[start : start + size] for start in range(0, len(tags), size)]
-
-    def run(chunk: list[str]) -> list[str]:
-        completed = subprocess.run(
-            [sys.executable, "-c", _WORKER, str(Path(__file__).resolve())],
-            input=json.dumps(chunk),
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        if completed.returncode != 0 or not completed.stdout.strip():
-            return [f"cards {chunk[0]}..{chunk[-1]}: the chunk ended with status {completed.returncode} and no result: {completed.stderr[-2000:]}"]
-        return json.loads(completed.stdout)
-
-    failures: list[str] = []
-    with ThreadPoolExecutor(max_workers=CONCURRENCY) as workers:
-        for reported in workers.map(run, chunks):
-            failures.extend(reported)
+    tags = _part(paths, part)
+    assert tags
+    completed = subprocess.run(
+        [sys.executable, "-c", _WORKER, str(Path(__file__).resolve())],
+        input=json.dumps(tags),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert completed.returncode == 0 and completed.stdout.strip(), (
+        f"cards {tags[0]}..{tags[-1]}: the part ended with status {completed.returncode} and no result: {completed.stderr[-2000:]}"
+    )
+    failures = json.loads(completed.stdout)
     assert failures == [], "\n".join(failures)
 
 
-def test_integral_root_span_sum_embeddings_construct_in_the_preamble(paths: dict[str, Path]) -> None:
+@pytest.mark.parametrize("part", range(PARTS))
+def test_integral_root_span_sum_embeddings_construct_in_the_preamble(paths: dict[str, Path], part: int) -> None:
     """Every stored root-span embedding constructs as the preamble's morphism between its lattices."""
     category = Lattices(ZZ)
-    for tag, path in paths.items():
+    for tag in _part(paths, part):
+        path = paths[tag]
         metadata = _metadata(path)
         span = metadata.get("root_span")
         if not isinstance(span, dict) or span.get("embedding") is None or metadata.get("integral") is None:

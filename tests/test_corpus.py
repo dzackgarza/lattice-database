@@ -360,14 +360,33 @@ def test_new_writes_a_fresh_gram_tensor_and_appends_the_index(tmp_path: Path) ->
     assert corpus.gram_index(tmp_path) == {"2": ["0001"], "3": ["0002"]}
 
 
-def test_the_stored_corpus_loads_through_the_reader_that_every_workflow_starts_with() -> None:
+PARTS = 16
+"""How many parts the read of the whole corpus is divided into."""
+
+
+def stored_tags() -> list[str]:
+    """The tag of every shipped card, in order."""
+    return sorted(path.stem for path in (ROOT / "lattices").glob("*.md"))
+
+
+def test_the_corpus_ships_its_cards() -> None:
+    tags = stored_tags()
+    assert len(tags) > 300_000, f"{len(tags)} cards shipped"
+    assert "0128" in tags
+
+
+@pytest.mark.parametrize("part", range(PARTS))
+def test_the_stored_corpus_loads_through_the_reader_that_every_workflow_starts_with(part: int) -> None:
     """#15: `corpus.load` reads every shipped card, so no stored key or value is one the reader refuses.
 
     `latticedb certify`'s first step on any card is this load, and a card it cannot read stops the whole
     run before a computation starts: 0128's `integral.polarization_counts` was keyed by the integers
     2, 4, ..., 72, and `dict[str, Yaml]` refuses an integer key, so every job of the 60-tag run died in
     20 seconds with 48 validation errors. The stored mapping now keys its degrees by their text.
+
+    The cards are read in `PARTS` parts, one test each, so that CI reads them side by side. Every card is
+    in exactly one part.
     """
-    loaded = corpus.load(ROOT)
-    assert len(loaded.entries) > 300_000, f"{len(loaded.entries)} cards loaded"
-    assert any(entry.lattice.tag == "0128" for entry in loaded.entries)
+    tags = stored_tags()[part::PARTS]
+    loaded = corpus.load(ROOT, tags=tags)
+    assert [entry.lattice.tag for entry in loaded.entries] == tags
