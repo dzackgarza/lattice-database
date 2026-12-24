@@ -47,6 +47,10 @@ jobs:
   graphs:
     runs-on: ubuntu-latest
     steps:
+      # The checkout and the pull of the image each take minutes, so they run side by side; the
+      # `docker run` of the provisioning action joins the pull.
+      - name: Start the pull of the Sage image
+        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop-ci > "$RUNNER_TEMP/pull.log" 2>&1 &
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       # The pages depend on the catalogues, on this package and on the preamble in the image. The
       # image takes most of the time of this job, so a site with the same inputs reuses its pages.
