@@ -28102,6 +28102,10 @@
 6I7Y integral.discriminant_sequence:
   hash: 1588f0ab5de8ca1c5ba82c6e9709726438f2aede7292be9434c9826c60111f98
   seconds: 1209
+6I8G integral.discriminant_sequence:
+  hash: 42ad5fc272607f65c32697b38d7d5a1faefb67b54f43f966a6b2f8180ef82029
+  seconds: 7577
+  lost: true
 6ILB definite.automorphism_group_generator_morphisms:
   hash: 2d5fa99e56a22058165ce0dffdc7aaf8b86010058b4f05a16b0010ec5856c102
   seconds: 13488
