@@ -27749,11 +27749,11 @@
   lost: true
 4QA1 automorphisms.automorphism_group_generator_morphisms:
   hash: c00b561795e9f5a78f760302eeb5ebfd6b8a01ac916511e5a75734edd8afde17
-  seconds: 11668
+  seconds: 13453
   lost: true
 4QA1 automorphisms.automorphism_group_order:
   hash: 39a396eb30f69a4596f3939b34167ac7d2201ce2d3fe7cbdb7fd02003192b8a9
-  seconds: 11668
+  seconds: 13453
   lost: true
 4QR5 integral.discriminant_sequence:
   hash: e88c3c23e3ab1c6c5cf4f0cb36b148daedbad3408b79fb57662eaf40a05eb26a
@@ -28118,10 +28118,6 @@
 6GYX definite.automorphism_group_order:
   hash: ac89d91a0ea23754ecbe0f1417e51343b0c47f30d0130c31e9b9b11709c3d499
   seconds: 18778
-6I8G integral.discriminant_sequence:
-  hash: 42ad5fc272607f65c32697b38d7d5a1faefb67b54f43f966a6b2f8180ef82029
-  seconds: 13000
-  lost: true
 6ILB definite.automorphism_group_generator_morphisms:
   hash: 2d5fa99e56a22058165ce0dffdc7aaf8b86010058b4f05a16b0010ec5856c102
   seconds: 13488
