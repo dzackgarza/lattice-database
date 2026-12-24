@@ -111,3 +111,28 @@ def test_the_parts_of_the_site_together_are_the_site(tmp_path: Path) -> None:
     pages = {path.relative_to(whole): path.read_bytes() for path in whole.rglob("*") if path.is_file()}
     assert pages == {path.relative_to(joined): path.read_bytes() for path in joined.rglob("*") if path.is_file()}
     assert b"first root" in pages[Path("tag/0012.html")]
+
+
+def test_a_push_checks_the_changed_cards_and_the_targets_of_their_morphisms(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capfd: pytest.CaptureFixture[str]
+) -> None:
+    root = tmp_path / "corpus"
+    _corpus(root)
+    monkeypatch.setattr(publish, "REPRESENTATIVES", ())
+    cards = {
+        "0011": "latex: A_1\n",
+        "0012": "latex: A_2\ngram_tensor:\n- [2, -1]\n- [-1, 2]\n",
+        "0013": "latex: A_1\ngram_tensor:\n- [2]\nmorphisms:\n- target: '0012'\n  name: first root\n  matrix:\n  - [1, 0]\n",
+    }
+    for tag, record in cards.items():
+        (root / "lattices" / f"{tag}.md").write_text(f"---\ntag: '{tag}'\nname: L{tag}\n{record}---\n\nThe lattice $L$.\n")
+    changed = tmp_path / "changed.txt"
+    changed.write_text("lattices/0013.md\n")
+    publish.check(changed=changed, root=root, scratch=tmp_path / "good")
+    assert (tmp_path / "good" / "own-pages.txt").read_text() == "tag/0012.html\ntag/0013.html\n"
+    with (root / "lattices" / "0013.md").open("a") as card:
+        card.write("\n[Missing](missing.html)\n")
+    with pytest.raises(subprocess.CalledProcessError):
+        publish.check(changed=changed, root=root, scratch=tmp_path / "bad")
+    result = capfd.readouterr()
+    assert "missing.html" in result.out + result.err

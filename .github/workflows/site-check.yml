@@ -1,0 +1,54 @@
+name: site check
+'on':
+  push:
+    branches:
+      - main
+    paths:
+      - '**'
+      - '!.github/**'
+      - '.github/workflows/site-check.yml'
+      - '.github/actions/site-tools/**'
+      - '!.specify/**'
+      - '!archive/**'
+      - '!specs/**'
+      - '!tests/**'
+      - 'tests/validation/test_site_links.py'
+      - '!AGENTS.md'
+      - '!CLAUDE.md'
+      - '!CONTRIBUTING.md'
+      - '!HANDOFF.md'
+      - '!TODO.md'
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: site-check
+  cancel-in-progress: true
+env:
+  PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}/sage-extensions/src
+# The changed cards, the targets of their morphisms and the cards that together hold every field of
+# the corpus: `check` of src/latticedb/publish.py. pages.yml renders and checks every page each night.
+jobs:
+  cards:
+    name: Changed and representative cards
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./.github/actions/site-tools
+      # The two other tests of this file build the graph pages, which need Sage: tests.yml runs them.
+      - name: Test the site checks on small corpora
+        run: |
+          uv pip install --quiet --python "$RUNNER_TEMP/site-venv/bin/python" pytest
+          site-python -m pytest -q tests/validation/test_site_links.py -k 'push_checks or offline_checker or requires_the_checker'
+      - name: Render the pages that this push can break and check their links
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          changed="$RUNNER_TEMP/changed.txt"
+          touch "$changed"
+          if [ -n "$BEFORE" ]; then
+            git fetch --quiet --depth 1 origin "$BEFORE"
+            git diff --name-only --diff-filter=d "$BEFORE" HEAD -- lattices > "$changed"
+          fi
+          site-python -m latticedb.publish check --changed "$changed" --scratch "$RUNNER_TEMP/check"
