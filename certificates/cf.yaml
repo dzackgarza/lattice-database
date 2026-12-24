@@ -24505,14 +24505,8 @@
 2MSI definite.genus_theta_series:
   hash: 1e92b43bc89b520377b48dc828226ff234a02bc51b4d5fb899ff547b76bc51d8
   by: research preamble
-2MSI definite.regular:
-  hash: 52a47ac7ffdb405d5b3a56af60deb68750334ac97800e1462884a59c3178f97f
-  by: research preamble
 2MSI definite.siegel_eisenstein_coefficients:
   hash: dd5d07d85b11ba2dd2fc5778e8a050d1fb7cc28129fbf7a92d1cf77c364b1ef8
-  by: research preamble
-2MSI definite.spinor_regular:
-  hash: 9af8b6d519d34ee7df9e3c728bd25a61c6a5ea34651f7513c12afcebf3e60416
   by: research preamble
 2MSI definite.theta_series_cuspidal_component:
   hash: 285e7c921f35960e2038e4dc5f64b4c337b183f887037ef61de01c86bf901790
@@ -24574,14 +24568,8 @@
 2NO2 definite.genus_theta_series:
   hash: b4095c1328bc1adc5222ef26a370843a8ca9d1a1428191c734768b7b2c7d2277
   by: research preamble
-2NO2 definite.regular:
-  hash: 99b1bd7430f752ae672d7e7cc549d90006382bb11505adb9d18ca9cd5c914dbd
-  by: research preamble
 2NO2 definite.siegel_eisenstein_coefficients:
   hash: 90b8a314edebea8eb9ee1f658267d6af4ffd31520624ff82c8529c2ce62c2ee2
-  by: research preamble
-2NO2 definite.spinor_regular:
-  hash: 51e705c16abb9dcceb3079e9cc1aedbc1da9483c9e2abf1be933795f52825bc5
   by: research preamble
 2NO2 definite.theta_series_cuspidal_component:
   hash: 84f5fa8ef631e1a2c49106a20e78b48125c6eafd9aa2a5107f7177f458210d38
@@ -24643,14 +24631,8 @@
 2NPW definite.genus_theta_series:
   hash: 4adc3b32137abebaa1aac431f9f26b863dd11385517f55a8c8506306dcb3fc70
   by: research preamble
-2NPW definite.regular:
-  hash: 8c489ee54a7662fa78b6ad18a02f90466451682935cbfcb64bdb947330b26055
-  by: research preamble
 2NPW definite.siegel_eisenstein_coefficients:
   hash: aaf457ff56928dc96504f43ffddaf072e4d405efdef7d11ee8258b36fd616ecd
-  by: research preamble
-2NPW definite.spinor_regular:
-  hash: e26a76ac7b4dad7acf90b20259f78f169cd56a60583cfde668c334f686ecd9ad
   by: research preamble
 2NPW definite.theta_series_cuspidal_component:
   hash: 9803a4530028b738599d2cbb1f9c30dfbb8a9fe942e8481b33f2762f917f6b07
@@ -25468,14 +25450,8 @@
 2QZJ definite.genus_theta_series:
   hash: 4022a5609cf7f385466ee8bb58508374980287b5d8a110dc5e931a307a16808d
   by: research preamble
-2QZJ definite.regular:
-  hash: 3abbc5a44cb67abfd80fa95d5046b02ec6d6282186251e01e1dea0f7eeab1a4d
-  by: research preamble
 2QZJ definite.siegel_eisenstein_coefficients:
   hash: 8e0d1886ecf91e314f075aa81e81d4ab300f580b61e96d1f8d5b611be4b0616f
-  by: research preamble
-2QZJ definite.spinor_regular:
-  hash: e52dcde2d71eb4e7c41ab767e4c8e90add3f59819be88ff1dd98046bfce566c1
   by: research preamble
 2QZJ definite.theta_series_cuspidal_component:
   hash: 8eaf8901262e46b4d20edebe9b87cde9b0098e79347c38c56ca21aca8f701185
@@ -34167,6 +34143,33 @@
   by: research preamble
 5MEO integral.spinor_genus_count:
   hash: ac212c107f7ff8ec48c90989b6053327d0c9222177bfe2b377c3df1b50f2fd69
+  by: research preamble
+60IT derive:
+  hash: 7937b274fbba3665531287ad2c65107ce9e103d1efa7fe3e8c38635f14fc35ea
+  by: research preamble
+60IT form.integer_valued:
+  hash: 0efd39a10872da327f37c6d741a3b73be94b31930f9d842696a0aa18cb9f9f0c
+  by: research preamble
+60IT integral.elementary_primes:
+  hash: c1c25b2b723ee534ba7ad410a0237d800d09b24073b1f0409c3e5920ec615e0a
+  by: research preamble
+60IT integral.genus_class_count:
+  hash: c2699eedd649173fe3af6d318e6e0716f3bd4b8f9b56d910b82c77a979254664
+  by: research preamble
+60IT integral.genus_symbol:
+  hash: bb4df26321e236c7153941434449c46dde918f8c4d2a0f0ba75e06091e71a37b
+  by: research preamble
+60IT integral.hyperbolic_index:
+  hash: 88f670cf86f8b79439cd624b7b2e31c993e1bb00f1d6714a9eb0d57e7f4cc163
+  by: research preamble
+60IT integral.overlattice_count:
+  hash: 6ec6c6c66830ab06b8ade7914c1944780471ad55fed35a1d2b296ce220cc0452
+  by: research preamble
+60IT integral.spinor_genera:
+  hash: de5fe62e277171a72950d5c19f49fad287cf30e73dd2a9250da931b90b8ad3de
+  by: research preamble
+60IT integral.spinor_genus_count:
+  hash: a259461682b1a7572f2ca9564c335bb62492b36055f10e8226c8a662e233fc91
   by: research preamble
 63EA automorphisms.automorphism_group_generator_morphisms:
   hash: 2bb53584f3bdadb9878d5a03fcbce0be7bcfabfa893d95d5d1ce45cd5406bd50
