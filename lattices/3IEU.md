@@ -176,11 +176,6 @@ morphisms:
   - [0, -1, 0]
   - [0, 0, -1]
   scale: 1
-related:
-- tag: 3ICX
-  relation: This presentation is obtained by orthogonal sum of 3ICX, 3ICY.
-- tag: 3ICY
-  relation: This presentation is obtained by orthogonal sum of 3ICX, 3ICY.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 3ICX, 3ICY.

@@ -274,13 +274,6 @@ morphisms:
   - [0, -1, 0, 1, 0]
   - [2, 2, -1, -3, 2]
   scale: 1
-related:
-- tag: 3ICW
-  relation: This presentation is obtained by orthogonal sum of 3ICW, 0013, 3ICZ.
-- tag: '0013'
-  relation: This presentation is obtained by orthogonal sum of 3ICW, 0013, 3ICZ.
-- tag: 3ICZ
-  relation: This presentation is obtained by orthogonal sum of 3ICW, 0013, 3ICZ.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 3ICW, 0013, 3ICZ.

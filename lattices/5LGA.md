@@ -554,13 +554,6 @@ morphisms:
   - [4, -7, 5, 2, -6, 3]
   - [9, -20, 11, 6, -18, 9]
   scale: 1
-related:
-- tag: '0002'
-  relation: This presentation is obtained by orthogonal sum of 0002, 0002, 3ICX, 3ICX, 0013.
-- tag: 3ICX
-  relation: This presentation is obtained by orthogonal sum of 0002, 0002, 3ICX, 3ICX, 0013.
-- tag: '0013'
-  relation: This presentation is obtained by orthogonal sum of 0002, 0002, 3ICX, 3ICX, 0013.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 0002, 0002, 3ICX, 3ICX, 0013.

@@ -46,11 +46,6 @@ integral:
 indefinite:
   isotropic: true
 morphisms: []
-related:
-- tag: 3ICW
-  relation: This presentation is obtained by orthogonal sum of 3ICW, 3ICW, 3ICW, 3ICW, 3ICZ.
-- tag: 3ICZ
-  relation: This presentation is obtained by orthogonal sum of 3ICW, 3ICW, 3ICW, 3ICW, 3ICZ.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 3ICW, 3ICW, 3ICW, 3ICW, 3ICZ.

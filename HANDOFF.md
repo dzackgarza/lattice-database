@@ -2,16 +2,16 @@
 
 ## Ambient task
 
-Populate the lattice database with individual cards for the bounded constructions of known untwisted indecomposable integral lattices. The research preamble owns every lattice construction and mathematical test. This repository owns cards, exact Gram-tensor identity, construction relations, inclusion maps, indices, and persistence.
+Populate the lattice database with records for the bounded constructions of known untwisted indecomposable integral lattices. The research preamble owns every lattice construction and mathematical test. This repository owns cards, exact Gram-tensor identity, construction relations, inclusion maps, indices, and persistence.
 
-The requested working range is rank at most 10 and total form scale at most 2. Include canonical orthogonal sums, twists, tensor products, and proper integral overlattices. Store each produced Gram presentation on one permanent card or join an existing card with that exact Gram tensor. Isometric presentations with different Gram tensors can have different cards. Tag allocation must continue beyond four base-36 digits.
+The requested working range is rank at most 10 and total form scale at most 2. Include canonical orthogonal sums, twists, tensor products, and proper integral overlattices. The canonical orthogonal sums are the members of one family record, `lattice-families/standard-sums.md`, which gives each its permanent tag and generates its record. Store every other produced Gram presentation on one permanent card or join an existing record with that exact Gram tensor. Isometric presentations with different Gram tensors can have different cards. Tag allocation must continue beyond four base-36 digits.
 
 The preamble's construction enumeration is unbounded. A database run may select a finite prefix or source set. The indecomposable and untwisted subcategories are property categories; their known objects supply specimens, not the full class.
 
 ## Completion condition
 
 1. The preamble supplies the known standard families and property predicates. Every seed used by the corpus passes the untwisted and indecomposable predicates. **Status:** complete for the known rank-10 family used by the sum corpus; the authoring command checked every seed before construction.
-2. The canonical unordered sum family through rank 10 and form content 2 is stored as cards. Each card has a valid defining Gram tensor. Exact duplicate tensors join one card. Every stored construction link has a reciprocal link. **Status:** complete. The entire generated card interval passed schema, rank, exact Gram-index, and reciprocal-link checks.
+2. The canonical unordered sum family through rank 10 and form content 2 is stored as one family record of 80 blocks and 141,807 members with permanent tags. Each member has a valid defining Gram tensor. Exact duplicate tensors have one record. Every stored construction link has a reciprocal link. **Status:** complete. The entire generated card interval passed schema, rank, exact Gram-index, and reciprocal-link checks.
 3. Tensor products of the known scaled seed presentations, in both factor orders, are stored through the same rank and content bounds. The corpus also stores selected compositions from the preamble's unbounded construction iterator. **Status:** authoring commands exist; live corpus coverage is pending.
 4. Proper integral overlattices of the selected seed, tensor, and sum presentations are stored within the bounds. Each computed inclusion is recorded as a morphism on its source card and passes preamble-backed map verification. **Status:** authoring commands exist; live corpus coverage is pending.
 5. The whole newly generated family, Gram index, and disk use are validated at one persisted revision. The actual coverage is stated. A finite prefix or run budget does not establish exhaustive closure. **Status:** pending.

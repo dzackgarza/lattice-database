@@ -182,11 +182,6 @@ morphisms:
   - [1, -4, -6, 9]
   - [0, -1, -1, 2]
   scale: 1
-related:
-- tag: 3ICY
-  relation: This presentation is obtained by orthogonal sum of 3ICY, 3ID5.
-- tag: 3ID5
-  relation: This presentation is obtained by orthogonal sum of 3ICY, 3ID5.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 3ICY, 3ID5.

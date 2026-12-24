@@ -133,13 +133,6 @@ morphisms:
   - [2, 2, 1, 0, -3, 6]
   - [0, 0, 0, 0, 0, 1]
   scale: 1
-related:
-- tag: '0013'
-  relation: This presentation is obtained by orthogonal sum of 0013, 3ID3, 3ID5.
-- tag: 3ID3
-  relation: This presentation is obtained by orthogonal sum of 0013, 3ID3, 3ID5.
-- tag: 3ID5
-  relation: This presentation is obtained by orthogonal sum of 0013, 3ID3, 3ID5.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 0013, 3ID3, 3ID5.
