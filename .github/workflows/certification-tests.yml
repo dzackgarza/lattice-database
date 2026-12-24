@@ -1,18 +1,9 @@
 name: Certification regression tests
+# Complete certification computations take about half an hour, so they run every night and on dispatch.
+# The `tests` workflow also runs these files every day, with the rest of the suite.
 on:
-  push:
-    branches:
-    - main
-    paths: &id001
-    - src/**
-    - tests/**
-    - .github/actions/**
-    - .github/scripts/**
-    - .github/workflows/**
-    - .gitattributes
-    - justfile
-  pull_request:
-    paths: *id001
+  schedule:
+  - cron: 17 16 * * *
   workflow_dispatch:
 permissions:
   contents: read
