@@ -14,12 +14,12 @@ jobs:
   # One pass over the 302,506 cards took 106 minutes in one process (run 51344684678). Every card
   # belongs to exactly one shard, and a shard formats its cards in one process per processor.
   format-cards:
-    name: format-cards (${{ matrix.shard }}/6)
+    name: format-cards (${{ matrix.shard }}/10)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4, 5, 6]
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Install uv
@@ -40,7 +40,7 @@ jobs:
           tar xzf /tmp/pandoc-flowmark.tar.gz -C /tmp
           sudo install -m755 "/tmp/$tag-linux-amd64/pandoc-flowmark" /usr/local/bin/pandoc-flowmark
           pandoc-flowmark --version | head -1
-      - run: just format-cards ${{ matrix.shard }}/6
+      - run: just format-cards ${{ matrix.shard }}/10
       - name: Record the cards this shard changed
         run: |
           git diff --stat -- lattices | tail -1
