@@ -227,7 +227,7 @@ def problems(loaded: Corpus) -> list[str]:
         *slug_problems(loaded.local_systems),
         *slug_problems(loaded.operators),
         *slug_problems(loaded.moduli_problems),
-        *slug_problems(loaded.lattice_families),
+        *slug_problems((*loaded.lattice_families, *loaded.sum_families)),
         *slug_problems(loaded.lie_groups),
         *slug_problems(loaded.arithmetic_groups),
         *reference_problems(loaded),

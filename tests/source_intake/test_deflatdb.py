@@ -119,7 +119,7 @@ def test_sage_session_helpers(source_root: Path) -> None:
 
     namespace = {"Integer": Integer}
     load(str(Path(__file__).resolve().parents[2] / "lookup.sage"), namespace)
-    namespace["LATTICES"] = source_root / "lattices"
+    namespace["ROOT"] = source_root
     member = namespace["deflatdb_member"](LABEL, 2, str(FIXTURE))
     assert member.base_ring() == ZZ
     assert deflatdb.owned_gram(member) == ((1, 0, 0), (0, 1, 0), (0, 0, 10))
@@ -218,4 +218,6 @@ def test_independent_benchmark(source_root: Path) -> None:
     physical = set(corpus.tags(publication))
     assert site.build(publication, target) == len(physical)
     assert {row["tag"] for row in json.loads((target / "lattices.json").read_text())["rows"]} == physical
-    assert {path.stem for path in (target / "tag").glob("*.html")} == physical
+    joined = {tag for tag, (_, kept) in corpus.successors(publication).items() if kept in physical}
+    assert joined
+    assert {path.stem for path in (target / "tag").glob("*.html")} == physical | joined
