@@ -27733,10 +27733,6 @@
 4OXG automorphisms.automorphism_group_order:
   hash: 6858ecf3b94b830029c16e7fd5283490ab65870c7b0bfa736c00d86e05858138
   seconds: 19567
-4OXG integral.primitive_orbits[Otilde+]:
-  hash: ce46a2b4c4c073276cf816010bff6d8f683748faadd9d01c3b36f5b6e7238d5c
-  seconds: 3416
-  lost: true
 4OXG integral.primitive_orbits[Otilde]:
   hash: 1aa436d3a3bdb93ccff51b094eaf2a5a660c48da9cf9fce26f5325a3071c5a1e
   seconds: 19426
@@ -28118,7 +28114,7 @@
   lost: true
 6I8G integral.discriminant_sequence:
   hash: 42ad5fc272607f65c32697b38d7d5a1faefb67b54f43f966a6b2f8180ef82029
-  seconds: 334
+  seconds: 2152
   lost: true
 6ILB definite.automorphism_group_generator_morphisms:
   hash: 2d5fa99e56a22058165ce0dffdc7aaf8b86010058b4f05a16b0010ec5856c102
