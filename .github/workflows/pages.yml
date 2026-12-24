@@ -27,13 +27,8 @@ jobs:
         uses: ./.github/actions/sage
         with:
           check-site-links: 'true'
-      - name: Install pandoc
-        run: |
-          curl --fail --location --output pandoc.deb https://github.com/jgm/pandoc/releases/download/3.10.2/pandoc-3.10.2-1-amd64.deb
       - name: Build the lattice database
         run: |
-          docker exec -i sage-env apt-get update
-          docker exec -i sage-env apt-get install --yes "$GITHUB_WORKSPACE/pandoc.deb"
           docker exec -i \
             --env "PYTHONPATH=$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
             sage-env /sage/.venv/bin/python -m latticedb build

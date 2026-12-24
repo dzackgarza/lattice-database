@@ -443,6 +443,7 @@ def build(root: Path, target: Path) -> int:
     """Write the site for the corpus under `root` to `target`. Returns the number of lattices."""
     if shutil.which("lychee") is None:
         raise RuntimeError("Site publication requires lychee on PATH")
+    print("site: load the corpus", flush=True)
     corpus = load(root)
     entries = corpus.entries
     pages = collections(root / "pages", entries)
@@ -499,8 +500,10 @@ def build(root: Path, target: Path) -> int:
     graphs = corpus.graphs
     lie_groups = {entry.value.slug: entry.value for entry in corpus.lie_groups}
     arithmetic_groups = {entry.value.slug: entry.value for entry in corpus.arithmetic_groups}
+    print("site: convert the prose", flush=True)
     prose = markdown_to_html([entry.prose for entry in entries] + [page.prose for page in pages] + [page.prose for page in theory])
     lattice_page = environment.get_template("lattice.html.j2")
+    print("site: render the lattice pages", flush=True)
     incoming_by_tag: dict[str, list[tuple[Lattice, Morphism]]] = {}
     for source in lattices.values():
         for morphism in source.morphisms:
@@ -541,6 +544,7 @@ def build(root: Path, target: Path) -> int:
                 following=entries[index + 1].lattice if index + 1 < len(entries) else None,
             )
         )
+    print("site: render the collection, theory and catalogue pages", flush=True)
     collection_page = environment.get_template("collection.html.j2")
     for index, page in enumerate(pages):
         html = collection_page.render(
@@ -660,6 +664,7 @@ def build(root: Path, target: Path) -> int:
         (target / "graphs" / f"{graph.slug}.html").write_text(graph_page.render(root="../", graph=graph, objects=objects, prose=rendered_prose))
     (target / "graphs.html").write_text(environment.get_template("graphs.html.j2").render(root="./", graphs=graphs))
     models = [(heading, key, model.__doc__, list(model.model_fields.items())) for heading, key, model in fields()]
+    print("site: write the index pages and lattices.json", flush=True)
     (target / "index.html").write_text(environment.get_template("index.html.j2").render(root="./", by_rank=by_rank))
     (target / "tags.html").write_text(environment.get_template("tags.html.j2").render(root="./", by_rank=by_rank))
     (target / "database.html").write_text(environment.get_template("database.html.j2").render(root="./"))
@@ -679,5 +684,6 @@ def build(root: Path, target: Path) -> int:
             separators=(",", ":"),
         )
     )
+    print("site: check the links", flush=True)
     check_links(target)
     return len(entries)
