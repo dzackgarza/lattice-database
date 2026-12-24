@@ -7622,10 +7622,6 @@
   killed_by: memory
   peak_bytes: 13585256448
   limit_bytes: 1675943116
-2PR6 definite.regular:
-  hash: b9d73c5ca9536935024e1821404380d95afe0bef047761ae08f6f2d86ac4dc5c
-  seconds: 0
-  lost: true
 2Q2R integral.discriminant_orbits:
   hash: 00052d56868ba5f9c6a6146b7dd1151b6bb83ad7d6d02694babda5825bedea6e
   seconds: 0
@@ -28128,6 +28124,10 @@
 6ILB definite.automorphism_group_order:
   hash: a2cc0504196bade8d8966c040010e4969c4da7a8d4f9d8ed7bde6db540f5227b
   seconds: 13488
+6IZC integral.overlattice_count:
+  hash: 53f17b4c474e012e9b0fb99aeba965c43967385a843068dade6ec8e6891bf9bb
+  seconds: 5225
+  lost: true
 6J3M definite.automorphism_group_generator_morphisms:
   hash: 39886437c21108f6248c8fe1d5823fd6d706eb9bcee364617fd4e3fe67ee2842
   seconds: 19489
