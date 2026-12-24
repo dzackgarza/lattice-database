@@ -43,6 +43,8 @@ New code lives in `latticedb/store` with its own entry points and tests until T0
 
 The server listens on the loopback interface of the host. A runner opens an SSH tunnel with a key that permits only the forwarding of that port, and authenticates with a database role that can write results and cannot change the schema. Verification and the site use a role that only reads. Pull requests from forks get no secret; their tests use a server in the job.
 
+On 2026-12-24 the rack host has 14 GB free of 144 GB, 5 GB of available memory of 7 GB, 10 processors and a load of about 5; SSH and Valkey run on it, and no PostgreSQL server and no Docker. The records are about 1.7 GB of text after #53, and one checkout of the present files packs into 0.49 GB, which bounds the size of a compressed backup from above roughly. The host therefore holds the database, its indexes and several backups; the free space is small enough that the backup job keeps a fixed number of files and fails visibly when the disk is short. Whether a runner reaches the host is measured with the key that the owner admits.
+
 ## Exports and backups
 
 `pg_dump` in its custom format is the backup and the compressed snapshot; `pg_restore` into a local server gives the same command line to a person without access to the host. Only the export of one readable card is our code. A scheduled workflow publishes the snapshot as an asset of one release of the repository, which it replaces each time.
