@@ -8,23 +8,23 @@ Load it into a Sage session started with ``~/research/src`` and ``src`` on ``PYT
     'E8'
     sage: lattice("0094").discriminant_module()
 
-``card`` returns the validated record of ``lattices/<tag>.md``; ``lattice`` builds the
+``card`` returns the validated record of a tag, which a card ``lattices/<tag>.md`` or a family of
+orthogonal sums states; ``lattice`` builds the
 preamble lattice of that record's Gram tensor.
 """
 from pathlib import Path
 
-import frontmatter
-
 import latticedb
 from sage_extensions.categories.lattices import Lattices
+from latticedb import corpus
 from latticedb.model import Lattice
 
-LATTICES = Path(latticedb.__file__).resolve().parents[2r] / "lattices"
+ROOT = Path(latticedb.__file__).resolve().parents[2r]
 
 
 def card(tag: str) -> Lattice:
     r"""The validated record whose permanent identifier is ``tag``."""
-    record = Lattice.model_validate(frontmatter.load(str(LATTICES / f"{tag}.md")).metadata)
+    record = Lattice.model_validate(corpus.read_card(corpus.card_path(ROOT, tag)).metadata)
     assert record.tag == tag, f"lattices/{tag}.md states tag {record.tag}"
     return record
 
@@ -40,13 +40,13 @@ def lattice(tag: str) -> Lattices.ParentMethods:
 def deflatdb_member(label, ordinal, source=None):
     """Return the owned integral lattice of a pinned source row."""
     from latticedb import deflatdb
-    return deflatdb._owned_member(deflatdb.members(LATTICES.parent, label, None if source is None else Path(source), start=int(ordinal), limit=1)[0])
+    return deflatdb._owned_member(deflatdb.members(ROOT, label, None if source is None else Path(source), start=int(ordinal), limit=1)[0])
 
 
 def deflatdb_lookup(L, source=None, start=1, limit=20):
     """Return the source genus, signed scale, and owned scaled representatives."""
     from latticedb import deflatdb
-    result = deflatdb.lookup(LATTICES.parent, deflatdb.owned_gram(L), None if source is None else Path(source), start=int(start), limit=int(limit))
+    result = deflatdb.lookup(ROOT, deflatdb.owned_gram(L), None if source is None else Path(source), start=int(start), limit=int(limit))
     if result is None:
         return None
     entry, scale, selected = result

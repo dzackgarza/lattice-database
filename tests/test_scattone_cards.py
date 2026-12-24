@@ -19,16 +19,16 @@ from latticedb.model import Lattice
 REPOSITORY = Path(__file__).resolve().parent.parent
 RING = OWNED_ZZ
 EXPECTED_ROWS = {
-    "6JRX": {"O": {"planes": 4}, "O+": {"constant": 1, "planes": 4}, "Otilde+": {"constant": 1}},
-    "6JRY": {"O": {"planes": 9}, "O+": {"constant": 1, "planes": 9}, "Otilde+": {"constant": 1}},
+    "0289": {"O": {"planes": 4}, "O+": {"constant": 1, "planes": 4}, "Otilde+": {"constant": 1}},
+    "028A": {"O": {"planes": 9}, "O+": {"constant": 1, "planes": 9}, "Otilde+": {"constant": 1}},
 }
 EXPECTED_COUNTS = {
-    "6JRX": {
+    "0289": {
         "O": {"constant": None, "z": None, "w": None, "planes": 4},
         "O+": {"constant": 1, "z": None, "w": None, "planes": 4},
         "Otilde+": {"constant": 1, "z": None, "w": None},
     },
-    "6JRY": {
+    "028A": {
         "O": {"constant": None, "z": None, "w": None, "planes": 9},
         "O+": {"constant": 1, "z": None, "w": None, "planes": 9},
         "Otilde+": {"constant": 1, "z": None, "w": None},
@@ -54,7 +54,7 @@ def front_matter(tag: str) -> dict:
 
 
 def test_the_two_scattone_cards_are_the_lattices_of_equation_1_1_1() -> None:
-    for tag, k in (("6JRX", 1), ("6JRY", 2)):
+    for tag, k in (("0289", 1), ("028A", 2)):
         card = stored(tag)
         assert card.gram_tensor is not None and card.integral is not None
         expected = expected_gram(k)
