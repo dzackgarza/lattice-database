@@ -28,9 +28,9 @@ The corpus is stored lattice data, computed results, relations, maps and the evi
 
 Seeding writes a permanent card from a stored source row and derives nothing; authoring writes the same card format without a source row; enrichment writes preamble-returned values without certifying them; certification is a CI phase that computes uncertified values from the card's defining input, replaces disagreeing values and records certificates; verification is read-only and reports disagreements; source-to-card collation is a provenance workflow; the site build reads cards. None of them performs another's job. [AG "Independent workflows", RD "Workflows"]
 
-### L4. One lattice, one card; every computation is stored
+### L4. One lattice, one record; every computation is stored
 
-A Gram tensor determines its lattice and a lattice has one card: a row or authored presentation whose Gram tensor a card already states joins that card. The dual lattice is `dual_gram_tensor` on the card of L, and a recorded isometry L→L*(k) is morphism data on that card, never a second card. Every computed invariant, relation, map, group and source transcription lands in the database in the same change, at the place AGENTS.md's storage table names; a result with no place gains one, schema first (a `model.py` field with its validator, its README row, its certificate name and request wiring) before any preamble operation is probed. A script that produced stored data is part of the database. [AG "The database stores every computation"]
+A Gram tensor determines its lattice and a lattice has one record: a row or authored presentation whose Gram tensor a record already states joins that record. The record is a card, or, for a lattice about which only a rule is stored, a member of a family in `lattice-families/`, whose record is generated from the rule. A generator of lattices from a rule writes a family record and not one card for each member; a member gains a card when something particular to it is stored. [AG "A constructed lattice is stored as its construction"] The dual lattice is `dual_gram_tensor` on the card of L, and a recorded isometry L→L*(k) is morphism data on that card, never a second card. Every computed invariant, relation, map, group and source transcription lands in the database in the same change, at the place AGENTS.md's storage table names; a result with no place gains one, schema first (a `model.py` field with its validator, its README row, its certificate name and request wiring) before any preamble operation is probed. A script that produced stored data is part of the database. [AG "The database stores every computation"]
 
 ### L5. Certification certifies values
 
@@ -59,4 +59,4 @@ The global *Constitution defaults* of the shared workflow apply and are not rest
 
 AGENTS.md and README.md remain the detailed sources; a disagreement between one of them and this constitution is a defect to correct in the same change. Amendments follow semantic versioning: a removed or redefined principle is major, a new or materially expanded principle is minor, wording is a patch.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-12
+**Version**: 2.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-24

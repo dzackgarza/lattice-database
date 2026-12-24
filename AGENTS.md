@@ -64,6 +64,20 @@ construction validation and site generation may therefore run with the preamble
 available.  A particular workflow may remain structural-only because that is its
 job, not because database code is forbidden from importing the preamble.
 
+## A constructed lattice is stored as its construction
+
+A record states what is known about a lattice, not what a rule already gives. The orthogonal sums of
+the standard lattices are members of `lattice-families/standard-sums.md`: the family states the
+summands and the rule once, and `corpus.read_card` generates the record of a member. 141,807 cards
+that only repeated this rule took 204 MB of text and 140,252 files. A generator of lattices from a
+rule therefore writes a family record, never one card for each member, and a member gains a card
+when something particular to it is stored: a computed value, a name, a citation, a morphism or prose.
+
+Every reader of records goes through `latticedb.corpus` (`read_card`, `tags`, `holds`, `tensors`),
+which gives members and cards alike. A reader that lists `lattices/*.md` misses the members. The
+blocks, bounds and tag runs of a family never change, because the tags of its members follow from
+them.
+
 ## Independent workflows
 
 Seeding reads a stored source and writes a permanent `lattices/<TAG>.md` card from its defining
