@@ -1,3 +1,28 @@
+0289 integral.discriminant_form:
+  hash: 6cc13614500e7b696fa11fb18036cd04172f42aa59d1bdf8afd513ff55d258a9
+  by: research preamble
+0289 integral.primitive_orbits:
+  hash: 8bec3fae738a06ee0c2b5da669743b9e9594366524c12e792b45ebb06c425578
+  by: 'J. Scattone, "On the compactification of moduli spaces for algebraic K3 surfaces",
+    Mem. Amer. Math. Soc. 374 (1987), Theorem 4.0.1, p. 55 — the Baily–Borel compactification
+    of D_k/Gamma_k has exactly floor((N+2)/2) boundary components of Type III, for
+    k = k~ N^2 with k~ squarefree, which is one in degree 2k = 2 because N = 1. Section
+    1, p. 4, sets Gamma_k = O~(L_k) intersect O_-(L_k) and notes that it is also written
+    O*(L_k) in Section 3.6, whose p. 51 has O*(L) = O_-(L) intersect O~(L); that is
+    this card''s Otilde+.; J. Scattone, "On the compactification of moduli spaces
+    for algebraic K3 surfaces", Mem. Amer. Math. Soc. 374 (1987): Proposition 5.4.7
+    with Corollary 5.4.8(2), p. 78 — E -> E^perp/E is a bijection from the O(L_k)-orbits
+    of primitive isotropic planes onto G(k), so there are h(k) of them — with Section
+    6.2 (Degree two), p. 97, (6.2.1): G(1) consists of four isomorphism classes; hence
+    4 orbits of primitive isotropic planes of O(Lambda_2), those of the 1-cusps of
+    the Baily-Borel compactification.; J. Scattone, "On the compactification of moduli
+    spaces for algebraic K3 surfaces", Mem. Amer. Math. Soc. 374 (1987), Section 6,
+    p. 94 — the Baily–Borel compactification of D_k/O_-(L_k) is obtained from D_k/O_-(L_k)
+    by adding one point p and h(k) curves, so one zero-dimensional boundary component
+    and h(1) = 4 one-dimensional ones (Section 6.2, p. 97). Section 3.6, p. 50, defines
+    O_-(L) as the group of isometries of L with spinor norm 1, and Section 1, p. 3,
+    as the index-two subgroup of O(L) that preserves the component D_k of the period
+    domain; that is this card''s O+.'
 02GS definite.automorphism_group_generator_morphisms:
   hash: c7948044eed2a5b740184c8e17aae7ecfcbc06d8d23d2a8250697a734a92e0a7
   by: research preamble
