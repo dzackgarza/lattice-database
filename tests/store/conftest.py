@@ -4,7 +4,29 @@
 `--postgresql-user` and `--postgresql-password`, and gives each test a database of its own.
 """
 
+from pathlib import Path
+
+import pytest
+from psycopg import Connection
 from pytest_postgresql import factories
+from selected_corpus import write
+
+from latticedb.store import documents
 
 postgresql_noproc = factories.postgresql_noproc()
 postgresql = factories.postgresql("postgresql_noproc")
+
+
+@pytest.fixture(scope="session")
+def selection(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """The corpus that `selected_corpus` writes."""
+    root = tmp_path_factory.mktemp("selection")
+    write(root)
+    return root
+
+
+@pytest.fixture
+def store(postgresql: Connection) -> Connection:
+    documents.create(postgresql)
+    postgresql.commit()
+    return postgresql

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from collections.abc import Iterator, Mapping
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Literal
@@ -99,11 +100,10 @@ def blocked(entries: Failures, computation: str, lattice: Lattice) -> bool:
     return entry is not None and entry.disposition == "open" and entry.attempts[-1].hash == exceeded.input_hash(computation, lattice)
 
 
-def record(root: Path, computation: str, lattice: Lattice, reason: str, stderr: str, seconds: float) -> Failure:
-    """Append evidence and quarantine this input immediately, before continuing the queue."""
+def attempt(computation: str, lattice: Lattice, reason: str, stderr: str, seconds: float) -> Attempt:
+    """The evidence of one failed run of a computation, with the run and the revisions that the environment names."""
     assert lattice.gram_tensor is not None, (computation, lattice)
-    entries = load(root)
-    attempt = Attempt(
+    return Attempt(
         hash=exceeded.input_hash(computation, lattice),
         gram_tensor=[[int(value) if value.denominator == 1 else str(value) for value in row] for row in lattice.gram_tensor],
         reason=reason,
@@ -114,11 +114,17 @@ def record(root: Path, computation: str, lattice: Lattice, reason: str, stderr: 
         database_revision=os.environ.get("LATTICEDB_REVISION"),
         research_revision=os.environ.get("LATTICEDB_RESEARCH_REVISION"),
     )
+
+
+def record(root: Path, computation: str, lattice: Lattice, reason: str, stderr: str, seconds: float) -> Failure:
+    """Append evidence and quarantine this input immediately, before continuing the queue."""
+    entries = load(root)
+    failed = attempt(computation, lattice, reason, stderr, seconds)
     entry = entries.get(computation)
     if entry is None:
-        entry = Failure(disposition="open", attempts=[attempt])
+        entry = Failure(disposition="open", attempts=[failed])
     else:
-        entry = Failure(disposition="open", attempts=[*entry.attempts, attempt], notes=entry.notes)
+        entry = Failure(disposition="open", attempts=[*entry.attempts, failed], notes=entry.notes)
     entries[computation] = entry
     save(root, entries)
     return entry
@@ -148,18 +154,22 @@ def resolve(root: Path, computation: str, lattice: Lattice) -> None:
         save(root, entries)
 
 
-def recover(root: Path, lattices: dict[str, Lattice], interruptions: exceeded.Interruptions) -> Failures:
-    """Promote prior full-window timeouts and lost workers into the manual queue."""
-    entries = load(root)
+def unrecorded(entries: Failures, lattices: Mapping[str, Lattice], interruptions: exceeded.Interruptions) -> Iterator[tuple[str, Lattice, exceeded.Interruption]]:
+    """The interruptions on the present input of `lattices` that need triage and have no recorded attempt."""
     for computation, interruption in interruptions.items():
-        tag = computation.split(" ", 1)[0]
-        lattice = lattices.get(tag)
+        lattice = lattices.get(computation.split(" ", 1)[0])
         if lattice is None or lattice.gram_tensor is None or interruption.hash != exceeded.input_hash(computation, lattice):
             continue
         if interruption.seconds < exceeded.WINDOW_SECONDS and not interruption.lost:
             continue
         entry = entries.get(computation)
-        if entry is not None and entry.attempts[-1].hash == interruption.hash:
-            continue
+        if entry is None or entry.attempts[-1].hash != interruption.hash:
+            yield computation, lattice, interruption
+
+
+def recover(root: Path, lattices: dict[str, Lattice], interruptions: exceeded.Interruptions) -> Failures:
+    """Promote prior full-window timeouts and lost workers into the manual queue."""
+    entries = load(root)
+    for computation, lattice, interruption in unrecorded(dict(entries), lattices, interruptions):
         entries[computation] = record(root, computation, lattice, f"{exceeded.reason(interruption)} (recovered from exceeded.yaml)", "", interruption.seconds)
     return entries

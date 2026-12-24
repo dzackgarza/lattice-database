@@ -16,7 +16,6 @@ from collections.abc import Callable, Iterable, Iterator, Mapping, Sequence
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, field
 from functools import partial
-from hashlib import sha256
 from pathlib import Path
 from typing import cast
 
@@ -26,9 +25,10 @@ from pydantic import TypeAdapter, ValidationError
 from yaml.constructor import ConstructorError
 
 from latticedb import certificates, corpus, exceeded, failures, storage
-from latticedb.card_serialization import catalogue_text, gram_tensor, record_text
+from latticedb.card_serialization import catalogue_text, record_text
 from latticedb.model import Yaml
 from latticedb.store import documents, values
+from latticedb.store.documents import BLOCKS, Row
 
 NOTES = "notes"
 GROUPS = "arithmetic-groups"
@@ -36,24 +36,6 @@ GROUPS = "arithmetic-groups"
 Connect = Callable[[], Connection]
 """Opens a session on the store. Worker processes receive it, so `pickle` must know it by name."""
 
-_BLOCKS = (
-    "form",
-    "integral",
-    "automorphisms",
-    "definite",
-    "indefinite",
-    "root_span",
-    "root_sublattice",
-    "hyperbolic",
-)
-_FIELDS = (
-    "signature",
-    "determinant",
-    "definiteness",
-    "dual_gram_tensor",
-    "orthogonal_group",
-    "arithmetic_groups",
-)
 _GENERATED = re.compile(
     r"Source entry `[^`]+` gives this Gram tensor\."
     r"|The Gram tensor is the integral bilinear form of (the quadratic form at line|form) [^\n]+\."
@@ -62,8 +44,6 @@ _GENERATED = re.compile(
     r"|Row \d+ of `sources/jagy_kaplansky_schiemann/regular_ternaries\.txt` gives the coefficients [^\n]+\."
 )
 """One paragraph in which a generator names the source of a tensor."""
-
-type Row = tuple[object, ...]
 
 
 class Refused(Exception):
@@ -126,9 +106,9 @@ class Bucket:
     problems: list[str] = field(default_factory=list)
     lattices: list[Row] = field(default_factory=list)
     results: list[Row] = field(default_factory=list)
-    relations: list[Row] = field(default_factory=list)
-    references: list[Row] = field(default_factory=list)
-    morphisms: list[Row] = field(default_factory=list)
+    lists: dict[str, list[Row]] = field(
+        default_factory=lambda: {table: [] for table in documents.LISTS}
+    )
     computations: list[Row] = field(default_factory=list)
     attempts: list[Row] = field(default_factory=list)
     keys: dict[bytes, str] = field(default_factory=dict)
@@ -184,62 +164,30 @@ def _record(
     tag = path.stem
     if card.get("tag") != tag:
         bucket.problems.append(f"{path}: the card states the tag {card.get('tag')}")
-    gram = card.pop("gram_tensor", None)
-    key = (
-        None
-        if gram is None
-        else sha256(corpus.gram_key(gram_tensor(gram)).encode()).digest()
-    )
+    bucket.problems += [
+        f"{path}: {place} has no column" for place in documents.unknown(card)
+    ]
+    generated = prose != "" and _is_generated(prose)
+    row = documents.lattice_row(card, prose if generated else None)
+    key = cast("bytes | None", row[documents.LATTICE.split(", ").index("gram_digest")])
     if key is not None:
         if key in bucket.keys:
             bucket.problems.append(
                 f"{path}: {bucket.keys[key]} states the same ordered Gram tensor"
             )
         bucket.keys[key] = tag
-    generated = prose != "" and _is_generated(prose)
-    bucket.lattices.append((
-        card.pop("tag", tag), card.pop("name"), card.pop("latex"), card.pop("aliases", []), card.pop("families", []), card.pop("rank", None),
-        None if gram is None else values.matrix_bytes(gram), key, prose if generated else None,
-    ))  # fmt: skip
-    for position, link in enumerate(
-        cast("list[dict[str, str]]", card.pop("related", []))
-    ):
-        bucket.relations.append((tag, position, link["tag"], link["relation"]))
-    for position, source in enumerate(
-        cast("list[dict[str, str]]", card.pop("references", []))
-    ):
-        bucket.references.append((tag, position, source["citation"], source.get("url")))
-    for position, morphism in enumerate(
-        cast("list[dict[str, Yaml]]", card.pop("morphisms", []))
-    ):
-        bucket.morphisms.append((
-            tag, position, morphism.pop("target"), morphism.pop("name"), morphism.pop("description", None), values.matrix_bytes(morphism.pop("matrix")),
-            morphism.pop("scale", None), morphism.pop("row_subdivisions", []), morphism.pop("column_subdivisions", []),
-        ))  # fmt: skip
-        if morphism:
-            bucket.problems.append(
-                f"{path}: morphism {position} states {sorted(morphism)}, which has no column"
-            )
-    cited = cast("dict[str, str]", card.pop("certifications", {}))
-    results: dict[str, Yaml] = {
-        name: card.pop(name) for name in _FIELDS if name in card
-    }
-    for block in _BLOCKS:
-        results.update(
-            {
-                f"{block}.{name}": value
-                for name, value in cast("dict[str, Yaml]", card.pop(block, {})).items()
-            }
-        )
-    results.update(
-        {
+    bucket.lattices.append(row)
+    for table, rows in documents.list_rows(card).items():
+        bucket.lists[table] += rows
+    cited = cast("dict[str, str]", card.get("certifications", {}))
+    results = {
+        **documents.stored_fields(card),
+        **{
             name.split(" ", 1)[1]: value
             for name, value in stated.items()
             if name.split(" ", 1)[0] == tag
-        }
-    )
-    if card:
-        bucket.problems.append(f"{path}: {sorted(card)} has no column")
+        },
+    }
     for name in cited.keys() | results.keys():
         digest, provenance = held.get(f"{tag} {name}", (None, None))
         if cited.get(name) != (None if digest is None else digest.hex()):
@@ -274,7 +222,6 @@ def _bucket(
             continue
         if note is not None:
             notes[note[0]] = note[1]
-    tags = {path.stem for path in paths}
     names = {
         f"{tag} {name}"
         for tag, name, _, _, digest, _ in bucket.results
@@ -284,11 +231,6 @@ def _bucket(
         f"{certificates.CERTIFICATES_DIR}/{group}.yaml: no card cites {name}"
         for name in held.keys() - names
         if name.split(" ", 1)[0] not in refused
-    ]
-    bucket.problems += [
-        f"{failures.DIRECTORY}/{group}.yaml: {row[0]} {row[1]} has no card"
-        for row in bucket.computations
-        if row[0] not in tags
     ]
     return bucket, notes
 
@@ -351,6 +293,7 @@ def load(connection: Connection, root: Path) -> dict[str, str]:
     notes: dict[str, str] = {}
     keys: dict[bytes, str] = {}
     linked: dict[str, str] = {}
+    attempted: set[str] = set()
     with connection.transaction(), ProcessPoolExecutor() as workers:
         fields, provenance = (
             _Names(connection, "field", "name"),
@@ -367,11 +310,15 @@ def load(connection: Connection, root: Path) -> dict[str, str]:
                 if key in keys
             ]
             keys.update(bucket.keys)
+            attempted.update(f"{row[0]} {row[1]}" for row in bucket.computations)
             notes.update(prose)
             linked.update(
                 {
                     str(row[2]): str(row[0])
-                    for row in (*bucket.relations, *bucket.morphisms)
+                    for row in (
+                        *bucket.lists["relation"],
+                        *bucket.lists["morphism"],
+                    )
                 }
             )
             if problems:
@@ -395,36 +342,10 @@ def load(connection: Connection, root: Path) -> dict[str, str]:
                 (row[0], fields[row[1]], *row[2:10], traces[row[10]], *row[11:])
                 for row in bucket.attempts
             ]
-            _copy(
-                connection,
-                "lattice",
-                "tag, name, latex, aliases, families, rank, gram, gram_digest, origin",
-                bucket.lattices,
-            )
-            _copy(
-                connection,
-                "result",
-                "tag, field, content, matrices, digest, provenance",
-                results,
-            )
-            _copy(
-                connection,
-                "relation",
-                "tag, position, related, sentence",
-                bucket.relations,
-            )
-            _copy(
-                connection,
-                "reference",
-                "tag, position, citation, url",
-                bucket.references,
-            )
-            _copy(
-                connection,
-                "morphism",
-                "source, position, target, name, description, matrix, scale, row_subdivisions, column_subdivisions",
-                bucket.morphisms,
-            )
+            _copy(connection, "lattice", documents.LATTICE, bucket.lattices)
+            _copy(connection, "result", documents.RESULT, results)
+            for table, columns in documents.LISTS.items():
+                _copy(connection, table, columns, bucket.lists[table])
             _copy(
                 connection,
                 "computation",
@@ -447,9 +368,9 @@ def load(connection: Connection, root: Path) -> dict[str, str]:
             if tag in tags or tag in members
         ]
         problems += [
-            f"{exceeded.EXCEEDED_FILE}: {name} has no card"
-            for name in interrupted
-            if name.split(" ", 1)[0] not in tags
+            f"{name} has no record"
+            for name in interrupted.keys() | attempted
+            if name.split(" ", 1)[0] not in tags | members
         ]
         if problems:
             raise Refused(sorted(problems))
@@ -528,14 +449,20 @@ def export(connect: Connect, notes: Path, root: Path) -> None:
     with connect() as connection, ProcessPoolExecutor() as workers:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
         ((snapshot,),) = connection.execute("SELECT pg_export_snapshot()")
+        tags = [
+            tag
+            for (tag,) in connection.execute(
+                "SELECT tag FROM lattice UNION SELECT tag FROM attempt ORDER BY tag"
+            )
+        ]
         grouped: dict[str, list[str]] = {}
-        for (tag,) in connection.execute("SELECT tag FROM lattice ORDER BY tag"):
+        for tag in tags:
             grouped.setdefault(certificates.group(tag), []).append(tag)
         written = partial(_export_group, connect, snapshot, notes, root)
         for _ in workers.map(written, grouped.values()):
             pass
-        failures.save(root, documents.triage(connection))
-        exceeded.save(root, documents.interruptions(connection))
+        failures.save(root, documents.triage(connection, tags))
+        exceeded.save(root, documents.interruptions(connection, tags))
         gone = {
             tag: reason if kept is None else f"{reason}{corpus.STATED_BY}{kept}"
             for tag, reason, kept in connection.execute(
@@ -553,7 +480,7 @@ def export(connect: Connect, notes: Path, root: Path) -> None:
             ),
         )
         (root / GROUPS).mkdir()
-        for slug, stated in documents.group_values(connection).items():
+        for slug, stated in documents.group_values(connection, tags).items():
             storage.write_text(
                 root / GROUPS / f"{slug}.yaml", catalogue_text(stated, "")
             )
@@ -562,15 +489,24 @@ def export(connect: Connect, notes: Path, root: Path) -> None:
 def _statement(root: Path, tag: str) -> tuple[dict[str, str], str]:
     """Each stored field of a card and its prose.
 
-    A field is compared with the order of the maps inside it. The order of the fields is one of the writer,
-    and an absent list or block and an empty one state the same.
+    A field is compared with the order of the maps inside it. The order of the fields of a card and of a
+    morphism is one of the writer, and an absent list or block and an empty one state the same.
     """
     document = corpus.read_card(corpus.card_path(root, tag))
     stated: dict[str, str] = {}
     for key, value in corpus.front_matter(document).items():
-        if key in (*_BLOCKS, "certifications"):
+        if key in (*BLOCKS, "certifications"):
             block = cast("dict[str, Yaml]", value)
             stated.update({f"{key}.{name}": repr(part) for name, part in block.items()})
+        elif key == "morphisms":
+            stated[key] = repr(
+                [
+                    sorted(
+                        (name, part) for name, part in morphism.items() if part != []
+                    )
+                    for morphism in cast("list[dict[str, Yaml]]", value)
+                ]
+            )
         elif value != []:
             stated[key] = repr(value)
     return stated, document.content

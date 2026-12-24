@@ -19,17 +19,24 @@ import subprocess
 import sys
 import time
 from collections import deque
-from collections.abc import Generator
+from collections.abc import Callable, Generator, Iterable
 from contextlib import ExitStack, closing, suppress
 from fractions import Fraction
 from pathlib import Path
 from tempfile import TemporaryFile
-from typing import BinaryIO
-from typing import NotRequired, TypedDict
+from typing import BinaryIO, NotRequired, TypedDict
 
 from pydantic import BaseModel, TypeAdapter
 
-from latticedb import card_serialization, certificates, corpus, exceeded, failures, records, storage
+from latticedb import (
+    card_serialization,
+    certificates,
+    corpus,
+    exceeded,
+    failures,
+    records,
+    storage,
+)
 from latticedb.catalogues import ArithmeticGroup
 from latticedb.certificates import Certificate, Certificates
 from latticedb.invariant_models import STANDARD_SUBGROUPS
@@ -442,6 +449,11 @@ def orbit_plane_rows_to_ask(
     return parts
 
 
+def front_matter(entry: corpus.Entry) -> dict[str, Yaml]:
+    """The front matter of the card of `entry`."""
+    return corpus.front_matter(corpus.read_card(entry.path))
+
+
 def requests(
     loaded: corpus.Corpus,
     held: Certificates,
@@ -451,6 +463,7 @@ def requests(
     *,
     failed: failures.Failures | None = None,
     wanted: tuple[str, ...] = (),
+    stated: Callable[[corpus.Entry], dict[str, Yaml]] = front_matter,
 ) -> list[Request]:
     r"""For each nondegenerate record in `shard`, the uncertified applicable preamble computations.
 
@@ -469,6 +482,8 @@ def requests(
     $T_{\mathrm{Co}}$ (sage-extensions#286) — are asked where a run names one of them with
     `wanted`, and, when it names none, where it names its cards: a sharded nightly asks neither,
     and a `certify --tag` dispatch asks both of the cards it named.
+
+    `stated` gives the front matter of an entry.
     """
     resumed: list[Request] = []
     chosen: list[Request] = []
@@ -483,7 +498,7 @@ def requests(
             continue
         if failures.blocked(triage, f"{lattice.tag} worker", lattice):
             continue
-        metadata = corpus.front_matter(corpus.read_card(entry.path))
+        metadata = stated(entry)
         cited = lattice.certifications
         derive_name = name(lattice.tag, "derive")
         derive_hash = certificates.certification_hash(derive_name, lattice, records.derived_projection(metadata))
@@ -602,12 +617,17 @@ def _resident_bytes(group: int) -> int:
     return total
 
 
-def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[dict[str, Yaml]]:
+def computed(
+    chosen: list[Request],
+    deadline: float,
+    workers: int,
+    claim: Callable[[Request], Request | None] = lambda request: request,
+) -> Generator[dict[str, Yaml]]:
     """Stream results from `workers` Sage processes, with checkpoints, until the job deadline.
 
     A worker holds one card and receives the next only after reporting it done, so a
     search that never returns holds back only its own worker. A worker that exits while
-    holding a card yields `{"tag": tag, "failed": reason}`; another takes the remaining
+    holding a card yields `{"tag": tag, "failed": reason, "begun": fields}` with the fields that it had started; another takes the remaining
     cards, beginning with the computations of that card that had not started.
 
     The two ways a worker ends are told apart by what its exit reports, which is all the
@@ -618,6 +638,9 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
     `killed` then carries the memory the worker held and the floor the run was keeping,
     both measured at the kill. Any other signal is reported by its number, so a container
     out-of-memory kill — which arrives as signal 9 — is recorded as one.
+
+    A request passes `claim` when a worker is free for it. The worker computes the request that `claim`
+    returns, and takes the next one where it returns none.
     """
     queue = deque(chosen)
     if not queue:
@@ -625,13 +648,19 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
     reserve = int(MEMORY_RESERVE * _meminfo("MemTotal"))
     holding: dict[subprocess.Popen[bytes], Request] = {}
 
-    def next_request() -> Request:
+    def next_queued() -> Request:
         if workers > 1 and sum(1 for request in holding.values() if request.get("resumed")) >= workers - 1:
             for index, request in enumerate(queue):
                 if not request.get("resumed"):
                     del queue[index]
                     return request
         return queue.popleft()
+
+    def next_request() -> Request | None:
+        while queue:
+            if (request := claim(next_queued())) is not None:
+                return request
+        return None
 
     started: dict[subprocess.Popen[bytes], set[str]] = {}
     pending: dict[subprocess.Popen[bytes], bytes] = {}
@@ -650,8 +679,8 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
                 print(text, file=sys.stderr, end="", flush=True)
             return text
 
-        def assign(process: subprocess.Popen[bytes]) -> None:
-            """Hand the next request to `process`.
+        def assign(process: subprocess.Popen[bytes], request: Request) -> None:
+            """Hand `request` to `process`.
 
             A worker that ended before it read the request — a startup failure such as a
             missing module — leaves the write to raise `BrokenPipeError`. The request stays
@@ -659,7 +688,6 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
             stderr and the card is queued for triage instead of the run ending here.
             """
             assert process.stdin is not None
-            request = next_request()
             holding[process] = request
             started[process] = set()
             try:
@@ -676,13 +704,16 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
             process.stdout.close()
 
         def spawn() -> None:
+            request = next_request()
+            if request is None:
+                return
             output = resources.enter_context(TemporaryFile())
             process = subprocess.Popen(WORKER, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=output, start_new_session=True)
             errors[process] = output
             assert process.stdout is not None
             selector.register(process.stdout, selectors.EVENT_READ, process)
             pending[process] = b""
-            assign(process)
+            assign(process, request)
 
         try:
             for _ in range(min(workers, len(queue))):
@@ -735,7 +766,7 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
                             else:
                                 reason = f"exit status {process.returncode}"
                             error = stderr(process)
-                            yield {"tag": request["tag"], "failed": reason, **({"killed": kill} if kill else {}), **({"stderr": error} if error else {})}
+                            yield {"tag": request["tag"], "failed": reason, "begun": sorted(begun), **({"killed": kill} if kill else {}), **({"stderr": error} if error else {})}
                         errors.pop(process).close()
                         exhausted.discard(process)
                         peaks.pop(process, None)
@@ -755,8 +786,9 @@ def computed(chosen: list[Request], deadline: float, workers: int) -> Generator[
                             continue
                         stderr(process)
                         del holding[process]
-                        if queue:
-                            assign(process)
+                        following = next_request()
+                        if following is not None:
+                            assign(process, following)
                         else:
                             assert process.stdin is not None
                             with suppress(BrokenPipeError):
@@ -801,8 +833,8 @@ DERIVED_BLOCKS = ("integral", "definite", "indefinite", "root_span", "root_subla
 """The blocks `records.derive` pops and rebuilds, and so the blocks a derivation can otherwise thin out."""
 
 
-def keep_other_computations(path: Path, derived: dict[str, Yaml]) -> dict[str, Yaml]:
-    """The derived card, carrying every stored field of `path` that the derivation does not state.
+def keep_other_computations(current: dict[str, Yaml], derived: dict[str, Yaml]) -> dict[str, Yaml]:
+    """The derived card, carrying every field of the stored card `current` that the derivation does not state.
 
     `records.derive` rebuilds the blocks it owns from the record it is given, and that record is the
     run's read of the card from when the card was queued — up to a job's 350 minutes earlier. A field
@@ -813,7 +845,6 @@ def keep_other_computations(path: Path, derived: dict[str, Yaml]) -> dict[str, Y
     derived card does not is carried over, the citation included. A derivation whose Gram tensor
     differs from the stored card is another lattice and carries nothing over.
     """
-    current = corpus.front_matter(corpus.read_card(path))
     if current.get("gram_tensor") != derived.get("gram_tensor"):
         return derived
     kept = dict(derived)
@@ -838,15 +869,14 @@ def keep_other_computations(path: Path, derived: dict[str, Yaml]) -> dict[str, Y
     return kept
 
 
-def store(path: Path, values: dict[str, Yaml]) -> None:
-    """Replace each computed scope on the card by the completed computation.
+def with_values(tag: str, stored: dict[str, Yaml], values: dict[str, Yaml]) -> dict[str, Yaml]:
+    """The card `stored` of `tag`, with each computed scope replaced by the completed computation.
 
     A value keyed by a row of an orbit series — `primitive_orbits[Otilde]` — is stored as that
     row of its field's block, beside the rows stored before it, so a row computed alone lands
     without the rows that did not return (#7).
     """
-    document = corpus.read_card(path)
-    metadata = corpus.front_matter(document)
+    metadata = {key: {**value} if isinstance(value, dict) else value for key, value in stored.items()}
     morphisms = TypeAdapter(list[dict[str, Yaml]]).validate_python(metadata.get("morphisms", []), strict=True)
     computed: dict[str, Yaml] = {}
     for key, value in values.items():
@@ -869,7 +899,7 @@ def store(path: Path, values: dict[str, Yaml]) -> None:
         block_name, model = stored_in(field, metadata.get("definiteness"))
         if field == "automorphism_group_generator_morphisms":
             assert isinstance(value, list)
-            generator_names, morphisms = _generator_morphisms(path.stem, morphisms, value)
+            generator_names, morphisms = _generator_morphisms(tag, morphisms, value)
             value = [name for name in generator_names]
         match metadata.setdefault(block_name, {}):
             case dict() as block:
@@ -896,7 +926,13 @@ def store(path: Path, values: dict[str, Yaml]) -> None:
                 metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
     if morphisms or "morphisms" in metadata:
         metadata["morphisms"] = [morphism for morphism in morphisms]
-    corpus.write_card(path, metadata, document.content)
+    return metadata
+
+
+def store(path: Path, values: dict[str, Yaml]) -> None:
+    """Replace each computed scope on the card at `path` by the completed computation."""
+    document = corpus.read_card(path)
+    corpus.write_card(path, with_values(path.stem, corpus.front_matter(document), values), document.content)
 
 
 def in_phase(requests: list[Request], searches: bool | None) -> list[Request]:
@@ -909,13 +945,66 @@ def in_phase(requests: list[Request], searches: bool | None) -> list[Request]:
     return [request for request in requests if bool(request.get("searches")) == searches]
 
 
-def store_arithmetic_group(
-    root: Path,
+def narrowed(requests: list[Request], fields: tuple[str, ...]) -> list[Request]:
+    """The requests with the named computations alone, a field taking its rows with it; all of them where `fields` names none."""
+    if not fields:
+        return requests
+    wanted = set(fields)
+    chosen: list[Request] = []
+    for request in requests:
+        kept = [
+            field
+            for field in request["fields"]
+            if field in wanted
+            or (orbit_row_of(field) or (field,))[0] in wanted
+            or (field.startswith(ARITHMETIC_PREFIX) and bool(arithmetic_orbit_dependencies(field) & wanted))
+        ]
+        if kept:
+            chosen.append({**request, "fields": kept})
+    return chosen
+
+
+def completed(
+    entries: Iterable[corpus.Entry],
+    held: Certificates,
+    failed: failures.Failures,
+    stated: Callable[[corpus.Entry], dict[str, Yaml]] = front_matter,
+) -> list[str]:
+    """The computations that failed on the present input of `entries` and whose value a certificate covers since then."""
+    by_tag = {entry.lattice.tag: entry for entry in entries}
+    found: list[str] = []
+    for computation, failure in failed.items():
+        tag, field = computation.split(" ", 1)
+        entry = by_tag.get(tag)
+        if entry is None or failure.disposition == "resolved":
+            continue
+        lattice = entry.lattice
+        if lattice.gram_tensor is None or failure.attempts[-1].hash != exceeded.input_hash(computation, lattice):
+            continue
+        metadata = stated(entry)
+        if field == "derive":
+            value = records.derived_projection(metadata)
+        else:
+            short = field.rsplit(".", 1)[-1]
+            if short not in BLOCKS or name(tag, short, lattice.definiteness) != computation:
+                continue
+            block = metadata.get(stored_in(short, lattice.definiteness)[0])
+            if not isinstance(block, dict) or block.get(short) is None:
+                continue
+            value = certified_value(short, block[short], lattice)
+        expected = certificates.certification_hash(computation, lattice, value)
+        if certificates.is_certified(held, computation, lattice.certifications.get(field), expected):
+            found.append(computation)
+    return found
+
+
+def with_group_values(
     tag: str,
-    slug: str,
+    metadata: dict[str, Yaml],
+    group: dict[str, Yaml],
     values: dict[str, Yaml],
-) -> list[tuple[str, Yaml]]:
-    """Store the computed fields of one arithmetic-group card, its generators as self-isometries of `tag`.
+) -> tuple[dict[str, Yaml], dict[str, Yaml], list[tuple[str, Yaml]]]:
+    """The lattice card `metadata` of `tag` and the arithmetic-group card `group`, with the computed fields of the group.
 
     A generator is one isometry $L \to L$, so it is a `morphisms` entry of the lattice card with
     `scale: 1`, and the group card lists the names of those entries: the matrices are stored once.
@@ -923,20 +1012,14 @@ def store_arithmetic_group(
     them, under the names `arithmetic-group.<slug>.<field>`; the group card states the values. The
     three orbit counts of a subgroup are stored together, because a flag count is schema-checked
     against the two counts it joins.
-    Returns each stored field with the value its certificate commits to.
+    Returns both cards, and each stored field with the value its certificate commits to.
     """
-    lattice_path = root / "lattices" / f"{tag}.md"
-    document = corpus.read_card(lattice_path)
-    metadata = corpus.front_matter(document)
     morphisms = TypeAdapter(list[dict[str, Yaml]]).validate_python(metadata.get("morphisms", []), strict=True)
-    group_path = root / "arithmetic-groups" / f"{slug}.md"
-    group_document = corpus.read_card(group_path)
-    group_metadata = corpus.front_matter(group_document)
-    data = TypeAdapter(dict[str, Yaml]).validate_python(group_metadata.get("data") or {}, strict=True)
+    data = {**TypeAdapter(dict[str, Yaml]).validate_python(group.get("data") or {}, strict=True)}
     stored: list[tuple[str, Yaml]] = []
     matrices = values.get("generator_morphisms")
     if isinstance(matrices, list):
-        names, morphisms = _generator_morphisms(tag, morphisms, matrices, prefix=str(group_metadata.get("name") or slug))
+        names, morphisms = _generator_morphisms(tag, morphisms, matrices, prefix=str(group["name"]))
         data["generator_morphisms"] = list(names)
         stored.append(("generator_morphisms", [[[int(entry) for entry in row] for row in matrix] for matrix in sorted(matrices, key=_matrix_order)]))
     index = values.get("index_in_orthogonal_group")
@@ -949,17 +1032,53 @@ def store_arithmetic_group(
             data[short] = count
             stored.append((short, count))
     if not stored:
-        return stored
-    model = ArithmeticGroup.model_validate({**group_metadata, "data": data})
+        return metadata, group, stored
+    model = ArithmeticGroup.model_validate({**group, "data": data})
     computed_data = model.data.model_dump(exclude_none=True, mode="json")
-    written = {**group_metadata, "data": {**{key: computed_data[key] for key in data if key in computed_data}, **{key: value for key, value in computed_data.items() if key not in data}}}
-    text = card_serialization.catalogue_text(written, group_document.content)
-    if text != group_path.read_text():
-        storage.write_text(group_path, text)
-    if morphisms:
-        metadata["morphisms"] = [morphism for morphism in morphisms]
+    written = {**{key: computed_data[key] for key in data if key in computed_data}, **{key: value for key, value in computed_data.items() if key not in data}}
+    lattice = {**metadata, "morphisms": [morphism for morphism in morphisms]} if morphisms else metadata
+    return lattice, {**group, "data": written}, stored
+
+
+def store_arithmetic_group(root: Path, tag: str, slug: str, values: dict[str, Yaml]) -> list[tuple[str, Yaml]]:
+    """Write the computed fields of the arithmetic-group card `slug` of the lattice `tag`, and return each with the value its certificate commits to."""
+    lattice_path, group_path = corpus.card_path(root, tag), root / "arithmetic-groups" / f"{slug}.md"
+    document, group = corpus.read_card(lattice_path), corpus.read_card(group_path)
+    metadata, written, stored = with_group_values(tag, corpus.front_matter(document), corpus.front_matter(group), values)
+    if stored:
+        text = card_serialization.catalogue_text(written, group.content)
+        if text != group_path.read_text():
+            storage.write_text(group_path, text)
         corpus.write_card(lattice_path, metadata, document.content)
     return stored
+
+
+def by_group(values: dict[str, Yaml]) -> dict[str, dict[str, Yaml]]:
+    """The computed fields of the arithmetic-group cards among `values`, by the slug of their card."""
+    held: dict[str, dict[str, Yaml]] = {}
+    for field, value in values.items():
+        if field.startswith(ARITHMETIC_PREFIX):
+            slug, short = field.removeprefix(ARITHMETIC_PREFIX).rsplit(".", 1)
+            held.setdefault(slug, {})[short] = value
+    return held
+
+
+def certified(stored: dict[str, Yaml], values: dict[str, Yaml], groups: dict[str, Yaml]) -> dict[str, str]:
+    """The digest of each value that the completed computations `values` put on the card `stored`, by its field.
+
+    `groups` holds the value that the certificate of each stored arithmetic-group field commits to. The certificate
+    of an orbit field covers all its rows, so a computed row certifies the field anew.
+    """
+    lattice = Lattice.model_validate(stored)
+    digests = {field: certificates.certification_hash(name(lattice.tag, field), lattice, value) for field, value in groups.items()}
+    rows = [row[0] for field in values if (row := orbit_row_of(field)) is not None]
+    for field in dict.fromkeys([*(field for field in BLOCKS if values.get(field) is not None), *rows]):
+        block_name = stored_in(field, lattice.definiteness)[0]
+        block = stored.get(block_name)
+        if isinstance(block, dict) and block.get(field) is not None:
+            computation = name(lattice.tag, field, lattice.definiteness)
+            digests[f"{block_name}.{field}"] = certificates.certification_hash(computation, lattice, certified_value(field, block[field], lattice))
+    return digests
 
 
 def _matrix_order(matrix: object) -> tuple[int, ...]:
@@ -1000,33 +1119,13 @@ def certify(
     as it was, so the run reports the cost and still exits 0 (#46).
     """
     by_tag = {entry.lattice.tag: entry for entry in loaded.entries}
+    selected = [entry for entry in loaded.entries if (not tags or entry.lattice.tag in tags) and in_shard(entry.lattice.tag, shard)]
     log = exceeded.load(root)
-    failed = failures.recover(root, {tag: entry.lattice for tag, entry in by_tag.items() if (not tags or tag in tags) and in_shard(tag, shard)}, log)
-    reconciled = False
-    for computation, failure in failed.items():
-        tag, field = computation.split(" ", 1)
-        entry = by_tag.get(tag)
-        if entry is None or (tags and tag not in tags) or not in_shard(tag, shard) or failure.disposition == "resolved":
-            continue
-        lattice = entry.lattice
-        if lattice.gram_tensor is None or failure.attempts[-1].hash != exceeded.input_hash(computation, lattice):
-            continue
-        metadata = corpus.front_matter(corpus.read_card(entry.path))
-        if field == "derive":
-            value = records.derived_projection(metadata)
-        else:
-            short = field.rsplit(".", 1)[-1]
-            if short not in BLOCKS or name(tag, short, lattice.definiteness) != computation:
-                continue
-            block = metadata.get(stored_in(short, lattice.definiteness)[0])
-            if not isinstance(block, dict) or block.get(short) is None:
-                continue
-            value = certified_value(short, block[short], lattice)
-        expected = certificates.certification_hash(computation, lattice, value)
-        if certificates.is_certified(held, computation, lattice.certifications.get(field), expected):
-            failed[computation] = failure.model_copy(update={"disposition": "resolved"})
-            log.pop(computation, None)
-            reconciled = True
+    failed = failures.recover(root, {entry.lattice.tag: entry.lattice for entry in selected}, log)
+    reconciled = completed(selected, held, failed)
+    for computation in reconciled:
+        failed[computation] = failed[computation].model_copy(update={"disposition": "resolved"})
+        log.pop(computation, None)
     if reconciled:
         failures.save(root, failed)
         exceeded.save(root, log)
@@ -1047,21 +1146,7 @@ def certify(
             exceeded.save(root, log)
 
     try:
-        chosen = requests(loaded, held, log, tags, shard, failed=failed, wanted=fields)
-        if fields:
-            wanted = set(fields)
-            narrowed: list[Request] = []
-            for request in chosen:
-                kept = [
-                    field
-                    for field in request["fields"]
-                    if field in wanted
-                    or (orbit_row_of(field) or (field,))[0] in wanted
-                    or (field.startswith(ARITHMETIC_PREFIX) and bool(arithmetic_orbit_dependencies(field) & wanted))
-                ]
-                if kept:
-                    narrowed.append({**request, "fields": kept})
-            chosen = narrowed
+        chosen = narrowed(requests(loaded, held, log, tags, shard, failed=failed, wanted=fields), fields)
         with closing(computed(in_phase(chosen, searches), deadline, workers)) as stream:
             for values in stream:
                 if "checkpoint" in values:
@@ -1073,9 +1158,10 @@ def certify(
                 if "failed" in values:
                     tag = str(values["tag"])
                     lattice = by_tag[tag].lattice
+                    begun = TypeAdapter(list[str]).validate_python(values["begun"])
                     killed = values.get("killed")
                     kill = killed if isinstance(killed, dict) else None
-                    active = [computation for computation in running if computation.startswith(f"{tag} ")]
+                    active = [computation for field in begun if (computation := name(tag, field, lattice.definiteness)) in running]
                     for computation in active or [f"{tag} worker"]:
                         started_at = running.pop(computation, None)
                         elapsed = time.monotonic() - started_at if started_at is not None else 0.0
@@ -1118,7 +1204,7 @@ def certify(
                         computation = name(stored_lattice.tag, "derive")
                         certificate_hash = certificates.certification_hash(computation, stored_lattice, records.derived_projection(derived))
                         derived["certifications"] = {**stored_lattice.certifications, "derive": certificate_hash}
-                        corpus.write_card(entry.path, keep_other_computations(entry.path, derived), entry.prose)
+                        corpus.write_card(entry.path, keep_other_computations(front_matter(entry), derived), entry.prose)
                         held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
                         if computation in failed:
                             failures.resolve(root, computation, stored_lattice)
@@ -1136,46 +1222,21 @@ def certify(
                         running.pop(name(entry.lattice.tag, field, entry.lattice.definiteness), None)
                 exceeded.save(root, log)
                 store(entry.path, values)
-                computed_groups: dict[str, dict[str, Yaml]] = {}
-                for field in arithmetic_fields:
-                    slug, short = str(field)[len(ARITHMETIC_PREFIX) :].rsplit(".", 1)
-                    computed_groups.setdefault(slug, {})[short] = values[field]
-                committed_by_group: dict[str, Yaml] = {}
-                for slug, group_values in computed_groups.items():
-                    for short, committed in store_arithmetic_group(root, entry.lattice.tag, slug, group_values):
-                        committed_by_group[f"{ARITHMETIC_PREFIX}{slug}.{short}"] = committed
-                stored = corpus.front_matter(corpus.read_card(entry.path))
+                committed = {
+                    f"{ARITHMETIC_PREFIX}{slug}.{short}": value
+                    for slug, group_values in by_group(values).items()
+                    for short, value in store_arithmetic_group(root, entry.lattice.tag, slug, group_values)
+                }
+                stored = front_matter(entry)
+                digests = certified(stored, values, committed)
                 stored_lattice = Lattice.model_validate(stored)
-                card_certifications = dict(stored_lattice.certifications)
-                for field, committed in committed_by_group.items():
-                    computation = name(entry.lattice.tag, field, stored_lattice.definiteness)
-                    certificate_hash = certificates.certification_hash(computation, stored_lattice, committed)
-                    card_certifications[field] = certificate_hash
-                    held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
+                held.update({f"{stored_lattice.tag} {field}": Certificate(hash=digest, by=str(values["by"])) for field, digest in digests.items()})
+                finished = [*(f"{stored_lattice.tag} {field}" for field in digests), *(name(stored_lattice.tag, row, stored_lattice.definiteness) for row in row_fields)]
+                for computation in finished:
                     if computation in failed:
                         failures.resolve(root, computation, stored_lattice)
-                certified_fields = dict.fromkeys([*(field for field in BLOCKS if field in values and values[field] is not None), *(orbit_row_of(row)[0] for row in row_fields)])
-                for field in certified_fields:
-                    block_name = stored_in(field, stored_lattice.definiteness)[0]
-                    block = stored.get(block_name)
-                    if not isinstance(block, dict) or block.get(field) is None:
-                        continue
-                    computation = name(entry.lattice.tag, field, stored_lattice.definiteness)
-                    certificate_hash = certificates.certification_hash(
-                        computation,
-                        stored_lattice,
-                        certified_value(field, block.get(field), stored_lattice),
-                    )
-                    card_certifications[f"{block_name}.{field}"] = certificate_hash
-                    held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
-                    if computation in failed:
-                        failures.resolve(root, computation, stored_lattice)
-                for row_field in row_fields:
-                    row_computation = name(entry.lattice.tag, row_field, stored_lattice.definiteness)
-                    if row_computation in failed:
-                        failures.resolve(root, row_computation, stored_lattice)
-                if card_certifications:
-                    stored["certifications"] = {name: certificate_hash for name, certificate_hash in card_certifications.items()}
+                if stored_lattice.certifications or digests:
+                    stored["certifications"] = {**stored_lattice.certifications, **digests}
                 corpus.write_card(entry.path, stored, corpus.read_card(entry.path).content)
                 unsaved.add(entry.lattice.tag)
                 print(

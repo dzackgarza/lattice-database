@@ -86,17 +86,17 @@ CREATE TABLE trace (
 COMMENT ON TABLE trace IS 'The standard error of failed attempts, each text once';
 
 CREATE TABLE computation (
-    tag text COLLATE "C" NOT NULL REFERENCES lattice,
+    tag text COLLATE "C" NOT NULL,
     field smallint NOT NULL REFERENCES field,
     disposition text NOT NULL CHECK (disposition IN ('open', 'retry', 'resolved')),
     notes text[] NOT NULL,
     PRIMARY KEY (tag, field)
 );
-COMMENT ON TABLE computation IS 'The triage of a computation that failed at least once';
+COMMENT ON TABLE computation IS 'The triage of a computation that failed at least once. A member of a family has computations before it has a row in lattice';
 
 CREATE TABLE attempt (
     id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    tag text COLLATE "C" NOT NULL REFERENCES lattice,
+    tag text COLLATE "C" NOT NULL,
     field smallint NOT NULL REFERENCES field,
     input bytea NOT NULL CHECK (octet_length(input) = 32),
     seconds double precision NOT NULL CHECK (seconds >= 0),
