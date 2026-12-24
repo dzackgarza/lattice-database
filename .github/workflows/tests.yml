@@ -47,7 +47,7 @@ jobs:
             --env "PYTHONPATH=$GITHUB_WORKSPACE/_ci-support/ai-review-ci/tool-artifacts/pytest_plugins:$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
             sage-env /sage/.venv/bin/python \
             -c "'import sage.all, sys, pytest; sys.exit(pytest.main(sys.argv[1:]))'" \
-            -p qc_sage_session -p qc_unique_inventory --durations=0 --durations-min=0 --continue-on-collection-errors \
+            -p qc_sage_session -p qc_unique_inventory --durations=20 --continue-on-collection-errors \
             --splits 64 --group {} tests ::: $(seq $((last - 3)) "$last")
       - name: Stop the Sage environment
         if: always()
