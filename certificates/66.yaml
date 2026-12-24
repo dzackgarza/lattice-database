@@ -30406,6 +30406,12 @@
 3IF2 integral.spinor_genus_count:
   hash: c1273d950e1548bb9bfeeb0d3d05d4a70d5ce7290ea88619cb62165d84de57f4
   by: research preamble
+3IF2 root_span.norms:
+  hash: f599959a39aed143b43a26453d7f2a1f8253a9d3c54a012622fa01f9c180ac6a
+  by: research preamble
+3IF2 root_span.roots:
+  hash: 107eb447938bd5421f07503a22c02b9e7265b5b7d54b1fe2ead52cd3cd16432a
+  by: research preamble
 3P19 definite.automorphism_group_generator_morphisms:
   hash: bb4fdb3f2d1f431a98c035d8eb2bb4a5b0038bcc8649a31760f7a9de86633e17
   by: research preamble

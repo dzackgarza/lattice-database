@@ -19471,8 +19471,14 @@
 2MOA definite.genus_theta_series:
   hash: 1a03a337b87653d6c9996e7181059a450801b27f6b763480b2f30c38fb43b555
   by: research preamble
+2MOA definite.regular:
+  hash: 7c8bce106cdd3fbcc90277d49337f93eb0fa6578cb78ef01241d8c1ee07f1250
+  by: research preamble
 2MOA definite.siegel_eisenstein_coefficients:
   hash: 0a254622be5eacf22b066ba153ab3b366b5d125b35aedfc3423cf5f17e06045c
+  by: research preamble
+2MOA definite.spinor_regular:
+  hash: c4fce459658fce2955f30d8c510e1d343e8d44e60a75700ae2a1086a03521bdb
   by: research preamble
 2MOA definite.theta_series_cuspidal_component:
   hash: fb6df372dccf4b14ff004aac9ed149666939befebd3a9093992264562f267df4
@@ -29038,20 +29044,11 @@
 4NEE integral.spinor_genus_count:
   hash: 0177b28878dfcfd04376f3f9a9e6ecd154e8141da5d03e2fc41f505a4bbf5558
   by: research preamble
-56E2 automorphisms.automorphism_group_generator_morphisms:
-  hash: 93eca455f43d321b1a201406e48413a65064ad7b3703a65926ba846989afa848
-  by: research preamble
-56E2 automorphisms.automorphism_group_order:
-  hash: 5ee755835fe8ed29cd322ecfdda1581d9e1d5e7faa85702a4d70be5829ecb78c
-  by: research preamble
 56E2 derive:
   hash: c53d17b34748457dabe05e3d66adf59fad2f2bdc890d1b77f9e578380b6d0351
   by: research preamble
 56E2 form.integer_valued:
   hash: 4ca92e19d19b97c86525cf831a3dac4d2553763639a2621ce6cd376a5f62d00d
-  by: research preamble
-56E2 integral.anisotropic_primes:
-  hash: 0454aa134b286b9032c77a424639be264451423d6295549a57f693072740ca9c
   by: research preamble
 56E2 integral.elementary_primes:
   hash: ed694704d03567f81fcfc54b95e21e5976ec708b20e437537a662e0489c9b312
@@ -29062,20 +29059,8 @@
 56E2 integral.genus_symbol:
   hash: c0706dfd6b2e1d1106d267f82ccbace8268f1a34095be0fb5a99202f9ec8dfc4
   by: research preamble
-56E2 integral.local_densities:
-  hash: 86579ff2baae089694c3c4f9abdcb7e9924d79fbb678c9bc8c5670896e6aa3ee
-  by: research preamble
-56E2 integral.local_representations:
-  hash: fd796862f2d99cb17f550b55a22ad651dea576a4bb735c70a007ea56bd68b64a
-  by: research preamble
-56E2 integral.modular_scale:
-  hash: d52adf02589c198ba86733690d0fbfa0e4c38fe932414ada16413010e74602d1
-  by: research preamble
 56E2 integral.overlattice_count:
   hash: 919dcc80f6270a21957aba312fa72434d634883ce65f02f136c2e68263de9698
-  by: research preamble
-56E2 integral.primitive_orbits:
-  hash: ab90e569d9f453cc785f80721e1e6a6152e2a1c42e5722145a72e168b7bf7dbe
   by: research preamble
 56E2 integral.spinor_genera:
   hash: 7e700369517094d124a65ec265e259423bab475cc53ec48b3a13a4118785c0e0

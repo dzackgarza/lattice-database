@@ -34234,8 +34234,14 @@
 3GAL definite.genus_theta_series:
   hash: 1d1bae84522ef8ed25f1ae8dbc2645ce404a57aec195c3c8ea89858bd7bdc078
   by: research preamble
+3GAL definite.regular:
+  hash: de99ace769ed83443363bfac3c1e67b70ce5518fcdeb8aaf0d6f765698fa712f
+  by: research preamble
 3GAL definite.siegel_eisenstein_coefficients:
   hash: afa93f5248c7a60842c4b9ef820805eaa4e9effd05cb4f8b9e9b444c7e4db068
+  by: research preamble
+3GAL definite.spinor_regular:
+  hash: f42966403396027e2234a8a21b6a9b02d4f8a70fa4c2613bb7e284736c678b85
   by: research preamble
 3GAL definite.theta_series_cuspidal_component:
   hash: 306fa44d7cdcdfecf68531369ad9ae015993bbd3cfdc2a8084b83685c972d86a

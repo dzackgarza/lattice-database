@@ -22903,8 +22903,14 @@
 2MQ2 definite.genus_theta_series:
   hash: 6b88ae54f42d706f5c803c1f8c6fa6132f47fd468200efd47305f62d17e310c1
   by: research preamble
+2MQ2 definite.regular:
+  hash: 3576f3f82d4b71977d5b0e157ee053bb6b40a568376041f4616c52a57314ec47
+  by: research preamble
 2MQ2 definite.siegel_eisenstein_coefficients:
   hash: d3a247cd635bffd1c517cf096f534526f4779a750bed06dd503115619a078b4e
+  by: research preamble
+2MQ2 definite.spinor_regular:
+  hash: 943773cb82beb333be851eee5ffd9ff5d39af8a6bd8f889eb3b140fd4025dd07
   by: research preamble
 2MQ2 definite.theta_series_cuspidal_component:
   hash: 04493944c78c1280cc8cd0923d07b3cdbf3dcca5246c5001fd92c9bc337701d6

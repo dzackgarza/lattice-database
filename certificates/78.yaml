@@ -22267,8 +22267,14 @@
 2MOX definite.genus_theta_series:
   hash: a57591845df87759470ac7e6180afede7f6392132dd7233dd7360fbb13c34073
   by: research preamble
+2MOX definite.regular:
+  hash: 06f41ca97ac79815eca32821dd7bdfca2d6341e3879f17b031a587b1659e2074
+  by: research preamble
 2MOX definite.siegel_eisenstein_coefficients:
   hash: e2613376ab0a29b23aa42c5a1028601ec4333ec466b7625277309aafd51d7206
+  by: research preamble
+2MOX definite.spinor_regular:
+  hash: 058e9c6909028252331b9a52a9357c4a0c4332b946971c13338f3461f6c304dc
   by: research preamble
 2MOX definite.theta_series_cuspidal_component:
   hash: b8fa4b41a9a48c10b4065b307664192f4a7cc2d90b332a278b0f8f39b786e98b

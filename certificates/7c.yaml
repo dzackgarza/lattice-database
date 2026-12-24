@@ -31222,8 +31222,14 @@
 3GCQ definite.genus_theta_series:
   hash: 43ec3e222237e3c299715ccf86390567d01fe8d6ca64e81bc242285760419377
   by: research preamble
+3GCQ definite.regular:
+  hash: 0278c2680767138cda9f2fe800a9f0a8cd4cc2674c6d5e4f43553fbb46facba3
+  by: research preamble
 3GCQ definite.siegel_eisenstein_coefficients:
   hash: 864d26f7dd6be832c74bbfca919eefd1b2fe8dafd67d33c1cd771aad00ad4a87
+  by: research preamble
+3GCQ definite.spinor_regular:
+  hash: 694a716fe00c590a01cd6ccc9596b6bbda229f347008557f96020b5d3653c870
   by: research preamble
 3GCQ definite.theta_series_cuspidal_component:
   hash: 394215a066a1d64aca26fc32edbdba996ec186f42acb7cbc6f59e619c76e023c

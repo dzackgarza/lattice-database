@@ -23575,8 +23575,14 @@
 2MPI definite.genus_theta_series:
   hash: a8b3ea8cb2e3a1e7f903f7d6be86119e548c4133b3d72b9fdfcf262f4bb89ee9
   by: research preamble
+2MPI definite.regular:
+  hash: 1c9cccaf29f07fe3074cabdffdcb979d570419b4c84d9be8d3e95fa013e3d480
+  by: research preamble
 2MPI definite.siegel_eisenstein_coefficients:
   hash: ca1dcfa87cd26e742e56a76dca560cb3117bd693c6660827b9e8f5324301c309
+  by: research preamble
+2MPI definite.spinor_regular:
+  hash: 469319dfd24641b78cfe66239de1588dfb3394df23a60457214dd32f392b0392
   by: research preamble
 2MPI definite.theta_series_cuspidal_component:
   hash: 42e1b3c0b4cfce004d43a89237cd50dcd350125ead0478ec5bc3dff563eb5ee3

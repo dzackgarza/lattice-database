@@ -23,6 +23,8 @@ certifications:
   integral.anisotropic_primes: 593d902244ef598455cb160aa892d5f6a711bb2313b5660456d4148d1e4c1b02
   integral.local_representations: a7405ef405dc49c6aad5e5acad96f3f2bbd95c747231d58a52d8dac9b5908be6
   integral.local_densities: eaca18028530a2e13decbe37a10c40899bac110e7e617f3f2bbd51b08efd9dc6
+  definite.regular: cafc6a1c54ab331ed3d8bd7bcd8dc3bfcd09db97764e60b9544e5b21c05c2602
+  definite.spinor_regular: 1b78d5e2b044ba5f4a7bbc8182bcfb34a4b6481d785abe55968be9065dfdfe98
 rank: 3
 gram_tensor:
 - [2, 0, -1]
@@ -140,6 +142,8 @@ definite:
   - [0, 1, 0]
   - [1, 0, 0]
   perfect: false
+  regular: false
+  spinor_regular: false
   theta_series: [1, 0, 4, 4, 4, 8, 0, 4, 4, 8, 10, 8, 8]
   genus_theta_series: [1, 4/3, 4, 8/3, 4, 8, 0, 8/3, 4, 20/3, 10, 8, 8]
   theta_series_cuspidal_component: [0, -4/3, 0, 4/3, 0, 0, 0, 4/3, 0, 4/3, 0, 0, 0]

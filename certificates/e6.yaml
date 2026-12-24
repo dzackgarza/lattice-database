@@ -34903,8 +34903,14 @@
 3GJN definite.genus_theta_series:
   hash: fd4d1ab94a49ee3b071f31166e808ece1f1874d4d080e051e9d1693cfc215841
   by: research preamble
+3GJN definite.regular:
+  hash: ad6fcb80eb3777a2476915158ace835467586213deed5e6cbb87afbdfcd190d8
+  by: research preamble
 3GJN definite.siegel_eisenstein_coefficients:
   hash: 3d0a2a1fd3d20297a51c9e5f7bda93b1e5822f26d6060da28963bd5815341799
+  by: research preamble
+3GJN definite.spinor_regular:
+  hash: 71b5b6db86fc7b37fa9278e2d1ecf304800ef81fcb00c21a69dba1fe2e040097
   by: research preamble
 3GJN definite.theta_series_cuspidal_component:
   hash: 288dc63a451988ec5a7e7c177947feaa10baf8768aac1513ae51c9a74c52fede

@@ -19600,8 +19600,14 @@
 2MPP definite.genus_theta_series:
   hash: 4a4dc5de422b027b843d833b4840e61fa09b5b51784cd5f353daa2eb3e59af30
   by: research preamble
+2MPP definite.regular:
+  hash: 4870a204ac9d7bcbb02d9c82538f4ecce1284bfe6255748dec0d38e6286d882d
+  by: research preamble
 2MPP definite.siegel_eisenstein_coefficients:
   hash: 5c9a6acac5a97320001fad8e692b1b94e57e335125759d6adfcacb4c94b21ec2
+  by: research preamble
+2MPP definite.spinor_regular:
+  hash: 65450fe670611e8fe0174166fc0c3b98cc0750562a7b88409ddfffe60cab233c
   by: research preamble
 2MPP definite.theta_series_cuspidal_component:
   hash: 689feaaa95aa700d8a3481389e27ba8ece05d9a602bc1003716ad3e91b38b248

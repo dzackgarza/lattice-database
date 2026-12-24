@@ -30910,8 +30910,14 @@
 3I1V definite.genus_theta_series:
   hash: d48967f01f670f5c86fb5394c66225766776f407e67c173063fda5041fd13c24
   by: research preamble
+3I1V definite.regular:
+  hash: d51864d607c24623cced39ba6e88b95a4396ed931e735b6d1c9a8fb15cda8f13
+  by: research preamble
 3I1V definite.siegel_eisenstein_coefficients:
   hash: 345c0429c73194d18b3bc6820269fa71d7a325422bf8c23edfb80b0bc2f6f28d
+  by: research preamble
+3I1V definite.spinor_regular:
+  hash: af601582030a0693017eb1ae6ecad39819649a94514e740d18879b9aed63ecb8
   by: research preamble
 3I1V definite.theta_series_cuspidal_component:
   hash: 4f9642ce8b5a5a179ceff046b4a392720da60115a8e9a3b38363a57dafd26b97

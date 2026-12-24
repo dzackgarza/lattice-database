@@ -23917,8 +23917,14 @@
 2MQI definite.genus_theta_series:
   hash: f8640fa22ff74e686475304c4089a78d48fc69e5d56f13723ef027478dc7517b
   by: research preamble
+2MQI definite.regular:
+  hash: b4de5f965c5957335dc8fbea2a344e888de3b9f81f0457f76158bf854120ab4a
+  by: research preamble
 2MQI definite.siegel_eisenstein_coefficients:
   hash: 1f32b3c08014d5ef1de8eab15e6e7fb504df5497b2200d59170f27f1b9e0677a
+  by: research preamble
+2MQI definite.spinor_regular:
+  hash: e265a06e4d7c3255e6eafd6df09998fecd41cc019f81983443d96476fcdbd5ea
   by: research preamble
 2MQI definite.theta_series_cuspidal_component:
   hash: c11b53c1c0fb426d5c570de1d7840aa9ac52e0737347bdd4a7d994acaab74ac3

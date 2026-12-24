@@ -25885,8 +25885,14 @@
 2MOS definite.genus_theta_series:
   hash: ef2c7d8440c96b4e23fe4fc139ad41a643ee094187ebcb63bd296d361a14f6b2
   by: research preamble
+2MOS definite.regular:
+  hash: 71fa6bc56015d7e74078a320a49673c1f5a349763d958ffd9e02cde67a074635
+  by: research preamble
 2MOS definite.siegel_eisenstein_coefficients:
   hash: fa3a6e941c2e3be249b3d68dfeeabc13deb538953da50e3555af376c60067e7d
+  by: research preamble
+2MOS definite.spinor_regular:
+  hash: 1b7089cf3a02e4413c26fc093b7633fb1bd1b575fe92605a532315b40fd22fd7
   by: research preamble
 2MOS definite.theta_series_cuspidal_component:
   hash: 2b74318572cb3bc6edf592b511411ba6593265629c67eeac4ed4ddebc1abae53
@@ -36801,6 +36807,12 @@
   by: research preamble
 3IEH integral.spinor_genus_count:
   hash: f47b8665ab03c698e784645453bec5dd0a6b92ee1c8f6ac271be6153ea742eeb
+  by: research preamble
+3IEH root_span.norms:
+  hash: 6a698e9903450a30be1a3620b5f27a3ac5126545c3b203bd850c05cb93f4a30c
+  by: research preamble
+3IEH root_span.roots:
+  hash: bdfccfba88d4cec81877e6254de54abea657f952d1d1f62c2ea1866af8bfa90d
   by: research preamble
 66BF automorphisms.automorphism_group_generator_morphisms:
   hash: 4132d77c35fe0d701cee0f224e46cb44503ae6bc63f6f0faa28c0cf43d0b891e

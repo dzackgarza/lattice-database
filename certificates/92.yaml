@@ -23248,8 +23248,14 @@
 2MOO definite.genus_theta_series:
   hash: 281b54ac338d74debcb9450e4e3ae4becc24c9df4358a7bd7a10619e01608d5c
   by: research preamble
+2MOO definite.regular:
+  hash: cb20dcffb5f58266c78b5cd7150d2178bf9d3d6d6988d65a4e5d1d005f2f93e6
+  by: research preamble
 2MOO definite.siegel_eisenstein_coefficients:
   hash: d3e1b7d11cf570447c823df72a94ff68b08dc5591f499e7c6a0cfc7dd4a848f2
+  by: research preamble
+2MOO definite.spinor_regular:
+  hash: ccbcbc986fbed3063f62e0df620f5415aeeed6b5f77e985e53af23cb7f292fc7
   by: research preamble
 2MOO definite.theta_series_cuspidal_component:
   hash: a5710e86c896f5fc2efa0c8b9bfca1151ed54dcc99daecfbf5e48049ba2ef69a

@@ -22879,8 +22879,14 @@
 2MPJ definite.genus_theta_series:
   hash: cd29f4b69c46e64502a234b6b0f9295bfdf1927be1940b3fbd76ad24df45c20d
   by: research preamble
+2MPJ definite.regular:
+  hash: 4af24540aa9e5c9008b68584723f3fc56a9c3607932d5ada9f32d0a7829d33a0
+  by: research preamble
 2MPJ definite.siegel_eisenstein_coefficients:
   hash: bdf22a095d15cced2aa89cf15e735f579a253fe2da9ddc7ae3afbfba86c50e46
+  by: research preamble
+2MPJ definite.spinor_regular:
+  hash: 4e9fc691b4a6df63858b7360a2d9bf148fda9d26dc82ad2afd39c8e3ba34dd29
   by: research preamble
 2MPJ definite.theta_series_cuspidal_component:
   hash: 465c856e73721689800fb9df115821099cae5eae434b3cd3c81d49e1fe338b18
@@ -35706,6 +35712,12 @@
   by: research preamble
 3IEW integral.spinor_genus_count:
   hash: 0a08236617c69aabf72bcd23754d8e0c124248ec553725599845184dc668cbdc
+  by: research preamble
+3IEW root_span.norms:
+  hash: 823eee1bf5567c12a336ddddd50189467ce3d951b4197320dd42490df52d7bef
+  by: research preamble
+3IEW root_span.roots:
+  hash: 2a40aa0ee01c936f5237014b69cc7bf28214d01fb284ef0fd75ce47c59768617
   by: research preamble
 40ZX automorphisms.automorphism_group_generator_morphisms:
   hash: c03246b8e1228c21f25701fd99b4c2605c4068ccbd988d458d0213dcd239c33e

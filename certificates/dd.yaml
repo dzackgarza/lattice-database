@@ -34252,8 +34252,14 @@
 3GCR definite.genus_theta_series:
   hash: 02c7be6c8f34adae287979aaa54e595c7bf5a861bd9709cc3abbe3241cd6de29
   by: research preamble
+3GCR definite.regular:
+  hash: 83a7db0a00fcc9a0e8c51b99a7e612a7c0730f5885b6d4413847edc6c604e819
+  by: research preamble
 3GCR definite.siegel_eisenstein_coefficients:
   hash: f4a1e4100e3282c6e19b40a1753b3bdd444c7a0d4e2becd612ed596cb802a574
+  by: research preamble
+3GCR definite.spinor_regular:
+  hash: 0912e2f2586dee1d4f7a90da663729d1e9bb4c27ce2682f4e1fa26df2d55aea2
   by: research preamble
 3GCR definite.theta_series_cuspidal_component:
   hash: da7125e995bbb11b550698044acaa3c398d34b97d858965b72de16caf0da2310

@@ -24544,8 +24544,14 @@
 2MOQ definite.genus_theta_series:
   hash: cbbe7a990bd6eae208ff3316558324540c14311fa0339756fdddfc5f8ebe7848
   by: research preamble
+2MOQ definite.regular:
+  hash: 38f375866773d71cb09b6027012ab2c54e6a98920a97e664715866e44e9a135f
+  by: research preamble
 2MOQ definite.siegel_eisenstein_coefficients:
   hash: 9ca6f8ab5d0472049071f4c51dbcd797ae5bd060894fb5ecf9e4f6c991b487e1
+  by: research preamble
+2MOQ definite.spinor_regular:
+  hash: e9dc8ee105caa6157cb2e9d88d0fbdf3f14fb78bc250ccd37143a5138b869479
   by: research preamble
 2MOQ definite.theta_series_cuspidal_component:
   hash: 5855f44f3e8bf746973dd499a15e1f238ff8fd7531134436133a9d3fee27f002

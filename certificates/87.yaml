@@ -32911,6 +32911,12 @@
 3IEL integral.spinor_genus_count:
   hash: ac50eb3c0e3381e027df94db1289eb6a5b5645f61b31a1accbc5a51266ed5f92
   by: research preamble
+3IEL root_span.norms:
+  hash: e08d96679e6bd8bf322ab08fd850d7cacf451cb18b2a4ab8e3f10e3d23d20835
+  by: research preamble
+3IEL root_span.roots:
+  hash: c48ec3b7f4b580202e07b1321c065796897de49cb9150e59992807141e21173c
+  by: research preamble
 48VI derive:
   hash: d43ad2c306b20f494954f54487b9ec7e451983d53216a5fe968555b5ab494f06
   by: research preamble

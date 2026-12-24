@@ -21409,8 +21409,14 @@
 2MOW definite.genus_theta_series:
   hash: 25aae0ba1f7d442c77a82a57b739847012f73bf079a8934a8f68073c19a2aa48
   by: research preamble
+2MOW definite.regular:
+  hash: 7a7da1ba53621630e7f5bfc1bf2c4c1e42ca70f8a342800e28bad2c00232c1da
+  by: research preamble
 2MOW definite.siegel_eisenstein_coefficients:
   hash: bc4226c5cbaef16a6c79f2ed923049eab1d99c24bea1670ec23b22fb773c1069
+  by: research preamble
+2MOW definite.spinor_regular:
+  hash: a95ebf616bbafb61a69ebd0188b02b42197cd6632dcfff8fc81a562c8b917a22
   by: research preamble
 2MOW definite.theta_series_cuspidal_component:
   hash: c3ec684b2ecb9cb668da9edb8ca350eb582cc8dd893b3d76551fc61698bddb89

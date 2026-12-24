@@ -24799,8 +24799,14 @@
 2MOV definite.genus_theta_series:
   hash: 7332f8c74e6409f1fb009e416c95505af231588ef675b2775fc143dd447094bc
   by: research preamble
+2MOV definite.regular:
+  hash: 9c841775ceaf543b505779351219caaa9a123101f24fb9b0bdc8c59058ffc9af
+  by: research preamble
 2MOV definite.siegel_eisenstein_coefficients:
   hash: 9a589ddd930d7c07b56415cfc86e14eea32aa731b6e34de6930cfabc799ea481
+  by: research preamble
+2MOV definite.spinor_regular:
+  hash: 94a4655c8a51257c3843368486a3c260341c7173fc9c8fae2a889664805c8df5
   by: research preamble
 2MOV definite.theta_series_cuspidal_component:
   hash: c0ca4a44eb8a9b64b393b3c16098f70fc78210e5b612e1cdfb0b45a4d82f4c3d

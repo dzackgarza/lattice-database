@@ -35299,8 +35299,14 @@
 3GJR definite.genus_theta_series:
   hash: ca380f504947556518e23c8a4fb52dbd7bee8f4ff5371252f8a21394a0a381dd
   by: research preamble
+3GJR definite.regular:
+  hash: 93d2254ac3fd27c2f14a52dc257834c6fcfffce0c816609667d88a21ecf3308f
+  by: research preamble
 3GJR definite.siegel_eisenstein_coefficients:
   hash: 0dfc4b31cd3119259d1570beefe75c407ab5ed46933dab98f0d41a3a806db598
+  by: research preamble
+3GJR definite.spinor_regular:
+  hash: 7da5a0c4f576a2e1adcd0fbd9b342f48d02977fd65bbef13fc1c9fd768c283b6
   by: research preamble
 3GJR definite.theta_series_cuspidal_component:
   hash: a0245baf59a71eb1059438c1b86b96118f2d75d081f190daf719277fc71a2c8a

@@ -33013,8 +33013,14 @@
 3GCF definite.genus_theta_series:
   hash: 78fb03f9a3604f6189b087d67eee73356790fd99c03dfbf498996997fd44a209
   by: research preamble
+3GCF definite.regular:
+  hash: da2655683f170d73fa314a8fc4b4527daf4ae2c333213b8fccaf41d3ef0fd48d
+  by: research preamble
 3GCF definite.siegel_eisenstein_coefficients:
   hash: 4a765952625a9b30cc819b17d4701e04c35888d8ce1706894f3904e1ef306ac0
+  by: research preamble
+3GCF definite.spinor_regular:
+  hash: b5e6302bbf1da36405b031dfc24b172a1599d30b8b028261e0aef4cc2a02e9fa
   by: research preamble
 3GCF definite.theta_series_cuspidal_component:
   hash: d65726fe9c55d8e12fd691ee3e2e786fb8533c6989d4b1edb36cb8430c3a9927

@@ -21,6 +21,8 @@ certifications:
   integral.local_densities: 6a8f3e8915a55fb7b82f2dbaee432eeb02347f96ec2862a74faba02b3b1d8aca
   automorphisms.automorphism_group_order: 58372150a6f691ed712ab76c1000e90cc50375dcc63efdcb805df750c739fddd
   integral.discriminant_orbits: c00739f61d2fdae75df733dffca09b3a5e11079e3891a7a06078a2216c69caa9
+  root_span.roots: 99dea57011cc39f7b966a807b29ded7da05c578e2789701a06250a32801e2334
+  root_span.norms: 3175484d7d46202081be7104a2271e67333366f35f371482ea450a1fdb37f06c
 rank: 3
 gram_tensor:
 - [2, 0, 0]
@@ -147,6 +149,12 @@ automorphisms:
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5]
 indefinite:
   isotropic: true
+root_span:
+  roots:
+  - [-1, 0, 0]
+  - [0, -1, 0]
+  - [0, 0, -1]
+  norms: [2, -2, -2]
 morphisms:
 - target: 3IEE
   name: O(L) generator 1
