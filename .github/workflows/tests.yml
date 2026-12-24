@@ -9,13 +9,61 @@ concurrency:
   group: tests
   cancel-in-progress: false
 jobs:
+  # pytest-split (https://jerry-git.github.io/pytest-split/) divides the suite into 64 groups of
+  # about equal time by the durations in `.test_durations`; each job runs four of them at once,
+  # one for each processor of the runner. Every test is in exactly one group.
   tests:
+    name: Complete project suite (${{ matrix.part }}/16)
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 60
     defaults:
       run:
         shell: bash
     steps:
+      # The image takes 5 to 8 minutes to arrive, so the pull runs beside the checkouts; the
+      # `docker run` of the provisioning action joins it.
+      - name: Start the pull of the Sage image
+        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop > "$RUNNER_TEMP/pull.log" 2>&1 &
+      - name: Check out (actions/checkout v4)
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - name: Check out the shared Sage pytest collector
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: dzackgarza/ai-review-ci
+          ref: e3ecc613e2cc41238f6f3717e8107d2a7c2519ba
+          path: _ci-support/ai-review-ci
+      - name: Provision the shared Sage environment
+        uses: ./.github/actions/sage
+        with:
+          check-site-links: 'true'
+      - name: Run this part of the lattice database tests, including Sage sessions and source intake
+        run: |
+          last=$((4 * ${{ matrix.part }}))
+          parallel --jobs 4 docker exec --workdir "$GITHUB_WORKSPACE" \
+            --env "PYTHONPATH=$GITHUB_WORKSPACE/_ci-support/ai-review-ci/tool-artifacts/pytest_plugins:$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
+            sage-env /sage/.venv/bin/python \
+            -c "'import sage.all, sys, pytest; sys.exit(pytest.main(sys.argv[1:]))'" \
+            -p qc_sage_session -p qc_unique_inventory --durations=0 --durations-min=0 --continue-on-collection-errors \
+            --splits 64 --group {} tests ::: $(seq $((last - 3)) "$last")
+      - name: Stop the Sage environment
+        if: always()
+        run: docker rm --force sage-env
+  contracts:
+    name: Tensor ownership and preamble contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # The image takes 5 to 8 minutes to arrive, so the pull runs beside the checkouts; the
+      # `docker run` of the provisioning action joins it.
+      - name: Start the pull of the Sage image
+        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop > "$RUNNER_TEMP/pull.log" 2>&1 &
       - name: Check out (actions/checkout v4)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check out the shared Sage pytest collector
@@ -34,15 +82,6 @@ jobs:
           just tensor-boundary
       - name: Provision the shared Sage environment
         uses: ./.github/actions/sage
-        with:
-          check-site-links: 'true'
-      - name: Run every lattice database test, including Sage sessions and source intake
-        run: |
-          docker exec -i --workdir "$GITHUB_WORKSPACE" \
-            --env "PYTHONPATH=$GITHUB_WORKSPACE/_ci-support/ai-review-ci/tool-artifacts/pytest_plugins:$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
-            sage-env /sage/.venv/bin/python \
-            -c 'import sage.all, sys, pytest; sys.exit(pytest.main(sys.argv[1:]))' \
-            -p qc_sage_session -p qc_unique_inventory --durations=20 --continue-on-collection-errors tests
       - name: Check out sage-extensions (actions/checkout v4)
         if: always()
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
@@ -81,4 +120,3 @@ jobs:
       - name: Stop the Sage environment
         if: always()
         run: docker rm --force sage-env
-    name: Complete project suite and preamble contracts

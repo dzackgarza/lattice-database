@@ -18,13 +18,29 @@ runs:
         path: ${{ runner.temp }}/julia
         key: ${{ runner.os }}-julia-bridge-depot-${{ hashFiles('research/pyproject.toml') }}
       id: julia-cache
+    - name: Name the week of the uv cache
+      id: week
+      run: date +name=%G-%V >> "$GITHUB_OUTPUT"
+      shell: bash
+    # The installs below build nine packages from Git sources. `uv cache prune --ci` keeps those
+    # built wheels and drops what a registry serves (https://docs.astral.sh/uv/concepts/cache/).
+    - name: Restore the uv cache
+      uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ runner.temp }}/uv
+        key: ${{ runner.os }}-sage-env-uv-${{ hashFiles('pyproject.toml', 'research/pyproject.toml', '.github/actions/sage/*.txt') }}-${{ steps.week.outputs.name }}
+        restore-keys: ${{ runner.os }}-sage-env-uv-
+      id: uv-cache
     - name: Start the canonical research Sage environment
       run: |-
-        mkdir -p "$RUNNER_TEMP/julia"
+        mkdir -p "$RUNNER_TEMP/julia" "$RUNNER_TEMP/uv"
         docker run --detach --name sage-env \
           --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
           --volume "$RUNNER_TEMP/julia:/julia" \
           --env JULIA_DEPOT_PATH=/julia/depot:/opt/julia-depot: \
+          --volume "$RUNNER_TEMP/uv:/uv-cache" \
+          --env UV_CACHE_DIR=/uv-cache \
+          --env UV_LINK_MODE=copy \
           --workdir "$GITHUB_WORKSPACE" \
           ghcr.io/dzackgarza/sage:develop sleep infinity
         docker exec -i -w "$GITHUB_WORKSPACE" sage-env \
@@ -55,6 +71,18 @@ runs:
           --reinstall-package pyyaml --only-binary pyyaml pytest
         docker exec -i sage-env uv pip check --python /sage/.venv/bin/python
       shell: bash
+    - name: Reduce the uv cache to the wheels built from source
+      if: steps.uv-cache.outputs.cache-hit != 'true'
+      run: |
+        docker exec -i sage-env uv cache prune --ci
+        docker exec -i sage-env chown -R "$(id -u):$(id -g)" /uv-cache
+      shell: bash
+    - name: Cache the wheels built from source
+      if: steps.uv-cache.outputs.cache-hit != 'true'
+      uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+      with:
+        path: ${{ runner.temp }}/uv
+        key: ${{ steps.uv-cache.outputs.cache-primary-key }}
     - name: Instantiate the Oscar project of sage-julia-bridge
       run: |-
         # The preamble reaches Oscar through sage-julia-bridge, which starts Julia in

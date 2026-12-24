@@ -56,7 +56,7 @@ def these_cards() -> corpus.Corpus:
 def test_the_reported_cards_cite_the_certificates_their_shards_hold() -> None:
     """Each stored value hashes to the certificate its shard holds, and the card cites that hash."""
     loaded = these_cards()
-    held = certificates.load(REPOSITORY)
+    held = certificates.load(REPOSITORY, tags=REPORTED)
     problems = checks.records.problems(loaded, held, frozenset(REPORTED))
     contradictions = [problem for problem in problems if CONTRADICTION in problem]
     assert contradictions == [], "\n".join(problems)
@@ -104,7 +104,7 @@ def test_the_regular_values_a_certificate_commits_to_are_on_their_cards() -> Non
 
 def test_the_cards_state_the_fields_the_report_names() -> None:
     """The check above is not vacuous: each card states the fields, and its shard certifies them."""
-    held = certificates.load(REPOSITORY)
+    held = certificates.load(REPOSITORY, tags=REPORTED)
     stated = {
         "0021": ("root_span.roots", "root_span.norms"),
         "0024": ("hyperbolic.reflective", "root_span.roots", "root_span.norms"),
