@@ -19,7 +19,7 @@ import subprocess
 import sys
 import time
 from collections import deque
-from collections.abc import Generator, Iterator
+from collections.abc import Generator
 from contextlib import ExitStack, closing, suppress
 from fractions import Fraction
 from pathlib import Path
@@ -27,7 +27,6 @@ from tempfile import TemporaryFile
 from typing import BinaryIO
 from typing import NotRequired, TypedDict
 
-import frontmatter
 from pydantic import BaseModel, TypeAdapter
 
 from latticedb import card_serialization, certificates, corpus, exceeded, failures, records, storage
@@ -895,10 +894,9 @@ def store(path: Path, values: dict[str, Yaml]) -> None:
                 else:
                     block[field] = value
                 metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
-    metadata["morphisms"] = [morphism for morphism in morphisms]
-    text = records.record_text(metadata, document.content)
-    if text != path.read_text():
-        storage.write_text(path, text)
+    if morphisms or "morphisms" in metadata:
+        metadata["morphisms"] = [morphism for morphism in morphisms]
+    corpus.write_card(path, metadata, document.content)
 
 
 def in_phase(requests: list[Request], searches: bool | None) -> list[Request]:
@@ -960,7 +958,7 @@ def store_arithmetic_group(
         storage.write_text(group_path, text)
     if morphisms:
         metadata["morphisms"] = [morphism for morphism in morphisms]
-        storage.write_text(lattice_path, records.record_text(metadata, document.content))
+        corpus.write_card(lattice_path, metadata, document.content)
     return stored
 
 
@@ -1120,7 +1118,7 @@ def certify(
                         computation = name(stored_lattice.tag, "derive")
                         certificate_hash = certificates.certification_hash(computation, stored_lattice, records.derived_projection(derived))
                         derived["certifications"] = {**stored_lattice.certifications, "derive": certificate_hash}
-                        storage.write_text(entry.path, records.record_text(keep_other_computations(entry.path, derived), entry.prose))
+                        corpus.write_card(entry.path, keep_other_computations(entry.path, derived), entry.prose)
                         held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
                         if computation in failed:
                             failures.resolve(root, computation, stored_lattice)
@@ -1176,9 +1174,9 @@ def certify(
                     row_computation = name(entry.lattice.tag, row_field, stored_lattice.definiteness)
                     if row_computation in failed:
                         failures.resolve(root, row_computation, stored_lattice)
-                stored["certifications"] = {name: certificate_hash for name, certificate_hash in card_certifications.items()}
-                document = corpus.read_card(entry.path)
-                storage.write_text(entry.path, records.record_text(stored, document.content))
+                if card_certifications:
+                    stored["certifications"] = {name: certificate_hash for name, certificate_hash in card_certifications.items()}
+                corpus.write_card(entry.path, stored, corpus.read_card(entry.path).content)
                 unsaved.add(entry.lattice.tag)
                 print(
                     entry.lattice.tag,
@@ -1213,7 +1211,7 @@ def cite(path: Path, field: str, value: Yaml, reference: dict[str, str], held: C
     certificate_hash = certificates.certification_hash(computation, lattice, certified_value(field, value, lattice))
     metadata["certifications"] = {**lattice.certifications, f"{block_name}.{field}": certificate_hash}
     held[computation] = Certificate(hash=certificate_hash, by=reference["citation"])
-    path.write_text(records.record_text(metadata, document.content))
+    corpus.write_card(path, metadata, document.content)
 
 
 def cite_orbit_row(
@@ -1251,7 +1249,7 @@ def cite_orbit_row(
     certificate_hash = certificates.certification_hash(computation, lattice, certified_value("primitive_orbits", block["primitive_orbits"], lattice))
     metadata["certifications"] = {**lattice.certifications, f"{block_name}.primitive_orbits": certificate_hash}
     held[computation] = Certificate(hash=certificate_hash, by=_orbit_provenance(block["primitive_orbits"], reference))
-    path.write_text(records.record_text(metadata, document.content))
+    corpus.write_card(path, metadata, document.content)
 
 
 STATED_IN_A_CHAMBER_ROW = ("cusp", "statement", "printed_page", "figure")
@@ -1351,7 +1349,7 @@ def _write_cusp_chambers(
     certificate_hash = certificates.certification_hash(computation, lattice, certified_value("cusp_chambers", block["cusp_chambers"], lattice))
     metadata["certifications"] = {**lattice.certifications, f"{block_name}.cusp_chambers": certificate_hash}
     held[computation] = Certificate(hash=certificate_hash, by=by)
-    path.write_text(records.record_text(metadata, document.content))
+    corpus.write_card(path, metadata, document.content)
 
 
 def store_cusp_root_orbits(
@@ -1397,7 +1395,7 @@ def store_cusp_root_orbits(
     certificate_hash = certificates.certification_hash(computation, lattice, certified_value("cusp_root_orbits", block["cusp_root_orbits"], lattice))
     metadata["certifications"] = {**lattice.certifications, f"{block_name}.cusp_root_orbits": certificate_hash}
     held[computation] = Certificate(hash=certificate_hash, by=by)
-    path.write_text(records.record_text(metadata, document.content))
+    corpus.write_card(path, metadata, document.content)
 
 
 def _orbit_provenance(series_of_group: dict[str, Yaml], reference: dict[str, str]) -> str:

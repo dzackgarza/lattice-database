@@ -14,7 +14,7 @@ from pathlib import Path
 from sage_extensions.categories.sets.cardinals import aleph0, cardinal
 
 from latticedb import records
-from latticedb.corpus import FAMILIES_FILE, Corpus
+from latticedb.corpus import FAMILIES_FILE, RETIRED_FILE, Corpus, successors
 from latticedb.geometric import (
     ComplexManifold,
     GeometricFamily,
@@ -36,7 +36,7 @@ def lattice_problems(
     """The problems that concern more than one lattice record.
 
     A file name that is not its tag, a tag that a source row also reserves, a retired tag,
-    a repeated name or Gram tensor, a family that `families.yaml` does not list, and a
+    a retired tag whose lattice no record states, a repeated name or Gram tensor, a family that `families.yaml` does not list, and a
     related or summand tag that is not in the corpus. The checks that construct a
     preamble object run for the cards `cards`, the shard of one `latticedb verify`
     run (#6). `known` is every tag the corpus holds on disk, which a shard passes so that a related tag outside its
@@ -50,6 +50,7 @@ def lattice_problems(
     source_paths = sorted((root / SOURCE_DIRECTORY).glob("*.md"))
     reserved = {path.stem for path in source_paths}
     found.extend(f"{path}: source card has not been seeded to a permanent lattice card" for path in source_paths)
+    found.extend(f"{root / RETIRED_FILE}: the entry of {tag} names {kept}, which is not in the corpus" for tag, (_, kept) in successors(root).items() if kept not in present)
     by_name: dict[str, Path] = {}
     by_components: dict[GramTensor, Path] = {}
     for entry in entries:
