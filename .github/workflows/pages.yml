@@ -18,27 +18,92 @@ permissions:
 concurrency:
   group: pages
   cancel-in-progress: false
+env:
+  PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}/sage-extensions/src
+# One process rendered the 302,506 pages in about 40 minutes and one lychee read them in 9. Every page
+# now belongs to one shard, which renders it and checks its links (src/latticedb/publish.py). Only the
+# pages of the weighted graphs ask Sage anything, so only their job pulls the Sage image.
 jobs:
-  build:
+  cards:
+    name: cards (${{ matrix.shard }}/12)
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./.github/actions/site-tools
+      - name: Render the pages of this shard and check their links
+        run: site-python -m latticedb.publish cards ${{ matrix.shard }}/12 "$RUNNER_TEMP/part" --scratch "$RUNNER_TEMP/shard"
+      # One archive, because the artifact service takes 25,000 files far slower than one.
+      - run: tar --create --file "$RUNNER_TEMP/cards.tar" --use-compress-program 'zstd -3 -T0' --directory "$RUNNER_TEMP/part" .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-cards-${{ matrix.shard }}
+          path: ${{ runner.temp }}/cards.tar
+          compression-level: 0
+          retention-days: 1
+  graphs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - name: Provision the shared Sage environment
-        uses: ./.github/actions/sage
+      # The pages depend on the catalogues, on this package and on the preamble in the image. The
+      # image takes most of the time of this job, so a site with the same inputs reuses its pages.
+      - name: Name the inputs of these pages
+        id: inputs
+        run: |
+          echo "image=$(docker buildx imagetools inspect ghcr.io/dzackgarza/sage:develop-ci --format '{{.Manifest.Digest}}')" >> "$GITHUB_OUTPUT"
+          echo "total=$(find lattices -name '*.md' | wc -l)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+        id: cache
         with:
-          check-site-links: 'true'
-      - name: Build the lattice database
+          path: graphs-site
+          key: graph-pages-${{ hashFiles('src/latticedb/**', 'families.yaml', 'graphs/*', 'geometric-*/*', 'geometric-bibliography.bib', 'arithmetic-groups/*', 'lie-groups/*', 'lattice-families/*') }}-${{ steps.inputs.outputs.total }}-${{ steps.inputs.outputs.image }}
+      - name: Provision the shared Sage environment
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: ./.github/actions/sage
+      - name: Render the pages of the weighted graphs
+        if: steps.cache.outputs.cache-hit != 'true'
         run: |
           docker exec -i \
             --env "PYTHONPATH=$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
-            sage-env /sage/.venv/bin/python -m latticedb build
+            sage-env /sage/.venv/bin/python -m latticedb.publish graphs graphs-site
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+        if: steps.cache.outputs.cache-hit != 'true'
+        with:
+          path: graphs-site
+          key: ${{ steps.cache.outputs.cache-primary-key }}
+      - run: tar --create --file "$RUNNER_TEMP/graphs.tar" --directory graphs-site .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: site-graphs
+          path: ${{ runner.temp }}/graphs.tar
+          retention-days: 1
+      - name: Stop the Sage environment
+        if: always() && steps.cache.outputs.cache-hit != 'true'
+        run: docker rm --force sage-env
+  build:
+    needs: [cards, graphs]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: ./.github/actions/site-tools
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: site-*
+          path: ${{ runner.temp }}/parts
+      - name: Put the parts together and write the pages that list lattices
+        run: |
+          mkdir _site
+          for part in "$RUNNER_TEMP"/parts/*/*.tar; do
+            tar --extract --auto-compress --file "$part" --directory _site
+          done
+          site-python -m latticedb.publish assemble _site
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
         with:
           path: _site
-      - name: Stop the Sage environment
-        if: always()
-        run: docker rm --force sage-env
   deploy:
     needs: build
     runs-on: ubuntu-latest

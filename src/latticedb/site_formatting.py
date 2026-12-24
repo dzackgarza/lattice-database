@@ -5,9 +5,15 @@ from __future__ import annotations
 import json
 import re
 from collections.abc import Mapping
+from dataclasses import dataclass
 from fractions import Fraction
 
-from sage_extensions.categories.lattice_zeta_invariants import PartialLFactor, QuadraticCharacterDiscriminant, QuadraticHypersurfaceZetaFactorization
+from sage_extensions.categories.lattice_zeta_invariants import (
+    PartialLFactor,
+    QuadraticCharacterDiscriminant,
+    QuadraticHypersurfaceZetaFactorization,
+    quadratic_hypersurface_zeta_factorization,
+)
 
 from latticedb.model import (
     Lattice,
@@ -94,22 +100,39 @@ def _l_factor_tex(factor: PartialLFactor) -> str:
     return f"L^\\Sigma({argument}, \\chi_{{{_character_tex(character)}}})"
 
 
+@dataclass(frozen=True)
+class _StoredQuadric:
+    """The invariants of a card that determine the zeta functions of its quadrics, under the names of the preamble's methods."""
+
+    lattice: Lattice
+
+    def module_rank(self) -> int:
+        assert self.lattice.rank is not None, f"{self.lattice.tag}: the zeta factorization reads the stored rank"
+        return self.lattice.rank
+
+    def determinant(self) -> Fraction:
+        assert self.lattice.determinant is not None, f"{self.lattice.tag}: the zeta factorization reads the stored determinant"
+        return self.lattice.determinant
+
+    def discriminant_character_discriminant(self) -> int:
+        """The stored `integral.quadratic_character`, which `records` computes and `verify` checks; a card without it asks the preamble."""
+        integral = self.lattice.integral
+        if integral is not None and integral.quadratic_character is not None:
+            return integral.quadratic_character
+        from sage_extensions.categories.lattices import Lattices
+        from sage_extensions.rings import ZZ
+
+        return int(Lattices(ZZ)(self.lattice.gram_tensor).discriminant_character_discriminant())
+
+
 def cone_zeta_tex(lattice: Lattice) -> str:
     """Render the preamble-owned zeta factorization of the zero level."""
-    from sage_extensions.categories.lattices import Lattices
-    from sage_extensions.rings import ZZ
-
-    owned = Lattices(ZZ)(lattice.gram_tensor)
-    return _zeta_factorization_tex(owned.quadratic_hypersurface_zeta_factorization(cone=True))
+    return _zeta_factorization_tex(quadratic_hypersurface_zeta_factorization(_StoredQuadric(lattice), cone=True))
 
 
 def nonzero_zeta_tex(lattice: Lattice) -> str:
     """Render the preamble-owned zeta factorization of a nonzero level."""
-    from sage_extensions.categories.lattices import Lattices
-    from sage_extensions.rings import ZZ
-
-    owned = Lattices(ZZ)(lattice.gram_tensor)
-    return _zeta_factorization_tex(owned.quadratic_hypersurface_zeta_factorization(cone=False))
+    return _zeta_factorization_tex(quadratic_hypersurface_zeta_factorization(_StoredQuadric(lattice), cone=False))
 
 
 def _zeta_factorization_tex(factorization: QuadraticHypersurfaceZetaFactorization) -> str:
