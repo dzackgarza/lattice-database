@@ -1,0 +1,11 @@
+{% extends "base.html.j2" %}
+{% block title %}Retired tag {{ tag }} · {% endblock %}
+{% block main %}
+<article>
+  <header class="page-heading">
+    <p class="kicker">Retired tag <span class="tag">{{ tag }}</span></p>
+    <h1>{{ name }}</h1>
+  </header>
+  <p>This lattice has the Gram tensor of <a href="{{ root }}tag/{{ kept.tag }}.html"><span class="tag">{{ kept.tag }}</span> \({{ kept.latex }}\)</a>, whose card states what is known about it.</p>
+</article>
+{% endblock %}

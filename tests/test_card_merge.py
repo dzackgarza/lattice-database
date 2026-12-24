@@ -163,3 +163,40 @@ def test_a_card_the_driver_cannot_read_stops_the_merge(tmp_path: Path) -> None:
     with pytest.raises(card_merge.Unreadable):
         card_merge.merge_files(base, ours, theirs)
     assert ours.read_text() == before
+
+
+ISOMETRY = {"target": "0268", "name": "exchange", "scale": 1, "matrix": [[0, 1, 0], [1, 0, 0], [0, 0, 1]]}
+PROJECTION = {"target": "0268", "name": "negation", "scale": 1, "matrix": [[-1, 0, 0], [0, -1, 0], [0, 0, -1]]}
+
+
+def with_morphisms(text: str, morphisms: list[dict[str, object]]) -> str:
+    metadata, prose = card_merge.read(text, name="card")
+    return "---\n" + yaml.dump({**metadata, "morphisms": morphisms}, sort_keys=False) + f"---\n\n{prose}\n"
+
+
+@pytest.mark.parametrize("searches_first", [True, False])
+def test_two_runs_that_each_write_the_first_card_of_a_member_keep_both_values(searches_first: bool) -> None:
+    """Neither side started from a card: the base is empty, and the runs that write it agree on what they share (#53)."""
+    fields = card(FIELDS_RUN, {"parity": "odd"}, None)
+    searches = with_morphisms(card({name: "44" for name in SEARCHES}, {"parity": "odd"}, None), [])
+    ours, theirs = (searches, fields) if searches_first else (fields, searches)
+    merged, _ = card_merge.read(card_merge.merge_text("", ours, theirs), name="merged")
+    assert merged["certifications"] == {**FIELDS_RUN, **{name: "44" for name in SEARCHES}}
+    assert merged["gram_tensor"] == [[-1, 0, 0], [0, -1, 0], [0, 0, 3]]
+
+
+@pytest.mark.parametrize("swapped", [False, True])
+def test_the_morphisms_that_two_runs_add_are_all_kept(swapped: bool) -> None:
+    base = card(FIELDS_RUN, {"parity": "odd"}, None)
+    sides = [with_morphisms(base, [ISOMETRY]), with_morphisms(base, [PROJECTION])]
+    ours, theirs = reversed(sides) if swapped else sides
+    merged, _ = card_merge.read(card_merge.merge_text(base, ours, theirs), name="merged")
+    assert sorted(entry["name"] for entry in merged["morphisms"]) == ["exchange", "negation"]
+
+
+def test_a_morphism_that_one_side_removed_stays_removed() -> None:
+    both = with_morphisms(card(FIELDS_RUN, {"parity": "odd"}, None), [ISOMETRY, PROJECTION])
+    one = with_morphisms(both, [PROJECTION])
+    for ours, theirs in ((both, one), (one, both)):
+        merged, _ = card_merge.read(card_merge.merge_text(both, ours, theirs), name="merged")
+        assert [entry["name"] for entry in merged["morphisms"]] == ["negation"]

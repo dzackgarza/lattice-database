@@ -119,7 +119,7 @@ def test_sage_session_helpers(source_root: Path) -> None:
 
     namespace = {"Integer": Integer}
     load(str(Path(__file__).resolve().parents[2] / "lookup.sage"), namespace)
-    namespace["LATTICES"] = source_root / "lattices"
+    namespace["ROOT"] = source_root
     member = namespace["deflatdb_member"](LABEL, 2, str(FIXTURE))
     assert member.base_ring() == ZZ
     assert deflatdb.owned_gram(member) == ((1, 0, 0), (0, 1, 0), (0, 0, 10))

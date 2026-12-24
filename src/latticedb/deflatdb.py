@@ -7,7 +7,7 @@ from collections.abc import Iterator
 from dataclasses import dataclass
 from contextlib import redirect_stdout
 from fractions import Fraction
-from hashlib import file_digest, sha256
+from hashlib import file_digest
 from itertools import islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -29,6 +29,8 @@ from latticedb.model import GramTensor, Lattice, Morphism, Yaml
 
 if TYPE_CHECKING:
     from sage_extensions.categories.lattices import Lattices
+
+    from latticedb import corpus
 
 REVISION = "971d6880923b203f73bb164a478ce4074b13becd"
 MANIFEST = Path("sources/deflatdb/genera.jsonl.gz")
@@ -243,42 +245,42 @@ def _sparse(root: Path) -> bool:
     ).stdout.strip() == "true"
 
 
-def _indexed_grams(root: Path, *, writing: bool = False) -> dict[str, list[str]]:
+def _tensors(root: Path, *, writing: bool = False) -> corpus.Tensors:
     from latticedb import corpus
 
     if _sparse(root):
         index = corpus.GramIndex.model_validate_json((root / corpus.GRAM_INDEX_FILE).read_text())
         tracked = subprocess.check_output(["git", "-C", str(root), "ls-files", "-z", "--", ":(glob)lattices/*.md"], text=True)
         tags = {Path(path).stem for path in tracked.split("\0") if path} | set(corpus.tags(root))
-        if {tag for matches in index.grams.values() for tag in matches} | set(index.without) != tags:
+        if {tag for matches in index.grams.values() for tag in matches} | set(index.without) != tags - corpus.member_tags(root):
             raise ValueError("Sparse checkout Gram index does not cover all tracked cards")
-        return index.grams
+        return corpus.Tensors(root, index.grams)
     if writing:
-        return corpus.gram_index(root)
+        return corpus.tensors(root)
     index = corpus.stored_gram_index(root)
     if index is not None:
-        return index
+        return corpus.Tensors(root, index)
     result: dict[str, list[str]] = {}
-    for tag in corpus.tags(root):
-        lattice = Lattice.model_validate(corpus.read_card(root / "lattices" / f"{tag}.md").metadata)
+    for tag, path in corpus.indexed_paths(root).items():
+        lattice = Lattice.model_validate(corpus.read_card(path).metadata)
         if lattice.gram_tensor is not None:
             result.setdefault(corpus.gram_key(lattice.gram_tensor), []).append(tag)
-    return result
+    return corpus.Tensors(root, result)
 
 
-def _gram_key(gram: list[list[int | str]]) -> str:
-    from latticedb import corpus
+def existing_tags(tensors: corpus.Tensors, gram: list[list[int | str]]) -> list[str]:
+    """The tags of the records that state `gram`."""
     from latticedb.card_serialization import gram_tensor
 
-    return corpus.gram_key(gram_tensor(gram))
+    return tensors.tags(gram_tensor(gram))
 
 
-def member_payload(member: Member, index: dict[str, list[str]]) -> dict[str, Yaml]:
+def member_payload(member: Member, tensors: corpus.Tensors) -> dict[str, Yaml]:
     gram: list[list[int | str]] = [list[int | str](row) for row in member.gram]
     return {
         "label": member.label, "revision": REVISION, "ordinal": member.ordinal,
         "gram_tensor": gram, "automorphism_group_order": member.order,
-        "reference": member.reference(), "existing_tags": index.get(_gram_key(gram), []),
+        "reference": member.reference(), "existing_tags": existing_tags(tensors, gram),
     }
 
 
@@ -342,7 +344,7 @@ def _attach(root: Path, tag: str, fields: dict[str, Yaml]) -> dict[str, list[Yam
     return conflicts
 
 
-def _create_card(root: Path, fields: dict[str, Yaml], index: dict[str, list[str]]) -> str:
+def _create_card(root: Path, fields: dict[str, Yaml], tensors: corpus.Tensors) -> str:
     from latticedb import corpus
     from latticedb.card_serialization import record_text
 
@@ -354,30 +356,27 @@ def _create_card(root: Path, fields: dict[str, Yaml], index: dict[str, list[str]
     assert card.gram_tensor is not None
     with (root / "lattices" / f"{tag}.md").open("x") as output:
         output.write(record_text(metadata, ""))
-    corpus.append_index(root, tag, card.gram_tensor)
-    index[corpus.gram_key(card.gram_tensor)] = [tag]
+    tensors.append(tag, card.gram_tensor)
     return tag
 
 
 def materialize(
     root: Path, member: Member, *, gram: list[list[int | str]] | None = None, scale: Fraction = Fraction(1),
-    index: dict[str, list[str]] | None = None,
+    tensors: corpus.Tensors | None = None,
 ) -> tuple[str, dict[str, list[Yaml]]]:
     if gram is None:
         gram = [list[int | str](row) for row in member.gram]
-    if index is None:
-        index = _indexed_grams(root, writing=True)
-    key = _gram_key(gram)
-    if matches := index.get(key):
+    if tensors is None:
+        tensors = _tensors(root, writing=True)
+    if matches := existing_tags(tensors, gram):
         tag = matches[0]
         return tag, _attach(root, tag, _fields(member, gram, scale))
-    return _create_card(root, _fields(member, gram, scale), index), {}
+    return _create_card(root, _fields(member, gram, scale), tensors), {}
 
 
 def exact_join(root: Path, source: Path | None = None) -> dict[str, Yaml]:
-    index = _indexed_grams(root, writing=True)
     triangles: dict[bytes, list[str]] = {}
-    for key, tags in index.items():
+    for key, tags in _tensors(root, writing=True).items():
         if "/" in key:
             continue
         rows = [row.split(",") for row in key.split(";")]
@@ -487,7 +486,7 @@ def _serialized_gram(lattice: Lattices.ParentMethods) -> list[list[int | str]]:
 
 
 def _persist_isometry(root: Path, tag: str, target: str, name: str, description: str, domain: Lattices.ParentMethods, codomain: Lattices.ParentMethods) -> list[list[int]] | None:
-    from latticedb import corpus, records, storage
+    from latticedb import corpus, records
 
     if tag == target:
         return None
@@ -510,7 +509,7 @@ def _persist_isometry(root: Path, tag: str, target: str, name: str, description:
         raise ValueError("; ".join(problems))
     metadata["morphisms"] = [*metadata.get("morphisms", []), data]
     Lattice.model_validate(metadata)
-    storage.write_text(path, records.record_text(metadata, document.content))
+    corpus.write_card(path, metadata, document.content)
     return matrix
 
 
@@ -549,8 +548,8 @@ def benchmark(root: Path, label: str, source: Path | None = None, *, ordinal: in
     chosen = members(root, label, source, start=1 if ordinal is None else ordinal, limit=1 if ordinal is not None else entry.class_number)
     first = members(root, label, source, limit=1)[0]
     actual_genus = _owned_member(first).genus()
-    index = _indexed_grams(root, writing=True)
-    tags = tuple(materialize(root, member, index=index)[0] for member in chosen)
+    tensors = _tensors(root, writing=True)
+    tags = tuple(materialize(root, member, tensors=tensors)[0] for member in chosen)
     held = certificates.load(root, tags)
     fields = ("genus_mass", "genus_class_count", "automorphism_group_order", "genus_symbol")
     with redirect_stdout(sys.stderr):
@@ -583,7 +582,7 @@ def benchmark(root: Path, label: str, source: Path | None = None, *, ordinal: in
         for i in matches:
             other = enumerated[i]
             gram = _serialized_gram(other)
-            if present := index.get(_gram_key(gram)):
+            if present := existing_tags(tensors, gram):
                 target = present[0]
             else:
                 rank, determinant = int(other.module_rank()), int(other.determinant())
@@ -594,7 +593,7 @@ def benchmark(root: Path, label: str, source: Path | None = None, *, ordinal: in
                     "determinant": determinant, "definiteness": "positive_definite",
                     "form": {"integer_valued": True},
                     "integral": {"parity": "even" if other.is_even() else "odd"},
-                }, index)
+                }, tensors)
             witness = _persist_isometry(root, tag, target, f"DefLatDB benchmark isometry to {target}", f"Independent preamble genus representative matching {label}, class {member.ordinal}.", lattice, other)
             if target != tag:
                 seed.attach(

@@ -2,14 +2,14 @@
 
 from pathlib import Path
 
-import frontmatter
 from pydantic import TypeAdapter
 
 from latticedb import corpus, nebe_sloane, records
 from latticedb.model import Yaml
 
 _IDENTITY = ("tag", "name", "latex", "aliases", "certifications")
-_GATHERED = ("families", "related", "references")
+_GATHERED = ("families", "related", "references", "morphisms")
+_UNSTATED: tuple[Yaml, ...] = (None, [])
 
 
 def _reference(source: str, source_id: str, row: dict[str, Yaml]) -> dict[str, Yaml]:
@@ -117,14 +117,14 @@ def attach(path: Path, fields: dict[str, Yaml], prose: str) -> None:
 
     The statement's references, families, related lattices and prose join the
     card. Every other field it states must agree with the card's value, which a
-    field the card lacks takes. Its name, TeX name and aliases stay out of the
+    field the card lacks takes, and an empty list states nothing. Its name, TeX name and aliases stay out of the
     card: a source's name for an entry is not always a name of the lattice the
     entry's Gram tensor states, and the prose records it.
     """
     document = corpus.read_card(path)
     held = corpus.front_matter(document)
     for key, value in fields.items():
-        if key in _IDENTITY:
+        if key in _IDENTITY or value in _UNSTATED:
             continue
         if key in _GATHERED:
             assert isinstance(value, list)
@@ -137,14 +137,16 @@ def attach(path: Path, fields: dict[str, Yaml], prose: str) -> None:
             block = held.get(key)
             merged = dict(block) if isinstance(block, dict) else {}
             for field, field_value in value.items():
-                assert merged.get(field) in (None, field_value), f"{path}: {key}.{field} is {merged[field]}, the second statement {field_value}"
+                if field_value in _UNSTATED:
+                    continue
+                assert merged.get(field) in (*_UNSTATED, field_value), f"{path}: {key}.{field} is {merged[field]}, the second statement {field_value}"
                 merged[field] = field_value
             held[key] = merged
             continue
-        assert held.get(key) in (None, value), f"{path}: {key} is {held[key]}, the second statement {value}"
+        assert held.get(key) in (*_UNSTATED, value), f"{path}: {key} is {held[key]}, the second statement {value}"
         held[key] = value
     text = document.content.strip()
-    path.write_text(records.record_text(held, text if prose in text else f"{text}\n\n{prose}".strip()))
+    corpus.write_card(path, held, text if prose in text else f"{text}\n\n{prose}".strip())
 
 
 def run(root: Path, limit: int | None = None) -> tuple[int, int, tuple[str, ...]]:
@@ -157,7 +159,7 @@ def run(root: Path, limit: int | None = None) -> tuple[int, int, tuple[str, ...]
     paths = sorted(source_directory.glob("*.md"))
     if limit is not None:
         paths = paths[:limit]
-    index = corpus.gram_index(root)
+    tensors = corpus.tensors(root)
     seeded = 0
     attached = 0
     missing: list[str] = []
@@ -169,9 +171,9 @@ def run(root: Path, limit: int | None = None) -> tuple[int, int, tuple[str, ...]
             missing.append(f"{row.get('source')}:{row.get('id')}")
         else:
             gram = records.gram_tensor(fields["gram_tensor"])
-            held = index.get(corpus.gram_key(gram))
+            held = tensors.tags(gram)
             if held:
-                attach(root / "lattices" / f"{held[0]}.md", fields, prose)
+                attach(corpus.card_path(root, held[0]), fields, prose)
                 path.unlink()
                 attached += 1
                 continue
@@ -182,7 +184,6 @@ def run(root: Path, limit: int | None = None) -> tuple[int, int, tuple[str, ...]
             path.rename(destination)
         destination.write_text(records.record_text(fields, prose))
         if "gram_tensor" in fields:
-            corpus.append_index(root, path.stem, records.gram_tensor(fields["gram_tensor"]))
-            index[corpus.gram_key(records.gram_tensor(fields["gram_tensor"]))] = [path.stem]
+            tensors.append(path.stem, records.gram_tensor(fields["gram_tensor"]))
         seeded += 1
     return seeded, attached, tuple(missing)
