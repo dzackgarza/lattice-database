@@ -46,13 +46,6 @@ integral:
 indefinite:
   isotropic: true
 morphisms: []
-related:
-- tag: '0001'
-  relation: This presentation is obtained by orthogonal sum of 0001, 0001, 3ID1, 3ID3.
-- tag: 3ID1
-  relation: This presentation is obtained by orthogonal sum of 0001, 0001, 3ID1, 3ID3.
-- tag: 3ID3
-  relation: This presentation is obtained by orthogonal sum of 0001, 0001, 3ID1, 3ID3.
 ---
 
 The selected Gram tensor is obtained by orthogonal sum of 0001, 0001, 3ID1, 3ID3.

@@ -4,8 +4,9 @@ A database of lattices and the mathematical knowledge accumulated about them.
 A *lattice* here is a free module $L$ of finite rank over $\mathbb{Z}$ with a symmetric bilinear form $b \colon L \times L \to \mathbb{Q}$.
 The form can be definite, indefinite or degenerate, and its values need not be integers.
 
-Each lattice has one Markdown file, `lattices/<TAG>.md`. The YAML front matter of the file is the record of the lattice; the body is prose about it.
-The build reads the cards, writes one page for each lattice, and writes one table, with one row per record, that the database page filters, sorts and exports.
+Each lattice has one record. The record of a lattice about which something particular is stored is a Markdown file, the *card* `lattices/<TAG>.md`: its YAML front matter is the record, and its body is prose about the lattice.
+A lattice that is only an orthogonal sum of standard lattices has no file. It is a member of a family in `lattice-families/`, which states the summands and the rule once, and its record is generated from them ("Families of orthogonal sums" below).
+The build reads the records, writes one page for each lattice, and writes one table, with one row per record, that the database page filters, sorts and exports.
 
 The cards are the durable store of computations: invariants, identifications, relations
 and maps. A lattice's Gram tensor supplies the input for further computations owned by
@@ -25,14 +26,14 @@ The site is served locally at <http://lattice-database.localhost/>, and publishe
 
 | Path | Contents |
 | --- | --- |
-| `lattices/<TAG>.md` | One record and its prose for each lattice |
+| `lattices/<TAG>.md` | The record and the prose of one lattice |
 | `geometric-objects/<slug>.md` | One locally ringed geometric space, its specialized data and cited prose |
 | `geometric-families/<slug>.md` | One parameterized geometric family and its cited prose |
 | `graphs/<slug>.md` | One weighted graph with stored classification labels and cited prose |
 | `lie-groups/<slug>.md` | One Lie group as its own mathematical object; real orthogonal groups use canonical cards `o-p-q` with `p <= q` |
 | `arithmetic-groups/<slug>.md` | One arithmetic subgroup attached to a lattice, with its ambient Lie group and parent arithmetic group when applicable |
 | `genera/` | Genus records with representative isometry classes and mass |
-| `lattice-families/<slug>.md` | One infinite parameterized family of lattices whose Gram matrix is a function of one integer parameter, with rank, signature and cited prose |
+| `lattice-families/<slug>.md` | One infinite parameterized family of lattices whose Gram matrix is a function of one integer parameter, with rank, signature and cited prose; or one family of the orthogonal sums of a list of lattices, with the permanent tags of its members |
 | `lattice-polytopes/`, `toric-varieties/` | Based lattice polytopes, polar duals and normal-fan toric varieties |
 | `geometric-maps/`, `moduli-problems/` | Geometric maps, fibrations and specified moduli problems |
 | `integral-local-systems/`, `picard-fuchs-operators/` | Integral monodromy and period operators with geometric realizations |
@@ -146,7 +147,8 @@ These records remain distinct from the lattice, geometric object and geometric f
 | --- | --- |
 | `arithmetic-groups/<slug>.md` | One stored arithmetic subgroup $\Gamma\leq O(L)$, including standard subgroups (`O`, `SO`, `O+`, `SO+`, `Otilde`, `SOtilde`, `Otilde+`, `SOtilde+`) or named subgroups such as $\Gamma_{\mathrm{En},2}$. Its generators name self-isometries stored on the lattice card, and `index_in_orthogonal_group` is its index in $O(L)$; `latticedb certify` computes both for a card that states a `standard_name`, and a source-stated value is certified by its citation. It may also state relators, abstract structure, order, parent, a stabilized object, a hyperbolic chamber, orbit representatives, and the counts `line_orbits`, `plane_orbits` and `flag_orbits` of its orbits of primitive isotropic lines, of primitive isotropic planes and of isotropic flags (a flag count requires both counts it joins). |
 | `genera/` | Signature, determinant, parity, genus symbol, representative lattice tags, class number, completeness and rational mass. For a complete list with known group orders, verification asks the preamble to compare the mass with $\sum 1/|O(L_i)|$. |
-| `lattice-families/` | Parameter name and minimum, rank, signature, and `gram_template`, the family's Gram matrix as a function of the parameter, whose entries are integers or integer arithmetic in the parameter; the schema checks only the syntax of those entries and the shape and symmetry of the matrix. Mathematical claims about the resulting family belong to a preamble-owned family construction, not to lattice-db. |
+| `lattice-families/`, one parameter | Parameter name and minimum, rank, signature, and `gram_template`, the family's Gram matrix as a function of the parameter, whose entries are integers or integer arithmetic in the parameter; the schema checks only the syntax of those entries and the shape and symmetry of the matrix. Mathematical claims about the resulting family belong to a preamble-owned family construction, not to lattice-db. |
+| `lattice-families/`, orthogonal sums | The blocks, the bounds and the permanent tags of the members ("Families of orthogonal sums" below) |
 | `lattice-polytopes/` | Vertices in a based free abelian group, ambient rank, source identifier, reflexivity, polar dual, and optional Delaunay sphere tied to a quadratic lattice. A toric ambient lattice is not the quadratic lattice of a lattice record. |
 | `toric-varieties/` | A polytope and its normal fan, with optional subdivision rays. |
 | `geometric-maps/` | Source and target geometric records; a fibration also names its generic fiber and can state its singular locus. |
@@ -382,12 +384,31 @@ A root is a row of integers: its coordinates in the basis $e_1, \dots, e_n$ of t
 The page of the lattice writes it as $\sum_i c_i e_i$, and states the orthogonal decomposition of $L$ that the basis gives.
 A record that is not definite and has no `root_span` block is not decided, and its page says so.
 
+## Families of orthogonal sums
+
+`lattice-families/standard-sums.md` holds the orthogonal sums of the known untwisted indecomposable integral lattices and their scales `1`, `-1`, `2`, `-2`.
+
+| Field | Meaning |
+| --- | --- |
+| `blocks` | The tags of the summands, in the order in which every sum lists them. Each block has a card |
+| `minimum_length`, `maximum_length` | The least and the greatest number of summands, with repetition; no `maximum_length` means no bound |
+| `maximum_rank` | The greatest rank of a member |
+| `tags` | Runs `[first tag, count]`: the permanent tags of the members, in the order of the members |
+| `cards` | The tags of the members that have a card, because something more than the sum is stored about them |
+
+A member is a nondecreasing sequence of positions in `blocks`. The members are in lexicographic order, a sequence before its extensions, so the rule and the runs give the tag of every member and the member of every tag without a list of either.
+`corpus.read_card` gives the record of a member without a card in the form of a card: the Gram tensor is the orthogonal sum, and the relations to its summands and the inclusion of each summand come from the same rule. Search, verification, certification and the site read members and cards alike.
+A command that stores a value of a member, such as `certify`, writes the card `lattices/<TAG>.md` with the generated record and the new value. The family still gives its tag. A card that Git tracks and the worktree lacks is an error, never a generated record.
+
+`latticedb member standard-sums 0002=3 0012=1` prints the member with three copies of `0002` and one of `0012`: its blocks, its Gram tensor and its permanent tag. Without blocks the command lists members, from `--from`, at most `--count` of them, and with `--containing TAG` only those that contain a block.
+
 ## Tags
 
-A tag is at least four characters from `0-9` and `A-Z`. Tags continue in base 36 past `ZZZZ`; the file name is the tag.
+A tag is at least four characters from `0-9` and `A-Z`. Tags continue in base 36 past `ZZZZ`; the name of a card is its tag.
 A tag is permanent: it never moves to another lattice, and a record is never renumbered.
 When a record leaves the corpus, its tag goes to `retired-tags.yaml` with the lattice that was there and why it is not a record.
-Verification reports a reused tag.
+When the lattice of a retired tag is stated by another record, the entry ends with `its Gram tensor is stated by lattice card <TAG>`, and the site keeps a page at the retired address with a link to that record.
+Verification reports a reused tag, and an entry that names an absent record.
 The address of a lattice is `tag/<TAG>.html`.
 
 ## Workflows
@@ -401,10 +422,11 @@ A row of `integral.primitive_orbits` is certified the same way by `genus.cite_or
 **Author:** Write or edit `lattices/<TAG>.md` for a lattice without a stored source row.
 The tag names its permanent page.
 State only data and claims that the card can support.
-`just populate-standard-sums` authors canonical unordered sums of the preamble's known untwisted
+`just populate-standard-sums` authors a card for each of the preamble's known untwisted
 indecomposable integral specimens and their scales `1`, `-1`, `2`, `-2`, up to rank 10 and
-form content 2 by default. It joins an existing exact Gram tensor, records construction
-relations in both directions, and resumes safely by checking the stored Gram index.
+form content 2 by default, and one family record for all their canonical unordered sums. It
+writes no card for a sum, and a second run with the same bounds changes nothing. A family states
+one fixed rule: other bounds or other specimens give a new family, whose members have no tags.
 `just populate-construction-prefix --max-expressions N` takes the first `N` expressions
 from the preamble's unbounded construction enumeration. Its seed family is the same
 known property-category family. Eligible twists, sums, tensor products and proper
@@ -435,7 +457,7 @@ certificate makes the stored result reusable in subsequent certification runs.
 
 A consumer that needs one card's values certifies that card alone: `latticedb certify --tag 6JRR --minutes 30`, or from the checkout `just certify --tag 6JRR --minutes 30`, which runs the same command with the research preamble on `PYTHONPATH` and the repository's Sage Python.
 Run it from the checkout that holds `lattices/` and `certificates/`, repeat `--tag` to name several cards, and leave `--tag` off only for the CI phase, which takes the whole corpus and divides it with `--shard i/n`.
-It writes the card `lattices/<TAG>.md`, whose computed fields are replaced and whose `certifications` gain one entry per completed value, `certificates/<group>.yaml` with each certificate's hash and provenance, and `failures.yaml` for a computation whose worker died; a computation still running when `--minutes` ends stays in `exceeded.yaml` and certifies nothing.
+It writes the card `lattices/<TAG>.md`, which a member of a family of sums gains with its first value, and whose computed fields are replaced and whose `certifications` gain one entry per completed value, `certificates/<group>.yaml` with each certificate's hash and provenance, and `failures.yaml` for a computation whose worker died; a computation still running when `--minutes` ends stays in `exceeded.yaml` and certifies nothing.
 It prints each card's stored values as it stores them and exits 0 unless a worker failed on an error.
 A preamble call that raises, or an owner value the database rejects (`_rational`, #4), ends that Sage worker and not the run: its input and stderr go to `failures.yaml`, every value completed before the raise is stored and certified, and the command then exits non-zero with `ChildProcessError: <path>/sage_genus.py failed on <TAG> (exit status 1)` and the worker's traceback on stderr, which quarantines that computation until `retry-computation` releases it.
 A worker that the run itself ended is not such an error. When the machine runs out of memory, or a signal kills the worker, the card is left as it was, the computation's cost is logged in `exceeded.yaml` with the memory the worker held and the floor the run was keeping (`peak_bytes`, `limit_bytes`) or with the signal, and the command continues with the rest of its queue and still exits 0.
@@ -694,7 +716,7 @@ The `justfile` calls it.
 | `just seed` | Convert stored source rows into permanent lattice cards |
 | `just regular-ternaries` | Seed the regular and spinor regular ternary forms as cards whose `definite.regular` or `definite.spinor_regular` is certified by citation |
 | `just new ...` | Author a lattice card from a Gram tensor and supplied fields |
-| `just populate-standard-sums ...` | Author canonical sums of known untwisted indecomposable lattices and small twists |
+| `just populate-standard-sums ...` | Author the small twists of known untwisted indecomposable lattices and one family record of their canonical sums |
 | `just populate-standard-products ...` | Author ordered tensor products of those twists and their proper integral overlattices |
 | `just populate-overlattices ...` | Author proper integral overlattices of selected existing cards |
 | `just populate-construction-prefix ...` | Store a chosen prefix of the preamble's unbounded construction enumeration |
@@ -703,7 +725,7 @@ The `justfile` calls it.
 | `just certify ...` | CI orchestration: store preamble-returned uncertified scopes and attach certificate hashes |
 | `just verify` | Report stored-card inconsistencies, using preamble-owned mathematics where required |
 | `just duplicates` | List the tags that share a Gram tensor |
-| `just deduplicate` | Merge each card into the earliest card that states its Gram tensor and retire its tag |
+| `just deduplicate` | Join each record into the earliest record of its Gram tensor, with its values, certificates, names, citations, morphisms and prose, and retire its tag |
 | `just build` | Render every lattice card into `_site/` |
 | `just deploy` | Build, link `_site/` to `/var/www/static-sites/lattice-database`, and check that nginx serves it |
 | `just tag` | Print the tag for the next new record |
