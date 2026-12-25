@@ -17838,55 +17838,6 @@
     database_revision: 59c3187daf4e5b73b0c5b664d8d3d1e1d8eebc9d
     research_revision: 06cc28e5a7007acbd54b70033956b319e4ddf562
   notes: []
-4KIU integral.primitive_orbits[SO+]:
-  disposition: open
-  attempts:
-  - hash: b73f4bf7637bc47a9d9068dfa87d9768e33ec48127aa65f91c59d69e2e7a0386
-    gram_tensor:
-    - - 1
-      - 0
-      - 0
-      - 0
-      - 0
-      - 0
-    - - 0
-      - -2
-      - 0
-      - 0
-      - 0
-      - 0
-    - - 0
-      - 0
-      - 0
-      - -1
-      - 0
-      - 0
-    - - 0
-      - 0
-      - -1
-      - 0
-      - 0
-      - 0
-    - - 0
-      - 0
-      - 0
-      - 0
-      - 0
-      - -1
-    - - 0
-      - 0
-      - 0
-      - 0
-      - -1
-      - 0
-    reason: worker or runner lost (recovered from exceeded.yaml)
-    stderr: ''
-    seconds: 1209.0
-    recorded_at: 2026-12-25 17:47:12.137680+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51820311868/attempts/1
-    database_revision: 4eff392b21a3b7757310efa57b2d86dce7d5cabc
-    research_revision: a2bb7d73dc7aee3614da3d8d7efc49fbca73c8d2
-  notes: []
 5EXX integral.discriminant_form:
   disposition: open
   attempts:
