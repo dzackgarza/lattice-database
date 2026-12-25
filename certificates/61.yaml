@@ -20749,6 +20749,9 @@
 1NHP definite.automorphism_group_order:
   hash: d09b937c4ae1620c945baa7dc05ad637eb6c4dc9f3e0a7787c232249b03f6071
   by: research preamble
+1NHP definite.genus_mass:
+  hash: ae41de41eb2557fe041bae4ffccf5d817976f40cfe5936c0ba61991cc8cfda3f
+  by: research preamble
 1NHP definite.genus_theta_series:
   hash: 066f78f10b5ebbf5f38bbb954363f40ad35f55cfbfa2fb9cb77fffb816ad7c8b
   by: research preamble
@@ -20766,6 +20769,12 @@
   by: research preamble
 1NHP integral.anisotropic_primes:
   hash: 46e6dd024579c145448cc390588b9fe1c3657271b79d1780427307b2690f71af
+  by: research preamble
+1NHP integral.discriminant_form:
+  hash: 356e21dd146690bda76a7fff0e2c3b78f271a4e04a341adf4f2c89da18158bea
+  by: research preamble
+1NHP integral.discriminant_orbits:
+  hash: 8a12844cfe3d2ff1b60fe9ab640a3cdc4a85310178988875e85c1402469e0497
   by: research preamble
 1NHP integral.discriminant_sequence:
   hash: 811776e03986915ea372543a981aaa4beed181fb2d5d1ade1b98c8b8adc9d90f
@@ -36406,6 +36415,9 @@
 567H form.integer_valued:
   hash: 49e6514870ea778845a479e7622c5924bf2dc4bb5a94334c9027d2ace159ffb2
   by: research preamble
+567H integral.anisotropic_primes:
+  hash: 70f90b86af7480d09e46caaef8fde8df475c9dd6393b2a3ee59473e5c7c2dd52
+  by: research preamble
 567H integral.elementary_primes:
   hash: 180327f488556287b28deb03acb5abf9840b598bc2c044a79d3801b7438f5d88
   by: research preamble
@@ -36417,6 +36429,15 @@
   by: research preamble
 567H integral.hyperbolic_index:
   hash: 6b8f9cbe459261f0421ebf2e5e6611c2ab9d35dca6568281e752e0206b6f7383
+  by: research preamble
+567H integral.local_densities:
+  hash: 7380bf8d91a79a442069c943f67b3d78966eb2ab6e298df0175e343e1a750e64
+  by: research preamble
+567H integral.local_representations:
+  hash: 6d907c48baa5bd9c9a8036bdb093a7793cbe04ef98c74f1030cb65534de25061
+  by: research preamble
+567H integral.modular_scale:
+  hash: 0956fe7907f8dfa183469b2c2530353b2f4158ff6ce2cf57af88c1e498bbe341
   by: research preamble
 567H integral.overlattice_count:
   hash: 844cc41d654e803bd15d839d33058183ac68052ca19308769b28a12635249fa8
@@ -36511,6 +36532,9 @@
 62BE definite.automorphism_group_order:
   hash: 502486b89851c46921394cc63055f0eb82973683329750146c8db5d5093a02b4
   by: research preamble
+62BE definite.genus_mass:
+  hash: f071c0944f1b61393f91c7a566dd277704de26a9775f52ebb8b00649e68993ac
+  by: research preamble
 62BE definite.genus_theta_series:
   hash: c770ede2d258229e6518a676d921d924a3a2925d94a8702baf99ff41af62e1aa
   by: research preamble
@@ -36531,6 +36555,9 @@
   by: research preamble
 62BE integral.discriminant_form:
   hash: c29c50bddca180043b6b2f9a91188af360616b942aa79d2ed6e31148c2e9e396
+  by: research preamble
+62BE integral.discriminant_orbits:
+  hash: b041e6c574cfe2a02e06df51a061dd8f8f678096af33807fd5333bbe3e9376d1
   by: research preamble
 62BE integral.discriminant_sequence:
   hash: 83aa7bc3a5a388ca7dc2e41ac9774f9decbf9d03f1908e72bf42a399d0ee5590

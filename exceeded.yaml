@@ -28028,6 +28028,10 @@
 5WNU definite.automorphism_group_order:
   hash: 591637c9300eb724b289836409ca4956b043f52c0408736a7252b04e476dd4fc
   seconds: 18719
+5WRJ integral.primitive_orbits[O+]:
+  hash: ce26e392cb2fa7ae00349087a0cbeae6f70778ec4a661e7ec46fc9840c4c9f95
+  seconds: 136
+  lost: true
 5WWI definite.automorphism_group_generator_morphisms:
   hash: 3950ec105d0830b3d441ca52b21d260d67764208acca2cfd856b3d49444dca59
   seconds: 62

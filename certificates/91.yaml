@@ -34819,6 +34819,9 @@
 6GYD definite.automorphism_group_order:
   hash: 8c0e3c2986344cf0b5371cb03e7f37151f13869d32e4e4c237a3f77f241e1f20
   by: research preamble
+6GYD definite.genus_mass:
+  hash: 7abd8370e48dd02c38a5d590fed3ac59e1fb1dbbc9ae15b44f4fd5955afcca1e
+  by: research preamble
 6GYD definite.genus_theta_series:
   hash: 41c2b42deb413e84aa360805e05d3e0798f85c305031f9e5f2f3f38a4b13c3d3
   by: research preamble
@@ -34839,6 +34842,9 @@
   by: research preamble
 6GYD integral.discriminant_form:
   hash: 8946555a11c05816ba750890dfd8173ad670b21d7c4b3aa50d26b1b3651a4fec
+  by: research preamble
+6GYD integral.discriminant_orbits:
+  hash: e2618c1653eddb1654be96ef0b8a1e3ab995c42dd4acfe075739d031fdbaf8e7
   by: research preamble
 6GYD integral.discriminant_sequence:
   hash: 20d63f49141abf820518fa66a0eab4a908339f96d7800a418bb8a3e3ec0672cc

@@ -33430,6 +33430,9 @@
 44GE form.integer_valued:
   hash: f78ecb3fada95af6a2e40814ad3370135dab373702fb0fbc6672c2824b2a0db7
   by: research preamble
+44GE integral.anisotropic_primes:
+  hash: 18d7ac5b0bdbdbb6954bd911efa744804c1af5b03146b5a0ed572e9c6539aa2d
+  by: research preamble
 44GE integral.elementary_primes:
   hash: f682a56508ea0d615eb437f88e7b6d7c36678e90c8772b3a19e20dd486cf81d2
   by: research preamble
@@ -33442,8 +33445,20 @@
 44GE integral.hyperbolic_index:
   hash: c1861123e48922614ebf2b001373b94862beaf0ffc30b5a7392d8567e551bad8
   by: research preamble
+44GE integral.local_densities:
+  hash: 87bd659ea66c29344b4f280cb83eca1c44cfd9ec49d54d0c33144ede5268a5fe
+  by: research preamble
+44GE integral.local_representations:
+  hash: d7aeb31713500d8f844b54af9322429851b56cf9c31cb2044f7ae5e2543f2ddd
+  by: research preamble
+44GE integral.modular_scale:
+  hash: b955a0784621f6e11c986a020887e0f6da987ee689b0955c05be7098de40ee06
+  by: research preamble
 44GE integral.overlattice_count:
   hash: 2c648b38e6147c324100e0b34b4ff6793cc174bd3a9b5c53082079ce0124c686
+  by: research preamble
+44GE integral.primitive_orbits:
+  hash: 92e9215c3629b2e4f9a5f8fe93c4420181bba3f4b4bb9202b9773c4c23dc1e32
   by: research preamble
 44GE integral.spinor_genera:
   hash: 464eb42c7a539fb146676a73dc00f5e53fb6cdd609b0bb70aec2df2c42e97a44

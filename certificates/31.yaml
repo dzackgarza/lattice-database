@@ -35614,6 +35614,9 @@
 3OZ9 form.integer_valued:
   hash: b33a8addac61b0056a1d7e31b9780112e6b751b86685af5fdb991cf5e8d69a1e
   by: research preamble
+3OZ9 integral.anisotropic_primes:
+  hash: e60ac78720f7c92a7b0a384a7b9a93d18722ac67f8ab0fae6c5d31505d6e7a7b
+  by: research preamble
 3OZ9 integral.elementary_primes:
   hash: 9543cbac456e76d8af8a8f8b9e0e6c5ae755e8b4bbc1e15f58396b6b3b3c6cf2
   by: research preamble
@@ -35622,6 +35625,15 @@
   by: research preamble
 3OZ9 integral.genus_symbol:
   hash: 5c6cc45749ee7bae5ee25ec114762584d137be53169a3013ba2bfe5eafe76fca
+  by: research preamble
+3OZ9 integral.local_densities:
+  hash: 0e0b858216f067202cf62973e5bf80c72322fa466a2a91e13e7165d79ae55879
+  by: research preamble
+3OZ9 integral.local_representations:
+  hash: f02d9d1c2873e1a7309b35a45b94659054ab163c914632c8f02a680be0b4ad72
+  by: research preamble
+3OZ9 integral.modular_scale:
+  hash: 9f590d860c87c9a050fdc7c7a3e40c490cd91b97f4b0bf195d5618460d588659
   by: research preamble
 3OZ9 integral.overlattice_count:
   hash: c15049172cb9f15edd8e96e16cc9b45e7543fa15b5a8b8da9ff5ff4672c1608b
