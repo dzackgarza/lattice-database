@@ -27504,7 +27504,7 @@
   lost: true
 3LAP integral.primitive_orbits[SOtilde+]:
   hash: 3e95cd5e096861a25fc8d641e3b3dfe148ae9c3b0ebf5046bda74ef2dc547a96
-  seconds: 12519
+  seconds: 14333
   lost: true
 3LAP integral.primitive_orbits[SOtilde]:
   hash: 6c299984f67094cd521202aafd484fe91f8605df5d90545f8798f8d60190d16e
@@ -28026,12 +28026,12 @@
   hash: d0131d4e2aeb71029d2c754e2725187bf742bb15164bcafeec9a0929d05a2df1
   seconds: 15504
   lost: true
-5U7O automorphisms.automorphism_group_generator_morphisms:
-  hash: 73b391b7f9a5daa914ccb48828606edf737b14d488fb9322b0085a3cf3addff7
-  seconds: 18267
-5U7O automorphisms.automorphism_group_order:
-  hash: b0e8263fb68d1831613b8dc398fb3d4ed7d071aaddbe7d6002db474b107c156f
-  seconds: 18302
+5URB automorphisms.automorphism_group_generator_morphisms:
+  hash: 5a25dd57412acdfe7fcf545a86b17a16137dec5251ad54d6ae315535138270b5
+  seconds: 17556
+5URB automorphisms.automorphism_group_order:
+  hash: cd95996eeb8ed06a6559ef2c7213f7313b881e232350d7363f68e13b7edfde26
+  seconds: 17556
 5UXL definite.automorphism_group_generator_morphisms:
   hash: 9c3b410051e2e6a545ea38f8b59b15655e4f05fbcfdef0c20b500a27d342cbd3
   seconds: 19422
