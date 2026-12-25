@@ -8483,6 +8483,44 @@
     database_revision: 14217be0b06293a263cc14a64e7b56183f0f56ab
     research_revision: 5a7ea9fbadef1e55d89ff044f2ddb2f9182571d8
   notes: []
+5H0Q integral.primitive_orbits[O+]:
+  disposition: open
+  attempts:
+  - hash: 7784afe4f26f7d995591b693d61db1f763392f89bb28f4861a170ff9bb7129b9
+    gram_tensor:
+    - - -1
+      - 0
+      - 0
+      - 0
+      - 0
+    - - 0
+      - 2
+      - -1
+      - 0
+      - 0
+    - - 0
+      - -1
+      - 2
+      - 0
+      - 0
+    - - 0
+      - 0
+      - 0
+      - -4
+      - 6
+    - - 0
+      - 0
+      - 0
+      - 6
+      - -12
+    reason: worker or runner lost (recovered from exceeded.yaml)
+    stderr: ''
+    seconds: 1546.0
+    recorded_at: 2026-12-25 17:48:15.299316+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51820311868/attempts/1
+    database_revision: 4eff392b21a3b7757310efa57b2d86dce7d5cabc
+    research_revision: a2bb7d73dc7aee3614da3d8d7efc49fbca73c8d2
+  notes: []
 5H0Q integral.primitive_orbits[O]:
   disposition: open
   attempts:
