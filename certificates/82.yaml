@@ -29776,8 +29776,14 @@
 2WHU definite.genus_theta_series:
   hash: 508c2891d76fe0b455fa57f4bc03a49bb2cd84a99dbf6609c5463f0a9d87cad0
   by: research preamble
+2WHU definite.regular:
+  hash: 136f16c778f4ff02bae8cb0ef5fd25919e6750152f9712411955150ab31a322b
+  by: research preamble
 2WHU definite.siegel_eisenstein_coefficients:
   hash: 48f5dd5a8f9afe4e291961c12a4fc0e9d6ad73b8779908ef838a3475c78d0539
+  by: research preamble
+2WHU definite.spinor_regular:
+  hash: cfaa19cfb654b0f8aa88b0a6d91b0f6ea5fcb06376757088160eb56d1c462d0a
   by: research preamble
 2WHU definite.theta_series_cuspidal_component:
   hash: 117dbb1576332d4df9a011a937f334fcb63b2567eea9331a252863c7635a324a

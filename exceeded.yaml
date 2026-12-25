@@ -7677,10 +7677,6 @@
   hash: 25dc7e6837359735c7497c6227abe77a249a8ec750ce63aab81ff0629bc6d882
   seconds: 29
   lost: true
-2VUL definite.regular:
-  hash: a701d30a09f9ef58356ceb177a4ecace53e5378035f6bb926d1265500afa25f4
-  seconds: 0
-  lost: true
 2W1T integral.discriminant_form:
   hash: 95140a4d13a7fa7f59e3bcfb93402723d9b28865385be82cfc6f73ef7a84bd99
   seconds: 25
@@ -7692,6 +7688,10 @@
 2WH0 integral.discriminant_form:
   hash: 2ee166c2ea6a8e53ee2338e0f2385c573e9dd9d216bb9f410d5289d1135852e1
   seconds: 18
+  lost: true
+2WJ7 definite.regular:
+  hash: dfa7c8bf6ea2d9273e31ee6863fde087ac214691394151e43afdd88827dea06f
+  seconds: 0
   lost: true
 2WSM integral.discriminant_form:
   hash: 6fd7495732abdd539e182a1c0e0588d087fc236a37ccfa45b73193fddf019aa7

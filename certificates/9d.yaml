@@ -25450,8 +25450,14 @@
 2VX6 definite.genus_theta_series:
   hash: 3a90cc34d57e8b6501b1f69a48da68b325bc3763e9260e4721fcba6a070c9123
   by: research preamble
+2VX6 definite.regular:
+  hash: dc620eee832b6cf93d2f279871d3c94c154e64f463278091099fb5f0c4ca38bb
+  by: research preamble
 2VX6 definite.siegel_eisenstein_coefficients:
   hash: 425bba1cee340563fead2b5632dd5b9b82c07734365da417db6661ace2adfa84
+  by: research preamble
+2VX6 definite.spinor_regular:
+  hash: 03d31938600438f2cd8321892420084af74bdb961dd1a7ccdcacb2d63e66d111
   by: research preamble
 2VX6 definite.theta_series_cuspidal_component:
   hash: 1925e806f01060df790f0a5bade5101e00839a76c1bdd28e46d627f272a8aee9

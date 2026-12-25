@@ -26305,8 +26305,14 @@
 2WGD definite.genus_theta_series:
   hash: f832587dc95ae5b894635b14940c44f98626088f8e131b3f8273552af3b2948a
   by: research preamble
+2WGD definite.regular:
+  hash: 73170d30095cb47bf71cce0d9a582a14a70cc476e4429a368d410e349dd33175
+  by: research preamble
 2WGD definite.siegel_eisenstein_coefficients:
   hash: 5e07794c345104e8d2d1ec4c6e96baf6c201c6d27d8ea0e1a20c4ab5549dad35
+  by: research preamble
+2WGD definite.spinor_regular:
+  hash: 8d1d77be14d78af30a553d1d36022a2c2a6e9a2e2a1a6a01655ba52b7cec7188
   by: research preamble
 2WGD definite.theta_series_cuspidal_component:
   hash: 1cda6a37574662a9c37b764c58b8118903e3f6cb47b7221d26de7b2707e36583
