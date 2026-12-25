@@ -31004,6 +31004,9 @@
 4Y5R form.integer_valued:
   hash: bf9c15087f0b4b3e8ef035f8ef096c8878c48320f82c9745d37564a31d19ef2b
   by: research preamble
+4Y5R integral.anisotropic_primes:
+  hash: f1dd1e3d544f1b7e67a76dc2d41e5af6d76e9c0f8cc83b528776893e5ffef634
+  by: research preamble
 4Y5R integral.elementary_primes:
   hash: d4120a7b8d63e98e7ea8defd9f52248da70fcf41f981bedbfa94b41db92d49cb
   by: research preamble
@@ -31012,6 +31015,15 @@
   by: research preamble
 4Y5R integral.genus_symbol:
   hash: d3a7738034462298ec80d61a05a7902a1c751845df65a42f0669ffa840631fad
+  by: research preamble
+4Y5R integral.local_densities:
+  hash: 1f1b735b9b28bd6476f2d7d00fb86413d11c5a61716f7b29be4f8eafa6e01758
+  by: research preamble
+4Y5R integral.local_representations:
+  hash: adf31021b3f227d24ed572629852c4430790cec4da58302007ac561ca127058a
+  by: research preamble
+4Y5R integral.modular_scale:
+  hash: ff6446569bd15c141ce0f61d94bdd85392f1d297066efc7321edb12ee3fb958b
   by: research preamble
 4Y5R integral.overlattice_count:
   hash: 97ed07c503953bfd7f2f17135c5aaca2329dba5831d972e38f1cb9fd394570fd

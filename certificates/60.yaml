@@ -31522,6 +31522,15 @@
 5ISH form.integer_valued:
   hash: c69fafe02d1bb211fc7df782b3d206cda2e440cf8542cc3f5fb23831fbe19a4f
   by: research preamble
+5ISH integral.anisotropic_primes:
+  hash: 41bdc2ed2f6adc19ca1d3a7878288dd04b5c22a0322143fbd1445ccbd54a7863
+  by: research preamble
+5ISH integral.discriminant_form:
+  hash: 57ca6043b5859286fda27c7d0a53a301ee03afe638f6251b7867ec7199ade1e6
+  by: research preamble
+5ISH integral.discriminant_orbits:
+  hash: 1bc01822400268d98b30fa7265fa2a1b05ed8d211ca19f200de6fac467e5f5d6
+  by: research preamble
 5ISH integral.elementary_primes:
   hash: 5548e75534b899b8f6455025ef22ca4f8d087fbd81ddf396ea71366363223e1c
   by: research preamble
@@ -31534,8 +31543,20 @@
 5ISH integral.hyperbolic_index:
   hash: cdeb35c3e0b01601230acff22de0216e0207b817809635bea4a6523e69822846
   by: research preamble
+5ISH integral.local_densities:
+  hash: 3d327d095a1adf2f061d6d48ee18f1886cf871b34d3c166bbeef411e37115004
+  by: research preamble
+5ISH integral.local_representations:
+  hash: 3d2e050b8e4a27c9be68cacfc9cf84a572aeefa6a0b7294d9b3c7dd24a15cac6
+  by: research preamble
+5ISH integral.modular_scale:
+  hash: 98b2ea5c4607f82093ebd855e4b6b24039f75591a8f46ab4270ee4ec998b57de
+  by: research preamble
 5ISH integral.overlattice_count:
   hash: 40f9be36ca280c1dc2903052a6ca496f9e0cb5ad02ef064a734575782b766288
+  by: research preamble
+5ISH integral.primitive_orbits:
+  hash: f6e6357e680b0e5431277af2a222e4bd609cdfed847a8f30e0c3b48ed963f94a
   by: research preamble
 5ISH integral.spinor_genera:
   hash: 150420d6a4daf3f4527da5802a386b2222a4e53f6f0aa8d536e42d7fcb662581

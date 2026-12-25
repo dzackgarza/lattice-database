@@ -19747,6 +19747,9 @@
 1NIE definite.automorphism_group_order:
   hash: 3014e4f83c88ce640ed4ba46b1fae772823ce9808fa0253f3f2f19a0c20a1d17
   by: research preamble
+1NIE definite.genus_mass:
+  hash: b97ddf9a95e055695dc87327ee6723bb04ef4627b8aa9f9ccb546dd14e7a9489
+  by: research preamble
 1NIE definite.genus_theta_series:
   hash: a9b0582a14263383697840ecd6e8b11bdfce56b13b9ad507c25a48aafac11c45
   by: research preamble
@@ -19764,6 +19767,12 @@
   by: research preamble
 1NIE integral.anisotropic_primes:
   hash: ef71e593837754ae721aa25856e02560931ce807ba340b17a71414897e809239
+  by: research preamble
+1NIE integral.discriminant_form:
+  hash: c5099f1796593947adea6ebcea00f5e9d9ac4cfea98e6a762caba672a4d6ad3d
+  by: research preamble
+1NIE integral.discriminant_orbits:
+  hash: 29b7a3977675a37a92eb04a0311724b5f5ce3da793de7c4ab38d7232484efe1c
   by: research preamble
 1NIE integral.discriminant_sequence:
   hash: be70144c0057b75baaa2f6c424617bd26900c972fdb9beeff35a09455ab98055
