@@ -29995,6 +29995,9 @@
 3H15 definite.automorphism_group_order:
   hash: 4188b28bed9a16cde54b4fe982fa910e39b03c7521bfedccfacbec585cf135af
   by: research preamble
+3H15 definite.genus_mass:
+  hash: 88bcae826b5454106893b491c790353254afe5a25a2027f62cf0c35b7ce20471
+  by: research preamble
 3H15 definite.genus_theta_series:
   hash: 4876693b27c089a74bc2f15b0c5301d59005a8a7eb103d355604b75a936ef85e
   by: research preamble
@@ -30012,6 +30015,12 @@
   by: research preamble
 3H15 integral.anisotropic_primes:
   hash: 104f11dce7cb3f380581307df3522e1666593efdd00e81f25a356a0b911bf392
+  by: research preamble
+3H15 integral.discriminant_form:
+  hash: 25105c782b184674929d0c5259297a15b536675be262a35aa992462cfae1d606
+  by: research preamble
+3H15 integral.discriminant_orbits:
+  hash: 9f7858ddbaaa2559dea598294d1610e5bc5c7884bfa4658271092fcf55b07c6e
   by: research preamble
 3H15 integral.discriminant_sequence:
   hash: e2aa60e3ac12d6c0d7cd1766d1b90b8dced264f80f260c915dfb49b59a1c2bb9

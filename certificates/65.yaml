@@ -32119,6 +32119,9 @@
 5F8A form.integer_valued:
   hash: 2894013ca0278865d2f082df85ae41044d9e05402b4b51e92961f3def2868023
   by: research preamble
+5F8A integral.anisotropic_primes:
+  hash: 0c90a93a863f94b55a5ce6e0b564f581e6708dd4e1c7aa19506ab051897b6680
+  by: research preamble
 5F8A integral.elementary_primes:
   hash: 791b8df064049b61292ce3e02130f6cc848003193f703bb9d291fec6916f05b1
   by: research preamble
@@ -32131,8 +32134,20 @@
 5F8A integral.hyperbolic_index:
   hash: 581e37d8534d7a9ec9477a18ca23c8e29682aa783b997c799d711ec899e93825
   by: research preamble
+5F8A integral.local_densities:
+  hash: 09f48bac38ed404bdecd9562f4241fdeb2dd0e862634e045fdba3ac2c6830efc
+  by: research preamble
+5F8A integral.local_representations:
+  hash: 25d5b63404b5a87ae1cd9e03e9e1f4bd30bd8886fbd5a81433f753bbb331a67c
+  by: research preamble
+5F8A integral.modular_scale:
+  hash: 75c9bf20c2adb818d1c84d505ff5d87a59e996ab4bb0e1d87ad88dae395d26ac
+  by: research preamble
 5F8A integral.overlattice_count:
   hash: f72bc7071d7d2df2590dd35db23b9ee147cfde57ec051611234b8c8b4919fef8
+  by: research preamble
+5F8A integral.primitive_orbits:
+  hash: 96e60366fcacafce308465bc76b1d8190ac73f595f590db0891407a543049547
   by: research preamble
 5F8A integral.spinor_genera:
   hash: 251ebdef4fe8a3df6f51798c79693e78b5c050f66054021853a6b32d279af352

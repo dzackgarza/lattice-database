@@ -31684,6 +31684,9 @@
 5AEX form.integer_valued:
   hash: 8c1a19e95555bbfa21ccb3317b5f9db2b12326c5ea409360ac644fff434d0ed8
   by: research preamble
+5AEX integral.anisotropic_primes:
+  hash: 1163b452701e6531a2895f61b8097e0ece505175c51f37326866490014ae9afc
+  by: research preamble
 5AEX integral.elementary_primes:
   hash: b3d0de5ec953f1fd77b3bf84148e14d09c712652366e5b373245a1a49d13e0c3
   by: research preamble
@@ -31696,8 +31699,20 @@
 5AEX integral.hyperbolic_index:
   hash: 9cbbe772578c47f69aa3f310c71927f8610a33ea79b767981463d170af883fdf
   by: research preamble
+5AEX integral.local_densities:
+  hash: 23482b8e0720bd45ffbca4c2511393b615a2252d4e5857216ed499f09f18411b
+  by: research preamble
+5AEX integral.local_representations:
+  hash: 2ea4f2df26ab36ae686e40a2a09016533a40883f6d948d6f082430a3c36ea690
+  by: research preamble
+5AEX integral.modular_scale:
+  hash: 4f89f753b2cc4fc62e22db94ec89db89e9b658e541d92de4f1adf40334df2a69
+  by: research preamble
 5AEX integral.overlattice_count:
   hash: 7fd696b535836bdd2d971b176861f500be5ac1e9a66b02bc0a508ec5ef0c5be4
+  by: research preamble
+5AEX integral.primitive_orbits:
+  hash: e8e6b66f758cbc4a879c44509574add0a5edc52935d561db80daa627812a60fc
   by: research preamble
 5AEX integral.spinor_genera:
   hash: d35c023955c48e1d0a30b7ddf26506ea630a02801862e900bc786852e45898fb

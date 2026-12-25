@@ -30391,6 +30391,9 @@
 65DF definite.automorphism_group_order:
   hash: 627c7f7facb9aa4678fa34e325862ea1af8109d9d1db98bd6874e69d4881661d
   by: research preamble
+65DF definite.genus_mass:
+  hash: c392255606d409b062c1e9e47c4228c69cb09d400f80d5b9b42a2b6dcc60ac77
+  by: research preamble
 65DF definite.genus_theta_series:
   hash: 6b31312eb064a0e0e40bb4f9cf1d105774ce8dd7bd8a2acbb114e6f1280d41bf
   by: research preamble
@@ -30411,6 +30414,9 @@
   by: research preamble
 65DF integral.discriminant_form:
   hash: cb7358728e75b646b7aa4302af337eb122c402d63df8bdb08b1e139aba3d3a22
+  by: research preamble
+65DF integral.discriminant_orbits:
+  hash: c59bb1a889034b34d0c0a09c49abce7a63dfeb1659e25b26ed36f552cd9c8486
   by: research preamble
 65DF integral.discriminant_sequence:
   hash: fdca26be3322a38311e9f340bb1a8c16ce4c6efeb15cb2fdd3ca1cf44deb657f

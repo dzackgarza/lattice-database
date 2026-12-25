@@ -33004,11 +33004,20 @@
 3ICM integral.spinor_genus_count:
   hash: 05e796c701eb528a5aa73bf8b64c8eb19d25a2c88e51db70f2d30851396fc5a7
   by: research preamble
+48UK automorphisms.automorphism_group_generator_morphisms:
+  hash: 426bd721b7e12c0dae5af4ed2415af8bfc149ebaf3efb1f1e7093534ac938991
+  by: research preamble
+48UK automorphisms.automorphism_group_order:
+  hash: c3678dc68c7865f57be1dc371784f0ce0906010845c6c104c913f06d10b85631
+  by: research preamble
 48UK derive:
   hash: 38bea2ffb7e7bb0da983f07bdd45ad7933d80ea84a272ed3d4d360c7f647f215
   by: research preamble
 48UK form.integer_valued:
   hash: b407c5206f59835b521664c4f87ea41f810967bde42aa8555bde2ccdf24c8b0e
+  by: research preamble
+48UK integral.anisotropic_primes:
+  hash: a70e25fb92026799b3856ebb03b91791c4fa25c15b46e5cbffca80f4c1b62d64
   by: research preamble
 48UK integral.elementary_primes:
   hash: 77f5ae392fd666fdfd6d0866a2dfed6f314af80bc57c751bb50d1c9a074d8a53
@@ -33019,8 +33028,20 @@
 48UK integral.genus_symbol:
   hash: ef58c263d04e5d0138f49a3b2db702d8664ee9fe83b782657bc8bb5a686fa316
   by: research preamble
+48UK integral.local_densities:
+  hash: 6a0451781cf6b17c1f3461e32776c52326a27ba81567f1a34c36b85496fc863b
+  by: research preamble
+48UK integral.local_representations:
+  hash: 38b9efcb3e7de697ebb63c36516f097b53b56e72d456a35c54b2c2c6e5ec291d
+  by: research preamble
+48UK integral.modular_scale:
+  hash: 47aeb3544eb1cd2c6b156ca53d2243896cb6dd5d0f45ca85480bc15009b2230d
+  by: research preamble
 48UK integral.overlattice_count:
   hash: 5510a642a82c7b7fde678ffb84d55230eb84fe0fdcadfa7510507790b7ca4700
+  by: research preamble
+48UK integral.primitive_orbits:
+  hash: 4629d1978188c471e93047fc2a51b3771e8dbc0e46dcd75ac6cdde75a791403f
   by: research preamble
 48UK integral.spinor_genera:
   hash: 0e64764f40ca07d77f9eb88a1eeafe9823846fb912ce2235c9cf038a0eb0e2aa
@@ -33034,6 +33055,9 @@
 5FP0 form.integer_valued:
   hash: 230e462ae53331050b27867d03fb86a96c10b18c705860738ab011da06eb480d
   by: research preamble
+5FP0 integral.anisotropic_primes:
+  hash: fce585c4051246108b478026fbf791bdbaa813962f56337c430b06f77e6a3f64
+  by: research preamble
 5FP0 integral.elementary_primes:
   hash: 9fdc830e4bb1f963b26acb331477da044f8475b39bb7dad2528d4cc23f2d54e4
   by: research preamble
@@ -33042,6 +33066,15 @@
   by: research preamble
 5FP0 integral.genus_symbol:
   hash: 209db6f3aeba17245012f465e4f94a87b89abcc38e27b97c65cadffd5f5384da
+  by: research preamble
+5FP0 integral.local_densities:
+  hash: 9983e1c39b19cd426610139695da924f31de7d25a9113b528ec49be07987e167
+  by: research preamble
+5FP0 integral.local_representations:
+  hash: 406d4977eb05a48780c7d0c45ece358b3b3b8226119ceda2e3243aaae269d6f1
+  by: research preamble
+5FP0 integral.modular_scale:
+  hash: 7f52310c311d6fae15c5ab3b11969141b321819c402c03de940531be1dec8d77
   by: research preamble
 5FP0 integral.overlattice_count:
   hash: 363d58afadcc1c57b60b63fe099a5fb05071048fbcdfd03b4c7be2d00e5c9117
