@@ -27220,8 +27220,14 @@
 2TN4 definite.genus_theta_series:
   hash: 7a266134121122fe15f314a4f54deabf7e84a981bfd65af38d8e1595997a5e5a
   by: research preamble
+2TN4 definite.regular:
+  hash: ce0963437a810e59890267cd45759bae95c32b6be67451d9052ec9f3a82ea78b
+  by: research preamble
 2TN4 definite.siegel_eisenstein_coefficients:
   hash: 72d1b17679d8808f9331d7a67ebd560404e30be66e0dc295b639d3585f0a0b4c
+  by: research preamble
+2TN4 definite.spinor_regular:
+  hash: fac052aedc480f08dcc84b42c104c6b66fe188abdf4b7440cded5b5574f1c417
   by: research preamble
 2TN4 definite.theta_series_cuspidal_component:
   hash: ed5b91d84c8fafb1ac06e4b97b2d2f5e386ed32ce511dc3c026794e7adeae999

@@ -25990,8 +25990,14 @@
 2TN3 definite.genus_theta_series:
   hash: a5db15f8ccc6668acc2b06d394ea63f1aa11250d32cd91447922bbbda2d8733e
   by: research preamble
+2TN3 definite.regular:
+  hash: 49c2fac2cfa6363cc77d38b5dea8f287e07e880d203de327d9b79b99c94d3a06
+  by: research preamble
 2TN3 definite.siegel_eisenstein_coefficients:
   hash: 18f912a97223f7a74fe35a0cbff7c86227ab65c5c8ad38e08586377a1c5a3465
+  by: research preamble
+2TN3 definite.spinor_regular:
+  hash: cc053bcca0d7807fa9460a9984d06d02a9656133cfad8068e6e76bc19bdf575c
   by: research preamble
 2TN3 definite.theta_series_cuspidal_component:
   hash: 854bcaf6611bc6f87ef2897a71bdc7ca19a33bb6d84cf96521aa7395f1f6e1c3

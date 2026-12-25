@@ -22090,8 +22090,14 @@
 2TX5 definite.genus_theta_series:
   hash: fd1b071bbdc65972d624a8c184e3b4b9d092e4874f4747bd753005d21489e2d7
   by: research preamble
+2TX5 definite.regular:
+  hash: 8479a1202912afe76040a501572699ab2d32929cb6cad0e6f3f67dab2e4a5c5c
+  by: research preamble
 2TX5 definite.siegel_eisenstein_coefficients:
   hash: 69a401f175eadf8764fe2d8fc1e811aab29049c361736f6127e9f83c4445235f
+  by: research preamble
+2TX5 definite.spinor_regular:
+  hash: 865b9a04b1d9ed1ce8f76bc83f197815e15956569af372a2e19232b46e3115cd
   by: research preamble
 2TX5 definite.theta_series_cuspidal_component:
   hash: f2aac5438fe3e4ec0d87ba46b67ab009541ec55df877f6dbf7bb64d0cb7426e9
