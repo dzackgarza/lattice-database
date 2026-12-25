@@ -28621,8 +28621,14 @@
 2SU3 definite.genus_theta_series:
   hash: 5b61d2a967e37375e1807fb3fd1375786bc4db8aeef24fe42571a5b62c9a0dfe
   by: research preamble
+2SU3 definite.regular:
+  hash: 5a90428b2f5f46cc98be5949bf0852da4d61b2a1cf3dfee430ff84fdc5be89f6
+  by: research preamble
 2SU3 definite.siegel_eisenstein_coefficients:
   hash: 713a485f7299b0a635648e5079b09e52bfffdd4c8225b1a3b8549f0aa1a17120
+  by: research preamble
+2SU3 definite.spinor_regular:
+  hash: b3f5e2a45dfd93bd3c552416c0bd05def96f769b3754d67186db2f782dc7b1dc
   by: research preamble
 2SU3 definite.theta_series_cuspidal_component:
   hash: a212a6ac8235de93803d48d700a1430fc304ee73ee5a19cbf1bbaa0fdc7c7b43

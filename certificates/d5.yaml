@@ -21580,8 +21580,14 @@
 2SSD definite.genus_theta_series:
   hash: 65ac98223cabd641078dc33298b3841bc8cd25faa774bb6e4a7e72b25d27d084
   by: research preamble
+2SSD definite.regular:
+  hash: 851689882d673dd7e317c883373d3d0fda2951a21c8b169a79c1ce9be471d300
+  by: research preamble
 2SSD definite.siegel_eisenstein_coefficients:
   hash: 37dd006f2b5ea8e848711a898e9e784fa09728af4a0c8c56bfb5af3db8fe5e32
+  by: research preamble
+2SSD definite.spinor_regular:
+  hash: fed98af0fe213d5fe512ca1584c208924d40365dbce57126ee0ea7f399ac2068
   by: research preamble
 2SSD definite.theta_series_cuspidal_component:
   hash: b1f8068295465425922eb60e0903bf4902147e194ea06550a87e5dd4c4aa3909

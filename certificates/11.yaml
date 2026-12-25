@@ -25027,8 +25027,14 @@
 2STT definite.genus_theta_series:
   hash: 8009bc0d32b3221c08d89ad70f4d5049e05203377f4934b3e7120561b0fa14b4
   by: research preamble
+2STT definite.regular:
+  hash: b6a308ea476297a72606e61e7b1fcdd8f9ea792c01166d8e84177c32c406afd5
+  by: research preamble
 2STT definite.siegel_eisenstein_coefficients:
   hash: a6ed45749de8fd92242a6f628458fea951d553b3ab39cb22a5bc3b8325a4c2ac
+  by: research preamble
+2STT definite.spinor_regular:
+  hash: 67c1235976b18df3cc69124791c1819bca3cd5fbe40b12d8abc39cacc3d8a7d9
   by: research preamble
 2STT definite.theta_series_cuspidal_component:
   hash: f10b6877810c764d273cd13e75b67924bd45f2dc37139516aa244afa7bc6cc7e

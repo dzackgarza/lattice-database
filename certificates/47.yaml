@@ -24112,8 +24112,14 @@
 2SRK definite.genus_theta_series:
   hash: bea7906c27fc794de64d0aeee11de47cf2b96cc29c8dbdf895e80fb90e1aba47
   by: research preamble
+2SRK definite.regular:
+  hash: d17bad1cc8fbba41e8c976eb21688f901b805319c5ba7a7d6514c157ce8902b0
+  by: research preamble
 2SRK definite.siegel_eisenstein_coefficients:
   hash: 47f61e6aedce327cc49925ce5a2fe9476509c96c80fb1f27e158c0c013680bcf
+  by: research preamble
+2SRK definite.spinor_regular:
+  hash: bf21bbb68ad5ac4d6935efca243b4281b02c016a3a3485d4daa277a7ae2f2f39
   by: research preamble
 2SRK definite.theta_series_cuspidal_component:
   hash: b4d0c8bff93ac0e0a63e2badb7930c1166145639483ecd139bef351fdaeb5d0d

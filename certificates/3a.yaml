@@ -21790,8 +21790,14 @@
 2SVV definite.genus_theta_series:
   hash: 981ffd0478be7afeed9180895803584ede307537f98c3e1e6f5171f05e9b1f64
   by: research preamble
+2SVV definite.regular:
+  hash: e6303a0c7e82b4f0e180c13032c1bfde0446c01ad0c6b3af5acf205838b6ac23
+  by: research preamble
 2SVV definite.siegel_eisenstein_coefficients:
   hash: 3d2e49941744174f86709bef87e8535da8a340ae7e92234ea1eecdf075334790
+  by: research preamble
+2SVV definite.spinor_regular:
+  hash: f0ba5ef44d607185d1058ac642d19a2e0cc06e137dbcfce27da4d43d4baa49f5
   by: research preamble
 2SVV definite.theta_series_cuspidal_component:
   hash: e83cc7ecf2e6cab275fb0d7a6bf1da144f1bbb47751c1060213e993f28004146

@@ -26641,8 +26641,14 @@
 2SSH definite.genus_theta_series:
   hash: d6e5f4f49a897fda24ffa43bc0bcf7be62d4f4f09c9d1a7d2fba7befa8c7bf0c
   by: research preamble
+2SSH definite.regular:
+  hash: 8110e800ffacd38286138fdbdfa9864e7fc8d1c9fb358b53353a0f124a6e7a76
+  by: research preamble
 2SSH definite.siegel_eisenstein_coefficients:
   hash: bf3ea129cb13eb3b52440e9ac0522fb1b012925f972f84387824696642145e6f
+  by: research preamble
+2SSH definite.spinor_regular:
+  hash: aa5fbb12a21680a06bb1164dd4357e59e6eb4962bf8aff78463daab1331bc850
   by: research preamble
 2SSH definite.theta_series_cuspidal_component:
   hash: a567be6afdb82224e19fb3ef1ce229259a25bfd01109b449e00683dc1cd67d22
@@ -34273,8 +34279,14 @@
 3GIN definite.genus_theta_series:
   hash: af542d1c19f86114e768cbd572ca95a42498637ec84e6a86b9ab4437c1312cee
   by: research preamble
+3GIN definite.regular:
+  hash: 38472df7405e4a0248d31263bb16cf4d540abe78912d95ed8866fc92d68c5bd9
+  by: research preamble
 3GIN definite.siegel_eisenstein_coefficients:
   hash: b9ab391c046a2e6d58dd73e1f269bdfc561403dcda1fd3251e97afafc75281ca
+  by: research preamble
+3GIN definite.spinor_regular:
+  hash: 64d7fe20c0ef924e1a0c6cfdea4ad3b5452493331a0a4e536724a78650848acf
   by: research preamble
 3GIN definite.theta_series_cuspidal_component:
   hash: 6604238da16103905ffa3a7d04f4059b74c30bcac8c765d3c8e068a1f59d1c56

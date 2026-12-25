@@ -24529,8 +24529,14 @@
 2SQR definite.genus_theta_series:
   hash: cd183643dc246ae99d3fa49e07136c7d3537f51b4df793c9561a6334ba777d92
   by: research preamble
+2SQR definite.regular:
+  hash: 124e7082e6c5b21c37a03f65e76357aa8212223650f3f4fee1822d1a3861c632
+  by: research preamble
 2SQR definite.siegel_eisenstein_coefficients:
   hash: 5e9ca8b65b5786b0974de793885625576efd14a3cffe918885abd0dc40dd00e6
+  by: research preamble
+2SQR definite.spinor_regular:
+  hash: b76a859bc0ed430959181908cb84268a087b27119a11eea93e03602f7e47cb9b
   by: research preamble
 2SQR definite.theta_series_cuspidal_component:
   hash: a56631b8a53a353c43ef4dfa0085b72f1369095190f819e164b7fac919238f85

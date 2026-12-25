@@ -33040,8 +33040,14 @@
 3G2F definite.genus_theta_series:
   hash: a11008222331deca485f85802e251cffc66c66a8bf9b8d70927852640db66bbd
   by: research preamble
+3G2F definite.regular:
+  hash: 9a1d8c771e74b6d1f633c3a3f974474d59fec7981f8f474f8da724b44a0ff244
+  by: research preamble
 3G2F definite.siegel_eisenstein_coefficients:
   hash: 16c5488983a0b7ba89ca627bf722ad23e1499bfb56221e53f6bb23bd816f26c1
+  by: research preamble
+3G2F definite.spinor_regular:
+  hash: d1b60f8ffb3d0ee546af9c66fa7597609c0800e3b2bc3867f99f664007b4ebb6
   by: research preamble
 3G2F definite.theta_series_cuspidal_component:
   hash: 9b79777114c9d1c2b459d5089907db803b2fe8e6c26b4ba6e22e332c3a45f454
