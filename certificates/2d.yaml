@@ -25225,8 +25225,14 @@
 2XOS definite.genus_theta_series:
   hash: 49bb3c53ebd9de4fc5c1d10b0cddd6f83d6c0798c444ef3b497d2f024c195151
   by: research preamble
+2XOS definite.regular:
+  hash: a32408466b3915db6b55618dc182273d136ea4bd8f177d8676f4e1f312fbe77c
+  by: research preamble
 2XOS definite.siegel_eisenstein_coefficients:
   hash: 58799de36e6440adad798b2222dd6c6dbe212be9789c91643878bce7d3dda4c1
+  by: research preamble
+2XOS definite.spinor_regular:
+  hash: 7c8446d0717b25f20c8141d215f0ed8cb282cdacad8e60fd036b3f5ba945a796
   by: research preamble
 2XOS definite.theta_series_cuspidal_component:
   hash: 397a6746ba9c9ac25dbc6f7b8d1a9b5b6c06422409759e4aa9749774d427f301

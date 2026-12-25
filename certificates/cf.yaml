@@ -28390,8 +28390,14 @@
 2XKV definite.genus_theta_series:
   hash: 9296d220960e4e2cd702062d8ec081366c7cc0156584e99e9aa33c962cdc792b
   by: research preamble
+2XKV definite.regular:
+  hash: f690872105e92482b2ee1ad28b61b95afaf5d54f8cc740cf11d4d45a271dd1aa
+  by: research preamble
 2XKV definite.siegel_eisenstein_coefficients:
   hash: c55ac31d5af508224f244242cde694c5edad88d7b0d508eb3f11aaa40248bb79
+  by: research preamble
+2XKV definite.spinor_regular:
+  hash: 8b58c4fb68cb875a16d96fbbe0e8206dde9b990ea3479d07d6596a22df8e5352
   by: research preamble
 2XKV definite.theta_series_cuspidal_component:
   hash: acf40c6305373689b056250b3bd6d1bd4ddb56350b37eff16fadbd14244cfc25

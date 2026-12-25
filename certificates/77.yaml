@@ -28816,8 +28816,14 @@
 2XNI definite.genus_theta_series:
   hash: a7ffbd862f47d8971a4c2ab0cb9630384cf06367e2766ae6227d96adb7ae1f23
   by: research preamble
+2XNI definite.regular:
+  hash: ec76abfd39ca41247b93fa35b1ae8ac7d5173704b26053e8a155e58de4796cac
+  by: research preamble
 2XNI definite.siegel_eisenstein_coefficients:
   hash: 5ecf67a90246f1f6d6a1bf73429292d14859e3c45715c3eb70d1f10096561904
+  by: research preamble
+2XNI definite.spinor_regular:
+  hash: 24bcd89816e72994758d7340e9543f418e3b2ac8963c3f0a70e043c19d797d19
   by: research preamble
 2XNI definite.theta_series_cuspidal_component:
   hash: f01c45206b3dc2d65e6d10a855cfe3d50c3146a2bd41b294d7dabbff92c1b887

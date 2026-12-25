@@ -27550,8 +27550,14 @@
 2XSY definite.genus_theta_series:
   hash: 1c0dcfeb9fb1be15fff912d8af7bd40490d30bf2d8fd3deba3bfcfc073759b66
   by: research preamble
+2XSY definite.regular:
+  hash: fc3dce55f7e796356324f84aaf5a3d94cb8ccae6e5b0f2309f3ed53d3f947484
+  by: research preamble
 2XSY definite.siegel_eisenstein_coefficients:
   hash: 588daebd76264d934359b313330b890de85b8eb42e759b30d00704c7e8895512
+  by: research preamble
+2XSY definite.spinor_regular:
+  hash: 91ac6f09fc1cb9511a1b75148ee65f131b0684e2cd85c48efc992f2724aa2119
   by: research preamble
 2XSY definite.theta_series_cuspidal_component:
   hash: 4750e2eed16c27e2d04d03fb360cb44b2c435c1121b502bd93fafcd66a2972d3

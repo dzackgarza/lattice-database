@@ -26740,8 +26740,14 @@
 2X86 definite.genus_theta_series:
   hash: 5d389b47c80bbad3b81ca5635e5afd7f304b3a3959624cf033b9eff39154640c
   by: research preamble
+2X86 definite.regular:
+  hash: 5e780d886905cac00702adf6e7da04e2c303510ef313e4122b11360b37a2b7a8
+  by: research preamble
 2X86 definite.siegel_eisenstein_coefficients:
   hash: 60c193bdd6fdf039d91facb8d31bdff9c06605d80826eae64fd6ace7ce9ca64c
+  by: research preamble
+2X86 definite.spinor_regular:
+  hash: b848da8e3bd722291ee92afdee9965b7e3a6e3f36f751173ee9392c7f78782aa
   by: research preamble
 2X86 definite.theta_series_cuspidal_component:
   hash: 9eec4fa8976f3851aabc6daa1c6c714795f505cb252ded15125bf20e53d13a99
