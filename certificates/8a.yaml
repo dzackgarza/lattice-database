@@ -28042,8 +28042,14 @@
 2Y90 definite.genus_theta_series:
   hash: 6875034c98c8c91a644f7e7da9928ce68b23ca492a1591afa9e17616fdeae207
   by: research preamble
+2Y90 definite.regular:
+  hash: 42c31411526b11fc2a0e91367c41a9b2ee580767333246f0d0f02fb6707bff27
+  by: research preamble
 2Y90 definite.siegel_eisenstein_coefficients:
   hash: a8e544368e332aa1b596762f6042ad833361ba190bd7af280f72ed302f35a92f
+  by: research preamble
+2Y90 definite.spinor_regular:
+  hash: c883f3cc4035e4ff038bb7a3ef440b585154e5fc831040b718e192d4b536d7d7
   by: research preamble
 2Y90 definite.theta_series_cuspidal_component:
   hash: 4389941f0fd332a12cfd1ba1e78562e7663572a1a0c8fdcd8aa968f576cfc4de

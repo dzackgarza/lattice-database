@@ -14452,12 +14452,12 @@
       - 0
       - 1
       - -2
-    reason: certification budget exhausted
+    reason: worker or runner lost (recovered from exceeded.yaml)
     stderr: ''
-    seconds: 19399.0
-    recorded_at: 2026-12-25 22:05:13.807869+00:00
-    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51772459210/attempts/1
-    database_revision: 303d325cde389c6b15bf2a89c039ac5268f0ca0f
+    seconds: 1577.0
+    recorded_at: 2026-12-25 17:47:54.434107+00:00
+    run_url: https://github.com/dzackgarza/lattice-database/actions/runs/51820311868/attempts/1
+    database_revision: 4eff392b21a3b7757310efa57b2d86dce7d5cabc
     research_revision: a2bb7d73dc7aee3614da3d8d7efc49fbca73c8d2
   notes: []
 5XWX definite.siegel_eisenstein_coefficients:
