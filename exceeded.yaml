@@ -27502,10 +27502,6 @@
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
   lost: true
-3LAP integral.primitive_orbits[SOtilde+]:
-  hash: 3e95cd5e096861a25fc8d641e3b3dfe148ae9c3b0ebf5046bda74ef2dc547a96
-  seconds: 14333
-  lost: true
 3LAP integral.primitive_orbits[SOtilde]:
   hash: 6c299984f67094cd521202aafd484fe91f8605df5d90545f8798f8d60190d16e
   seconds: 1667
@@ -27533,7 +27529,7 @@
   seconds: 19377
 3P5J integral.primitive_orbits[SO+]:
   hash: a8e40cd7b41bfc47da5a69f4f93f4cf249d85d2daad572bc9ecd0509bed4e01e
-  seconds: 12463
+  seconds: 14283
   lost: true
 3P5J integral.primitive_orbits[SO]:
   hash: 34641827a0ac7b368de8fe8d70c11019e5f93bc514b9fe91595180c23908dc5a
