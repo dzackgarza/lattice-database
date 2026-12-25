@@ -58,6 +58,12 @@
 0039 root_span.roots:
   hash: f01b410ee34c31c65c65ca700a5d64c32f35cc9a808f4aae90f0636e2bf0bb8e
   by: research preamble
+0067 automorphisms.automorphism_group_generator_morphisms:
+  hash: 4e13d0c8cc6d52e6384b575166913e4c29566ffcdde1b01175241f6123ce3597
+  by: research preamble
+0067 automorphisms.automorphism_group_order:
+  hash: 3bc2be89f4b9514adc2373f0b380f1f7739b27c6d43670a96fdd68513950898a
+  by: research preamble
 0067 derive:
   hash: c5a59771912013c787166a0fc6c013736df2f75b0e7087761eaeb5bda3d1bc9a
   by: research preamble
@@ -66,6 +72,12 @@
   by: research preamble
 0067 integral.anisotropic_primes:
   hash: 89c42df6bcb82be0c67b4fb0aaeba375ecd77815f0b80439f21cf2742f8b235e
+  by: research preamble
+0067 integral.discriminant_form:
+  hash: 056b5c4afec69a28497520678b735ca94642998123a1e1a92a1c1b8936b192b9
+  by: research preamble
+0067 integral.discriminant_orbits:
+  hash: 0ef2127f3ac9dd12aed156d085d939e0aeccc7e412d022bf439481ed39ffdcb8
   by: research preamble
 0067 integral.elementary_primes:
   hash: 74e4520e33d22be0ed5d3ad53bc75ad288516d5420ef9aa4eac27b2e01e27764
@@ -90,6 +102,9 @@
   by: research preamble
 0067 integral.overlattice_count:
   hash: a52c4c7a02d7d50832c4c9ae742e858cab82145f260d395452bd7b37672836fd
+  by: research preamble
+0067 integral.primitive_orbits:
+  hash: 4da08459af96e72ed3965e501209112fe7b511e607aa200b2204b87aa91f9e3b
   by: research preamble
 0067 integral.spinor_genera:
   hash: f9c0f367949605cdfd33cbbe5a623c3ec854e38891f52c5e7dca29f654475786

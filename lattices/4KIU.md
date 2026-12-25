@@ -14,6 +14,7 @@ certifications:
   integral.hyperbolic_index: 63088b18452b9d0bfb318ffed9559b4c6c996de06a638e8cf09661577ff881bf
   automorphisms.automorphism_group_order: 9c06ad7e92c84a2c22b2914f89cc7b93bc08f5dcbfebb3b84a8056f285faed3e
   automorphisms.automorphism_group_generator_morphisms: 105bd0650004dcc7ced24e74e2aa0a82192ac7d86d4f94ca0316ad7778917d61
+  integral.primitive_orbits: ad0acff17a61aff3284f90c3ef85bad05ebdeb2a9aa393bf7373ad981189ae12
 rank: 6
 gram_tensor:
 - [1, 0, 0, 0, 0, 0]
@@ -47,6 +48,19 @@ integral:
   spinor_genus_count: 1
   spinor_genera: [1]
   hyperbolic_index: 2
+  primitive_orbits:
+    O:
+      constant: 1
+      z: []
+      w: []
+    O+:
+      constant: 1
+      z: []
+      w: []
+    SO:
+      constant: 1
+      z: []
+      w: []
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10, O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 14, O(L) generator 15, O(L) generator 16, O(L) generator 17, O(L) generator 18, O(L) generator 19, O(L) generator 20, O(L) generator 21, O(L) generator 22, O(L) generator 23, O(L) generator 24, O(L) generator 25, O(L) generator 26, O(L) generator 27]

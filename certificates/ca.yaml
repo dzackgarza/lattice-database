@@ -31993,6 +31993,9 @@
 3RLI form.integer_valued:
   hash: 643cba71179cbea2eddb22721f299005986f06f31305f0ddc2d4c5d860d30bf2
   by: research preamble
+3RLI integral.anisotropic_primes:
+  hash: 5224cf664db1c30e1b6a54dbd241efeb5fa50348a63a5f072bac2dedfba0c2fa
+  by: research preamble
 3RLI integral.elementary_primes:
   hash: 774d860157a200f58b1cf0873b6aae631010776b1a3f7296658fe1c967364e62
   by: research preamble
@@ -32005,8 +32008,20 @@
 3RLI integral.hyperbolic_index:
   hash: 76f157b9b0c56097fc3a37f5debe84363669856541e26911bc203b77195418a8
   by: research preamble
+3RLI integral.local_densities:
+  hash: 0923d259068852dd595540678d3e73726c8a5c092716c95b29ccfebc48080e82
+  by: research preamble
+3RLI integral.local_representations:
+  hash: ed4802bf14409a04fe21196c8b5b4697d67aaea30678db8dee33c9cdd61a8cb1
+  by: research preamble
+3RLI integral.modular_scale:
+  hash: ffebbdd3adc9ae224d3374edb9bbfc0da01fa13e018e64a121bd5778b4b36be7
+  by: research preamble
 3RLI integral.overlattice_count:
   hash: b325f49cffd557b0f2c034d4faffb6ddfca2b1ca393c4b81980704e58b83b74d
+  by: research preamble
+3RLI integral.primitive_orbits:
+  hash: 436c5124a1938144af9bce74dcf140c4ec160e65390cc5bb85543e2ee9c1cb34
   by: research preamble
 3RLI integral.spinor_genera:
   hash: 8c44bc2fa009f007b7db2cb5ef32bb0d9977f781f11d27da951db7045db756e2
