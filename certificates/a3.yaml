@@ -22534,8 +22534,14 @@
 2TKC definite.genus_theta_series:
   hash: 284a03057769d7da0447914c138171d9a76c54f36bd56136cf539cf212bd81f5
   by: research preamble
+2TKC definite.regular:
+  hash: 95cce7b792408ad7fc056e8de2ae1772a8895ace61026674e2c31c8585008fab
+  by: research preamble
 2TKC definite.siegel_eisenstein_coefficients:
   hash: 6e0b5e97c06017ea52be5daf8edca580df9cfa2ce9dbe4892c2b993cc6c868f4
+  by: research preamble
+2TKC definite.spinor_regular:
+  hash: 8448513dabae015987e435e02c6e8c1d0749708090e8634ca735d1ff027f5360
   by: research preamble
 2TKC definite.theta_series_cuspidal_component:
   hash: 8c5645109686b035e2ac3628d0e5e74622d251a8bc848a43c85544c46d2b6a66

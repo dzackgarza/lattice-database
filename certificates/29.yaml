@@ -24788,8 +24788,14 @@
 2T00 definite.genus_theta_series:
   hash: 0e36a121a8faa511d2588a349b5427a73b0da45f8d7f3d954e44b12f98a99dcd
   by: research preamble
+2T00 definite.regular:
+  hash: bbf350c9e515aa14e9abe8d245eeb25f277326d6a4aeec5f783e978a767e10b0
+  by: research preamble
 2T00 definite.siegel_eisenstein_coefficients:
   hash: 29abd674f16c2764a3974643e8281f9cbd838da15c7ecad04ef43d1ae34da170
+  by: research preamble
+2T00 definite.spinor_regular:
+  hash: 9de3fa632b6b595e0cbe67c1d8ee365c89755a73b4a363a1fff99cf14e24542e
   by: research preamble
 2T00 definite.theta_series_cuspidal_component:
   hash: 3b3d70dd36c0ba6e2b700100a80ad42ab5a996d7c8b44d7e483c2809cb658693
@@ -24857,8 +24863,14 @@
 2TLM definite.genus_theta_series:
   hash: 94ce78bb5c90f82d405eecdcf18d2591939147c47131adfac5830d14923acd98
   by: research preamble
+2TLM definite.regular:
+  hash: 4a5f73837703d05509a2e35065cff3ad81bc040b34a48af717d4c380c0b60c45
+  by: research preamble
 2TLM definite.siegel_eisenstein_coefficients:
   hash: b7de37ffe0aa3ff4223eef440b86892a28d72d76a7a1413adf878a469fd23390
+  by: research preamble
+2TLM definite.spinor_regular:
+  hash: 08b03bb8ad66260325593efea27ac433d59947ec48fa734a73b08b19726a11fa
   by: research preamble
 2TLM definite.theta_series_cuspidal_component:
   hash: 79c8518a9ccadeab6aaba873759778549e03d70eae921daf2f3fe904b1b57657

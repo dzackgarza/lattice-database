@@ -20680,8 +20680,14 @@
 2THV definite.genus_theta_series:
   hash: ee8448ac15e632a27630da0903f3d12c6c1521340f33b1bc0aabfe44b45a4cef
   by: research preamble
+2THV definite.regular:
+  hash: e129bd31dce944c25c8a6d24eb59c8523226725e200cea2f0d67c1001faadd13
+  by: research preamble
 2THV definite.siegel_eisenstein_coefficients:
   hash: 6d10c77ea6f959e630099ead5fbe00ca9bc6d1aad22b8609d2835eecbcd95b43
+  by: research preamble
+2THV definite.spinor_regular:
+  hash: 778382db7a4fb9731bfa30abd7060fa5987fb3efebf1421eabe72dc21932621c
   by: research preamble
 2THV definite.theta_series_cuspidal_component:
   hash: 4f2b1fe79782a700179c064df212040025a1687ab3d479f3ef945e566095f4ac
