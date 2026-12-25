@@ -15,7 +15,12 @@ certifications:
   automorphisms.automorphism_group_order: a9a41225a5a1b4a573659afc48efe8e12064a1ba2843487642cde8d93364b04e
   automorphisms.automorphism_group_generator_morphisms: a0f30c4dbb8f38b1b9a22c152c39f3694ff4c4d90d2f0dcdc0c38dd0fd4071ae
   integral.discriminant_form: 867b9177dbaa620fbf50653f5849e35b47d048aaa01dbecb15de4eb282a0f9d3
-  integral.primitive_orbits: e27535f78651f59f7089ade47c909ff84354b2f529cb8927155ef25e3d122f42
+  integral.primitive_orbits: fea9ebab4637c96dd621b83e7c38726197e41293e61329d51ce6090f9acd7ded
+  integral.discriminant_orbits: d0c15ec6a2b7477bfd2c860c8fc9076f46c06a26f5e00b941cf9fe614a4d0780
+  integral.modular_scale: 027c3bfe9e9e6c8a997147f2c1a4e620393be0e42b88584dc3c1eba750f29068
+  integral.anisotropic_primes: 16044d5b9b0bb54fd10cd72023edf396832f487e9fd944ec91a07ace27631bd7
+  integral.local_representations: dded5403598bfc3f514003efb90f9332dbca5f6f2b270a78ed112949be167205
+  integral.local_densities: 5c028a01f16e57d049dca6576e52293f680998790f68a1cb19b915994bdda1e7
 rank: 5
 gram_tensor:
 - [2, 0, 0, 0, 0]
@@ -38,6 +43,7 @@ integral:
   elementary_primes: []
   parity: even
   level: 12
+  modular_scale: false
   discriminant_group: [3, 6]
   overlattice_count: 3
   bad_reduction_primes: [2, 3]
@@ -51,10 +57,96 @@ integral:
       constant: 2
       z: []
       w: []
+    O+:
+      constant: 2
+      z: []
+      w: []
+    SO:
+      constant: 2
+      z: []
+      w: []
+    SO+:
+      constant: 2
+      z: []
+      w: []
+    Otilde:
+      constant: 3
+      z: []
+      w: []
+    Otilde+:
+      constant: 3
+      z: []
+      w: []
+    SOtilde:
+      constant: 3
+      z: []
+      w: []
+    SOtilde+:
+      constant: 3
+      z: []
+      w: []
   discriminant_form:
     orthogonal_group_order: 4
     isotropic_classes: 5
     isotropic_orbits: 2
+  discriminant_orbits:
+    Otilde:
+      constant: 5
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+    SOtilde:
+      constant: 5
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+    Otilde+:
+      constant: 5
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+    SOtilde+:
+      constant: 5
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+    O:
+      constant: 2
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+    SO:
+      constant: 2
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+    O+:
+      constant: 2
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+    SO+:
+      constant: 2
+      z: [0, 2, 0, 1]
+      w: [0, 1, 0, 1]
+  anisotropic_primes: []
+  local_representations:
+  - prime: 2
+    classes:
+    - representative: 1
+      least_valuation: 2
+    - representative: 3
+      least_valuation: 2
+    - representative: 5
+      least_valuation: 2
+    - representative: 7
+      least_valuation: 2
+    - representative: 2
+      least_valuation: 1
+    - representative: 6
+      least_valuation: 1
+    - representative: 10
+      least_valuation: 1
+    - representative: 14
+      least_valuation: 1
+  local_densities:
+  - prime: 2
+    densities: [0, 35/16, 0, 15/8, 0, 15/8, 0, 275/128]
+  - prime: 3
+    densities: [2/3, 4/3, 26/27, 2/3, 4/3, 26/27, 2/3, 4/3]
 automorphisms:
   automorphism_group_order: aleph0
   automorphism_group_generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 9, O(L) generator 10, O(L) generator 11, O(L) generator 12, O(L) generator 13, O(L) generator 14, O(L) generator 15, O(L) generator 16, O(L) generator 17, O(L) generator 18, O(L) generator 19, O(L) generator 20, O(L) generator 21, O(L) generator 22, O(L) generator 23, O(L) generator 24, O(L) generator 25, O(L) generator 26, O(L) generator 27, O(L) generator 28, O(L) generator 29, O(L) generator 30, O(L) generator 31, O(L) generator 32, O(L) generator 33]
