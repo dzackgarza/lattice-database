@@ -31510,8 +31510,14 @@
 2X5S definite.genus_theta_series:
   hash: 273c59531a2961d50ead2477d9013cbd8304c920732cc70192a91fdc4ea9ccdd
   by: research preamble
+2X5S definite.regular:
+  hash: ab2d513e312d3b24aff3dfd6e7d608d75e5c31955f7f1cc24a3d48e456b2b193
+  by: research preamble
 2X5S definite.siegel_eisenstein_coefficients:
   hash: 54f320321fc83da202f5e1caa7d93062ed05e4a3dcaa4faa471006ab38878921
+  by: research preamble
+2X5S definite.spinor_regular:
+  hash: da6d81be510b3ca1008581cfa535566c956f6df65442822ae1cb2f6ba9e19867
   by: research preamble
 2X5S definite.theta_series_cuspidal_component:
   hash: 5495bce0510532008eea26c03efb47f7ce87441a30db6b28589dd0d8bb0c7a35

@@ -24862,8 +24862,14 @@
 2X2Y definite.genus_theta_series:
   hash: 2d92071c5a7202fef0022fe1f63c5e6d155c70c6d35e6ce81185cc7b0ed5e48d
   by: research preamble
+2X2Y definite.regular:
+  hash: e3fe31769de89b5a048b1afb75317d7aa7f8fa35a16913e503ba3e45d9c5ef99
+  by: research preamble
 2X2Y definite.siegel_eisenstein_coefficients:
   hash: 4ae625487a4aef32728fb5f1c7d4f2682f8a28bf6d0886c76fa991448d9575f5
+  by: research preamble
+2X2Y definite.spinor_regular:
+  hash: ba27419f29fb4bb79634388dda69e2dfbdd471e0d36d1d01cd9837c0fda41228
   by: research preamble
 2X2Y definite.theta_series_cuspidal_component:
   hash: 412f532a9749c8a198be2b334680729500f99b8b74f597ea3fb34e2475353c07

@@ -28699,8 +28699,14 @@
 2WUT definite.genus_theta_series:
   hash: f54270005afdbcc3f4d45ed5472480193eae7c7417320eec9fd4abc19ed59d74
   by: research preamble
+2WUT definite.regular:
+  hash: cc2afa206f4dda8fc1c3d0315e8693bccff8ef1a7b7c400e926d4d637001ffb2
+  by: research preamble
 2WUT definite.siegel_eisenstein_coefficients:
   hash: 7b49b74d2e3a16473a2c8ea313daf6309a8bc8ea35fca92d77ebe762b6cfc1fe
+  by: research preamble
+2WUT definite.spinor_regular:
+  hash: 8f45640744791faed625edd1a27fcf62126855d999f061b49a6c7880ce5c99c3
   by: research preamble
 2WUT definite.theta_series_cuspidal_component:
   hash: d8016b77b0ea043aff97788b516fb7bf4249e368badc6640e18db1e1bf9365fc

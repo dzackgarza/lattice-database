@@ -27,6 +27,8 @@ certifications:
   integral.discriminant_form: ad09f5d3e8d498169143c04e9749c2a4f27ebf32e8fc79bc27668630cf5fa3ed
   integral.discriminant_orbits: 3217afe53211dec2c87aef7ec89fca7e531f94cd7aec414e76073796f64a5148
   definite.genus_mass: 7b0ac94b84ac5ecebf05ba7a70aff0ddf9ee6df380c8b92501cce96003ec52b7
+  definite.regular: 1355f5d7c931de76fd320a389d96674ef377a5e2dd60663c8bc3370e0afa4e74
+  definite.spinor_regular: a4d8d81aa8ef52f63ca780e31a61e92eead7815e307a6df0c87f269bb1e86a37
 rank: 3
 gram_tensor:
 - [2, 0, 1]
@@ -193,6 +195,8 @@ definite:
   - [-1, 0, 0]
   - [1, 0, 0]
   perfect: false
+  regular: false
+  spinor_regular: false
   theta_series: [1, 0, 2, 0, 0, 0, 0, 0, 2, 0, 2, 0, 4]
   genus_theta_series: [1, 0, 8/13, 0, 3/13, 0, 12/13, 0, 16/13, 0, 12/13, 0, 3]
   theta_series_cuspidal_component: [0, 0, 18/13, 0, -3/13, 0, -12/13, 0, 10/13, 0, 14/13, 0, 1]
