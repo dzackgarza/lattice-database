@@ -24214,8 +24214,14 @@
 2VIB definite.genus_theta_series:
   hash: 57f84ab5b7bf7b4b77d06725ef5c71c1632810f777555cb21c943704dcd667c2
   by: research preamble
+2VIB definite.regular:
+  hash: c114e472d90b7a9bf0cd8762ad9267a355dc480877df876495bff5356b2fc337
+  by: research preamble
 2VIB definite.siegel_eisenstein_coefficients:
   hash: 0290bdd78538a1a8f76f06e74f3b04bece77cbc83352799f992f22ea625ed74b
+  by: research preamble
+2VIB definite.spinor_regular:
+  hash: c75ee785484919adc83daa35bc7274169a421ad7e172deb8816a19a1dd70ffb5
   by: research preamble
 2VIB definite.theta_series_cuspidal_component:
   hash: d474be7dfb7011aff555216dc63fb4a127d236428895e84ec41cb7060db1dcf6

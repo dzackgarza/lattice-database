@@ -23098,8 +23098,14 @@
 2VAG definite.genus_theta_series:
   hash: e5b13f43c7f3c5ddaeed7dbee2f640adfc34f0ac4f2f5aafd9eacf13d8fc48de
   by: research preamble
+2VAG definite.regular:
+  hash: 07abcb8f746e08e4c0c1dbabfa2426db0807804fe2380a071cbfd5a9e2d545fc
+  by: research preamble
 2VAG definite.siegel_eisenstein_coefficients:
   hash: 0ad98b65ca29c93d9a8d34ad28ab319c6ce5381c2b9b22f527476a209462c8ee
+  by: research preamble
+2VAG definite.spinor_regular:
+  hash: 64b4afb6cd1fb203235a8185183f4bd4e765df16b6e5002dbcc5af5ba2287fdf
   by: research preamble
 2VAG definite.theta_series_cuspidal_component:
   hash: 878b135b54cb85dd9d903dcc1a08c1bfc4b362e83e97293aa0469e638643c840
@@ -23167,8 +23173,14 @@
 2VHU definite.genus_theta_series:
   hash: 2765bfe5abd17501618607d8ec0b5737de7877b2cd80728101fcb39d6fbb1cbc
   by: research preamble
+2VHU definite.regular:
+  hash: 2b93c77f603b1c192197da157b8c2874f499df638bb0cbde4a3a4787f4a74b2b
+  by: research preamble
 2VHU definite.siegel_eisenstein_coefficients:
   hash: 8d04ce72fbffbf7ac045f91862a1212abe56ef3ba0d38a8e3fa7631baf154813
+  by: research preamble
+2VHU definite.spinor_regular:
+  hash: f3c50da664aa822a12dc1251e1d5ce421b1419244e62dde869855f9b17897f5d
   by: research preamble
 2VHU definite.theta_series_cuspidal_component:
   hash: 17af1371d6cc7973febbf740c332b7179a2989a4817c4a5adf4a8e9190b2fc4e

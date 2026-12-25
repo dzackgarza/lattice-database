@@ -27199,8 +27199,14 @@
 2VRT definite.genus_theta_series:
   hash: 65d7d89f5ebc4efb134eb964280b28eb4689807fff4a79838299ab62f260a5aa
   by: research preamble
+2VRT definite.regular:
+  hash: 8c81006be70f1eee6b4c84e612f29625cf9214805c9d197c002d73a9f08993f3
+  by: research preamble
 2VRT definite.siegel_eisenstein_coefficients:
   hash: 86029f56f4aefb668f9f34307d888bfbc08d72139fa648223164f82744fa1559
+  by: research preamble
+2VRT definite.spinor_regular:
+  hash: a33b5f7c2ffeb8f99b5a8a22f0353bebb286b6f59bcf0142d315c96ec79d6b83
   by: research preamble
 2VRT definite.theta_series_cuspidal_component:
   hash: 4e3d2c7ad84680fe752af98201290195450bf55b6d02409970f46190f9e18e28

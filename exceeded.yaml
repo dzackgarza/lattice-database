@@ -7674,6 +7674,10 @@
   hash: 25dc7e6837359735c7497c6227abe77a249a8ec750ce63aab81ff0629bc6d882
   seconds: 29
   lost: true
+2VUL definite.regular:
+  hash: a701d30a09f9ef58356ceb177a4ecace53e5378035f6bb926d1265500afa25f4
+  seconds: 0
+  lost: true
 2W1T integral.discriminant_form:
   hash: 95140a4d13a7fa7f59e3bcfb93402723d9b28865385be82cfc6f73ef7a84bd99
   seconds: 25
@@ -27502,6 +27506,10 @@
   hash: 3072abb556184c36e33747dd96e2dc1de4befdb4383257fa4d37035dd48d3c52
   seconds: 112
   lost: true
+3LAP integral.primitive_orbits[SOtilde+]:
+  hash: 3e95cd5e096861a25fc8d641e3b3dfe148ae9c3b0ebf5046bda74ef2dc547a96
+  seconds: 1663
+  lost: true
 3LAP integral.primitive_orbits[SOtilde]:
   hash: 6c299984f67094cd521202aafd484fe91f8605df5d90545f8798f8d60190d16e
   seconds: 1667
@@ -27527,6 +27535,10 @@
 3P5J integral.primitive_orbits[O+]:
   hash: 7cdfe90f06475f870290165f0a37643012989f844dc66b5b8c1419b05cd6d2bc
   seconds: 19377
+3P5J integral.primitive_orbits[SO+]:
+  hash: a8e40cd7b41bfc47da5a69f4f93f4cf249d85d2daad572bc9ecd0509bed4e01e
+  seconds: 1636
+  lost: true
 3P5J integral.primitive_orbits[SO]:
   hash: 34641827a0ac7b368de8fe8d70c11019e5f93bc514b9fe91595180c23908dc5a
   seconds: 1634
@@ -27614,6 +27626,10 @@
 48VI integral.primitive_orbits[O]:
   hash: 225a40ee6dcd7afbf59623d9856ba8ab4f645474be2897f9195973d090c0251b
   seconds: 19593
+48VI integral.primitive_orbits[Otilde]:
+  hash: f8dcd4a6811a5c765edc99628eab10641cfad8f79a26f5dcc5f3a4c9194a4031
+  seconds: 1635
+  lost: true
 48VI integral.primitive_orbits[SO+]:
   hash: 080e9b51ce2ca05e6ea5f9ff37d9a025dd048fe3a6e726dea8971d7f59ab3d07
   seconds: 19456
@@ -27655,7 +27671,7 @@
   lost: true
 4KIU integral.primitive_orbits[SO+]:
   hash: b73f4bf7637bc47a9d9068dfa87d9768e33ec48127aa65f91c59d69e2e7a0386
-  seconds: 13889
+  seconds: 1209
   lost: true
 4N33 automorphisms.automorphism_group_generator_morphisms:
   hash: b1bdbcdade9c8b13fd6cec98d84636fc62e1d96b8c90b277dee038b69c3e889c
@@ -27759,7 +27775,7 @@
   seconds: 19403
 4OXG integral.primitive_orbits[SOtilde]:
   hash: 30f2b6ccd1799cb25c4a7c8103593ccb18eed59a35bf88ba37d1d738baafd713
-  seconds: 14220
+  seconds: 1577
   lost: true
 4PO5 integral.hyperbolic_index:
   hash: 30ae55c3c5f37e71f9c4455de88a2826e23ef18db546684235410ccfac7d1539
@@ -27949,6 +27965,10 @@
 5FP0 integral.primitive_orbits[SOtilde+]:
   hash: 1d1d2bd20379a652dbb52b35188a54340a297bd10c6dfb6d7d1708b7db5e75f2
   seconds: 19525
+5H0Q integral.primitive_orbits[O+]:
+  hash: 7784afe4f26f7d995591b693d61db1f763392f89bb28f4861a170ff9bb7129b9
+  seconds: 1546
+  lost: true
 5K8E integral.primitive_orbits[Otilde+]:
   hash: 10d53f671b0173afd9e82a7e721580f46f1cfd48f7496303bfe66b5312895033
   seconds: 0

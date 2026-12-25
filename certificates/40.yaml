@@ -25645,8 +25645,14 @@
 2VSI definite.genus_theta_series:
   hash: 977977b4568fd8c3a8348285e08cf0140b2636495d019cb6393cd068b77340d8
   by: research preamble
+2VSI definite.regular:
+  hash: c489f002ae9fece4e28c297485fe37ae5761a10c9d7a128b53d65401e26086b7
+  by: research preamble
 2VSI definite.siegel_eisenstein_coefficients:
   hash: 77cfbaae7ef46a55de67e434b13cab5f2db6130c39188ac594f15ab16ecc41a5
+  by: research preamble
+2VSI definite.spinor_regular:
+  hash: 177b06106d3486cc744d55d479300cf18388d657f09b5f0932a611d08ae4f510
   by: research preamble
 2VSI definite.theta_series_cuspidal_component:
   hash: 6966c2f9b30a88e951cb25cb486be7effe2a497e8c555af5edb67ffaa6f9d7ea
