@@ -7634,9 +7634,6 @@
   hash: 415a8ddad5836ec21252d54cdbed3fb4c6e964d8667e7f91a82ef04dc6dab27b
   seconds: 6
   lost: true
-2SQP definite.regular:
-  hash: 358886b5c521f6b035d567a8a3d52565e9ba14d33b0175f24c10de8e5b9bfe32
-  seconds: 36
 2SSZ integral.discriminant_form:
   hash: 3b5b932aa09b8f31e9d9beee483ecc2dbc8de6cdc9c503131c1407a28c1967f8
   seconds: 26
@@ -28029,12 +28026,12 @@
   hash: d0131d4e2aeb71029d2c754e2725187bf742bb15164bcafeec9a0929d05a2df1
   seconds: 15504
   lost: true
-5URB automorphisms.automorphism_group_generator_morphisms:
-  hash: 5a25dd57412acdfe7fcf545a86b17a16137dec5251ad54d6ae315535138270b5
-  seconds: 17556
-5URB automorphisms.automorphism_group_order:
-  hash: cd95996eeb8ed06a6559ef2c7213f7313b881e232350d7363f68e13b7edfde26
-  seconds: 17556
+5U7O automorphisms.automorphism_group_generator_morphisms:
+  hash: 73b391b7f9a5daa914ccb48828606edf737b14d488fb9322b0085a3cf3addff7
+  seconds: 18267
+5U7O automorphisms.automorphism_group_order:
+  hash: b0e8263fb68d1831613b8dc398fb3d4ed7d071aaddbe7d6002db474b107c156f
+  seconds: 18302
 5UXL definite.automorphism_group_generator_morphisms:
   hash: 9c3b410051e2e6a545ea38f8b59b15655e4f05fbcfdef0c20b500a27d342cbd3
   seconds: 19422
