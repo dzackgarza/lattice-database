@@ -27726,6 +27726,10 @@
 4O1Q automorphisms.automorphism_group_order:
   hash: 351fe420b5b8444c57514c4ccb66d0260cb88fd7af1e963b8609bebe875afdc2
   seconds: 19101
+4O1Q integral.primitive_orbits[O+]:
+  hash: d76f63aa6d23cfd776236ff04a3b8027d7c239ffad50d288465a85a6fc38a8b2
+  seconds: 12492
+  lost: true
 4OEZ automorphisms.automorphism_group_generator_morphisms:
   hash: 87718923f329d6330375f064530195bd21116f30fb49583d8c56092276cf780c
   seconds: 17936
