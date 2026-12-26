@@ -28110,6 +28110,10 @@
 5ZNM integral.primitive_orbits[SO]:
   hash: 716485ed8dd34faffe6b66053918e7bb534729427d03712ba73fa847a0a3089c
   seconds: 19377
+5ZNM integral.primitive_orbits[SOtilde]:
+  hash: 62380f8c437941b3752e158cae60c5c94738e35bd124f650c77487fa41727557
+  seconds: 1608
+  lost: true
 607Z definite.automorphism_group_generator_morphisms:
   hash: 3585435ba1edf8d36b0b4eb0ed9748f8e2aededb12a489f8b64c8bd30481162e
   seconds: 18569
