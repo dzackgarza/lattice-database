@@ -35098,6 +35098,12 @@
 6FZE integral.spinor_genus_count:
   hash: 17f6f9b92f8cd269f8ed924fd33065691c550215b81d6b2c5a8b78cdc5531c22
   by: research preamble
+6JBW automorphisms.automorphism_group_generator_morphisms:
+  hash: cba77557400038f522dd97f5ba4875ce1c864823e60f4fdcc9e34cfc2424826f
+  by: research preamble
+6JBW automorphisms.automorphism_group_order:
+  hash: a956445e17b978f180176a9a33b96adfce955c07f4faac47115e73ca409de764
+  by: research preamble
 6JBW derive:
   hash: 74a6583242bdb1354fd53202b31952efa08c177e93b300bae199dfc077cac8c9
   by: research preamble
@@ -35112,4 +35118,16 @@
   by: research preamble
 6JBW integral.genus_symbol:
   hash: addcdbbe61093584870b72e266cef5e4e4d4714ff360cdf1b68b9b99be8db512
+  by: research preamble
+6JBW integral.hyperbolic_index:
+  hash: 8229a04e519d6165276d30342aebd1cf7db08fc3560dc6c3268b7ba717473045
+  by: research preamble
+6JBW integral.overlattice_count:
+  hash: 4978041061143c7a574c481c889a53e0c7f5348941ea806da8090b02c3879301
+  by: research preamble
+6JBW integral.spinor_genera:
+  hash: 8d28a055e49195ea1a0fa1458c5ad19fecd7fffad7be77b1c777878be441af92
+  by: research preamble
+6JBW integral.spinor_genus_count:
+  hash: 863ea8fd48810920be0086e6d1d79c41ce23315503ff1794472b5b925a036bb7
   by: research preamble
