@@ -384,21 +384,22 @@ def load(connection: Connection, root: Path) -> dict[str, str]:
         tags = set(keys.values()) | {
             path.stem for paths in grouped.values() for path in paths
         }
-        members = frozenset().union(*(sums.tags for sums in families))
+        def member(tag: str) -> bool:
+            return any(sums.of_tag(tag) is not None for sums in families)
         problems += [
             f"{tag} links to {target}, which has no record"
             for target, tag in linked.items()
-            if target not in tags and target not in members
+            if target not in tags and not member(target)
         ]
         problems += [
             f"{corpus.RETIRED_FILE}: {tag} has a record"
             for tag in retired
-            if tag in tags or tag in members
+            if tag in tags or member(tag)
         ]
         problems += [
             f"{name} has no record"
             for name in interrupted.keys() | attempted
-            if (owner := name.split(" ", 1)[0]) not in tags and owner not in members
+            if (owner := name.split(" ", 1)[0]) not in tags and not member(owner)
         ]
         if problems:
             raise Refused(sorted(problems))
@@ -527,7 +528,7 @@ def _statement(root: Path, tag: str) -> tuple[dict[str, str], str]:
         if key in (*BLOCKS, "certifications"):
             block = cast("dict[str, Yaml]", value)
             stated.update({f"{key}.{name}": repr(part) for name, part in block.items()})
-        elif key == "morphisms":
+        elif key == "morphisms" and value:
             stated[key] = repr(
                 [
                     sorted(

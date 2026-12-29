@@ -73,7 +73,7 @@ class Setting(NamedTuple):
         _run(self.server, self.root, self.gates, fields, **options)
 
     def process(self, *fields: str) -> multiprocessing.Process:
-        process = multiprocessing.get_context("spawn").Process(
+        process = multiprocessing.get_context("forkserver").Process(
             target=_run, args=(self.server, self.root, self.gates, fields)
         )
         process.start()

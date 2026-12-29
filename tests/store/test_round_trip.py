@@ -67,6 +67,10 @@ def test_each_kind_of_difference_is_named(
     exported = tmp_path / "export"
     files.export(sessions(store), tmp_path / files.NOTES, exported)
     group = certificates.group("0012")
+    path = corpus.card_path(exported, "0011")
+    assert "morphisms:" not in path.read_text()
+    path.write_text(path.read_text().replace("---\n", "---\nmorphisms: []\n", 1))
+    assert files._statement(selection, "0011") == files._statement(exported, "0011")
     changes = {
         "lattices/0012.md": ("\nrank: 2\n", "\nrank: 3\n"),
         f"certificates/{group}.yaml": ("0012 derive:", "0012 derived:"),
