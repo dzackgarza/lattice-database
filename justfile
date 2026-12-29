@@ -91,8 +91,9 @@ retry-computation *ARGS:
 
 [doc("Report stored-card inconsistencies, delegating mathematical checks to the preamble")]
 [private]
-verify:
-    just _latticedb verify
+[positional-arguments]
+verify *ARGS:
+    just _latticedb verify "$@"
 
 [doc("Export the readable record at a permanent address")]
 [private]

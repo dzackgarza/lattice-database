@@ -105,6 +105,8 @@ The [production connection check](https://github.com/dzackgarza/lattice-database
 
 The [first public archive](https://github.com/dzackgarza/lattice-database/actions/runs/52534868437) contained 239,198,872 bytes. Downloading the asset from the release and restoring it to an empty PostgreSQL 18 database reproduced the production hashes of all eleven tables. The [site check](https://github.com/dzackgarza/lattice-database/actions/runs/52534873410) passed. The pages of `0012`, `0029`, `0125`, `0289`, `028A` and `4COM` rendered from the production database matched the bytes of the [last publication from files](https://github.com/dzackgarza/lattice-database/actions/runs/52451509842).
 
+The [first production certification](https://github.com/dzackgarza/lattice-database/actions/runs/52534863205) ran on `0012` through the worker tunnel. It passed and added no commit. From a fresh checkout with the restored release, `just card 0012` returned A2, `just tensor '[[2]]'` returned `0002` and `just card 4COM` returned the rank-ten family member. Use `just verify --shard 0/65536` for a small verification of the cutover data.
+
 ## History
 
 `git filter-repo` on a mirror removes the generated paths from every commit. The saving is measured on the copy. GitHub keeps unreachable objects for a time and keeps those that pull requests refer to, so the plan names what its reported size does afterwards as a measurement and not as a promise. The commits that failure attempts name as database revisions change their hashes. A table from old to new hashes is therefore published with the rewrite, and the original history is kept as one bundle outside the repository. This step is in neither issue. It waits for the owner's explicit yes.
