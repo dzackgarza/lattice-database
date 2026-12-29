@@ -1,5 +1,6 @@
 """A family of orthogonal sums stands for its members: their tags, tensors, records and links follow from one rule."""
 
+import json
 import subprocess
 from fractions import Fraction
 from itertools import combinations_with_replacement
@@ -154,6 +155,23 @@ def root(tmp_path: Path) -> Path:
 def write_family(root: Path, **changes: object) -> None:
     fields = record(tags=runs(sums().rule.count), **changes)
     (root / "lattice-families" / "sums-of-five-blocks.md").write_text("---\n" + yaml.safe_dump(fields, sort_keys=False) + "---\n")
+
+
+def test_a_negative_count_cannot_resolve_to_another_member(root: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from latticedb.cli import app
+
+    family = corpus.sum_family(root, "sums-of-five-blocks")
+    assert family.member({"0001": 2, "0002": 0}) == family.member({"0001": 2})
+    args = ["member", family.record.slug, "0001=2"]
+    app([*args, "--root", str(root)], result_action="return_value")
+    assert json.loads(capsys.readouterr().out)["tag"] == "00ZX"
+    with pytest.raises(SystemExit) as refused:
+        app([*args, "0002=-1", "--root", str(root)], result_action="return_value")
+    assert refused.value.code == 1
+    output = capsys.readouterr()
+    assert not output.out and "0002" in output.err
+    with pytest.raises(ValueError, match="0002"):
+        family.member({"0001": 2, "0002": -1})
 
 
 def test_a_member_reads_as_a_record_and_takes_a_card_with_its_first_change(root: Path) -> None:

@@ -38,8 +38,6 @@ def shard(origin: Path, path: Path) -> Path:
     git(path, "config", "user.name", "test")
     git(path, "config", "user.email", "test@example.invalid")
     git(path, "config", "merge.keyed-map.driver", f"{sys.executable} -m latticedb merge-keyed-map %O %A %B")
-    # `.gitattributes` names both drivers: `certificates/` and the ledgers merge key by key, and a card
-    # merges key by key too, so the fields run and the searches run keep each other's values (#21).
     git(path, "config", "merge.card-map.driver", f"{sys.executable} -m latticedb.card_merge %O %A %B")
     return path
 
@@ -95,15 +93,11 @@ def test_shards_push_progress_repeatedly_without_touching_their_worktrees(tmp_pa
     (second / "failures" / f"{failures.group('0002 integral.genus_symbol')}.yaml").write_text(
         yaml.safe_dump({"0002 integral.genus_symbol": {"disposition": "open", "attempts": [failure_attempt("exit status 1")]}})
     )
-    # The second tick lands on the first tick's push, and the third on the second's.
     persist(second, "1/2")
-    # The first shard keeps computing; its next push carries only what changed since.
     (first / "lattices" / "0001.md").write_text("0001 derived and certified\n")
     log(first, {})
     persist(first, "0/2")
 
-    # Every tick is a fast-forward of the main it found, never a commit rebased onto a base that
-    # moved and never a merge: one parent per commit, the base's first (#47).
     commits = git(origin, "rev-list", "--parents", "main").splitlines()
     assert len(commits) == 5, "the seed's two commits and one commit per tick"
     assert all(len(line.split()) == 2 for line in commits[:-1]), "no tick merges, and none rewrites history"
@@ -114,14 +108,27 @@ def test_shards_push_progress_repeatedly_without_touching_their_worktrees(tmp_pa
     assert (main / "lattices" / "0002.md").read_text() == "0002 derived\n"
     assert yaml.safe_load((main / "exceeded.yaml").read_text()) == {"0002 genus": {"hash": "h", "seconds": 60}}
     assert set(failures.load(main)) == {"0001 integral.genus_symbol", "0002 integral.genus_symbol"}
-    # Certification's worktree and index stay as it left them.
-    # A snapshot pushed by `persist` is integrated in git without altering this source worktree, so
-    # the merged ledger is no longer an outstanding local change. Only the computation completed after
-    # the last snapshot remains uncommitted in it.
     assert git(first, "status", "--porcelain", "--untracked-files=no").split() == [
         "M",
         "lattices/0001.md",
     ], "exactly the new not-yet-pushed computation differs in the worktree"
+
+
+def test_a_later_tick_keeps_certificates_merged_from_another_runner(tmp_path: Path) -> None:
+    origin, fields, searches = repository(tmp_path)
+    ledger = "certificates/00.yaml"
+    first = {"0003 derive": {"hash": "first", "by": "fields"}}
+    second = {"0004 definite.regular": {"hash": "second", "by": "searches"}}
+    third = {"0005 derive": {"hash": "third", "by": "fields"}}
+    (searches / ledger).write_text(yaml.safe_dump(second))
+    persist(searches, "0/1")
+    (fields / ledger).write_text(yaml.safe_dump(first))
+    persist(fields, "0/16")
+    assert yaml.safe_load(git(origin, "show", f"main:{ledger}")) == first | second
+    (fields / ledger).write_text(yaml.safe_dump(first | third))
+    persist(fields, "0/16")
+    assert yaml.safe_load(git(origin, "show", f"main:{ledger}")) == first | second | third
+    assert yaml.safe_load((fields / ledger).read_text()) == first | third
 
 
 def test_a_tick_keeps_its_progress_where_main_retired_a_path(tmp_path: Path) -> None:
@@ -136,7 +143,6 @@ def test_a_tick_keeps_its_progress_where_main_retired_a_path(tmp_path: Path) -> 
     )
     persist(first, "0/2")
 
-    # `main` retires the ledger shard while the run that wrote it keeps going.
     maintainer = tmp_path / "maintainer"
     git(tmp_path, "clone", "-q", str(origin), "maintainer")
     git(maintainer, "config", "user.name", "test")
@@ -145,7 +151,6 @@ def test_a_tick_keeps_its_progress_where_main_retired_a_path(tmp_path: Path) -> 
     git(maintainer, "commit", "-q", "-m", "retire the ledger shard")
     git(maintainer, "push", "-q", "origin", "HEAD:main")
 
-    # The shard completes its card and retries the computation whose ledger shard main retired.
     (first / "lattices" / "0001.md").write_text("0001 derived and certified\n")
     (first / "failures" / f"{ledger}.yaml").write_text(
         yaml.safe_dump(
@@ -194,7 +199,6 @@ def test_a_path_that_cannot_be_merged_is_this_shards_failure(tmp_path: Path) -> 
     persist(second, "1/2")
     pushed = git(origin, "rev-parse", "main").strip()
 
-    # A driver that cannot merge this shard's `exceeded.yaml` with the one main now holds.
     git(first, "config", "merge.keyed-map.driver", "false")
     log(first, {"0001 genus": 45})
     finished = run_persist(first, "0/2")
@@ -204,7 +208,6 @@ def test_a_path_that_cannot_be_merged_is_this_shards_failure(tmp_path: Path) -> 
     assert yaml.safe_load((first / "exceeded.yaml").read_text()) == {"0001 genus": {"hash": "h", "seconds": 45}}
     assert git(first, "diff", "--cached", "--name-only").split() == [], "the shard's own index is not staged"
 
-    # The same tick on the next attempt, with a driver that can merge, lands.
     git(first, "config", "merge.keyed-map.driver", f"{sys.executable} -m latticedb merge-keyed-map %O %A %B")
     persist(first, "0/2")
     main = tmp_path / "main"
@@ -222,7 +225,6 @@ def test_a_tick_does_not_carry_a_card_its_run_never_wrote(tmp_path: Path) -> Non
     persist(first, "0/2")
     (second / "lattices" / "0002.md").write_text("0002 derived\n")
     persist(second, "1/2")
-    # The first shard ticks again, and again: its worktree still holds 0002 as it checked it out.
     (first / "lattices" / "0001.md").write_text("0001 derived and certified\n")
     persist(first, "0/2")
     (second / "lattices" / "0002.md").write_text("0002 derived and certified\n")
