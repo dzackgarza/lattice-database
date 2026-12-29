@@ -14,7 +14,7 @@ from pathlib import Path
 from sage_extensions.categories.sets.cardinals import aleph0, cardinal
 
 from latticedb import records
-from latticedb.corpus import FAMILIES_FILE, RETIRED_FILE, Corpus, successors
+from latticedb.corpus import FAMILIES_FILE, RETIRED_FILE, Corpus, replacements
 from latticedb.geometric import (
     ComplexManifold,
     GeometricFamily,
@@ -50,7 +50,7 @@ def lattice_problems(
     source_paths = sorted((root / SOURCE_DIRECTORY).glob("*.md"))
     reserved = {path.stem for path in source_paths}
     found.extend(f"{path}: source card has not been seeded to a permanent lattice card" for path in source_paths)
-    found.extend(f"{root / RETIRED_FILE}: the entry of {tag} names {kept}, which is not in the corpus" for tag, (_, kept) in successors(root).items() if kept not in present)
+    found.extend(f"{root / RETIRED_FILE}: the entry of {tag} names {kept}, which is not in the corpus" for tag, (_, kept) in replacements(retired).items() if kept not in present)
     by_name: dict[str, Path] = {}
     by_components: dict[GramTensor, Path] = {}
     for entry in entries:

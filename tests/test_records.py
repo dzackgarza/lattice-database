@@ -200,7 +200,6 @@ def test_morphism_authors_stored_map_data(tmp_path: Path) -> None:
     scaled = tmp_path / "scaled"
     scaled.mkdir()
     scaled_root = write_corpus(scaled)
-    # x -> 2x takes b(x, x) = 1 to b(2x, 2x) = 4: a morphism Z(4) -> Z.
     run("morphism", "0001", "0001", "--name", "doubling", "--matrix", "[[2]]", "--scale", "4", "--root", str(scaled_root))
     (entry,) = corpus.load(scaled_root).entries
     found = [(morphism.name, morphism.matrix, morphism.scale) for morphism in entry.lattice.morphisms]
@@ -237,20 +236,11 @@ def test_even_unimodular_named_cards_enrich_and_verify_delta(tmp_path: Path) -> 
         source = frontmatter.load(str(REPOSITORY / "lattices" / f"{tag}.md"))
         (lattices / f"{tag}.md").write_text(frontmatter.dumps(source))
 
-    # Run the actual enrichment consumer on both original Gram tensors, in a
-    # disposable corpus so no authored or persisted card data is overwritten.
     for tag in ("029K", "3ICV"):
         run("enrich", "--tag", tag, "--root", str(root))
         enriched = frontmatter.load(str(lattices / f"{tag}.md")).metadata
         assert enriched["integral"]["delta"] == 0
 
-    # Certification has a separate worker/serialization route. Exercise it on
-    # the same disposable cards; the bounded deadline also ensures any slower
-    # independent genus searches cannot turn this regression into an open-ended
-    # test. The derive request must cross the same delta path as enrichment.
-    # Seed certificates for the already-derived non-derive fields so the
-    # certification worker isolates the derive consumer rather than launching
-    # unrelated genus computations (e.g. hyperbolic-index searches).
     held_certificates = certificates.load(root)
     for tag in ("029K", "3ICV"):
         card_path = lattices / f"{tag}.md"
@@ -278,19 +268,10 @@ def test_even_unimodular_named_cards_enrich_and_verify_delta(tmp_path: Path) -> 
         card_path.write_text(frontmatter.dumps(document))
     certificates.save(root, held_certificates, ("029K", "3ICV"))
 
-    # Certify one named card per invocation: the scheduler completes a card's
-    # derive request before moving to the next card, while unrelated expensive
-    # genus fields can legitimately consume the remainder of a certification
-    # window. This assertion concerns persisted derive certification for both
-    # named inputs, not the order of unrelated genus fields.
-    for tag in ("029K", "3ICV"):
-        run(
-            "certify",
-            "--tag", tag,
-            "--minutes", "1",
-            "--workers", "1",
-            "--root", str(root),
-        )
+    run(
+        "certify", "--tag", "029K", "--tag", "3ICV", "--field", "derive",
+        "--minutes", "1", "--workers", "1", "--root", str(root),
+    )
     held_certificates = certificates.load(root)
     for tag in ("029K", "3ICV"):
         certified_input = frontmatter.load(str(lattices / f"{tag}.md")).metadata
@@ -309,14 +290,9 @@ def test_even_unimodular_named_cards_enrich_and_verify_delta(tmp_path: Path) -> 
             derive_hash,
         )
 
-    # The public verifier traverses the persisted cards and invokes the same
-    # mathematical admission checks used by the read-only verification CLI.
     verification_problems = checks.report(root)
     assert not any("integral.delta" in problem for problem in verification_problems)
 
-    # Verification's invariant path re-constructs Lattices(ZZ)(Gram) from the
-    # stored claim. Exercise that exact named-card path and require no delta
-    # admission finding, rather than checking a category-cast surrogate.
     for tag in ("029K", "3ICV"):
         metadata = frontmatter.load(str(lattices / f"{tag}.md")).metadata
         record = declared(metadata["name"], metadata["gram_tensor"])

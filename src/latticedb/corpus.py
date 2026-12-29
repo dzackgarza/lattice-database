@@ -425,8 +425,6 @@ def load(root: Path, chosen: Iterable[str] | None = None) -> Corpus:
 
     Raises `CorpusInvalid` with all problems when a file does not have the shape of its schema.
     """
-    from latticedb.graphs import WeightedGraph
-
     found: list[str] = []
     families = _families(root, found)
     retired: Retired = {}
@@ -446,6 +444,13 @@ def load(root: Path, chosen: Iterable[str] | None = None) -> Corpus:
     elif not every:
         found.append(f"{directory}: no records")
     entries = _lattices((card_path(root, tag) for tag in selected), found)
+    return assemble(root, entries, families, retired, found)
+
+
+def assemble(root: Path, entries: tuple[Entry, ...], families: Families, retired: Retired, found: list[str]) -> Corpus:
+    """Combine the selected records with the catalogues and their validation results."""
+    from latticedb.graphs import WeightedGraph
+
     geometric = _geometric(root, found)
     geometric_families = _geometric_families(root, found)
     graphs: list[GraphEntry] = []
@@ -556,7 +561,9 @@ def label(root: Path, tag: str) -> Label:
     """
     path = card_path(root, tag)
     if not path.exists():
-        return Label(tag, _LABEL.validate_python({"latex": read_card(path).metadata["latex"]})["latex"])
+        if _member(path) is None:
+            raise FileNotFoundError(path)
+        return Label(tag, Sums.latex(tag))
     stated = _LATEX.search(path.read_text())
     assert stated is not None, f"lattices/{tag}.md: no `latex`"
     return Label(tag, _LABEL.validate_python(yaml.load(stated.group(), Loader=yaml.CSafeLoader))["latex"])
@@ -568,8 +575,13 @@ def related(root: Path, lattice: Lattice) -> tuple[Related, ...]:
     A family of orthogonal sums relates each member with a tag to its distinct summands, and each block to the members
     that contain it. No card stores these relations.
     """
+    return related_to(sum_families(root), lattice)
+
+
+def related_to(families: tuple[Sums, ...], lattice: Lattice) -> tuple[Related, ...]:
+    """Combine recorded and generated relations in presentation order."""
     derived: list[Related] = []
-    for sums in sum_families(root):
+    for sums in families:
         if (member := sums.of_tag(lattice.tag)) is not None:
             relation = f"This presentation is obtained by {sums.construction(member)}."
             derived.extend(Related(tag=parent, relation=relation) for parent in set(sums.parents(member)))
@@ -598,7 +610,12 @@ def retired_tags(root: Path) -> Retired:
 
 def successors(root: Path) -> dict[str, tuple[str, str]]:
     """The retired tags whose lattice another record states: the name each had, and the tag of that record."""
-    entries = {tag: entry.rsplit(STATED_BY, 1) for tag, entry in retired_tags(root).items() if STATED_BY in entry}
+    return replacements(retired_tags(root))
+
+
+def replacements(retired: Retired) -> dict[str, tuple[str, str]]:
+    """Resolve chains of retired tags to their surviving records."""
+    entries = {tag: entry.rsplit(STATED_BY, 1) for tag, entry in retired.items() if STATED_BY in entry}
     found = {}
     for tag, (name, kept) in entries.items():
         while kept in entries:

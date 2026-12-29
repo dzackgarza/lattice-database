@@ -212,13 +212,18 @@ class Sums:
         """The operation that gives the member, as the cards and their links state it."""
         return f"orthogonal sum of {', '.join(self.parents(member))}"
 
+    @staticmethod
+    def latex(tag: str) -> str:
+        """The label of a generated member depends only on its permanent tag."""
+        return rf"L_{{\mathrm{{{tag}}}}}"
+
     def document(self, tag: str, member: Member) -> tuple[dict[str, Yaml], str]:
         """The fields and the prose of the record `tag` of a member that has no card."""
         gram: list[Yaml] = [[rational(value) for value in row] for row in self.gram(member)]
         fields: dict[str, Yaml] = {
             "tag": tag,
             "name": f"Constructed lattice {tag}",
-            "latex": rf"L_{{\mathrm{{{tag}}}}}",
+            "latex": self.latex(tag),
             "rank": len(gram),
             "gram_tensor": gram,
         }

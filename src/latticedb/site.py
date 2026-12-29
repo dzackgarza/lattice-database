@@ -30,6 +30,7 @@ from markdown_it import MarkdownIt
 from markupsafe import Markup, escape
 from pydantic import BaseModel, Field, TypeAdapter
 
+from latticedb import corpus as catalogue
 from latticedb.catalogues import ArithmeticGroup, LieGroup
 from latticedb.collection_query import Cell as Cell
 from latticedb.collection_query import Collection as Collection
@@ -521,7 +522,12 @@ def _write_cards(request: CardRequest) -> tuple[Listing, tuple[str, ...]]:
         assert label(root, lattice.tag) == (lattice.tag, lattice.latex), f"{entry.path}: the text scan does not find the latex {lattice.latex!r}"
         quoted.update(targets, (link.tag for link in links[lattice.tag]))
     labels = {tag: label(root, tag) for tag in quoted if holds(root, tag)}
-    catalogues = catalogues_of(root)
+    return render_cards(request, entries, lattices, links, labels, catalogues_of(root))
+
+
+def render_cards(request, entries, lattices, links, labels, catalogues) -> tuple[Listing, tuple[str, ...]]:
+    """Render one batch with its incoming maps and labels from the same corpus."""
+    sources = request.sources
     lie_groups = {entry.value.slug: entry.value for entry in catalogues.lie_groups}
     arithmetic_groups = {entry.value.slug: entry.value for entry in catalogues.arithmetic_groups}
     varieties = [entry.geometric for entry in catalogues.geometric if isinstance(entry.geometric, ProjectiveComplexVariety)]
@@ -624,8 +630,12 @@ def write_cards(root: Path, target: Path, wanted: Iterable[str], sources: Mappin
 
 def write_graphs(root: Path, target: Path) -> None:
     """Write the pages of `graphs/`, whose diagram classes the preamble answers. Every catalogue is read, so a record without the shape of its schema is reported."""
-    corpus = load(root, ())
-    environment = _environment(len(tags_of(root)))
+    render_graphs(root, target, load(root, ()), len(tags_of(root)))
+
+
+def render_graphs(root: Path, target: Path, corpus: catalogue.Corpus, total: int) -> None:
+    """Render the graph catalogue beside the other pages of the same snapshot."""
+    environment = _environment(total)
     (target / "graphs").mkdir(parents=True)
     prose = markdown_to_html([entry.prose for entry in corpus.graphs], root / "geometric-bibliography.bib")
     page = environment.get_template("graph.html.j2")
@@ -655,15 +665,19 @@ def write_lists(root: Path, target: Path, listing: Listing, every_lattice: bool 
     `listing` holds every lattice of the site. A part of the site that needs these pages only as the
     targets of its links passes the lattices it has, with `every_lattice` false.
     """
+    render_lists(root, target, listing, every_lattice, catalogues_of(root), len(tags_of(root)), successors(root))
+
+
+def render_lists(root: Path, target: Path, listing: Listing, every_lattice: bool, catalogues: catalogue.Catalogues, total: int, retired_tags: dict[str, tuple[str, str]]) -> None:
+    """Render the index and the permanent addresses of retired records."""
     rows = sorted(listing.rows, key=lambda entry: str(entry["tag"]))
     by_tag = {str(entry["tag"]): entry for entry in rows}
-    catalogues = catalogues_of(root)
     geometric, geometric_families = catalogues.geometric, catalogues.geometric_families
     lie_groups = {entry.value.slug: entry.value for entry in catalogues.lie_groups}
     arithmetic_groups = {entry.value.slug: entry.value for entry in catalogues.arithmetic_groups}
     pages = collections(root / "pages", rows, every_lattice)
     theory = articles(root / "theory")
-    environment = _environment(len(tags_of(root)))
+    environment = _environment(total)
     environment.globals.update(collections=pages, theory=theory, families=catalogues.families)
     for name in ("collection", "theory", "lie-group", "arithmetic-group", "geometric-objects", "geometric-families"):
         (target / name).mkdir(parents=True)
@@ -771,7 +785,7 @@ def write_lists(root: Path, target: Path, listing: Listing, every_lattice: bool 
     (target / "index.html").write_text(environment.get_template("index.html.j2").render(root="./", by_rank=by_rank))
     (target / "tags.html").write_text(environment.get_template("tags.html.j2").render(root="./", by_rank=by_rank))
     retired = environment.get_template("retired.html.j2")
-    for tag, (name, kept) in successors(root).items():
+    for tag, (name, kept) in retired_tags.items():
         if kept in by_tag:
             (target / "tag" / f"{tag}.html").write_text(retired.render(root="../", tag=tag, name=name, kept=by_tag[kept]))
     (target / "database.html").write_text(environment.get_template("database.html.j2").render(root="./"))

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from pathlib import Path
 
 from latticedb import certificates, corpus, genus, records
 from latticedb.certificates import Certificates
 from latticedb.corpus import Corpus
+from latticedb.model import Yaml
 
 
 def duplicate_gram_messages(groups: list[list[str]], cards: frozenset[str] | None = None) -> list[str]:
@@ -43,9 +45,6 @@ def duplicate_gram_problems(root: Path, cards: frozenset[str] | None = None) -> 
     index = corpus.stored_gram_index(root)
     if index is not None:
         return duplicate_gram_messages(corpus.Tensors(root, index).repeated(), cards)
-    # No durable index covers the cards on disk — a fixture corpus, or a stale file. The check is corpus-wide, so it
-    # reads every card's Gram tensor from the front matter rather than only the cards this shard happens to hold: a
-    # duplicate whose two cards sit in different shards would otherwise be reported by neither.
     scanned: dict[str, list[str]] = {}
     for tag, path in corpus.indexed_paths(root).items():
         gram = corpus.front_matter(corpus.read_card(path)).get("gram_tensor")
@@ -71,6 +70,16 @@ def problems(loaded: Corpus, held: Certificates, cards: frozenset[str] | None = 
     the cards of one shard per run, because the preamble keeps every structure it
     constructs for the life of the process (#6).
     """
+    return checked_values(loaded, held, cards, lambda entry: corpus.front_matter(corpus.read_card(entry.path)))
+
+
+def checked_values(
+    loaded: Corpus,
+    held: Certificates,
+    cards: frozenset[str] | None,
+    stated: Callable[[corpus.Entry], dict[str, Yaml]],
+) -> list[str]:
+    """Validate each value against its certificate and the preamble on the same snapshot."""
     found: list[str] = []
     for entry in loaded.entries:
         if cards is not None and entry.lattice.tag not in cards:
@@ -80,7 +89,7 @@ def problems(loaded: Corpus, held: Certificates, cards: frozenset[str] | None = 
             if cited or any(name.startswith(f"{entry.lattice.tag} ") for name in held):
                 found.append(f"{entry.path}: completed certificates require a stored defining Gram tensor")
             continue
-        metadata = corpus.front_matter(corpus.read_card(entry.path))
+        metadata = stated(entry)
         derive_name = f"{entry.lattice.tag} derive"
         derive_hash = certificates.certification_hash(derive_name, entry.lattice, records.derived_projection(metadata))
         derive_log = held.get(derive_name)
@@ -134,7 +143,6 @@ def arithmetic_problems(loaded: Corpus, held: Certificates, entry: corpus.Entry)
             if value is None and cited is None and held.get(computation) is None:
                 continue
             if short in genus.ARITHMETIC_ORBIT_FIELDS and card.data.reference is not None:
-                # A count the group card's own source states is certified by that citation.
                 continue
             expected = certificates.certification_hash(computation, entry.lattice, genus.certified_value(field, value, entry.lattice))
             if not certificates.is_certified(held, computation, cited, expected):
