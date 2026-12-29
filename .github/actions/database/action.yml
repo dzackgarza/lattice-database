@@ -1,0 +1,20 @@
+name: Restore the database for this run
+description: Every job reads the same archive and requires only its own local PostgreSQL server.
+runs:
+  using: composite
+  steps:
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: database
+        path: ${{ runner.temp }}
+    - shell: bash
+      run: |
+        docker run -d --name lattice-pg --publish 127.0.0.1:15448:5432 \
+          -e POSTGRES_HOST_AUTH_METHOD=trust -e POSTGRES_DB=latticedb postgres:18
+        for i in {1..60}; do
+          if docker exec lattice-pg pg_isready -h 127.0.0.1 -U postgres -d latticedb; then break; fi
+          sleep 1
+        done
+        docker exec -i lattice-pg pg_restore --exit-on-error --no-owner --no-acl -U postgres -d latticedb < "$RUNNER_TEMP/latticedb.dump"
+        docker exec lattice-pg vacuumdb -U postgres -d latticedb --analyze-only
+        printf 'PGHOST=127.0.0.1\nPGPORT=15448\nPGUSER=postgres\nPGDATABASE=latticedb\n' >> "$GITHUB_ENV"

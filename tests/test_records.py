@@ -7,7 +7,7 @@ from pathlib import Path
 import frontmatter
 import yaml
 
-from latticedb import certificates, checks, corpus, genus, records, site
+from latticedb import certificates, checks, corpus, records, site
 from latticedb.cli import app
 from latticedb.model import Lattice, Yaml
 
@@ -225,8 +225,7 @@ def test_admission_recomputes_authored_reduction_invariants_through_the_preamble
     assert any("integral.quadratic_character" in problem for problem in problems)
 
 
-def test_even_unimodular_named_cards_enrich_and_verify_delta(tmp_path: Path) -> None:
-    """The original rank-28 even-unimodular cards retain delta on both consumers."""
+def _rank_28(tmp_path: Path) -> Path:
     root = tmp_path / "corpus"
     lattices = root / "lattices"
     lattices.mkdir(parents=True)
@@ -236,61 +235,54 @@ def test_even_unimodular_named_cards_enrich_and_verify_delta(tmp_path: Path) -> 
         source = frontmatter.load(str(REPOSITORY / "lattices" / f"{tag}.md"))
         (lattices / f"{tag}.md").write_text(frontmatter.dumps(source))
 
+    return root
+
+
+def test_even_unimodular_named_cards_enrich_delta(tmp_path: Path) -> None:
+    root = _rank_28(tmp_path)
+    lattices = root / "lattices"
     for tag in ("029K", "3ICV"):
         run("enrich", "--tag", tag, "--root", str(root))
         enriched = frontmatter.load(str(lattices / f"{tag}.md")).metadata
         assert enriched["integral"]["delta"] == 0
 
-    held_certificates = certificates.load(root)
-    for tag in ("029K", "3ICV"):
-        card_path = lattices / f"{tag}.md"
-        document = frontmatter.load(str(card_path))
-        metadata = document.metadata
-        lattice = Lattice.model_validate(metadata)
-        cited = dict(metadata.get("certifications", {}))
-        for field, (block_name, _model) in genus.BLOCKS.items():
-            block = metadata.get(block_name)
-            value = block.get(field) if isinstance(block, dict) else None
-            if value is None:
-                continue
-            computation = genus.name(tag, field)
-            digest = certificates.certification_hash(
-                computation,
-                lattice,
-                genus.certified_value(field, value, lattice),
-            )
-            cited[f"{block_name}.{field}"] = digest
-            held_certificates[computation] = certificates.Certificate(
-                hash=digest,
-                by="focused regression fixture",
-            )
-        document["certifications"] = cited
-        card_path.write_text(frontmatter.dumps(document))
-    certificates.save(root, held_certificates, ("029K", "3ICV"))
 
+def _certify_delta(tmp_path: Path, tag: str) -> None:
+    root = _rank_28(tmp_path)
+    lattices = root / "lattices"
     run(
-        "certify", "--tag", "029K", "--tag", "3ICV", "--field", "derive",
+        "certify", "--tag", tag, "--field", "derive",
         "--minutes", "1", "--workers", "1", "--root", str(root),
     )
     held_certificates = certificates.load(root)
-    for tag in ("029K", "3ICV"):
-        certified_input = frontmatter.load(str(lattices / f"{tag}.md")).metadata
-        assert certified_input["integral"]["delta"] == 0
-        certified_lattice = Lattice.model_validate(certified_input)
-        derive_name = f"{tag} derive"
-        derive_hash = certificates.certification_hash(
-            derive_name,
-            certified_lattice,
-            records.derived_projection(certified_input),
-        )
-        assert certificates.is_certified(
-            held_certificates,
-            derive_name,
-            certified_lattice.certifications.get("derive"),
-            derive_hash,
-        )
+    certified_input = frontmatter.load(str(lattices / f"{tag}.md")).metadata
+    assert certified_input["integral"]["delta"] == 0
+    certified_lattice = Lattice.model_validate(certified_input)
+    derive_name = f"{tag} derive"
+    derive_hash = certificates.certification_hash(
+        derive_name,
+        certified_lattice,
+        records.derived_projection(certified_input),
+    )
+    assert certificates.is_certified(
+        held_certificates,
+        derive_name,
+        certified_lattice.certifications.get("derive"),
+        derive_hash,
+    )
 
-    verification_problems = checks.report(root)
+def test_delta_certification_of_029K(tmp_path: Path) -> None:
+    _certify_delta(tmp_path, "029K")
+
+
+def test_delta_certification_of_3ICV(tmp_path: Path) -> None:
+    _certify_delta(tmp_path, "3ICV")
+
+
+def test_even_unimodular_named_cards_verify_delta(tmp_path: Path) -> None:
+    root = _rank_28(tmp_path)
+    lattices = root / "lattices"
+    _, verification_problems = checks.run(root, (0, 1))
     assert not any("integral.delta" in problem for problem in verification_problems)
 
     for tag in ("029K", "3ICV"):

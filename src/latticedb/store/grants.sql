@@ -1,0 +1,10 @@
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+GRANT USAGE ON SCHEMA public TO lattice_reader, lattice_worker;
+GRANT SELECT ON ALL TABLES IN SCHEMA public TO lattice_reader, lattice_worker;
+GRANT INSERT ON field, provenance, trace, lattice TO lattice_worker;
+GRANT UPDATE ON lattice TO lattice_worker;
+GRANT INSERT, UPDATE ON computation TO lattice_worker;
+GRANT INSERT, UPDATE, DELETE ON attempt, result TO lattice_worker;
+GRANT INSERT, DELETE ON relation, reference, morphism TO lattice_worker;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA public TO lattice_worker;
+GRANT SELECT ON ALL SEQUENCES IN SCHEMA public TO lattice_reader;

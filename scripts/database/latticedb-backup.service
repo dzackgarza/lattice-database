@@ -1,0 +1,9 @@
+[Unit]
+Description=Back up the lattice database
+
+[Service]
+Type=oneshot
+UMask=0077
+Environment=PGDATABASE=latticedb PGPORT=5447
+ExecStart=%h/Dropbox/repos/lattice-database/scripts/database/backup %h/.local/share/latticedb/backups
+Nice=10

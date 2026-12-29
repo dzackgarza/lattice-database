@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+directory="${1:?backup directory required}"
+mkdir -p "$directory"
+exec 9>"$directory/lock"
+flock -n 9
+stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+pending="$directory/$stamp.dump.partial"
+pg_dump --no-owner --no-acl --format=custom --file="$pending"
+pg_restore --list "$pending" >/dev/null
+mv "$pending" "$directory/$stamp.dump"
+mapfile -t copies < <(find "$directory" -maxdepth 1 -type f -name '????????T??????Z.dump' | sort -r)
+if (( ${#copies[@]} > 3 )); then
+    trash -- "${copies[@]:3}"
+fi

@@ -1,0 +1,39 @@
+name: Database snapshot
+'on':
+  workflow_call:
+    secrets:
+      LATTICE_HOST:
+        required: true
+      LATTICE_HOST_KEY:
+        required: true
+      LATTICE_SSH_KEY:
+        required: true
+      LATTICE_READER_PASSWORD:
+        required: true
+  workflow_dispatch: null
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    - name: Open the read-only database tunnel
+      env:
+        LATTICE_HOST: ${{ secrets.LATTICE_HOST }}
+        LATTICE_HOST_KEY: ${{ secrets.LATTICE_HOST_KEY }}
+        LATTICE_SSH_KEY: ${{ secrets.LATTICE_SSH_KEY }}
+      run: .github/scripts/database.sh
+    - name: Export one consistent snapshot
+      env:
+        PGUSER: lattice_reader
+        PGPASSWORD: ${{ secrets.LATTICE_READER_PASSWORD }}
+      run: .github/scripts/snapshot.sh
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: database
+        path: ${{ runner.temp }}/latticedb.dump
+        compression-level: 0
+        retention-days: 2
