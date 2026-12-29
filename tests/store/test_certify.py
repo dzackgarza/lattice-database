@@ -18,6 +18,7 @@ import psycopg
 import pytest
 from psycopg import Connection
 from psycopg.conninfo import make_conninfo
+from pytest_postgresql import factories
 from selected_corpus import MEMBER
 
 from latticedb import exceeded, failures, genus
@@ -113,10 +114,26 @@ def _wait(reached: Callable[[], bool]) -> None:
         time.sleep(0.02)
 
 
+empty_server = factories.postgresql_noproc(depends_on="postgresql_noproc")
+populated = factories.postgresql("selected_server")
+
+
+@pytest.fixture(scope="session")
+def selected_server(empty_server, selection: Path):
+    """Import once into a template, then isolate every process test in a database copy."""
+    multiprocessing.set_forkserver_preload(["latticedb.store.certify"])
+    with psycopg.connect(
+        host=empty_server.host, port=empty_server.port, user=empty_server.user,
+        password=empty_server.password, dbname=empty_server.template_dbname,
+    ) as connection:
+        documents.create(connection)
+        files.load(connection, selection)
+    return empty_server
+
+
 @pytest.fixture
-def setting(store: Connection, selection: Path, tmp_path: Path) -> Setting:
-    files.load(store, selection)
-    store.commit()
+def setting(populated: Connection, selection: Path, tmp_path: Path) -> Setting:
+    store = populated
     (tmp_path / "worker.py").write_text(WORKER)
     card = documents.cards(store, ["0012"])["0012"]
     answers = {
