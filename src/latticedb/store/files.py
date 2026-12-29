@@ -487,7 +487,8 @@ def export(connect: Connect, notes: Path, root: Path) -> None:
         for tag in tags:
             grouped.setdefault(certificates.group(tag), []).append(tag)
         written = partial(_export_group, connect, snapshot, notes, root)
-        for _ in _groups(written, grouped.values(), len(tags)):
+        batches = [tags] if len(tags) < 1000 else grouped.values()
+        for _ in _groups(written, batches, len(tags)):
             pass
         failures.save(root, documents.triage(connection, tags))
         exceeded.save(root, documents.interruptions(connection, tags))
