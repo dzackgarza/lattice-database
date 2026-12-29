@@ -6,9 +6,7 @@ lattice: '0125'
 ambient_lie_group: o-1-9
 parent_group: g-e
 data:
-  cardinality: 1393459200
   abstract_structure: the subgroup of G_e that the stored lifts of the discriminant stabilizer P generate
-  generator_morphisms: [O(L) generator 1, O(L) generator 2, O(L) generator 3, O(L) generator 4, O(L) generator 5, O(L) generator 6, O(L) generator 7, O(L) generator 8, O(L) generator 10]
 ---
 
 $H_e$ is the subgroup of $G_e$ that the nine members of the greedy subfamily generate: `L.Aut().discriminant_point_stabilizer_image_generators(A_{U(2)})` returns them, the subfamily of the Schreier family of the orbit of $A_{U(2)}$ whose images generate $P = \mathrm{Stab}_{O(A_L)}(A_{U(2)})$ (sage-extensions#354; the lazy family that makes the call return is sage-extensions#459), and each of the nine is an isometry the card of [0125](../tag/0125.html) already stores as `O(L) generator 1`, `O(L) generator 2`, `O(L) generator 3`, `O(L) generator 4`, `O(L) generator 5`, `O(L) generator 6`, `O(L) generator 7`, `O(L) generator 8` and `O(L) generator 10`, so each is stored once and named there.

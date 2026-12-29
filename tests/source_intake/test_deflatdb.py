@@ -1,3 +1,5 @@
+import examples
+import psycopg
 import json
 from fractions import Fraction
 from pathlib import Path
@@ -14,10 +16,9 @@ FIXTURE = Path(__file__).parent / "fixtures" / "deflatdb"
 
 
 @pytest.fixture
-def source_root(tmp_path: Path) -> Path:
+def source_root(empty_database, tmp_path: Path) -> Path:
     (tmp_path / "lattices").mkdir()
     (tmp_path / "families.yaml").write_text("{}\n")
-    (tmp_path / "retired-tags.yaml").write_text("{}\n")
     source = tmp_path / deflatdb.ARCHIVES
     shutil.copytree(FIXTURE, source)
     deflatdb.build_manifest(tmp_path, source)
@@ -53,7 +54,7 @@ def test_source_genus_and_exact_rows(source_root: Path) -> None:
 def test_materialize_and_exact_join_preserve_existing_values(source_root: Path) -> None:
     first, second = deflatdb.members(source_root, LABEL)
     old = source_root / "lattices/0001.md"
-    old.write_text(records.record_text({
+    examples.put(records.record_text({
         "tag": "0001", "name": "Existing", "latex": "L",
         "rank": 3, "gram_tensor": second.gram, "signature": [3, 0],
         "determinant": 10, "definiteness": "positive_definite",
@@ -67,9 +68,9 @@ def test_materialize_and_exact_join_preserve_existing_values(source_root: Path) 
     assert len(record.references) == 1 and LABEL in record.references[0].citation
     assert "16" in record.references[0].citation
     assert not record.certifications
-    after = old.read_bytes()
+    after = corpus.read_card(old).metadata
     assert deflatdb.materialize(source_root, second)[0] == tag
-    assert old.read_bytes() == after
+    assert corpus.read_card(old).metadata == after
     new, _ = deflatdb.materialize(source_root, first)
     assert new != tag
     assert deflatdb.materialize(source_root, first)[0] == new
@@ -93,7 +94,7 @@ def test_scaled_lookup_and_collation(source_root: Path) -> None:
         deflatdb.lookup(source_root, ((Fraction(1), Fraction(0)), (Fraction(0), Fraction(-1))))
     assert deflatdb.lookup(source_root, ((Fraction(1),),)) is None
     legacy = source_root / "lattices/0001.md"
-    legacy.write_text(records.record_text({
+    examples.put(records.record_text({
         "tag": "0001", "name": "Legacy", "latex": "L",
         "rank": 3, "gram_tensor": [[-6, 0, "3/2"], [0, -15, "-15/2"], ["3/2", "-15/2", "-9/2"]],
         "signature": [0, 3], "determinant": "-135/4",
@@ -106,9 +107,9 @@ def test_scaled_lookup_and_collation(source_root: Path) -> None:
     assert len(old.morphisms) == 1
     assert not records.morphism_problems(old.morphisms[0], old, new)
     assert new.gram_tensor == tuple(map(tuple, rows))
-    before = legacy.read_bytes()
+    before = corpus.read_card(legacy).metadata
     assert deflatdb.collate(source_root, "0001") == result
-    assert legacy.read_bytes() == before
+    assert corpus.read_card(legacy).metadata == before
 
 
 def test_sage_session_helpers(source_root: Path) -> None:
@@ -188,9 +189,9 @@ def test_independent_benchmark(source_root: Path) -> None:
             assert not records.morphism_problems(witness, original, enumerated)
             distinct.append(enumerated.tag)
     assert distinct
-    before = {tag: (source_root / "lattices" / f"{tag}.md").read_bytes() for tag in corpus.tags(source_root)}
+    before = {tag: corpus.read_card(corpus.card_path(source_root, tag)).metadata for tag in corpus.tags(source_root)}
     assert deflatdb.benchmark(source_root, LABEL) == result
-    assert all((source_root / "lattices" / f"{tag}.md").read_bytes() == text for tag, text in before.items())
+    assert all(corpus.read_card(corpus.card_path(source_root, tag)).metadata == text for tag, text in before.items())
     assert set(corpus.tags(source_root)) == set(before)
     archive = source_root / deflatdb.ARCHIVES / LABEL
     with ZipFile(archive) as source:
@@ -205,10 +206,13 @@ def test_independent_benchmark(source_root: Path) -> None:
     assert row["expected"]["automorphism_group_order"] == 9
     repository = Path(__file__).resolve().parents[2]
     publication = source_root / "publication"
-    (publication / "lattices").mkdir(parents=True)
+    publication.mkdir()
+    with psycopg.connect() as connection:
+        connection.execute("TRUNCATE lattice CASCADE")
+        connection.execute("INSERT INTO retired(tag, reason, replaced_by) VALUES ('3EQ4', 'watson 1:1', '0001')")
     for tag in ("0001", "0002", "0013", "0016", "0151", "027E", "027Z", "0283"):
-        shutil.copyfile(repository / "lattices" / f"{tag}.md", publication / "lattices" / f"{tag}.md")
-    for name in ("families.yaml", "retired-tags.yaml", "geometric-bibliography.bib"):
+        examples.copy_tag(tag)
+    for name in ("families.yaml", "geometric-bibliography.bib"):
         shutil.copyfile(repository / name, publication / name)
     shutil.copytree(repository / "theory", publication / "theory")
     (publication / deflatdb.MANIFEST).parent.mkdir(parents=True)

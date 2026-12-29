@@ -13,6 +13,7 @@ import time
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from contextlib import closing
 from dataclasses import dataclass
+from itertools import batched
 from math import inf
 from pathlib import Path
 from typing import Self, cast
@@ -25,7 +26,7 @@ from latticedb import certificates, corpus, exceeded, failures, genus, records
 from latticedb.catalogues import ArithmeticGroup
 from latticedb.model import Lattice, Yaml
 from latticedb.store import documents, values
-from latticedb.store.files import GROUPS
+
 from latticedb.sum_family import Member, Sums
 
 type Card = dict[str, Yaml]
@@ -142,7 +143,7 @@ class Sources:
     @classmethod
     def read(cls, connection: Connection, root: Path) -> Self:
         groups: dict[str, list[Card]] = {}
-        for path in sorted((root / GROUPS).glob("*.md")):
+        for path in sorted((root / "arithmetic-groups").glob("*.md")):
             record = corpus.front_matter(corpus.read_card(path))
             groups.setdefault(str(record["lattice"]), []).append(record)
         return cls(root, documents.sum_families(connection, root), groups)
@@ -198,7 +199,7 @@ class Sources:
             corpus.CatalogueEntry(
                 ArithmeticGroup.model_validate(record),
                 "",
-                self.root / GROUPS / f"{slug}.md",
+                self.root / "arithmetic-groups" / f"{slug}.md",
             )
             for tag in tags
             if tag in self.groups
@@ -324,7 +325,6 @@ class _Run:
         self,
         session: Session,
         sources: Sources,
-        state: State,
         tags: tuple[str, ...],
         fields: tuple[str, ...],
     ) -> None:
@@ -334,7 +334,8 @@ class _Run:
             tags,
             fields,
         )
-        self.lattices = state.lattices
+        self.lattices: dict[str, Lattice] = {}
+        self.definiteness: dict[str, str | None] = {}
         self.generated: dict[str, tuple[Card, str]] = {}
         self.records: dict[str, Card] = {}
         self.names: dict[str, dict[str, str]] = {}
@@ -364,19 +365,19 @@ class _Run:
         """The part of `request` that no other process holds or has finished, or None when nothing is left."""
         tag = request["tag"]
 
-        def names(lattice: Lattice) -> dict[str, str]:
+        def names(definiteness: str | None) -> dict[str, str]:
             return {
-                field: genus.name(tag, field, lattice.definiteness)
+                field: genus.name(tag, field, definiteness)
                 for field in request["fields"]
             }
 
         def taken(connection: Connection) -> tuple[State, set[str]]:
-            locked = self.session.lock(connection, names(self.lattices[tag]).values())
+            locked = self.session.lock(connection, names(self.definiteness[tag]).values())
             return self.sources.state(connection, [tag]), locked
 
         state, locked = self.session.run(taken)
         asked = {field for other in self.requests(state) for field in other["fields"]}
-        named = names(state.lattices[tag])
+        named = names(state.lattices[tag].definiteness)
         kept = [
             field
             for field in request["fields"]
@@ -390,6 +391,7 @@ class _Run:
         if tag in state.generated:
             self.generated[tag] = state.cards[tag], state.generated[tag]
         claimed: genus.Request = {**request, "fields": kept}
+        claimed.pop("priority", None)
         if "record" in request:
             claimed["record"] = state.cards[tag]
         if "derive" in kept:
@@ -634,22 +636,36 @@ def certify(
         )
         if not chosen:
             return
-        state = session.run(lambda connection: sources.state(connection, chosen))
-        done = genus.completed(
-            state.loaded.entries, state.held, state.failed, state.stated
-        )
-        for computation in done:
-            lattice = state.lattices[computation.split(" ", 1)[0]]
-            session.run(
-                lambda connection, computation=computation, lattice=lattice: _resolve(
-                    connection, [computation], lattice
+        run = _Run(session, sources, tags, fields)
+        pending = []
+        for batch in batched(chosen, 512):
+            def read(connection: Connection, batch=batch) -> State:
+                return sources.state(connection, batch)
+
+            state = session.run(read)
+            done = genus.completed(state.loaded.entries, state.held, state.failed, state.stated)
+            lattices = state.lattices
+            for computation in done:
+                lattice = lattices[computation.split(" ", 1)[0]]
+                session.run(
+                    lambda connection, computation=computation, lattice=lattice: _resolve(
+                        connection, [computation], lattice
+                    )
                 )
-            )
-        if recover(session, state) or done:
-            state = session.run(lambda connection: sources.state(connection, chosen))
-        run = _Run(session, sources, state, tags, fields)
-        queue = genus.in_phase(run.requests(state, shard), searches)
-        del state
+            if recover(session, state) or done:
+                state = session.run(read)
+            for request in genus.in_phase(run.requests(state, shard), searches):
+                priority = request["priority"]
+                lattice = lattices[request["tag"]]
+                run.definiteness[lattice.tag] = lattice.definiteness
+                size = () if priority in (0, 2) else (len(request["gram"]), abs(lattice.determinant or 0))
+                if "record" in request:
+                    request["record"] = {}
+                pending.append(((priority, size), request))
+            del state, lattices
+        pending.sort(key=lambda pair: pair[0])
+        queue = [request for _, request in pending]
+        del pending
         try:
             with closing(genus.computed(queue, deadline, workers, run.claim)) as stream:
                 for event in stream:

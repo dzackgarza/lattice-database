@@ -5,7 +5,6 @@ ai_review_ci_release_channel := "main"
 ai_review_ci_workflow_template_version := "1"
 ai_review_ci_local_delegation := "global-justfile"
 ai_review_ci_default_branch := "main"
-ai_review_ci_format_scheduled_dirs := "lattices"
 
 [doc("List available recipes")]
 [private]
@@ -16,57 +15,67 @@ default:
 [private]
 [positional-arguments]
 _latticedb *ARGS:
-    PYTHONPATH="$HOME/research/src:src:/repos/sage-extensions/src" "$(just -f ~/ai-review-ci/justfiles/sage.just -d . _sage-python)" -m latticedb "$@"
+    scripts/database/command "$@"
 
 [doc("Author a lattice card from its Gram tensor: `just new --gram '[[2,1],[1,2]]' --name A2 --latex A_2`")]
 [private]
+[positional-arguments]
 new *ARGS:
-    just _latticedb new {{ARGS}}
+    just _latticedb new "$@"
 
 [doc("Author all canonical sums of known untwisted indecomposables up to rank 10 and form content 2")]
 [private]
+[positional-arguments]
 populate-standard-sums *ARGS:
-    just _latticedb populate-standard-sums {{ARGS}}
+    just _latticedb populate-standard-sums "$@"
 
 [doc("Store a caller-chosen prefix of the preamble's unbounded construction enumeration")]
 [private]
+[positional-arguments]
 populate-construction-prefix *ARGS:
-    just _latticedb populate-construction-prefix {{ARGS}}
+    just _latticedb populate-construction-prefix "$@"
 
 [doc("Author tensor products of known specimens and their proper integral overlattices")]
 [private]
+[positional-arguments]
 populate-standard-products *ARGS:
-    just _latticedb populate-standard-products {{ARGS}}
+    just _latticedb populate-standard-products "$@"
 
 [doc("Author proper integral overlattices of selected existing lattice cards")]
 [private]
+[positional-arguments]
 populate-overlattices *ARGS:
-    just _latticedb populate-overlattices {{ARGS}}
+    just _latticedb populate-overlattices "$@"
 
 [doc("Author a morphism on source card S: `just morphism 0016 0016 --name exchange --matrix '[[0,1],[1,0]]'`")]
 [private]
+[positional-arguments]
 morphism SOURCE TARGET *ARGS:
-    just _latticedb morphism {{SOURCE}} {{TARGET}} {{ARGS}}
+    just _latticedb morphism "$@"
 
 [doc("Convert stored source rows into permanent lattice cards")]
 [private]
+[positional-arguments]
 seed *ARGS:
-    just _latticedb seed {{ARGS}}
+    just _latticedb seed "$@"
 
 [doc("Seed the regular and spinor regular ternary forms, their values certified by citation")]
 [private]
+[positional-arguments]
 regular-ternaries *ARGS:
-    just _latticedb regular-ternaries {{ARGS}}
+    just _latticedb regular-ternaries "$@"
 
 [doc("Compute and store derived fields on existing cards")]
 [private]
+[positional-arguments]
 enrich *ARGS:
-    just _latticedb enrich {{ARGS}}
+    just _latticedb enrich "$@"
 
 [doc("CI certification: compute uncertified values, replace disagreements, and write certificate hashes")]
 [private]
+[positional-arguments]
 certify *ARGS:
-    just _latticedb certify {{ARGS}}
+    just _latticedb certify "$@"
 
 [doc("Inspect recorded certification failures and their triage history")]
 [positional-arguments]
@@ -85,15 +94,15 @@ retry-computation *ARGS:
 verify:
     just _latticedb verify
 
-[doc("Format the cards with the commit gate's Markdown formatter; format.yml runs it nightly, one shard K/N of the cards per job")]
+[doc("Export the readable record at a permanent address")]
 [private]
-format-cards shard="1/1":
-    #!/usr/bin/env bash
-    set -euo pipefail
-    git ls-files -z lattices \
-        | split --separator='\0' --number='r/{{ shard }}' \
-        | xargs --null --max-procs="$(nproc)" --max-args=2000 \
-            uvx --from 'git+https://github.com/dzackgarza/flowmark.git' flowmark --inplace --nobackup --semantic --no-respect-gitignore
+card tag:
+    just _latticedb card {{tag}}
+
+[doc("Find the permanent record of a JSON Gram tensor")]
+[private]
+tensor gram:
+    just _latticedb tensor {{quote(gram)}}
 
 [doc("Build the site into _site/")]
 [private]
@@ -113,7 +122,7 @@ tag:
 [doc("Focused local model/schema gate.")]
 [private]
 test:
-    PYTHONPATH="$HOME/research/src:src:/repos/sage-extensions/src" "$(just -f ~/ai-review-ci/justfiles/sage.just -d . _sage-python)" -m pytest tests/test_model.py tests/test_card_merge.py -q
+    PYTHONPATH="$HOME/research/src:src:/repos/sage-extensions/src" "$(just -f ~/ai-review-ci/justfiles/sage.just -d . _sage-python)" -m pytest tests/test_model.py tests/store/test_schema.py -q
 
 [doc("CI-only constructor/serialization/publication integration. Mathematical correctness lives in preamble tests.")]
 [private]
@@ -124,7 +133,7 @@ test-validation:
 [positional-arguments]
 [private]
 test-certification *ARGS:
-    PYTHONPATH="$HOME/research/src:src:/repos/sage-extensions/src" "$(just -f ~/ai-review-ci/justfiles/sage.just -d . _sage-python)" -m pytest tests/test_genus.py tests/test_failures.py tests/test_persist.py "$@"
+    PYTHONPATH="$HOME/research/src:src:/repos/sage-extensions/src" "$(just -f ~/ai-review-ci/justfiles/sage.just -d . _sage-python)" -m pytest tests/test_genus.py tests/store/test_store_records.py tests/store/test_certify.py "$@"
 
 [doc("Exercise archived-source importers and source-to-card collation; provenance only, not mathematical validation")]
 [private]
@@ -136,10 +145,10 @@ test-source-intake:
 duplicates:
     just _latticedb duplicates
 
-[doc("Merge each card into the earliest card that states its Gram tensor, retiring its tag")]
+[doc("Identify a previously unknown presentation by its ordered tensor")]
 [private]
-deduplicate:
-    just _latticedb deduplicate
+deduplicate tag gram:
+    just _latticedb deduplicate {{tag}} --gram {{quote(gram)}}
 
 [doc("MVP publication: inspect staged syntax only; model tests and architectural ownership rules run in CI, not at every commit.")]
 [private]

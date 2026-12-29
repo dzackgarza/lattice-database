@@ -4,9 +4,9 @@ These tests exercise the importer/comparator against the archived transcription.
 They are provenance checks, not mathematical certification of lattice records.
 """
 
+import examples
 from pathlib import Path
 
-import frontmatter
 from sage_extensions.categories.lattices import Lattices
 from sage_extensions.rings import ZZ
 
@@ -17,7 +17,7 @@ REPOSITORY = Path(__file__).resolve().parent.parent.parent
 
 
 def _lattice(tag: str) -> Lattice:
-    return Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / f"{tag}.md")).metadata)
+    return Lattice.model_validate(examples.source(tag).metadata)
 
 
 def _held(source: str, target: str):

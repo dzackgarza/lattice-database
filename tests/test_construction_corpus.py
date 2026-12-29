@@ -1,15 +1,16 @@
 """Known lattice constructions become individual cards keyed by their Gram tensors."""
 
+import examples
 import json
 from itertools import combinations_with_replacement
 from pathlib import Path
 
 import pytest
-import yaml
 
 from sage_extensions.categories.lattices import Lattices
 from sage_extensions.rings import ZZ
 
+from latticedb.store.__main__ import new
 from latticedb import cli, construction_corpus, corpus, records
 from latticedb.card_serialization import catalogue_text
 from latticedb.model import Lattice
@@ -26,9 +27,8 @@ def _members(root: Path, capsys: pytest.CaptureFixture[str], *arguments: str, **
     return [json.loads(line) for line in capsys.readouterr().out.splitlines()]
 
 
-def test_the_standard_sums_are_one_family_record_with_the_tensors_of_the_preamble(tmp_path: Path) -> None:
+def test_the_standard_sums_are_one_family_record_with_the_tensors_of_the_preamble(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     category = Lattices(ZZ)
     seeds = tuple(category.Untwisted().Indecomposable().known_objects(max_rank=2))
 
@@ -37,7 +37,7 @@ def test_the_standard_sums_are_one_family_record_with_the_tensors_of_the_preambl
     (sums,) = corpus.sum_families(tmp_path)
     assert result.new_family == sums.record.slug
     assert sums.record.tags is None
-    assert {path.stem for path in (tmp_path / "lattices").glob("*.md")} == set(sums.record.blocks)
+    assert {path.stem for path in examples.paths(tmp_path)} == set(sums.record.blocks)
     lattices = {tag: category([[int(value) for value in row] for row in gram]) for tag, gram in zip(sums.record.blocks, sums.grams, strict=True)}
     stated = {sums.gram(member) for member in sums.rule.window()}
     expected = {
@@ -55,9 +55,8 @@ def test_the_standard_sums_are_one_family_record_with_the_tensors_of_the_preambl
     assert _snapshot(tmp_path) == before
 
 
-def test_a_larger_rank_bound_adds_one_record_and_its_members_are_found_by_name(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_a_larger_rank_bound_adds_one_record_and_its_members_are_found_by_name(empty_database, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     seeds = tuple(Lattices(ZZ).Untwisted().Indecomposable().known_objects(max_rank=1))
     small = construction_corpus.populate_standard_sums(tmp_path, seeds, max_rank=2, max_content=2).new_family
     before = _snapshot(tmp_path)
@@ -80,16 +79,15 @@ def test_a_larger_rank_bound_adds_one_record_and_its_members_are_found_by_name(t
     assert _snapshot(tmp_path) == added
 
     free = corpus.next_tag(tmp_path)
-    cli.new(gram=json.dumps(found["gram_tensor"]), name="A sum", latex="S", root=tmp_path)
+    new(gram=json.dumps(found["gram_tensor"]), name="A sum", latex="S", root=tmp_path)
     assert _members(tmp_path, capsys, str(large), f"{one}=2", f"{two}=1")[0]["tag"] == free
-    assert corpus.card_path(tmp_path, free).exists()
+    assert corpus.holds(tmp_path, free)
     with pytest.raises(SystemExit):
-        cli.new(gram=json.dumps(found["gram_tensor"]), name="A sum", latex="S", root=tmp_path)
+        new(gram=json.dumps(found["gram_tensor"]), name="A sum", latex="S", root=tmp_path)
 
 
-def test_a_generated_lattice_joins_the_member_with_its_tensor(tmp_path: Path) -> None:
+def test_a_generated_lattice_joins_the_member_with_its_tensor(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     category = Lattices(ZZ)
     plane = category("U")
     construction_corpus.populate_standard_sums(tmp_path, (plane,), max_rank=4, max_content=2)
@@ -107,17 +105,17 @@ def test_a_generated_lattice_joins_the_member_with_its_tensor(tmp_path: Path) ->
     writer.flush()
     assert _snapshot(tmp_path) == before
 
+    writer = construction_corpus._CardWriter(tmp_path)
     assert writer.add(category.orthogonal_sum((plane, plane)), "taking a proper integral overlattice", (sums.record.blocks[1],)) == square
     writer.flush()
     assert writer.new_cards == 0
     card = corpus.read_card(corpus.card_path(tmp_path, square))
-    assert corpus.card_path(tmp_path, square).exists()
+    assert corpus.card_path(tmp_path, square) in examples.paths(tmp_path)
     assert card.metadata["related"] == [{"tag": sums.record.blocks[1], "relation": f"This presentation is obtained by taking a proper integral overlattice of {sums.record.blocks[1]}."}]
 
 
-def test_construction_prefix_stores_each_eligible_expression(tmp_path: Path) -> None:
+def test_construction_prefix_stores_each_eligible_expression(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     category = Lattices(ZZ)
     plane = category("U")
 
@@ -132,19 +130,18 @@ def test_construction_prefix_stores_each_eligible_expression(tmp_path: Path) -> 
         plane.twist(2),
         plane.twist(-2),
     )
-    grams = corpus.gram_index(tmp_path)
+    grams = dict(corpus.tensors(tmp_path).items())
     for lattice in expected:
         assert corpus.gram_key(construction_corpus.records.gram_tensor(construction_corpus._gram_rows(lattice))) in grams
-    cards = [Lattice.model_validate(corpus.front_matter(corpus.read_card(path))) for path in (tmp_path / "lattices").glob("*.md")]
+    cards = [Lattice.model_validate(corpus.front_matter(corpus.read_card(path))) for path in examples.paths(tmp_path)]
     assert all(card.rank <= 4 for card in cards)
     assert construction_corpus.populate_construction_prefix(
         tmp_path, (plane,), max_expressions=5, max_rank=4, max_content=2
     ).new_cards == 0
 
 
-def test_construction_prefix_stores_proper_gluing_inclusions(tmp_path: Path) -> None:
+def test_construction_prefix_stores_proper_gluing_inclusions(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     plane = Lattices(ZZ)("U").twist(2)
 
     construction_corpus.populate_construction_prefix(
@@ -153,7 +150,7 @@ def test_construction_prefix_stores_proper_gluing_inclusions(tmp_path: Path) -> 
 
     cards = {
         path.stem: Lattice.model_validate(corpus.front_matter(corpus.read_card(path)))
-        for path in (tmp_path / "lattices").glob("*.md")
+        for path in examples.paths(tmp_path)
     }
     assert all(card.rank == 2 for card in cards.values())
     assert sum(len(card.morphisms) for card in cards.values()) == 3
@@ -170,9 +167,8 @@ def test_construction_prefix_stores_proper_gluing_inclusions(tmp_path: Path) -> 
     )
 
 
-def test_standard_products_visit_tensor_and_gluing_families(tmp_path: Path) -> None:
+def test_standard_products_visit_tensor_and_gluing_families(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     category = Lattices(ZZ)
     plane = category("U")
 
@@ -183,7 +179,7 @@ def test_standard_products_visit_tensor_and_gluing_families(tmp_path: Path) -> N
 
     cards = {
         path.stem: Lattice.model_validate(corpus.front_matter(corpus.read_card(path)))
-        for path in (tmp_path / "lattices").glob("*.md")
+        for path in examples.paths(tmp_path)
     }
     product = category.tensor_product((plane, plane))
     product_rows = tuple(
@@ -199,16 +195,15 @@ def test_standard_products_visit_tensor_and_gluing_families(tmp_path: Path) -> N
     )
 
 
-def test_overlattice_sweep_uses_stored_sum_card(tmp_path: Path) -> None:
+def test_overlattice_sweep_uses_stored_sum_card(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     plane = Lattices(ZZ)("U")
     construction_corpus.populate_standard_sums(
         tmp_path, (plane,), max_rank=2, max_content=2
     )
     cards = {
         path.stem: Lattice.model_validate(corpus.front_matter(corpus.read_card(path)))
-        for path in (tmp_path / "lattices").glob("*.md")
+        for path in examples.paths(tmp_path)
     }
     scaled_gram = ((0, 2), (2, 0))
     source_tag = next(tag for tag, card in cards.items() if card.gram_tensor == scaled_gram)
@@ -219,7 +214,7 @@ def test_overlattice_sweep_uses_stored_sum_card(tmp_path: Path) -> None:
 
     updated = {
         path.stem: Lattice.model_validate(corpus.front_matter(corpus.read_card(path)))
-        for path in (tmp_path / "lattices").glob("*.md")
+        for path in examples.paths(tmp_path)
     }
     assert len(updated[source_tag].morphisms) == 3
     assert all(
@@ -228,9 +223,8 @@ def test_overlattice_sweep_uses_stored_sum_card(tmp_path: Path) -> None:
     )
 
 
-def test_standard_products_keep_both_tensor_presentations(tmp_path: Path) -> None:
+def test_standard_products_keep_both_tensor_presentations(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text(yaml.safe_dump({}))
     category = Lattices(ZZ)
     plane, a2 = category("U"), category("A2")
 
@@ -239,7 +233,7 @@ def test_standard_products_keep_both_tensor_presentations(tmp_path: Path) -> Non
         max_inclusions_per_source=0,
     )
 
-    grams = corpus.gram_index(tmp_path)
+    grams = dict(corpus.tensors(tmp_path).items())
     left = category.tensor_product((plane, a2))
     right = category.tensor_product((a2, plane))
     left_key = corpus.gram_key(records.gram_tensor(construction_corpus._gram_rows(left)))

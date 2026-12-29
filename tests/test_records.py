@@ -1,5 +1,6 @@
 """The record commands serialize preamble-owned values and certificate metadata."""
 
+import examples
 import shutil
 from fractions import Fraction
 from pathlib import Path
@@ -34,7 +35,7 @@ def declared(name: str, gram_tensor: list[list[int | str]]) -> dict[str, Yaml]:
 
 
 def test_derive_serializes_preamble_owned_root_and_theta_data() -> None:
-    e8_source = frontmatter.load(str(REPOSITORY / "lattices" / "0094.md")).metadata
+    e8_source = examples.source("0094").metadata
     record = records.derive(declared("E8", e8_source["gram_tensor"]))
     lattice = Lattice.model_validate(record)
     assert all(value is not None for value in (lattice.rank, lattice.signature, lattice.determinant, lattice.definiteness))
@@ -119,13 +120,12 @@ def write_corpus(directory: Path) -> Path:
     lattices = directory / "lattices"
     lattices.mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, directory / corpus.FAMILIES_FILE)
-    (directory / corpus.RETIRED_FILE).write_text("{}\n")
     record = records.derive(declared("I_{1,0}", [[1]]))
-    (lattices / "0001.md").write_text(records.record_text(record, "The lattice Z with the form b(x, y) = xy."))
+    examples.put(records.record_text(record, "The lattice Z with the form b(x, y) = xy."))
     return directory
 
 
-def test_new_writes_a_sparse_record_and_enrich_fills_derived_fields(tmp_path: Path) -> None:
+def test_new_writes_a_sparse_record_and_enrich_fills_derived_fields(empty_database, tmp_path: Path) -> None:
     root = write_corpus(tmp_path)
     declared = ("--name", "A2", "--latex", "A_2", "--family", "irreducible-root-lattice", "--alias", "Hexagonal lattice", "--reference", "A citation.")
     run("new", "--gram", "[[2, 1], [1, 2]]", *declared, "--prose", "The root lattice of type A2.", "--root", str(root))
@@ -145,47 +145,43 @@ def test_new_writes_a_sparse_record_and_enrich_fills_derived_fields(tmp_path: Pa
     assert lattice.definite.root_system == ("A2",)
 
 
-def test_verify_reports_a_family_that_families_yaml_does_not_list(tmp_path: Path) -> None:
+def test_verify_reports_a_family_that_families_yaml_does_not_list(empty_database, tmp_path: Path) -> None:
     root = write_corpus(tmp_path)
     run("new", "--gram", "[[2, 1], [1, 2]]", "--name", "A2", "--latex", "A_2", "--family", "hexagonal", "--root", str(root))
     assert any("family 'hexagonal'" in problem for problem in checks.report(root))
 
 
 def test_a_derive_certificate_binds_the_computed_values_for_its_gram_tensor(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     root = write_corpus(tmp_path)
     path = root / "lattices" / "0001.md"
     run("enrich", "--tag", "0001", "--root", str(root))
-    original_signature = Lattice.model_validate(frontmatter.loads(path.read_text()).metadata).signature
+    original_signature = Lattice.model_validate(corpus.read_card(path).metadata).signature
     assert original_signature is not None
-    stored = corpus.front_matter(frontmatter.load(str(path)))
+    stored = corpus.front_matter(corpus.read_card(path))
     lattice = Lattice.model_validate(stored)
     cited_hash = certificates.certification_hash("0001 derive", lattice, records.derived_projection(stored))
     stored["certifications"] = {"derive": cited_hash}
-    document = frontmatter.load(str(path))
-    path.write_text(records.record_text(stored, document.content))
-    certificates.save(
-        root,
-        {"0001 derive": certificates.Certificate(hash=cited_hash, by="test")},
-    )
+    document = corpus.read_card(path)
+    examples.put(records.record_text(stored, document.content))
     assert not any("certificate" in problem for problem in checks.report(root))
 
-    changed = frontmatter.loads(path.read_text())
+    changed = corpus.read_card(path)
     changed.metadata["signature"] = [0, 1]
-    path.write_text("---\n" + yaml.safe_dump(changed.metadata, sort_keys=False) + "---\n\n" + changed.content + "\n")
+    examples.put("---\n" + yaml.safe_dump(changed.metadata, sort_keys=False) + "---\n\n" + changed.content + "\n")
     problems = checks.report(root)
     assert any("contradict their completed computation certificate" in problem for problem in problems)
 
     run("enrich", "--tag", "0001", "--root", str(root))
-    repaired = path.read_text()
-    assert Lattice.model_validate(frontmatter.loads(repaired).metadata).signature == original_signature
+    repaired = corpus.read_card(path).metadata
+    assert Lattice.model_validate(repaired).signature == original_signature
     assert not any("certificate" in problem for problem in checks.report(root))
     run("enrich", "--tag", "0001", "--root", str(root))
-    assert path.read_text() == repaired
+    assert corpus.read_card(path).metadata == repaired
 
 
-def test_morphism_authors_stored_map_data(tmp_path: Path) -> None:
+def test_morphism_authors_stored_map_data(empty_database, tmp_path: Path) -> None:
     root = write_corpus(tmp_path)
     run("morphism", "0001", "0001", "--name", "identity", "--matrix", "[[1]]", "--scale", "1", "--root", str(root))
     run("morphism", "0001", "0001", "--name", "negation", "--matrix", "[[-1]]", "--scale", "1", "--root", str(root))
@@ -230,20 +226,19 @@ def _rank_28(tmp_path: Path) -> Path:
     lattices = root / "lattices"
     lattices.mkdir(parents=True)
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, root / corpus.FAMILIES_FILE)
-    (root / corpus.RETIRED_FILE).write_text("{}\n")
     for tag in ("029K", "3ICV"):
-        source = frontmatter.load(str(REPOSITORY / "lattices" / f"{tag}.md"))
-        (lattices / f"{tag}.md").write_text(frontmatter.dumps(source))
+        source = examples.source(tag)
+        examples.put(frontmatter.dumps(source))
 
     return root
 
 
-def test_even_unimodular_named_cards_enrich_delta(tmp_path: Path) -> None:
+def test_even_unimodular_named_cards_enrich_delta(empty_database, tmp_path: Path) -> None:
     root = _rank_28(tmp_path)
     lattices = root / "lattices"
     for tag in ("029K", "3ICV"):
         run("enrich", "--tag", tag, "--root", str(root))
-        enriched = frontmatter.load(str(lattices / f"{tag}.md")).metadata
+        enriched = corpus.read_card(lattices / f"{tag}.md").metadata
         assert enriched["integral"]["delta"] == 0
 
 
@@ -255,7 +250,7 @@ def _certify_delta(tmp_path: Path, tag: str) -> None:
         "--minutes", "1", "--workers", "1", "--root", str(root),
     )
     held_certificates = certificates.load(root)
-    certified_input = frontmatter.load(str(lattices / f"{tag}.md")).metadata
+    certified_input = corpus.read_card(lattices / f"{tag}.md").metadata
     assert certified_input["integral"]["delta"] == 0
     certified_lattice = Lattice.model_validate(certified_input)
     derive_name = f"{tag} derive"
@@ -271,22 +266,22 @@ def _certify_delta(tmp_path: Path, tag: str) -> None:
         derive_hash,
     )
 
-def test_delta_certification_of_029K(tmp_path: Path) -> None:
+def test_delta_certification_of_029K(empty_database, tmp_path: Path) -> None:
     _certify_delta(tmp_path, "029K")
 
 
-def test_delta_certification_of_3ICV(tmp_path: Path) -> None:
+def test_delta_certification_of_3ICV(empty_database, tmp_path: Path) -> None:
     _certify_delta(tmp_path, "3ICV")
 
 
-def test_even_unimodular_named_cards_verify_delta(tmp_path: Path) -> None:
+def test_even_unimodular_named_cards_verify_delta(empty_database, tmp_path: Path) -> None:
     root = _rank_28(tmp_path)
     lattices = root / "lattices"
     _, verification_problems = checks.run(root, (0, 1))
     assert not any("integral.delta" in problem for problem in verification_problems)
 
     for tag in ("029K", "3ICV"):
-        metadata = frontmatter.load(str(lattices / f"{tag}.md")).metadata
+        metadata = corpus.read_card(lattices / f"{tag}.md").metadata
         record = declared(metadata["name"], metadata["gram_tensor"])
         record["tag"] = tag
         record["integral"] = {"parity": "even", "delta": metadata["integral"]["delta"]}

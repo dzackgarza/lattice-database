@@ -8,11 +8,9 @@ their rule, and `latticedb.sum_family` gives the members.
 
 from __future__ import annotations
 
-from collections import defaultdict
 from dataclasses import dataclass
 from itertools import chain, count, islice
 from pathlib import Path
-from shutil import disk_usage
 from typing import Iterable
 
 from sage_extensions.categories.lattices import Lattices
@@ -21,7 +19,8 @@ from sage_extensions.rings import ZZ
 
 from latticedb import corpus, records, storage
 from latticedb.card_serialization import catalogue_text
-from latticedb.model import GramTensor, Yaml
+from latticedb.model import Yaml
+from latticedb.store.constructions import CardWriter as _CardWriter
 from latticedb.sum_family import tag_number
 
 
@@ -44,96 +43,6 @@ def _gram_rows(lattice: Lattices.ParentMethods) -> list[list[int]]:
     rank = int(lattice.module_rank())
     gram = lattice.gram_tensor()
     return [[int(gram[row, column]) for column in range(rank)] for row in range(rank)]
-
-
-class _CardWriter:
-    def __init__(self, root: Path) -> None:
-        self.root = root
-        self.tensors = corpus.tensors(root)
-        self.index = corpus._read_index(root)
-        assert self.index is not None
-        self.next_number = corpus.tag_number(corpus.next_tag(root))
-        self.new_cards = 0
-        self.existing_cards = 0
-        self.pending_relations: dict[str, set[tuple[str, str]]] = defaultdict(set)
-        self.pending_morphisms: dict[str, list[dict[str, Yaml]]] = defaultdict(list)
-
-    def add(self, lattice: Lattices.ParentMethods, operation: str, parents: tuple[str, ...] = ()) -> str:
-        rows = _gram_rows(lattice)
-        gram = records.gram_tensor(rows)
-        key = corpus.gram_key(gram)
-        construction = f"{operation} of {', '.join(parents)}" if parents else operation
-        held = self.tensors.tags(gram)
-        if held:
-            tag = held[0]
-            self.existing_cards += 1
-            if tag in self._sums_of(gram, construction):
-                return tag
-            for parent in set(parents):
-                if parent != tag:
-                    self.pending_relations[tag].add((parent, f"This presentation is obtained by {construction}."))
-                    self.pending_relations[parent].add((tag, f"This presentation contributes to {tag} by {construction}."))
-            return tag
-
-        if self.new_cards % 128 == 0 and disk_usage(self.root).free < _MIN_FREE_BYTES:
-            raise OSError("construction corpus stopped before the filesystem fell below 2 GiB free")
-        tag = corpus.tag_at(self.next_number)
-        self.next_number += 1
-        distinct_parents = tuple(dict.fromkeys(parent for parent in parents if parent != tag))
-        related: list[dict[str, str]] = [
-            {"tag": parent, "relation": f"This presentation is obtained by {construction}."}
-            for parent in distinct_parents
-        ]
-        metadata: dict[str, Yaml] = {
-            "tag": tag,
-            "name": f"Constructed lattice {tag}",
-            "latex": rf"L_{{\mathrm{{{tag}}}}}",
-            "rank": int(lattice.module_rank()),
-            "gram_tensor": rows,
-            "related": related,
-        }
-        prose = f"The selected Gram tensor is obtained by {construction}."
-        path = corpus.card_path(self.root, tag)
-        with path.open("x") as output:
-            output.write(records.record_text(metadata, prose))
-        self.tensors.grams[key] = [tag]
-        self.index.grams[key] = [tag]
-        self.new_cards += 1
-        for parent in distinct_parents:
-            self.pending_relations[parent].add((tag, f"This presentation contributes to {tag} by {construction}."))
-        if self.new_cards % 1000 == 0:
-            corpus.save_index(self.root, self.index)
-            print(f"{self.new_cards} construction cards authored", flush=True)
-        return tag
-
-    def _sums_of(self, gram: GramTensor, construction: str) -> set[str | None]:
-        """The tags of the members with this tensor whose family gives the links of this very construction."""
-        return {sums.tag(member) for sums, member in self.tensors.members(gram) if sums.construction(member) == construction}
-
-    def flush(self) -> None:
-        for tag in self.pending_relations.keys() | self.pending_morphisms.keys():
-            path = corpus.card_path(self.root, tag)
-            document = corpus.read_card(path)
-            metadata = corpus.front_matter(document)
-            related = list(metadata.get("related", []))
-            held = {(entry["tag"], entry["relation"]) for entry in related}
-            for target, relation in sorted(self.pending_relations.get(tag, ())):
-                if (target, relation) not in held:
-                    related.append({"tag": target, "relation": relation})
-            metadata["related"] = related
-            morphisms = list(metadata.get("morphisms", []))
-            existing_maps = {(entry["target"], tuple(tuple(row) for row in entry["matrix"])) for entry in morphisms}
-            for morphism in self.pending_morphisms.get(tag, ()):
-                key = (morphism["target"], tuple(tuple(row) for row in morphism["matrix"]))
-                if key not in existing_maps:
-                    morphisms.append(morphism)
-                    existing_maps.add(key)
-            if morphisms:
-                metadata["morphisms"] = morphisms
-            corpus.write_card(path, metadata, document.content)
-        self.pending_relations.clear()
-        self.pending_morphisms.clear()
-        corpus.save_index(self.root, self.index)
 
 
 def _store_inclusion(writer: _CardWriter, source: str, target: str, inclusion: LatticeEmbeddingMethods) -> None:
@@ -251,7 +160,7 @@ def populate_standard_sums(
     finally:
         writer.flush()
     blocks = tuple(tag for _, tag in variants)
-    held = [sums.record for sums in corpus.sum_families(root)]
+    held = [sums.record for sums in writer.families]
     rule = (blocks, SHORTEST_SUM, None, max_rank)
     if not blocks or rule in [(record.blocks, record.minimum_length, record.maximum_length, record.maximum_rank) for record in held]:
         return PopulationResult(writer.new_cards, writer.existing_cards)

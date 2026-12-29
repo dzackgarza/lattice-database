@@ -9,13 +9,14 @@ commit gate instead of in a certification job.
 
 from __future__ import annotations
 
+import examples
 import re
 from fractions import Fraction
 from pathlib import Path
 
 import frontmatter
 
-from latticedb import certificates, corpus, genus
+from latticedb import certificates, genus
 from latticedb.catalogues import ArithmeticGroup
 from latticedb.model import Lattice
 
@@ -27,12 +28,12 @@ FIELD = f"arithmetic-group.{SLUG}.generator_morphisms"
 
 
 def _lattice() -> Lattice:
-    return Lattice.model_validate(frontmatter.load(str(ROOT / "lattices" / f"{TAG}.md")).metadata)
+    return Lattice.model_validate(examples.source(TAG).metadata)
 
 
 def _group(slug: str) -> tuple[ArithmeticGroup, str]:
     document = frontmatter.load(str(ROOT / "arithmetic-groups" / f"{slug}.md"))
-    return ArithmeticGroup.model_validate(document.metadata), document.content
+    return examples.group(ROOT, slug), document.content
 
 
 def _preserves(matrix: list[list[int]], gram: list[list[int]]) -> bool:

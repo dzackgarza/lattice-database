@@ -23,13 +23,12 @@ import pytest
 from markupsafe import escape
 
 from latticedb import corpus, site
-from latticedb.card_serialization import record_text
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 NAMED = {"0001", "0016", "0036", "0094", "0110", "0120", "0124", "0128", "0150", "0151", "0233", "029J"}
 DIRECTORIES = ("theory", "arithmetic-groups", "lie-groups", "geometric-objects", "geometric-families", "graphs", "lattice-families")
 PAGES = ("even-unimodular.md", "root-lattices.md")
-FILES = (corpus.FAMILIES_FILE, corpus.RETIRED_FILE, "geometric-bibliography.bib")
+FILES = (corpus.FAMILIES_FILE, "geometric-bibliography.bib")
 
 
 def _bounded_tags() -> set[str]:
@@ -52,16 +51,23 @@ def _bounded_tags() -> set[str]:
 
 
 @pytest.fixture(scope="module")
-def root(tmp_path_factory: pytest.TempPathFactory) -> Path:
+def root(tmp_path_factory: pytest.TempPathFactory, postgresql_noproc):
     """A corpus holding the cards this module's assertions need, and the parts of the tree they link to.
 
     A family of sums names every one of its members, so the bounded corpus holds the members it needs as cards.
     """
     directory = tmp_path_factory.mktemp("corpus")
-    (directory / "lattices").mkdir()
-    for tag in sorted(_bounded_tags()):
-        document = corpus.read_card(corpus.card_path(ROOT, tag))
-        corpus.card_path(directory, tag).write_text(record_text(corpus.front_matter(document), document.content))
+    from pytest_postgresql.janitor import DatabaseJanitor
+    import psycopg
+    from latticedb.store import documents
+    from latticedb.store.snapshot import Snapshot
+
+    tags = sorted(_bounded_tags())
+    with psycopg.connect() as source:
+        snapshot = Snapshot(source, ROOT)
+        groups = documents.group_values(source, tags)
+        members = snapshot.entries(tags)
+        retired = list(source.execute("SELECT tag,reason,replaced_by FROM retired WHERE replaced_by = ANY(%s)", [tags]))
     for name in FILES:
         shutil.copy(ROOT / name, directory / name)
     (directory / "pages").mkdir()
@@ -71,7 +77,21 @@ def root(tmp_path_factory: pytest.TempPathFactory) -> Path:
         shutil.copytree(ROOT / name, directory / name)
     for sums in corpus.sum_families(ROOT):
         (directory / "lattice-families" / f"{sums.record.slug}.md").unlink()
-    return directory
+    server = postgresql_noproc
+    config = dict(user=server.user, password=server.password, host=server.host, port=server.port, dbname=server.dbname + "_pages")
+    with DatabaseJanitor(**config), pytest.MonkeyPatch.context() as patch:
+        with psycopg.connect(**config) as destination:
+            documents.create(destination)
+            destination.cursor().executemany("INSERT INTO retired VALUES (%s,%s,%s)", retired)
+            for entry in members:
+                fields = corpus.front_matter(corpus.read_card(entry.path))
+                documents.add(destination, fields, entry.prose)
+                changes = {f"arithmetic-group.{slug}.{key}": value for slug, values in groups.items() for key, value in values.items()
+                           if f"arithmetic-group.{slug}.{key}" in fields.get("certifications", {})}
+                documents.change(destination, fields, fields, fields.get("certifications"), "fixture", changes)
+        for key, value in config.items():
+            patch.setenv("PGDATABASE" if key == "dbname" else "PG" + key.upper(), str(value or ""))
+        yield directory
 
 
 @pytest.fixture(scope="module")

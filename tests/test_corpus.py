@@ -1,13 +1,12 @@
 """A corpus is valid exactly when the tags, families and file names that its records name exist and are unique."""
 
-from fractions import Fraction
+import examples
 from pathlib import Path
 
-import frontmatter
 import pytest
 import yaml
 
-from latticedb import checks, cli, corpus, records, summands
+from latticedb import checks, corpus, records, summands
 from latticedb.model import Yaml
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,15 +80,15 @@ RETIRED = {"000Z": "<3> = <1>(3)"}
 def write(root: Path, *records: dict[str, Yaml]) -> Path:
     """A corpus under `root`: the records under `lattices/`, `FAMILIES` as its families and `RETIRED` as its retired tags."""
     (root / corpus.FAMILIES_FILE).write_text(yaml.safe_dump(FAMILIES))
-    (root / corpus.RETIRED_FILE).write_text(yaml.safe_dump(RETIRED))
+    examples.retire(RETIRED)
     (root / "lattices").mkdir()
     for record in records:
-        (root / "lattices" / f"{record['tag']}.md").write_text("---\n" + yaml.safe_dump(record) + "---\n\nA test record.\n")
+        examples.put("---\n" + yaml.safe_dump(record) + "---\n\nA test record.\n")
     return root
 
 
 def test_a_root_span_is_accepted_when_its_embedding_has_the_gram_tensor_of_the_sum_of_its_summands(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     directory = write(
         tmp_path,
@@ -103,7 +102,7 @@ def test_a_root_span_is_accepted_when_its_embedding_has_the_gram_tensor_of_the_s
 
 
 def test_a_root_span_is_rejected_when_a_summand_is_not_a_record_of_the_corpus(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     directory = write(
         tmp_path,
@@ -114,7 +113,7 @@ def test_a_root_span_is_rejected_when_a_summand_is_not_a_record_of_the_corpus(
 
 
 def test_a_record_is_accepted_when_each_of_its_families_is_listed_and_rejected_when_one_is_not(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     listed = rank_one("0001") | {"families": ["root-lattice", "even-unimodular"]}
     plane = hyperbolic_plane([{"tag": "0001", "scale": 2}, {"tag": "0001", "scale": -2}]) | {"families": ["root-lattice"]}
@@ -125,40 +124,39 @@ def test_a_record_is_accepted_when_each_of_its_families_is_listed_and_rejected_w
     ]
 
     unlisted = rank_one("0001") | {"families": ["root-lattice", "hexagonal", "laminated"]}
-    (directory / "lattices" / "0001.md").write_text("---\n" + yaml.safe_dump(unlisted) + "---\n\nA test record.\n")
+    examples.put("---\n" + yaml.safe_dump(unlisted) + "---\n\nA test record.\n")
     assert len(checks.report(directory)) == 2
 
 
 def test_a_record_cannot_take_a_retired_tag_and_the_next_tag_counts_the_retired_ones(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     directory = write(tmp_path, rank_one("0001"))
     loaded = corpus.load(directory)
     assert loaded.retired == RETIRED
     assert corpus.next_tag(directory) == "0010"
 
-    (directory / "lattices" / "000Z.md").write_text("---\n" + yaml.safe_dump(hyperbolic_plane([]) | {"tag": "000Z"}) + "---\n\nA test record.\n")
+    examples.put("---\n" + yaml.safe_dump(hyperbolic_plane([]) | {"tag": "000Z"}) + "---\n\nA test record.\n")
     assert [problem for problem in checks.report(directory) if "000Z" in problem and "retired" in problem]
 
 
-def test_next_tag_starts_an_empty_corpus_at_0001(tmp_path: Path) -> None:
+def test_next_tag_starts_an_empty_corpus_at_0001(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     assert corpus.next_tag(tmp_path) == "0001"
 
 
-def test_tags_continue_past_four_base_36_digits(tmp_path: Path) -> None:
+def test_tags_continue_past_four_base_36_digits(empty_database, tmp_path: Path) -> None:
     directory = write(tmp_path, rank_one("ZZZZ"))
     tag = corpus.next_tag(directory)
     assert tag == "10000"
-    (directory / "lattices" / f"{tag}.md").write_text(
-        "---\n" + yaml.safe_dump(rank_one(tag)) + "---\n\nA test record.\n"
+    examples.put(
+        "---\n" + yaml.safe_dump(rank_one(tag) | {"gram_tensor": [[3]]}) + "---\n\nA test record.\n"
     )
     assert corpus.next_tag(directory) == "10001"
     assert [entry.lattice.tag for entry in corpus.load(directory).entries] == ["10000", "ZZZZ"]
 
 
-def test_source_cards_do_not_reserve_tags_and_verify_reports_them(tmp_path: Path) -> None:
+def test_source_cards_do_not_reserve_tags_and_verify_reports_them(empty_database, tmp_path: Path) -> None:
     directory = write(tmp_path, rank_one("0001"))
     source = directory / "lattices" / "source"
     source.mkdir()
@@ -171,7 +169,7 @@ def test_source_cards_do_not_reserve_tags_and_verify_reports_them(tmp_path: Path
 
 
 def test_the_families_file_is_read_as_one_line_of_meaning_per_family(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     directory = write(tmp_path, rank_one("0002"))
     assert corpus.load(directory).families == FAMILIES
@@ -201,13 +199,13 @@ def write_morphisms(
 ) -> Path:
     """Store morphisms with domain `source` on that lattice card."""
     path = root / "lattices" / f"{source}.md"
-    document = frontmatter.load(str(path))
+    document = corpus.read_card(path)
     metadata = corpus.front_matter(document)
     metadata["morphisms"] = [
         *metadata.get("morphisms", []),
         *({"target": target, **morphism} for morphism in morphisms),
     ]
-    path.write_text(records.record_text(metadata, document.content))
+    examples.put(records.record_text(metadata, document.content))
     return root
 
 
@@ -230,7 +228,7 @@ def morphism_problems(
 
 
 def test_the_identity_and_the_exchange_of_e_and_f_are_morphisms_of_u(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     morphisms: list[dict[str, Yaml]] = [
         {"name": "identity", "matrix": [[1, 0], [0, 1]]},
@@ -250,7 +248,7 @@ def test_the_identity_and_the_exchange_of_e_and_f_are_morphisms_of_u(
 
 
 def test_the_inclusion_of_a_summand_is_a_morphism_whose_lines_cut_orthogonal_summands(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     morphisms: list[dict[str, Yaml]] = [{"name": "first summand", "matrix": [[1], [0]], "row_subdivisions": [1]}]
     directory = write_morphisms(write(tmp_path, rank_one("0001"), square_sum()), "0001", "0002", morphisms)
@@ -259,7 +257,7 @@ def test_the_inclusion_of_a_summand_is_a_morphism_whose_lines_cut_orthogonal_sum
 
 
 def test_the_summands_of_1_plus_1_give_its_inclusion_once_and_its_diagonal_at_scale_2(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     stated: list[dict[str, Yaml]] = [{"name": "first summand", "matrix": [[1], [0]], "scale": 1}]
     directory = write_morphisms(write(tmp_path, rank_one("0001"), square_sum()), "0001", "0002", stated)
@@ -276,7 +274,7 @@ def test_the_summands_of_1_plus_1_give_its_inclusion_once_and_its_diagonal_at_sc
 
 
 def test_a_morphism_is_rejected_when_its_target_is_not_in_the_corpus_or_is_retired(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     retired_root = tmp_path / "retired"
     retired_root.mkdir()
@@ -288,56 +286,28 @@ def test_a_morphism_is_rejected_when_its_target_is_not_in_the_corpus_or_is_retir
     assert missing == (f"{missing_root / 'lattices' / '0001.md'}: morphism target 0003 is not in the corpus",)
 
 
-def test_duplicate_grams_lists_the_tags_that_share_a_gram_tensor(tmp_path: Path) -> None:
-    directory = write(tmp_path, rank_one("0001"), rank_one("0002"), hyperbolic_plane([]))
-    loaded = corpus.load(directory)
-    assert corpus.duplicate_grams(loaded.entries) == {((Fraction(1),),): ["0001", "0002"]}
+def test_a_second_record_of_one_ordered_tensor_is_refused(empty_database, tmp_path: Path) -> None:
+    from psycopg.errors import UniqueViolation
+
+    with pytest.raises(UniqueViolation):
+        write(tmp_path, rank_one("0001"), rank_one("0002"))
 
 
-def test_verification_reports_two_cards_stating_one_gram_tensor(tmp_path: Path) -> None:
-    directory = write(tmp_path, rank_one("0001"), rank_one("0002"), hyperbolic_plane([]))
-    assert "cards 0001, 0002 state one Gram tensor; a lattice has one card" in checks.report(directory)
-
-
-def test_duplicate_grams_is_empty_when_every_gram_tensor_is_held_once(tmp_path: Path) -> None:
+def test_duplicate_grams_is_empty_when_every_gram_tensor_is_held_once(empty_database, tmp_path: Path) -> None:
     directory = write(tmp_path, rank_one("0001"), hyperbolic_plane([]))
     assert corpus.duplicate_grams(corpus.load(directory).entries) == {}
 
 
-def test_gram_index_lists_the_tags_stating_each_tensor(tmp_path: Path) -> None:
-    (tmp_path / "lattices").mkdir()
-    (tmp_path / "lattices" / "0001.md").write_text("---\ngram_tensor:\n- [2]\n---\n")
-    (tmp_path / "lattices" / "0002.md").write_text("---\ngram_tensor:\n- [2]\n---\n")
-    (tmp_path / "lattices" / "0003.md").write_text("---\nname: sparse\n---\n")
-    assert corpus.gram_index(tmp_path) == {"2": ["0001", "0002"]}
-    (tmp_path / "lattices" / "0004.md").write_text("---\ngram_tensor:\n- [2]\n---\n")
-    corpus.append_index(tmp_path, "0004", ((Fraction(2),),))
-    assert corpus.gram_index(tmp_path) == {"2": ["0001", "0002", "0004"]}
+def test_new_refuses_a_gram_tensor_the_corpus_holds(empty_database, tmp_path: Path) -> None:
+    from latticedb.store.__main__ import new
 
-
-def test_gram_index_addition_preserves_existing_lines(tmp_path: Path) -> None:
-    path = tmp_path / corpus.GRAM_INDEX_FILE
-    original = '{\n  "grams": {\n    "1": ["0001"]\n  },\n  "without": []\n}\n'
-    path.write_text(original)
-    index = corpus.GramIndex(grams={"1": ["0001"], "2": ["0002"]}, without=[])
-
-    corpus.save_index(tmp_path, index)
-
-    assert path.read_text() == original.replace(
-        '"1": ["0001"]', '"1": ["0001"],\n    "2": ["0002"]'
-    )
-
-
-def test_new_refuses_a_gram_tensor_the_corpus_holds(tmp_path: Path) -> None:
-    (tmp_path / "lattices").mkdir()
-    (tmp_path / "lattices" / "0001.md").write_text("---\ngram_tensor:\n- [2]\n---\n")
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
+    examples.insert(rank_one("0001"))
     with pytest.raises(SystemExit):
-        cli.new(gram="[[2]]", name="X", latex="X", root=tmp_path)
-    assert [path.name for path in sorted((tmp_path / "lattices").glob("*.md"))] == ["0001.md"]
+        new(gram="[[1]]", name="X", latex="X", root=tmp_path)
+    assert corpus.tags(tmp_path) == ("0001",)
 
 
-def test_distinct_gram_tensors_in_isometric_bases_are_separate_cards(tmp_path: Path) -> None:
+def test_distinct_gram_tensors_in_isometric_bases_are_separate_cards(empty_database, tmp_path: Path) -> None:
     first: dict[str, Yaml] = {
         "tag": "0001", "name": "A2 first basis", "latex": "A_2", "rank": 2,
         "gram_tensor": [[2, -1], [-1, 2]], "definite": {},
@@ -351,13 +321,12 @@ def test_distinct_gram_tensors_in_isometric_bases_are_separate_cards(tmp_path: P
     assert not any("isometric to" in problem for problem in checks.report(directory))
 
 
-def test_new_writes_a_fresh_gram_tensor_and_appends_the_index(tmp_path: Path) -> None:
-    (tmp_path / "lattices").mkdir()
-    (tmp_path / "lattices" / "0001.md").write_text("---\ngram_tensor:\n- [2]\n---\n")
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    cli.new(gram="[[3]]", name="X", latex="X", root=tmp_path)
-    assert (tmp_path / "lattices" / "0002.md").exists()
-    assert corpus.gram_index(tmp_path) == {"2": ["0001"], "3": ["0002"]}
+def test_new_indexes_the_fresh_gram_tensor(empty_database, tmp_path: Path) -> None:
+    from latticedb.store.__main__ import new
+
+    examples.insert(rank_one("0001"))
+    new(gram="[[3]]", name="X", latex="X", root=tmp_path)
+    assert dict(corpus.tensors(tmp_path).items()) == {"1": ["0001"], "3": ["0002"]}
 
 
 PARTS = 16

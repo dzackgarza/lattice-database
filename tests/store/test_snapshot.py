@@ -7,6 +7,7 @@ from psycopg import Connection
 from selected_corpus import sessions
 
 from latticedb import corpus
+from latticedb.store import documents
 from latticedb.publish import _LISTING
 from latticedb.store import files, pages
 from latticedb.store.snapshot import Snapshot
@@ -25,13 +26,20 @@ def test_published_cards_and_index_rows_match(
     (tmp_path / corpus.FAMILIES_FILE).symlink_to(selection / corpus.FAMILIES_FILE)
     tags = ["0012", "4COM", "0029", "0125"]
     actual = tmp_path / "actual"
-    every = corpus.tags(selection)
-    sources = corpus.morphism_sources(selection)
+    physical = [path.stem for path in (selection / "lattices").glob("*.md")]
+    every = set(physical).union(*(family.tags for family in documents.sum_families(store, selection)))
+    sources = {}
+    for tag in sorted(physical):
+        fields, _ = files._document(corpus.card_path(selection, tag))
+        for morphism in fields.get("morphisms", []):
+            if tag != morphism["target"]:
+                sources.setdefault(morphism["target"], {})[tag] = None
+    sources = {target: tuple(names) for target,names in sources.items()}
     with sessions(store)() as connection:
         snapshot = Snapshot(connection, tmp_path)
         assert snapshot.tags == set(every)
         assert snapshot.sources == sources
-        assert snapshot.retired == corpus.retired_tags(selection)
+        assert snapshot.retired == files.entries(selection / corpus.RETIRED_FILE, dict[str, str])
         listing = pages.cards(snapshot, actual, tags)
     (actual / "listing.json").write_bytes(_LISTING.dump_json(listing))
     expected = {

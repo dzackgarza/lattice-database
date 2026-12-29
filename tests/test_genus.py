@@ -4,6 +4,7 @@ Mathematical contracts of the requested operations live in preamble tests;
 lattice-db tests only the serialization/certificate behavior.
 """
 
+import examples
 import json
 import shutil
 import sys
@@ -13,10 +14,8 @@ from pathlib import Path
 
 import frontmatter
 import pytest
-import yaml
 
-from latticedb import certificates, checks, corpus, exceeded, failures, genus, records, sage_genus
-from latticedb.catalogues import ArithmeticGroup
+from latticedb import certificates, checks, corpus, exceeded, genus, records, sage_genus
 from latticedb.invariant_models import STANDARD_SUBGROUPS
 from latticedb.model import Lattice
 
@@ -25,12 +24,7 @@ REPOSITORY = Path(__file__).resolve().parent.parent
 
 def derived() -> certificates.Certificates:
     """The repository's derive certificates, so a copied card requests the fields that apply to it."""
-    held: certificates.Certificates = {}
-    for tag in ("0012", "0016", "0026"):
-        path = REPOSITORY / "certificates" / f"{certificates.group(tag)}.yaml"
-        stored = yaml.load(path.read_text(), Loader=yaml.CSafeLoader)
-        held[f"{tag} derive"] = certificates.Certificate.model_validate(stored[f"{tag} derive"])
-    return held
+    return {key: value for key, value in examples.evidence("0012", "0016", "0026").items() if key.endswith(" derive")}
 
 
 def without(tag: str, definiteness: str, metadata: dict, held: certificates.Certificates, *fields: str) -> None:
@@ -54,48 +48,45 @@ def without(tag: str, definiteness: str, metadata: dict, held: certificates.Cert
         held.pop(genus.name(tag, short, definiteness), None)
 
 
-def test_sparse_cards_do_not_block_computable_cards(tmp_path: Path) -> None:
+def test_sparse_cards_do_not_block_computable_cards(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "0012.md", tmp_path / "lattices")
-    (tmp_path / "lattices" / "9999.md").write_text("---\ntag: '9999'\nname: Sparse source card\nlatex: S\n---\n")
+    examples.copy_tag("0012")
+    examples.put("---\ntag: '9999'\nname: Sparse source card\nlatex: S\n---\n")
     requested = genus.requests(corpus.load(tmp_path), {}, {}, ())
     assert {request["tag"] for request in requested} == {"0012"}
 
 
-def test_gram_only_card_queues_derivation_before_invariants(tmp_path: Path) -> None:
+def test_gram_only_card_queues_derivation_before_invariants(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    source = frontmatter.load(str(REPOSITORY / "lattices" / "0012.md"))
+    source = examples.source("0012")
     metadata = {key: source.metadata[key] for key in ("tag", "name", "latex", "gram_tensor")}
-    (tmp_path / "lattices" / "0012.md").write_text(records.record_text(metadata, source.content))
+    examples.put(records.record_text(metadata, source.content))
     requested = genus.requests(corpus.load(tmp_path), {}, {}, ())
     assert requested[0]["fields"][0] == "derive"
     assert requested[0]["record"] == metadata
 
 
-def test_selected_card_certification_does_not_verify_unrelated_morphisms(tmp_path: Path) -> None:
+def test_selected_card_certification_does_not_verify_unrelated_morphisms(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     for tag in ("0012", "0016", "0026"):
-        shutil.copy(REPOSITORY / "lattices" / f"{tag}.md", tmp_path / "lattices")
+        examples.copy_tag(tag)
     path = tmp_path / "lattices" / "0016.md"
-    document = frontmatter.load(str(path))
+    document = corpus.read_card(path)
     del document.metadata["morphisms"][0]["scale"]
-    path.write_text(records.record_text(corpus.front_matter(document), document.content))
+    examples.put(records.record_text(corpus.front_matter(document), document.content))
     requested = genus.requests(corpus.load(tmp_path), {}, {}, ("0012",))
     assert {request["tag"] for request in requested} == {"0012"}
 
 
 def test_a_computed_series_of_orbits_replaces_its_prefix_and_preserves_the_authored_tail(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
-    path = tmp_path / "0012.md"
-    shutil.copy(REPOSITORY / "lattices" / "0012.md", path)
-    document = frontmatter.load(str(path))
+    path = tmp_path / "lattices" / "0012.md"
+    examples.copy_tag("0012")
+    document = corpus.read_card(path)
     document.metadata["integral"]["primitive_orbits"] = {
         "O": {
             "constant": 0,
@@ -103,12 +94,12 @@ def test_a_computed_series_of_orbits_replaces_its_prefix_and_preserves_the_autho
             "reference": {"citation": "source"},
         }
     }
-    path.write_text(frontmatter.dumps(document))
+    examples.put(frontmatter.dumps(document))
     genus.store(
         path,
         {"primitive_orbits": {"O": {"constant": 0, "z": [0, 1, 0, 0], "w": [0, 0, 0, 0]}}},
     )
-    stored = frontmatter.load(str(path)).metadata["integral"]["primitive_orbits"]["O"]
+    stored = corpus.read_card(path).metadata["integral"]["primitive_orbits"]["O"]
     assert stored["z"] == [0, 1, 0, 0, 7, 8]
     assert stored["w"] == [0, 0, 0, 0]
     assert stored["reference"] == {"citation": "source"}
@@ -133,19 +124,18 @@ def test_orbit_certificate_value_excludes_source_only_tail_and_reference() -> No
 
 
 def test_an_indefinite_card_requests_and_stores_the_eight_primitive_orbit_rows(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     """#8: `integral.primitive_orbits` is asked on an indefinite card, not only on a definite one."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0016.md"
-    shutil.copy(REPOSITORY / "lattices" / "0016.md", path)
-    document = frontmatter.load(str(path))
+    examples.copy_tag("0016")
+    document = corpus.read_card(path)
     metadata = corpus.front_matter(document)
     assert metadata["definiteness"] == "indefinite"
     without("0016", "indefinite", metadata, certificates.Certificates(), "integral.primitive_orbits")
-    path.write_text(records.record_text(metadata, document.content))
+    examples.put(records.record_text(metadata, document.content))
     assert "primitive_orbits" not in corpus.front_matter(corpus.read_card(path))["integral"]
     fields = [field for request in genus.requests(corpus.load(tmp_path), derived(), {}, ()) for field in request["fields"]]
     assert [field for field in fields if genus.orbit_row_of(field) is not None] == [genus.orbit_row("primitive_orbits", row) for row in genus.STANDARD_SUBGROUPS]
@@ -157,7 +147,7 @@ def test_an_indefinite_card_requests_and_stores_the_eight_primitive_orbit_rows(
     assert integral.primitive_orbits["Otilde+"].constant == 1
 
 
-def test_an_indefinite_card_asks_for_each_orbit_row_alone(tmp_path: Path) -> None:
+def test_an_indefinite_card_asks_for_each_orbit_row_alone(empty_database, tmp_path: Path) -> None:
     """#7: the eight rows are eight computations, so a subgroup that does not return costs its row.
 
     A request names a row, the card stores the rows that returned inside the field's block, and a
@@ -165,13 +155,12 @@ def test_an_indefinite_card_asks_for_each_orbit_row_alone(tmp_path: Path) -> Non
     """
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0016.md"
-    shutil.copy(REPOSITORY / "lattices" / "0016.md", path)
-    document = frontmatter.load(str(path))
+    examples.copy_tag("0016")
+    document = corpus.read_card(path)
     metadata = corpus.front_matter(document)
     without("0016", "indefinite", metadata, certificates.Certificates(), "integral.primitive_orbits")
-    path.write_text(records.record_text(metadata, document.content))
+    examples.put(records.record_text(metadata, document.content))
     lattice = corpus.load(tmp_path).entries[0].lattice
     asked = [field for request in genus.requests(corpus.load(tmp_path), derived(), {}, ()) for field in request["fields"]]
     assert [field for field in asked if genus.orbit_row_of(field) is not None] == [genus.orbit_row("primitive_orbits", row) for row in genus.STANDARD_SUBGROUPS]
@@ -184,14 +173,14 @@ def test_an_indefinite_card_asks_for_each_orbit_row_alone(tmp_path: Path) -> Non
     }
 
     blocked = genus.orbit_row("primitive_orbits", "SOtilde+")
-    failures.record(tmp_path, genus.name("0016", blocked, "indefinite"), lattice, "did not return", "", 510.0)
-    remaining = genus.orbit_rows_to_ask(lattice, "primitive_orbits", corpus.front_matter(corpus.read_card(path))["integral"]["primitive_orbits"], failures.load(tmp_path), {})
+    examples.record_failure(genus.name("0016", blocked, "indefinite"), lattice, "did not return", "", 510.0)
+    remaining = genus.orbit_rows_to_ask(lattice, "primitive_orbits", corpus.front_matter(corpus.read_card(path))["integral"]["primitive_orbits"], examples.failures(), {})
     assert blocked not in remaining
     assert genus.orbit_row("primitive_orbits", "O") not in remaining, "a stored row is not asked again"
     assert genus.orbit_row("primitive_orbits", "Otilde+") in remaining
 
 
-def test_a_row_names_its_parts_and_a_plane_count_reaches_a_named_run(tmp_path: Path) -> None:
+def test_a_row_names_its_parts_and_a_plane_count_reaches_a_named_run(empty_database, tmp_path: Path) -> None:
     """#7: a row states a line count and a plane count, and the sharded nightly asks only the line.
 
     A row's plane count is the owner's plane walk, which on `6JRR` is 1813--2171 s where the same
@@ -209,13 +198,12 @@ def test_a_row_names_its_parts_and_a_plane_count_reaches_a_named_run(tmp_path: P
 
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0016.md"
-    shutil.copy(REPOSITORY / "lattices" / "0016.md", path)
-    document = frontmatter.load(str(path))
+    examples.copy_tag("0016")
+    document = corpus.read_card(path)
     metadata = corpus.front_matter(document)
     without("0016", "indefinite", metadata, certificates.Certificates(), "integral.primitive_orbits")
-    path.write_text(records.record_text(metadata, document.content))
+    examples.put(records.record_text(metadata, document.content))
     genus.store(path, {"primitive_orbits[O]": {"O": {"constant": 1, "z": [], "w": []}}})
     loaded = corpus.load(tmp_path)
     def parts_named_by(**request) -> set[str]:
@@ -232,7 +220,7 @@ def test_a_row_names_its_parts_and_a_plane_count_reaches_a_named_run(tmp_path: P
     assert "primitive_orbits[SO]" in asked, "the other rows are asked for their line counts as before"
 
 
-def test_a_plane_count_is_stored_beside_its_row_and_enters_the_field_certificate(tmp_path: Path) -> None:
+def test_a_plane_count_is_stored_beside_its_row_and_enters_the_field_certificate(empty_database, tmp_path: Path) -> None:
     """#7: the plane count is a part of the row, so storing it keeps the line count and re-mints the field.
 
     The plane count is a field of the row and not a second row: a row is one subgroup's series, and
@@ -241,13 +229,12 @@ def test_a_plane_count_is_stored_beside_its_row_and_enters_the_field_certificate
     """
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0016.md"
-    shutil.copy(REPOSITORY / "lattices" / "0016.md", path)
-    document = frontmatter.load(str(path))
+    examples.copy_tag("0016")
+    document = corpus.read_card(path)
     metadata = corpus.front_matter(document)
     without("0016", "indefinite", metadata, certificates.Certificates(), "integral.primitive_orbits")
-    path.write_text(records.record_text(metadata, document.content))
+    examples.put(records.record_text(metadata, document.content))
     genus.store(path, {"primitive_orbits[O]": {"O": {"constant": 1, "z": [], "w": []}}})
     rows_without = corpus.front_matter(corpus.read_card(path))["integral"]["primitive_orbits"]
     genus.store(path, {"primitive_orbits[O].planes": {"O": {"planes": 2}}})
@@ -294,7 +281,7 @@ def test_a_subgroup_orbit_count_comes_from_the_owner_s_cusp_rows_and_its_inciden
     assert sage_genus._arithmetic_group_value(group, "flag_orbits") == 1
 
 
-def test_a_group_card_orbit_count_takes_only_the_counts_the_schema_makes_it_depend_on(tmp_path: Path) -> None:
+def test_a_group_card_orbit_count_takes_only_the_counts_the_schema_makes_it_depend_on(empty_database, tmp_path: Path) -> None:
     """#7: the line count is 31--52 s and the plane count 1813--2171 s, so a run buys one, not three.
 
     A flag count is the schema's one dependency — it is stored only beside the two counts it joins
@@ -306,17 +293,17 @@ def test_a_group_card_orbit_count_takes_only_the_counts_the_schema_makes_it_depe
     root = coble_corpus(tmp_path)
     for slug in ("otilde-t-co", "otilde-plus-t-co"):
         path = root / "arithmetic-groups" / f"{slug}.md"
-        document = frontmatter.load(str(path))
+        document = corpus.read_card(path)
         document.metadata["data"] = {key: value for key, value in (document.metadata.get("data") or {}).items() if key not in genus.ARITHMETIC_ORBIT_FIELDS}
         path.write_text(frontmatter.dumps(document))
     card = root / "lattices" / "6JRR.md"
-    lattice_document = frontmatter.load(str(card))
+    lattice_document = corpus.read_card(card)
     lattice_document.metadata["certifications"] = {
         name: digest
         for name, digest in (lattice_document.metadata.get("certifications") or {}).items()
         if not (name.startswith(genus.ARITHMETIC_PREFIX) and name.rsplit(".", 1)[-1] in genus.ARITHMETIC_ORBIT_FIELDS)
     }
-    card.write_text(frontmatter.dumps(lattice_document))
+    examples.put(frontmatter.dumps(lattice_document))
     counts = {f"{genus.ARITHMETIC_PREFIX}{slug}.{short}" for slug in ("otilde-t-co", "otilde-plus-t-co") for short in genus.ARITHMETIC_ORBIT_FIELDS}
 
     def named(*wanted: str) -> set[str]:
@@ -339,26 +326,26 @@ def test_a_group_card_orbit_count_takes_only_the_counts_the_schema_makes_it_depe
     assert not {field for field in flag if field.startswith(f"{genus.ARITHMETIC_PREFIX}otilde-t-co.") and field.rsplit(".", 1)[-1] in genus.ARITHMETIC_ORBIT_FIELDS}, "one group card's counts are not another's"
 
 
-def test_the_three_orbit_counts_of_a_subgroup_are_stored_together(tmp_path: Path) -> None:
+def test_the_three_orbit_counts_of_a_subgroup_are_stored_together(empty_database, tmp_path: Path) -> None:
     """#7: a flag count is schema-checked against the two counts it joins, so the three land at once."""
     root = coble_corpus(tmp_path)
-    stored = genus.store_arithmetic_group(
+    stored = examples.group_values(
         root, "6JRR", "otilde-t-co", {"line_orbits": 527, "plane_orbits": 189720, "flag_orbits": 569160}
     )
     assert [field for field, _value in stored] == list(genus.ARITHMETIC_ORBIT_FIELDS)
-    card = ArithmeticGroup.model_validate(corpus.front_matter(corpus.read_card(root / "arithmetic-groups" / "otilde-t-co.md")))
+    card = examples.group(root,"otilde-t-co")
     assert (card.data.line_orbits, card.data.plane_orbits, card.data.flag_orbits) == (527, 189720, 569160)
     path = root / "arithmetic-groups" / "otilde-plus-t-co.md"
-    document = frontmatter.load(str(path))
+    document = corpus.read_card(path)
     document.metadata["data"] = {
         key: value for key, value in document.metadata["data"].items() if key not in genus.ARITHMETIC_ORBIT_FIELDS
     }
     path.write_text(frontmatter.dumps(document))
     with pytest.raises(ValueError, match="a flag count requires"):
-        genus.store_arithmetic_group(root, "6JRR", "otilde-plus-t-co", {"flag_orbits": 569160})
+        examples.group_values(root, "6JRR", "otilde-plus-t-co", {"flag_orbits": 569160})
 
 
-def test_an_indefinite_card_requests_its_orbit_rows_and_its_automorphism_generators(tmp_path: Path) -> None:
+def test_an_indefinite_card_requests_its_orbit_rows_and_its_automorphism_generators(empty_database, tmp_path: Path) -> None:
     """#8: the request carries an owner extension to a card, and `applies` is one filter on it.
 
     U is indefinite, even, rank 2, hyperbolic index 1. Its automorphism generators are a field of
@@ -370,12 +357,11 @@ def test_an_indefinite_card_requests_its_orbit_rows_and_its_automorphism_generat
     """
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    source = frontmatter.load(str(REPOSITORY / "lattices" / "0016.md"))
+    source = examples.source("0016")
     metadata = corpus.front_matter(source)
     held = derived()
     without("0016", "indefinite", metadata, held, "integral.primitive_orbits", "integral.discriminant_sequence", "automorphisms.automorphism_group_generator_morphisms", "automorphisms.automorphism_group_order")
-    (tmp_path / "lattices" / "0016.md").write_text(records.record_text(metadata, source.content))
+    examples.put(records.record_text(metadata, source.content))
     requested = [field for request in genus.requests(corpus.load(tmp_path), held, {}, ()) for field in request["fields"]]
     assert "derive" not in requested, "a current derivation selects this card's fields, so the queue is the one a run works"
     assert "automorphism_group_generator_morphisms" in requested
@@ -389,8 +375,8 @@ def test_an_indefinite_card_requests_its_orbit_rows_and_its_automorphism_generat
 
 def test_a_field_is_withheld_only_when_the_card_cannot_store_it() -> None:
     """#8: the card's schema selects storage; the owner decides the domain of its operation."""
-    definite = Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "0012.md")).metadata)
-    indefinite = Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "0016.md")).metadata)
+    definite = Lattice.model_validate(examples.source("0012").metadata)
+    indefinite = Lattice.model_validate(examples.source("0016").metadata)
     for field in (
         "primitive_orbits",
         "automorphism_group_generator_morphisms",
@@ -404,8 +390,8 @@ def test_a_field_is_withheld_only_when_the_card_cannot_store_it() -> None:
     assert genus.applies("discriminant_sequence", indefinite), "the owner refuses a definite-only operation by raising"
     assert genus.applies("discriminant_orbits", indefinite), "hyperbolic index 1 is the owner's to refuse"
     assert genus.applies("discriminant_form", indefinite), "the hyperbolic plane's discriminant group is trivial"
-    assert genus.applies("discriminant_form", Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "3F4F.md")).metadata)), "|A_L| = 4323 is a cost of the call, not a block the card lacks"
-    assert genus.applies("discriminant_form", Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / "0289.md")).metadata)), "the corrected period lattice of degree 2 has |A_L| = 2"
+    assert genus.applies("discriminant_form", Lattice.model_validate(examples.source("3F4F").metadata)), "|A_L| = 4323 is a cost of the call, not a block the card lacks"
+    assert genus.applies("discriminant_form", Lattice.model_validate(examples.source("0289").metadata)), "the corrected period lattice of degree 2 has |A_L| = 2"
 
     assert not genus.applies("roots", definite), "a definite card states its roots in `definite.roots`"
     assert not genus.applies("regular", indefinite), "an indefinite card has no `definite` block"
@@ -428,28 +414,27 @@ def test_the_plane_count_enters_the_certified_orbit_result_only_when_it_is_state
     assert with_planes == {"O": {"constant": 2, "z": None, "w": None, "planes": 2}}
 
 
-def test_a_missing_value_is_written(tmp_path: Path) -> None:
-    path = tmp_path / "0012.md"
-    shutil.copy(REPOSITORY / "lattices" / "0012.md", path)
-    document = frontmatter.load(str(path))
+def test_a_missing_value_is_written(empty_database, tmp_path: Path) -> None:
+    path = tmp_path / "lattices" / "0012.md"
+    examples.copy_tag("0012")
+    document = corpus.read_card(path)
     del document.metadata["integral"]["genus_class_count"]
-    path.write_text(frontmatter.dumps(document))
+    examples.put(frontmatter.dumps(document))
     genus.store(path, {"genus_class_count": 1})
-    assert frontmatter.load(str(path)).metadata["integral"]["genus_class_count"] == 1
+    assert corpus.read_card(path).metadata["integral"]["genus_class_count"] == 1
 
 
-def test_a_stored_value_that_differs_is_replaced(tmp_path: Path) -> None:
-    path = tmp_path / "0012.md"
-    shutil.copy(REPOSITORY / "lattices" / "0012.md", path)
+def test_a_stored_value_that_differs_is_replaced(empty_database, tmp_path: Path) -> None:
+    path = tmp_path / "lattices" / "0012.md"
+    examples.copy_tag("0012")
     genus.store(path, {"automorphism_group_order": 6})
-    assert frontmatter.load(str(path)).metadata["definite"]["automorphism_group_order"] == 6
+    assert corpus.read_card(path).metadata["definite"]["automorphism_group_order"] == 6
 
 
-def test_a_certified_value_is_not_requested(tmp_path: Path) -> None:
+def test_a_certified_value_is_not_requested(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    source = frontmatter.load(str(REPOSITORY / "lattices" / "0012.md"))
+    source = examples.source("0012")
     metadata = corpus.front_matter(source)
     lattice = Lattice.model_validate(metadata)
     derive_hash = certificates.certification_hash("0012 derive", lattice, records.derived_projection(metadata))
@@ -465,7 +450,7 @@ def test_a_certified_value_is_not_requested(tmp_path: Path) -> None:
         card_certifications[f"{block_name}.{field}"] = certificate_hash
         held[computation] = certificates.Certificate(hash=certificate_hash, by="test")
     metadata["certifications"] = card_certifications
-    (tmp_path / "lattices" / "0012.md").write_text(records.record_text(metadata, source.content))
+    examples.put(records.record_text(metadata, source.content))
     loaded = corpus.load(tmp_path)
     requests = genus.requests(loaded, held, {}, ("0012",))
     pending_fields = {field for request in requests for field in request["fields"]}
@@ -474,44 +459,42 @@ def test_a_certified_value_is_not_requested(tmp_path: Path) -> None:
     assert "genus_class_count" not in pending_fields
     assert "automorphism_group_order" not in pending_fields
 
-    changed = frontmatter.load(str(tmp_path / "lattices" / "0012.md"))
+    changed = corpus.read_card(tmp_path / "lattices" / "0012.md")
     changed.metadata["integral"]["genus_class_count"] = 2
-    (tmp_path / "lattices" / "0012.md").write_text(records.record_text(corpus.front_matter(changed), changed.content))
+    examples.put(records.record_text(corpus.front_matter(changed), changed.content))
     loaded = corpus.load(tmp_path)
     assert "genus_class_count" in genus.requests(loaded, held, {}, ("0012",))[0]["fields"]
 
 
 def test_a_definite_binary_lattice_requests_spinor_and_discriminant_orbit_fields(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     """#8: the owner, not the request queue, determines whether these operations can answer."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "0012.md", tmp_path / "lattices")
+    examples.copy_tag("0012")
     fields = [field for request in genus.requests(corpus.load(tmp_path), derived(), {}, ()) for field in request["fields"]]
     assert "regular" in fields
     assert {"spinor_regular", "spinor_genus_count", "spinor_genera", "discriminant_orbits"} <= set(fields)
 
 
 @pytest.mark.parametrize("field", ["spinor_genus_count", "spinor_genera", "spinor_regular", "discriminant_orbits"])
-def test_binary_owner_result_or_refusal_is_persisted(tmp_path: Path, field: str) -> None:
+def test_binary_owner_result_or_refusal_is_persisted(empty_database, tmp_path: Path, field: str) -> None:
     """#8: the owner now answers discriminant orbits on A2, and refuses the three spinor fields."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    source = frontmatter.load(str(REPOSITORY / "lattices" / "0012.md"))
+    source = examples.source("0012")
     metadata = corpus.front_matter(source)
     held = derived()
     block, _ = genus.stored_in(field, "definite")
     without("0012", "definite", metadata, held, f"{block}.{field}")
     path = tmp_path / "lattices" / "0012.md"
-    path.write_text(records.record_text(metadata, source.content))
+    examples.put(records.record_text(metadata, source.content))
     loaded = corpus.load(tmp_path)
     computation = genus.name("0012", field, "definite")
     assert field in {f for request in genus.requests(loaded, held, {}, ("0012",)) for f in request["fields"]}
     if field == "discriminant_orbits":
-        genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
+        examples.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
         stored = corpus.front_matter(corpus.read_card(path))
         value = stored[block][field]
         row = {"constant": 1, "z": [0, 1, 0, 1], "w": [0, 1, 0, 1]}
@@ -519,26 +502,25 @@ def test_binary_owner_result_or_refusal_is_persisted(tmp_path: Path, field: str)
         certificate = certificates.load(tmp_path)[computation]
         assert certificate.hash == certificates.certification_hash(computation, Lattice.model_validate(stored), genus.certified_value(field, value))
         assert stored["certifications"][f"{block}.{field}"] == certificate.hash
-        assert computation not in failures.load(tmp_path)
+        assert computation not in examples.failures()
     else:
         with pytest.raises(ChildProcessError, match="0012"):
-            genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
-        failure = failures.load(tmp_path)[computation]
+            examples.certify(tmp_path, loaded, held, ("0012",), time.time() + 60, fields=(field,))
+        failure = examples.failures()[computation]
         assert failure.disposition == "open"
         assert "rank at least three" in failure.attempts[-1].stderr
         assert computation not in certificates.load(tmp_path)
         assert field not in corpus.front_matter(corpus.read_card(path))[block]
-        genus.certify(tmp_path, corpus.load(tmp_path), held, ("0012",), time.time() + 60, fields=(field,))
-        assert len(failures.load(tmp_path)[computation].attempts) == 1
+        examples.certify(tmp_path, corpus.load(tmp_path), held, ("0012",), time.time() + 60, fields=(field,))
+        assert len(examples.failures()[computation].attempts) == 1
 
 
 def test_a_definite_binary_lattice_requests_its_genus_series_siegel_product_and_local_conditions(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "0012.md", tmp_path / "lattices")
+    examples.copy_tag("0012")
     request = genus.requests(corpus.load(tmp_path), derived(), {}, ())[0]
     assert request["series_bound"] == 12
     fields = request["fields"]
@@ -555,13 +537,12 @@ def test_a_definite_binary_lattice_requests_its_genus_series_siegel_product_and_
 
 
 def test_a_computation_that_outran_a_job_is_skipped_and_a_cut_one_runs_first(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     for tag in ("0011", "0012"):
-        shutil.copy(REPOSITORY / "lattices" / f"{tag}.md", tmp_path / "lattices")
+        examples.copy_tag(tag)
     loaded = corpus.load(tmp_path)
     lattices = {entry.lattice.tag: entry.lattice for entry in loaded.entries}
     fields = genus.requests(loaded, {}, {}, ())[1]["fields"]
@@ -584,12 +565,11 @@ def test_a_computation_that_outran_a_job_is_skipped_and_a_cut_one_runs_first(
     assert "genus_class_count" in requested[1]["fields"]
 
 
-def test_a_cut_search_resumes_first_among_the_searches_not_before_the_other_fields(tmp_path: Path) -> None:
+def test_a_cut_search_resumes_first_among_the_searches_not_before_the_other_fields(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     for tag in ("0012", "0016"):
-        shutil.copy(REPOSITORY / "lattices" / f"{tag}.md", tmp_path / "lattices")
+        examples.copy_tag(tag)
     loaded = corpus.load(tmp_path)
     a2 = next(entry.lattice for entry in loaded.entries if entry.lattice.tag == "0012")
     computation = genus.name("0012", "regular")
@@ -600,12 +580,11 @@ def test_a_cut_search_resumes_first_among_the_searches_not_before_the_other_fiel
     assert requested[2]["fields"][0] == "regular"
 
 
-def test_a_computation_running_when_its_runner_died_comes_after_everything_else(tmp_path: Path) -> None:
+def test_a_computation_running_when_its_runner_died_comes_after_everything_else(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     for tag in ("0012", "0016"):
-        shutil.copy(REPOSITORY / "lattices" / f"{tag}.md", tmp_path / "lattices")
+        examples.copy_tag(tag)
     loaded = corpus.load(tmp_path)
     a2 = next(entry.lattice for entry in loaded.entries if entry.lattice.tag == "0012")
     computation = genus.name("0012", "genus_symbol")
@@ -616,7 +595,7 @@ def test_a_computation_running_when_its_runner_died_comes_after_everything_else(
     assert not any(request.get("resumed") for request in requested)
 
 
-def test_resumed_requests_leave_one_worker_to_the_rest(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_resumed_requests_leave_one_worker_to_the_rest(empty_database, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     worker = tmp_path / "worker.py"
     worker.write_text(FAKE_WORKER)
     monkeypatch.setattr(genus, "WORKER", [sys.executable, str(worker)])
@@ -638,12 +617,11 @@ def test_shards_partition_the_cards() -> None:
     assert all(shards)
 
 
-def test_smaller_cards_come_first_and_every_card_precedes_the_searches(tmp_path: Path) -> None:
+def test_smaller_cards_come_first_and_every_card_precedes_the_searches(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     for tag in ("0012", "0016", "0026"):
-        shutil.copy(REPOSITORY / "lattices" / f"{tag}.md", tmp_path / "lattices")
+        examples.copy_tag(tag)
     held = {computation: certificate for computation, certificate in derived().items() if computation != "0026 derive"}
     requested = genus.requests(corpus.load(tmp_path), held, {}, ())
     assert [request["tag"] for request in requested] == ["0016", "0012", "0026"] * 2
@@ -680,7 +658,7 @@ def _pool(tmp_path: Path, fields: list[str]) -> list[dict[str, object]]:
     return [values for values in stream if "checkpoint" not in values and "started" not in values]
 
 
-def test_a_card_continues_on_a_new_worker_after_one_computation_fails(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_card_continues_on_a_new_worker_after_one_computation_fails(empty_database, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(genus, "WORKER", [sys.executable, str(tmp_path / "worker.py")])
     assert _pool(tmp_path, ["genus_symbol", "raises", "regular"]) == [
         {"tag": "0012", "genus_symbol": True},
@@ -689,7 +667,7 @@ def test_a_card_continues_on_a_new_worker_after_one_computation_fails(tmp_path: 
     ]
 
 
-def test_the_largest_worker_is_killed_when_memory_runs_low(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_largest_worker_is_killed_when_memory_runs_low(empty_database, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(genus, "WORKER", [sys.executable, str(tmp_path / "worker.py")])
     monkeypatch.setattr(genus, "MEMORY_RESERVE", 2.0)
     [values] = _pool(tmp_path, ["grows"])
@@ -700,7 +678,7 @@ def test_the_largest_worker_is_killed_when_memory_runs_low(tmp_path: Path, monke
     assert isinstance(killed["peak"], int) and killed["peak"] > 0
 
 
-def test_a_worker_killed_by_a_signal_is_reported_with_its_signal(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_a_worker_killed_by_a_signal_is_reported_with_its_signal(empty_database, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A container out-of-memory kill reaches the driver as SIGKILL and no traceback (#46)."""
     monkeypatch.setattr(genus, "WORKER", [sys.executable, str(tmp_path / "worker.py")])
     assert _pool(tmp_path, ["dies"]) == [{"tag": "0012", "failed": "killed by signal 9", "begun": ["dies"], "killed": {"by": "signal 9"}}]
@@ -713,11 +691,10 @@ def test_a_worker_that_fails_before_computing_is_not_replaced(monkeypatch: pytes
     assert [values for values in stream if "checkpoint" not in values] == [{"tag": "0011", "failed": "exit status 3", "begun": []}]
 
 
-def test_an_underived_seeded_card_requests_its_invariants_with_its_derivation(tmp_path: Path) -> None:
+def test_an_underived_seeded_card_requests_its_invariants_with_its_derivation(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "3999.md", tmp_path / "lattices")
+    examples.copy_tag("3999")
     requested = genus.requests(corpus.load(tmp_path), {}, {}, ())
     assert requested[0]["fields"][0] == "derive"
     assert "genus_symbol" in requested[0]["fields"]
@@ -749,39 +726,37 @@ def test_a_rational_is_serialized_from_its_numerator_and_denominator_never_its_t
     assert sage_genus._rational(Printed(0, 5)) == 0
 
 
-def test_certification_stores_the_exact_two_adic_densities_of_the_sum_of_three_squares(tmp_path: Path) -> None:
+def test_certification_stores_the_exact_two_adic_densities_of_the_sum_of_three_squares(empty_database, tmp_path: Path) -> None:
     """Oracle: count solutions modulo 2**6 and divide by 2**12; the count stabilizes from exponent 5."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0022.md"
-    document = frontmatter.load(str(REPOSITORY / "lattices" / "0022.md"))
+    document = examples.source("0022")
     del document.metadata["integral"]["local_densities"]
     del document.metadata["certifications"]["integral.local_densities"]
-    path.write_text(records.record_text(corpus.front_matter(document), document.content))
-    stored = yaml.load((REPOSITORY / "certificates" / f"{certificates.group('0022')}.yaml").read_text(), Loader=yaml.CSafeLoader)
+    examples.put(records.record_text(corpus.front_matter(document), document.content))
+    stored = examples.evidence("0022")
     held = {name: certificates.Certificate.model_validate(value) for name, value in stored.items() if name.startswith("0022 ")}
     del held["0022 integral.local_densities"]
     loaded = corpus.load(tmp_path)
     assert "local_densities" in genus.requests(loaded, held, {}, ("0022",))[0]["fields"]
-    genus.certify(tmp_path, loaded, held, ("0022",), time.time() + 120, fields=("local_densities",))
+    examples.certify(tmp_path, loaded, held, ("0022",), time.time() + 120, fields=("local_densities",))
     expected = ["3/2", "3/2", 1, "3/4", "3/2", "3/2", 0, "3/4", "3/2", "3/2", 1, "1/2"]
-    assert frontmatter.load(str(path)).metadata["integral"]["local_densities"] == [{"prime": 2, "densities": expected}]
+    assert corpus.read_card(path).metadata["integral"]["local_densities"] == [{"prime": 2, "densities": expected}]
     assert genus.name("0022", "local_densities") in certificates.load(tmp_path)
 
 
-def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_path: Path) -> None:
+def test_certification_stores_an_indefinite_card_automorphism_generators(empty_database, tmp_path: Path) -> None:
     """#8: U's card is asked for the order of $O(L)$ and its generators, and certifies both."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0016.md"
-    document = frontmatter.load(str(REPOSITORY / "lattices" / "0016.md"))
+    document = examples.source("0016")
     series = {"constant": 1, "z": [0, 0, 0, 0], "w": [0, 0, 0, 0]}
     metadata = corpus.front_matter(document)
     metadata["integral"] = {**metadata["integral"], "primitive_orbits": {group: dict(series) for group in ("O", "SO", "O+", "SO+", "Otilde", "SOtilde", "Otilde+", "SOtilde+")}}
     lattice = Lattice.model_validate(metadata)
-    stored = yaml.load((REPOSITORY / "certificates" / f"{certificates.group('0016')}.yaml").read_text(), Loader=yaml.CSafeLoader)
+    stored = examples.evidence("0016")
     held = {name: certificates.Certificate.model_validate(value) for name, value in stored.items() if name.startswith("0016 ")}
     citations = dict(metadata["certifications"])
     for field in genus.BLOCKS:
@@ -804,14 +779,14 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
         "automorphisms.automorphism_group_generator_morphisms",
         "automorphisms.automorphism_group_order",
     )
-    path.write_text(records.record_text(metadata, document.content))
+    examples.put(records.record_text(metadata, document.content))
     loaded = corpus.load(tmp_path)
     assert {
         "automorphism_group_order",
         "automorphism_group_generator_morphisms",
         "discriminant_form",
     } <= {field for request in genus.requests(loaded, held, {}, ("0016",)) for field in request["fields"]}
-    genus.certify(
+    examples.certify(
         tmp_path,
         loaded,
         held,
@@ -854,30 +829,28 @@ def test_certification_stores_an_indefinite_card_automorphism_generators(tmp_pat
     assert genus.name("0016", "automorphism_group_generator_morphisms", "indefinite") in certificates.load(tmp_path)
 
 
-def test_certification_keeps_a_root_lattice_integer_valued(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_certification_keeps_a_root_lattice_integer_valued(empty_database, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
     path = tmp_path / "lattices" / "0012.md"
-    document = frontmatter.load(str(REPOSITORY / "lattices" / "0012.md"))
-    stored = yaml.load((REPOSITORY / "certificates" / f"{certificates.group('0012')}.yaml").read_text(), Loader=yaml.CSafeLoader)
+    document = examples.source("0012")
+    stored = examples.evidence("0012")
     held = {name: certificates.Certificate.model_validate(value) for name, value in stored.items() if name.startswith("0012 ")}
     del held[genus.name("0012", "integer_valued")]
     without("0012", "definite", document.metadata, held, "form.integer_valued", "integral.discriminant_form")
-    path.write_text(records.record_text(corpus.front_matter(document), document.content))
+    examples.put(records.record_text(corpus.front_matter(document), document.content))
     loaded = corpus.load(tmp_path)
     assert {"integer_valued", "discriminant_form"} <= set(genus.requests(loaded, held, {}, ("0012",))[0]["fields"])
-    genus.certify(tmp_path, loaded, held, ("0012",), time.time() + 120, fields=("integer_valued", "discriminant_form"))
-    assert frontmatter.load(str(path)).metadata["form"]["integer_valued"] is True
+    examples.certify(tmp_path, loaded, held, ("0012",), time.time() + 120, fields=("integer_valued", "discriminant_form"))
+    assert corpus.read_card(path).metadata["form"]["integer_valued"] is True
     assert genus.name("0012", "integer_valued") in certificates.load(tmp_path)
 
 
-def test_a_primitive_orbit_row_is_stored_and_certified_by_its_citations(tmp_path: Path) -> None:
+def test_a_primitive_orbit_row_is_stored_and_certified_by_its_citations(empty_database, tmp_path: Path) -> None:
     """A cited row joins the field under its group key, and one certificate names every citation."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "029J.md", tmp_path / "lattices")
+    examples.copy_tag("029J")
     path = tmp_path / "lattices" / "029J.md"
     reference = {
         "citation": "H. Sterk, \"Compactifications of the period space of Enriques surfaces, Part I\", "
@@ -908,17 +881,16 @@ def test_a_primitive_orbit_row_is_stored_and_certified_by_its_citations(tmp_path
         genus.cite_orbit_row(path, "O", {"constant": 3}, reference, held)
 
 
-def test_a_computed_chamber_is_certified_by_its_program_and_joins_no_reference(tmp_path: Path) -> None:
+def test_a_computed_chamber_is_certified_by_its_program_and_joins_no_reference(empty_database, tmp_path: Path) -> None:
     """#36: a chamber no source prints cites none; its certificate names the operation and its revision."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "0125.md", tmp_path / "lattices")
+    examples.copy_tag("0125")
     path = tmp_path / "lattices" / "0125.md"
-    document = frontmatter.load(str(path))
+    document = corpus.read_card(path)
     held: certificates.Certificates = {}
     without("0125", "integral", document.metadata, held, "integral.cusp_chambers")
-    path.write_text(records.record_text(corpus.front_matter(document), document.content))
+    examples.put(records.record_text(corpus.front_matter(document), document.content))
     references = list(corpus.front_matter(corpus.read_card(path))["references"])
 
     row = {
@@ -946,7 +918,7 @@ def test_a_computed_chamber_is_certified_by_its_program_and_joins_no_reference(t
     )
 
 
-def test_a_cusp_chamber_row_is_added_without_dropping_or_contradicting_a_stored_one(tmp_path: Path) -> None:
+def test_a_cusp_chamber_row_is_added_without_dropping_or_contradicting_a_stored_one(empty_database, tmp_path: Path) -> None:
     """#33, #35: the chamber writer takes the rows a source proves on top of the ones the card holds.
 
     Sterk's five statements are one source and were transcribed in two batches, and a figure of it was
@@ -956,8 +928,7 @@ def test_a_cusp_chamber_row_is_added_without_dropping_or_contradicting_a_stored_
     """
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "029J.md", tmp_path / "lattices")
+    examples.copy_tag("029J")
     path = tmp_path / "lattices" / "029J.md"
     rows = corpus.front_matter(corpus.read_card(path))["integral"]["cusp_chambers"]["gamma-en-2"]
     reference = {"citation": "H. Sterk, \"Compactifications of the period space of Enriques surfaces, Part I\", Math. Z. 207 (1991), 1-36, Section 4.3."}
@@ -974,10 +945,10 @@ def test_a_cusp_chamber_row_is_added_without_dropping_or_contradicting_a_stored_
             "diagram": [edge for edge in row["diagram"] if lost not in (edge["a"], edge["b"])],
         }
 
-    document = frontmatter.load(str(path))
+    document = corpus.read_card(path)
     held: certificates.Certificates = {}
     without("029J", "integral", document.metadata, held, "integral.cusp_chambers")
-    path.write_text(records.record_text(corpus.front_matter(document), document.content))
+    examples.put(records.record_text(corpus.front_matter(document), document.content))
 
     genus.cite_cusp_chambers(path, "gamma-en-2", rows[:1], reference, by, held)
     assert [row["statement"] for row in corpus.front_matter(corpus.read_card(path))["integral"]["cusp_chambers"]["gamma-en-2"]] == ["4.3.5"]
@@ -1047,7 +1018,7 @@ def test_the_owner_s_orbit_counts_are_emitted_as_their_exact_cardinalities(capsy
         assert isinstance(emitted[group]["constant"], int)
 
 
-def test_the_converted_orbit_counts_are_what_the_card_stores_and_reads_back(tmp_path: Path) -> None:
+def test_the_converted_orbit_counts_are_what_the_card_stores_and_reads_back(empty_database, tmp_path: Path) -> None:
     """#16: the value the adapter emits is the value the card stores, and a reader reads it.
 
     The counts come from the owner's own series for 026E — its `Cardinalities` element for each group —
@@ -1057,8 +1028,7 @@ def test_the_converted_orbit_counts_are_what_the_card_stores_and_reads_back(tmp_
     """
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "026E.md", tmp_path / "lattices")
+    examples.copy_tag("026E")
     path = tmp_path / "lattices" / "026E.md"
 
     series = _cardinality_series()
@@ -1076,17 +1046,16 @@ def _regularity_card(tmp_path: Path) -> Path:
     """A card that states a semi-decision result and cites its certificate."""
     (tmp_path / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, tmp_path / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).write_text("{}\n")
-    source = frontmatter.load(str(REPOSITORY / "lattices" / "0023.md"))
+    source = examples.source("0023")
     metadata = {key: value for key, value in source.metadata.items() if key in ("tag", "name", "latex", "gram_tensor", "rank", "definite", "certifications")}
     metadata["definite"] = {**(metadata.get("definite") or {}), "regular": True, "spinor_regular": True}
     metadata["certifications"] = {**(metadata.get("certifications") or {}), "definite.regular": "aa" * 32, "definite.spinor_regular": "bb" * 32}
     path = tmp_path / "lattices" / "0023.md"
-    path.write_text(records.record_text(metadata, source.content))
+    examples.put(records.record_text(metadata, source.content))
     return path
 
 
-def test_a_derivation_keeps_a_result_another_computation_wrote(tmp_path: Path) -> None:
+def test_a_derivation_keeps_a_result_another_computation_wrote(empty_database, tmp_path: Path) -> None:
     """#23: the derivation writes its own blocks, and does not delete the fields of other computations.
 
     The record a run derives from is its read of the card when the card was queued; a semi-decision
@@ -1107,7 +1076,7 @@ def test_a_derivation_keeps_a_result_another_computation_wrote(tmp_path: Path) -
     assert kept["certifications"]["derive"] == "cc" * 32
 
 
-def test_a_derivation_of_another_lattice_carries_nothing_over(tmp_path: Path) -> None:
+def test_a_derivation_of_another_lattice_carries_nothing_over(empty_database, tmp_path: Path) -> None:
     """A derivation whose Gram tensor differs is another lattice, and its blocks are its own."""
     path = _regularity_card(tmp_path)
     stored = corpus.front_matter(corpus.read_card(path))
@@ -1132,7 +1101,7 @@ def _cardinality_series() -> dict[str, object]:
     from sage.all import ZZ
     from sage_extensions.categories.lattices import Lattices
 
-    record = frontmatter.load(str(REPOSITORY / "lattices" / "026E.md")).metadata
+    record = examples.source("026E").metadata
     return Lattices(ZZ)(Lattice.model_validate(record).gram_tensor).primitive_orbit_series()
 
 
@@ -1180,28 +1149,29 @@ def coble_corpus(root: Path) -> Path:
     """The Coble card with its two arithmetic-group cards, and nothing else."""
     (root / "lattices").mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, root / corpus.FAMILIES_FILE)
-    (root / corpus.RETIRED_FILE).write_text("{}\n")
-    shutil.copy(REPOSITORY / "lattices" / "6JRR.md", root / "lattices")
+    examples.copy_tag("6JRR")
     (root / "arithmetic-groups").mkdir()
     for slug in ("otilde-t-co", "otilde-plus-t-co"):
-        shutil.copy(REPOSITORY / "arithmetic-groups" / f"{slug}.md", root / "arithmetic-groups")
+        document = corpus.read_card(REPOSITORY / "arithmetic-groups" / f"{slug}.md")
+        document.metadata["data"].update(examples.group_data("6JRR")[slug])
+        (root / "arithmetic-groups" / f"{slug}.md").write_text(frontmatter.dumps(document))
     return root
 
 
 def certify_index(root: Path, slug: str, index: int) -> certificates.Certificates:
     """Store an index on the group card and its matching certificate on the lattice card."""
     path = root / "arithmetic-groups" / f"{slug}.md"
-    document = frontmatter.load(str(path))
+    document = corpus.read_card(path)
     document.metadata["data"] = {**(document.metadata.get("data") or {}), "index_in_orthogonal_group": index}
     path.write_text(frontmatter.dumps(document))
     card = root / "lattices" / "6JRR.md"
-    lattice_document = frontmatter.load(str(card))
+    lattice_document = corpus.read_card(card)
     lattice = Lattice.model_validate(corpus.front_matter(lattice_document))
     field = f"{genus.ARITHMETIC_PREFIX}{slug}.index_in_orthogonal_group"
     computation = genus.name("6JRR", field, lattice.definiteness)
     digest = certificates.certification_hash(computation, lattice, index)
     lattice_document.metadata["certifications"] = {**(lattice_document.metadata.get("certifications") or {}), field: digest}
-    card.write_text(frontmatter.dumps(lattice_document))
+    examples.put(frontmatter.dumps(lattice_document))
     return {computation: certificates.Certificate(hash=digest, by="test")}
 
 
@@ -1209,7 +1179,7 @@ def requested_fields(root: Path, held: certificates.Certificates) -> set[str]:
     return {field for request in genus.requests(corpus.cards(root, ("6JRR",)), held, {}, ("6JRR",)) for field in request["fields"]}
 
 
-def test_a_per_tag_load_carries_the_arithmetic_group_cards_of_its_lattices(tmp_path: Path) -> None:
+def test_a_per_tag_load_carries_the_arithmetic_group_cards_of_its_lattices(empty_database, tmp_path: Path) -> None:
     """The tag-scoped reader #30 introduced must give the group cards a certification request needs."""
     root = coble_corpus(tmp_path)
     other = root / "arithmetic-groups" / "gamma-en-2.md"
@@ -1219,7 +1189,7 @@ def test_a_per_tag_load_carries_the_arithmetic_group_cards_of_its_lattices(tmp_p
     assert corpus.cards(root, ("6JRR",)).families == {}
 
 
-def test_the_coble_card_requests_the_index_and_generators_of_its_group_cards(tmp_path: Path) -> None:
+def test_the_coble_card_requests_the_index_and_generators_of_its_group_cards(empty_database, tmp_path: Path) -> None:
     """#7: the two group cards state an index and generators, and both are asked from this card's Gram tensor."""
     root = coble_corpus(tmp_path)
     requested = genus.requests(corpus.cards(root, ("6JRR",)), {}, {}, ("6JRR",))
@@ -1235,7 +1205,7 @@ def test_the_coble_card_requests_the_index_and_generators_of_its_group_cards(tmp
     assert genus.name("6JRR", "arithmetic-group.otilde-t-co.index_in_orthogonal_group") == "6JRR arithmetic-group.otilde-t-co.index_in_orthogonal_group"
 
 
-def test_a_completed_arithmetic_group_index_is_not_requested_again(tmp_path: Path) -> None:
+def test_a_completed_arithmetic_group_index_is_not_requested_again(empty_database, tmp_path: Path) -> None:
     """A matching completed certificate is reused, and a different stored index is computed again."""
     root = coble_corpus(tmp_path)
     held = certify_index(root, "otilde-t-co", 46998591897600)
@@ -1248,38 +1218,38 @@ def test_a_completed_arithmetic_group_index_is_not_requested_again(tmp_path: Pat
     assert "arithmetic-group.otilde-t-co.index_in_orthogonal_group" in requested_fields(root, held)
 
 
-def test_a_computed_generator_is_stored_once_as_a_self_isometry_of_the_lattice(tmp_path: Path) -> None:
+def test_a_computed_generator_is_stored_once_as_a_self_isometry_of_the_lattice(empty_database, tmp_path: Path) -> None:
     """The matrix is a `morphisms` entry of the lattice card; the group card states its name."""
     root = coble_corpus(tmp_path)
     matrix = [[1 if row == column else 0 for column in range(11)] for row in range(11)]
-    stored = genus.store_arithmetic_group(root, "6JRR", "otilde-plus-t-co", {"index_in_orthogonal_group": 93997183795200, "generator_morphisms": [matrix]})
+    stored = examples.group_values(root, "6JRR", "otilde-plus-t-co", {"index_in_orthogonal_group": 93997183795200, "generator_morphisms": [matrix]})
     lattice = Lattice.model_validate(corpus.front_matter(corpus.read_card(root / "lattices" / "6JRR.md")))
     self_isometries = [morphism for morphism in lattice.morphisms if morphism.target == "6JRR" and morphism.scale == 1]
     stored_once = [morphism for morphism in self_isometries if morphism.matrix == tuple(tuple(row) for row in matrix)]
     assert len(stored_once) == 1
-    group = ArithmeticGroup.model_validate(corpus.front_matter(corpus.read_card(root / "arithmetic-groups" / "otilde-plus-t-co.md")))
+    group = examples.group(root,"otilde-plus-t-co")
     assert group.data.generator_morphisms == (stored_once[0].name,)
     assert group.data.index_in_orthogonal_group == 93997183795200
     assert dict(stored) == {"generator_morphisms": [matrix], "index_in_orthogonal_group": 93997183795200}
     assert genus.certified_value("arithmetic-group.otilde-plus-t-co.generator_morphisms", list(group.data.generator_morphisms or ()), lattice) == [matrix]
 
 
-def test_a_stated_arithmetic_group_value_without_its_computation_is_a_verification_problem(tmp_path: Path) -> None:
+def test_a_stated_arithmetic_group_value_without_its_computation_is_a_verification_problem(empty_database, tmp_path: Path) -> None:
     """A group card states what a completed computation returned, or it states nothing."""
     root = coble_corpus(tmp_path)
     path = root / "arithmetic-groups" / "otilde-t-co.md"
-    document = frontmatter.load(str(path))
+    document = corpus.read_card(path)
     data = dict(document.metadata.get("data") or {})
     data.pop("generator_morphisms", None)
     data["index_in_orthogonal_group"] = 46998591897600
     document.metadata["data"] = data
     path.write_text(frontmatter.dumps(document))
     card = root / "lattices" / "6JRR.md"
-    lattice_document = frontmatter.load(str(card))
+    lattice_document = corpus.read_card(card)
     certifications = dict(lattice_document.metadata.get("certifications") or {})
     certifications.pop("arithmetic-group.otilde-t-co.generator_morphisms", None)
     lattice_document.metadata["certifications"] = certifications
-    card.write_text(frontmatter.dumps(lattice_document))
+    examples.put(frontmatter.dumps(lattice_document))
     problems = checks.records.problems(corpus.load(root), {}, frozenset({"6JRR"}))
     assert any("arithmetic group otilde-t-co: the stated index_in_orthogonal_group" in problem for problem in problems), problems
     held = certify_index(root, "otilde-t-co", 46998591897600)
@@ -1346,7 +1316,7 @@ def test_a_local_density_prints_the_text_a_fraction_rejects() -> None:
     from sage_extensions.categories.lattices import Lattices
     from sage_extensions.rings import ZZ as owned_integers
 
-    card = frontmatter.load(str(REPOSITORY / "lattices" / "0022.md")).metadata
+    card = examples.source("0022").metadata
     density = Lattices(owned_integers)(card["gram_tensor"]).genus().local_density(2, 1)
     assert str(density) == "(3)/(2)"
     with pytest.raises(ValueError):

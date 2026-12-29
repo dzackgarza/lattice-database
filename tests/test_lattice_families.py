@@ -1,5 +1,6 @@
 """Families of lattices in several parameters, and lattices addressed by a construction."""
 
+import examples
 import json
 import shutil
 from fractions import Fraction
@@ -66,16 +67,14 @@ def _signature(gram: presentation.Matrix) -> tuple[int, int]:
 
 
 @pytest.fixture
-def held(tmp_path: Path) -> Path:
+def held(empty_database, tmp_path: Path) -> Path:
     """A corpus with six lattices, the shipped families in parameters, and one family of sums."""
     (tmp_path / corpus.LATTICES).mkdir()
     for tag in HELD:
-        shutil.copy(corpus.card_path(ROOT, tag), corpus.card_path(tmp_path, tag))
-    shutil.copy(ROOT / corpus.RETIRED_FILE, tmp_path)
+        examples.copy_tag(tag)
     (tmp_path / corpus.LATTICE_FAMILIES).mkdir()
     for slug in PARAMETRIC:
         shutil.copy(ROOT / corpus.LATTICE_FAMILIES / f"{slug}.md", tmp_path / corpus.LATTICE_FAMILIES)
-    corpus.gram_index(tmp_path)
     return tmp_path
 
 
@@ -208,7 +207,7 @@ def test_evidence_stored_at_one_address_is_read_at_an_equal_one(held: Path) -> N
     digest = sha256(b"a certified value").hexdigest()
     fields = corpus.front_matter(card)
     fields["certifications"] = {"form.integer_valued": digest}
-    corpus.write_card(path, fields, card.content)
+    examples.insert(fields, card.content)
     addresses = Addresses(held)
     assert addresses.construction("I(1, 1)")["certifications"] == {"form.integer_valued": digest}
     assert addresses.member("odd-unimodular", {"p": 1, "q": 1})["certifications"] == {"form.integer_valued": digest}

@@ -9,13 +9,10 @@ from pathlib import Path
 
 import pytest
 from psycopg import Connection
-from pytest_postgresql import factories
 
 
 from latticedb.store import documents
 
-postgresql_noproc = factories.postgresql_noproc()
-postgresql = factories.postgresql("postgresql_noproc")
 
 
 @pytest.fixture(scope="session")

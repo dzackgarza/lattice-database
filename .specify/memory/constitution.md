@@ -30,7 +30,7 @@ Seeding writes a permanent card from a stored source row and derives nothing; au
 
 ### L4. One lattice, one record; every computation is stored
 
-A Gram tensor determines its lattice and a lattice has one record: a row or authored presentation whose Gram tensor a record already states joins that record. The record is a card, or, for a lattice about which only a rule is stored, a member of a family in `lattice-families/`, whose record is generated from the rule. A generator of lattices from a rule writes a family record and not one card for each member; a member gains a card when something particular to it is stored. [AG "A constructed lattice is stored as its construction"] The dual lattice is `dual_gram_tensor` on the card of L, and a recorded isometry L→L*(k) is morphism data on that card, never a second card. Every computed invariant, relation, map, group and source transcription lands in the database in the same change, at the place AGENTS.md's storage table names; a result with no place gains one, schema first (a `model.py` field with its validator, its README row, its certificate name and request wiring) before any preamble operation is probed. A script that produced stored data is part of the database. [AG "The database stores every computation"]
+A Gram tensor determines its lattice and a lattice has one record: a row or authored presentation whose Gram tensor a record already states joins that record. A presentation with its own evidence is a PostgreSQL row. Authored prose stays in Git. The record is that presentation or, for a lattice about which only a rule is stored, a member of a family in `lattice-families/`, whose record is generated from the rule. A generator of lattices from a rule writes a family record and not one card for each member; a member gains a row when something particular to it is stored. [AG "A constructed lattice is stored as its construction"] The dual lattice is `dual_gram_tensor` on the card of L, and a recorded isometry L→L*(k) is morphism data on that card, never a second card. Every computed invariant, relation, map, group and source transcription lands in the database in the same change, at the place AGENTS.md's storage table names; a result with no place gains one, schema first (a `model.py` field with its validator, its README row, its certificate name and request wiring) before any preamble operation is probed. A script that produced stored data is part of the database. [AG "The database stores every computation"]
 
 ### L5. Certification certifies values
 
@@ -38,7 +38,7 @@ An invariant is computable when some procedure produces its value; undecidabilit
 
 ### L6. A certified computation never runs again
 
-The card is the only store of a computed value. Its `certifications` map cites a SHA-256 hash committing to the computation name, the Gram tensor and the stored result; `certificates/` stores the same hash with provenance, never a second copy of the result. A matching completed certificate is permanent across implementation changes; changing the Gram tensor or result requires a new computation. A computation that ran a whole job without finishing goes to `exceeded.yaml`; worker errors go to `failures/` with input, stderr, runtime and CI provenance; open entries quarantine their computation until an explicit, recorded retry. A new certifiable computation gets a certificate name and a step in `latticedb certify` before it stores its first value. [AG "A certified computation never runs again", RD "Certificates", "Manual triage and retry"]
+PostgreSQL stores the value, digest and provenance together in one result row. The digest commits to the computation name, the Gram tensor and the stored result. Its transaction must also resolve the current attempt. A matching completed certificate is permanent across implementation changes; changing the Gram tensor or result requires a new computation. A computation that ran a whole job without finishing stays in the attempt history; worker errors enter triage with input, stderr, runtime and CI provenance; open entries quarantine their computation until an explicit, recorded retry. A new certifiable computation gets a certificate name and a step in `latticedb certify` before it stores its first value. [AG "A certified computation never runs again", RD "Certificates", "Manual triage and retry"]
 
 ### L7. Source agreement is provenance, not mathematics
 
@@ -52,11 +52,11 @@ A defect that shows a new class of mistake is recorded in CONTRIBUTING.md as a p
 
 The global *Constitution defaults* of the shared workflow apply and are not restated here.
 
-- **E1. Tier 1** is `just test` (the model and card-merge suites) and focused tests on small specimens such as A_2 (record `0012`); the full certification computation runs only in CI.
+- **E1. Tier 1** is `just test` (the model and store suites) and focused tests on small specimens such as A_2 (record `0012`); the full certification computation runs only in CI.
 - **E2. Feedback loop.** [specs/000-feedback-loop](../../specs/000-feedback-loop/spec.md) is the one specification of this repository's focused loop, its hooks and their timing.
 
 ## Governance
 
 AGENTS.md and README.md remain the detailed sources; a disagreement between one of them and this constitution is a defect to correct in the same change. Amendments follow semantic versioning: a removed or redefined principle is major, a new or materially expanded principle is minor, wording is a patch.
 
-**Version**: 2.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-24
+**Version**: 3.0.0 | **Ratified**: 2026-12-12 | **Last Amended**: 2026-12-29

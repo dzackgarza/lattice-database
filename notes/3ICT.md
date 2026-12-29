@@ -1,0 +1,2 @@
+The unique unimodular odd lattice of signature $(21, 2)$, up to isometry.
+For a smooth cubic fourfold $X$, the middle cohomology group $H^{4}(X, \mathbb{Z})$ with the natural intersection pairing is a unimodular odd lattice of signature $(21, 2)$, uniquely specified by these conditions, hence isometric to this lattice (Laza–Zheng, Section 2.1). It contains the square $\eta_X$ of the hyperplane class, with $b(\eta_X, \eta_X) = 3$, whose orthogonal complement is the primitive cohomology lattice $E_{8}^{\oplus 2} \oplus U^{\oplus 2} \oplus A_{2}$.

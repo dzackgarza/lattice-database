@@ -1,13 +1,18 @@
 name: Certification regression tests
-# Complete certification computations take about half an hour, so they run every night and on dispatch.
-# The `tests` workflow also runs these files every day, with the rest of the suite.
-on:
+'on':
   schedule:
   - cron: 17 16 * * *
-  workflow_dispatch:
+  workflow_dispatch: null
 permissions:
   contents: read
 jobs:
+  snapshot:
+    uses: ./.github/workflows/snapshot.yml
+    secrets:
+      LATTICE_HOST: ${{ secrets.LATTICE_HOST }}
+      LATTICE_HOST_KEY: ${{ secrets.LATTICE_HOST_KEY }}
+      LATTICE_SSH_KEY: ${{ secrets.LATTICE_SSH_KEY }}
+      LATTICE_READER_PASSWORD: ${{ secrets.LATTICE_READER_PASSWORD }}
   certification-tests:
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -20,15 +25,19 @@ jobs:
         repository: dzackgarza/ai-review-ci
         ref: e3ecc613e2cc41238f6f3717e8107d2a7c2519ba
         path: _ci-support/ai-review-ci
+    - uses: ./.github/actions/database
     - name: Provision the shared Sage environment
       uses: ./.github/actions/sage
-    - name: Exercise failure quarantine, successful retry and concurrent 
-        persistence
-      run: "docker exec -i --workdir \"$GITHUB_WORKSPACE\" \\\n  --env \"PYTHONPATH=$GITHUB_WORKSPACE/_ci-support/ai-review-ci/tool-artifacts/pytest_plugins:$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src\"\
-        \ \\\n  sage-env /sage/.venv/bin/python -c 'import sage.all, sys, pytest;
-        sys.exit(pytest.main(sys.argv[1:]))' \\\n  -p qc_sage_session -p qc_unique_inventory
-        \\\n  tests/test_genus.py tests/test_failures.py tests/test_persist.py tests/test_corpus.py
-        -q\n"
+      with:
+        network: host
+    - name: Exercise failure quarantine, successful retry and concurrent persistence
+      run: |
+        docker exec -e PGHOST -e PGPORT -e PGUSER -e PGDATABASE -i --workdir "$GITHUB_WORKSPACE" \
+          --env "PYTHONPATH=$GITHUB_WORKSPACE/_ci-support/ai-review-ci/tool-artifacts/pytest_plugins:$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
+          sage-env /sage/.venv/bin/python -c 'import sage.all, sys, pytest; sys.exit(pytest.main(sys.argv[1:]))' \
+          -p qc_sage_session -p qc_unique_inventory \
+          tests/test_genus.py tests/test_failures.py --postgresql-host 127.0.0.1 --postgresql-port 15448 --postgresql-user postgres tests/store/test_certify.py tests/test_corpus.py -q
     - name: Stop the Sage environment
       if: always()
       run: docker rm --force sage-env
+    needs: snapshot

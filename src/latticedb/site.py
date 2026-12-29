@@ -11,17 +11,13 @@ checks.relations.problems reports absent targets against the full corpus.
 """
 
 import json
-import multiprocessing
 import re
 import shutil
 import subprocess
-from bisect import bisect_left
 from collections import Counter
-from collections.abc import Iterable, Iterator, Mapping, Sequence
-from concurrent.futures import ProcessPoolExecutor
+from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from importlib.resources import files
-from itertools import accumulate
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -36,10 +32,7 @@ from latticedb.collection_query import Cell as Cell
 from latticedb.collection_query import Collection as Collection
 from latticedb.collection_query import Row as Row
 from latticedb.collection_query import matches_collection
-from latticedb.corpus import CorpusInvalid, card_path, holds, label, load, morphism_sources, read_card, related, stated_targets, successors
-from latticedb.corpus import catalogues as catalogues_of
-from latticedb.corpus import lattices as lattices_of
-from latticedb.corpus import tags as tags_of
+from latticedb.corpus import CorpusInvalid, read_card
 from latticedb.geometric import HermitianSymmetricSpace, ProjectiveComplexVariety, RiemannianSymmetricSpace
 from latticedb.model import (
     Automorphisms,
@@ -502,29 +495,6 @@ def _summands(lattice: Lattice) -> set[str]:
     return {summand.tag for summand in span.summands} if span is not None and span.summands is not None else set()
 
 
-def _write_cards(request: CardRequest) -> tuple[Listing, tuple[str, ...]]:
-    """Write the requested pages. Returns what the other pages list, and the problems of the cards that were read."""
-    root, sources = request.root, request.sources
-    own = [tag for _, tag, _ in request.cards]
-    try:
-        entries = lattices_of(root, own)
-        read = set[str]().union(*(_summands(entry.lattice) for entry in entries), *(sources.get(tag, ()) for tag in own))
-        others = lattices_of(root, (tag for tag in read.difference(own) if holds(root, tag)))
-    except CorpusInvalid as error:
-        return Listing(), error.problems
-    lattices = {entry.lattice.tag: entry.lattice for entry in (*entries, *others)}
-    links = {entry.lattice.tag: related(root, entry.lattice) for entry in entries}
-    quoted = {tag for before, _, after in request.cards for tag in (before, after) if tag is not None}
-    for entry in entries:
-        lattice = entry.lattice
-        targets = [morphism.target for morphism in lattice.morphisms]
-        assert list(stated_targets(entry.path)) == targets, f"{entry.path}: the text scan does not find the morphism targets {targets}"
-        assert label(root, lattice.tag) == (lattice.tag, lattice.latex), f"{entry.path}: the text scan does not find the latex {lattice.latex!r}"
-        quoted.update(targets, (link.tag for link in links[lattice.tag]))
-    labels = {tag: label(root, tag) for tag in quoted if holds(root, tag)}
-    return render_cards(request, entries, lattices, links, labels, catalogues_of(root))
-
-
 def render_cards(request, entries, lattices, links, labels, catalogues) -> tuple[Listing, tuple[str, ...]]:
     """Render one batch with its incoming maps and labels from the same corpus."""
     sources = request.sources
@@ -580,57 +550,13 @@ REQUESTS = 48
 """How many requests share the pages of one run, so that the processors finish together."""
 
 
-def evenly(root: Path, tags: Sequence[str], count: int) -> list[Sequence[str]]:
-    """`tags` cut into at most `count` runs of consecutive tags that take about the same time.
-
-    The time of a page grows with its card, and one card of 29 MB outweighs 5,000 usual ones. The
-    constant is the time that a page takes whatever its card holds, in bytes of card. A lattice that a
-    family gives has no card of its own.
-    """
-    paths = (card_path(root, tag) for tag in tags)
-    ends = list(accumulate((path.stat().st_size if path.exists() else 0) + 4096 for path in paths))
-    runs = [
-        tags[bisect_left(ends, ends[-1] * index / count) if index else 0 : bisect_left(ends, ends[-1] * (index + 1) / count) if index + 1 < count else None]
-        for index in range(count if ends else 0)
-    ]
-    return [run for run in runs if run]
-
-
-def write_cards(root: Path, target: Path, wanted: Iterable[str], sources: Mapping[str, tuple[str, ...]]) -> Listing:
-    """Write `tag/<TAG>.html` for each tag of `wanted`, with one process for each processor.
-
-    Raises `CorpusInvalid` with the problems of every card that was read.
-    """
-    every = tags_of(root)
-    position = {tag: index for index, tag in enumerate(every)}
-    chosen = sorted(set(wanted))
-    requests = [
-        CardRequest(
-            root,
-            target,
-            tuple((every[index - 1] if index > 0 else None, every[index], every[index + 1] if index + 1 < len(every) else None) for index in map(position.__getitem__, run)),
-            sources,
-            len(every),
-        )
-        for run in evenly(root, chosen, min(REQUESTS, len(chosen) // 100 + 1))
-    ]
-    if len(requests) < 2:
-        written = [_write_cards(request) for request in requests]
-    else:
-        with ProcessPoolExecutor(mp_context=multiprocessing.get_context("spawn")) as pool:
-            written = list(pool.map(_write_cards, requests))
-    problems = tuple(dict.fromkeys(problem for _, found in written for problem in found))
-    if problems:
-        raise CorpusInvalid(problems)
-    return Listing(
-        tuple(entry for listing, _ in written for entry in listing.rows),
-        {tag: group for listing, _ in written for tag, group in listing.orthogonal_groups.items()},
-    )
-
-
 def write_graphs(root: Path, target: Path) -> None:
-    """Write the pages of `graphs/`, whose diagram classes the preamble answers. Every catalogue is read, so a record without the shape of its schema is reported."""
-    render_graphs(root, target, load(root, ()), len(tags_of(root)))
+    import psycopg
+    from latticedb.store.snapshot import Snapshot
+
+    with psycopg.connect() as connection:
+        snapshot = Snapshot(connection, root)
+        render_graphs(root, target, snapshot.load(()), len(snapshot.tags))
 
 
 def render_graphs(root: Path, target: Path, corpus: catalogue.Corpus, total: int) -> None:
@@ -649,23 +575,13 @@ def render_graphs(root: Path, target: Path, corpus: catalogue.Corpus, total: int
     (target / "graphs.html").write_text(environment.get_template("graphs.html.j2").render(root="./", graphs=corpus.graphs))
 
 
-def catalogue_tags(root: Path) -> set[str]:
+def catalogue_tags(catalogues: catalogue.Catalogues, tags: frozenset[str]) -> set[str]:
     """The lattices that a geometric object or an arithmetic group names, whose rows the pages of these catalogues read."""
-    catalogues = catalogues_of(root)
     named = {entry.value.lattice for entry in catalogues.arithmetic_groups}
     for entry in catalogues.geometric:
         if isinstance(entry.geometric, ProjectiveComplexVariety):
             named.update(link.tag for link in entry.geometric.cohomology_lattices)
-    return {tag for tag in named if holds(root, tag)}
-
-
-def write_lists(root: Path, target: Path, listing: Listing, every_lattice: bool = True) -> None:
-    """Write every page but those of the lattices and the graphs, the assets, and `lattices.json`.
-
-    `listing` holds every lattice of the site. A part of the site that needs these pages only as the
-    targets of its links passes the lattices it has, with `every_lattice` false.
-    """
-    render_lists(root, target, listing, every_lattice, catalogues_of(root), len(tags_of(root)), successors(root))
+    return named & tags
 
 
 def render_lists(root: Path, target: Path, listing: Listing, every_lattice: bool, catalogues: catalogue.Catalogues, total: int, retired_tags: dict[str, tuple[str, str]]) -> None:
@@ -809,17 +725,16 @@ def require_checker() -> None:
 def build(root: Path, target: Path) -> int:
     """Write the site for the corpus under `root` to `target`. Returns the number of lattices."""
     require_checker()
-    every = tags_of(root)
-    if not every:
-        raise CorpusInvalid((f"{root / 'lattices'}: no records",))
-    if target.exists():
-        assert (target / "lattices.json").exists(), f"{target} exists and is not a site that this command built"
-        shutil.rmtree(target)
-    (target / "tag").mkdir(parents=True)
-    print("site: render the lattice pages", flush=True)
-    listing = write_cards(root, target, every, morphism_sources(root))
-    write_lists(root, target, listing)
-    write_graphs(root, target)
-    print("site: check the links", flush=True)
-    check_links(target)
-    return len(every)
+    import psycopg
+    from latticedb.store import pages
+    from latticedb.store.snapshot import Snapshot
+
+    with psycopg.connect() as connection:
+        snapshot = Snapshot(connection, root)
+        if not snapshot.tags:
+            raise CorpusInvalid(("No records",))
+        if target.exists():
+            if not (target / "lattices.json").exists():
+                raise FileExistsError(target)
+            shutil.rmtree(target)
+        return pages.build(snapshot, target)

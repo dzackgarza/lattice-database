@@ -7,10 +7,9 @@ The other rules of this repository are in [AGENTS.md](AGENTS.md), [README.md](RE
 
 ## DATA: certification and storage
 
-### DATA001: compare consecutive snapshots from the same writer
+### DATA001: preserve concurrent results
 
-- Bad: compare a runner's worktree with a merged commit. The next push can delete certificates that another runner added.
-- Good: retain the runner's own tree after each successful push. Merge its next change against that tree and test a further push after two runners update the same bucket.
+A stale copy of a whole presentation can overwrite another worker's completed fields. Lock the record, apply only the changed fields, and commit the value, digest, provenance and attempt resolution together. Test two sessions writing different fields and a stale completion after the original session dies.
 
 A policy has a category, a stable identifier, a bad contribution and its good replacement:
 

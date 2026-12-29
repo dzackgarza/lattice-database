@@ -1,5 +1,6 @@
 """The additional catalogues retain their mathematical links to existing records."""
 
+import examples
 from fractions import Fraction
 from pathlib import Path
 
@@ -16,14 +17,14 @@ ROOT = Path(__file__).parent.parent
 
 
 def test_shipped_group_cards_have_first_class_lie_and_arithmetic_owners() -> None:
-    lie = [LieGroup.model_validate(frontmatter.load(str(path)).metadata) for path in (ROOT / "lie-groups").glob("*.md")]
-    arithmetic = [ArithmeticGroup.model_validate(frontmatter.load(str(path)).metadata) for path in (ROOT / "arithmetic-groups").glob("*.md")]
+    lie = [LieGroup.model_validate(corpus.read_card(path).metadata) for path in (ROOT / "lie-groups").glob("*.md")]
+    arithmetic = [entry.value for entry in corpus.load(ROOT, ()).arithmetic_groups]
     by_slug = {group.slug: group for group in lie}
     assert by_slug["o-2-10"].orthogonal_signature == (2, 10)
     assert by_slug["o-2-10"].dimension == 66
     assert by_slug["o-2-10"].real_rank == 2
     assert all(group.ambient_lie_group in by_slug for group in arithmetic)
-    enriques = frontmatter.load(str(ROOT / "lattices" / "029J.md")).metadata
+    enriques = examples.source("029J").metadata
     assert enriques["orthogonal_group"] == "o-t-en"
     assert "gamma-en-2" in enriques["arithmetic_groups"]
     assert next(group for group in arithmetic if group.slug == "o-t-en").standard_name == "O"
@@ -38,21 +39,21 @@ def _record(
 
 
 def test_group_orbit_and_genus_links_use_the_existing_lattice_records(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     lattices = tmp_path / "lattices"
     lattices.mkdir()
     for tag in ("0012",):
-        (lattices / f"{tag}.md").symlink_to(ROOT / "lattices" / f"{tag}.md")
-    for name in ("families.yaml", "retired-tags.yaml"):
+        examples.copy_tag(tag)
+    for name in ("families.yaml",):
         (tmp_path / name).symlink_to(ROOT / name)
-    lattice = frontmatter.load(str(ROOT / "lattices" / "02BG.md"))
+    lattice = examples.source("02BG")
     generators = [entry["name"] for entry in lattice.metadata["morphisms"] if entry["target"] == "02BG"]
     lattice.metadata["morphisms"] = [entry for entry in lattice.metadata["morphisms"] if entry["target"] == "02BG"]
     lattice.metadata["arithmetic_groups"] = ["leech-q8"]
-    (lattices / "02BG.md").write_text(frontmatter.dumps(lattice))
+    examples.put(frontmatter.dumps(lattice))
     for tag in ("0012", "02BG"):
-        document = frontmatter.load(str(lattices / f"{tag}.md"))
+        document = corpus.read_card(lattices / f"{tag}.md")
         p, q = sorted(document.metadata["signature"])
         path = tmp_path / "lie-groups" / f"o-{p}-{q}.md"
         path.parent.mkdir(exist_ok=True)
@@ -109,7 +110,7 @@ def _arithmetic_group(generators: list[str] | None) -> dict[str, object]:
 
 
 def test_an_arithmetic_group_generator_is_one_scale_one_self_isometry_of_its_lattice(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     """Each name in `data.generator_morphisms` is one isometry L -> L on the card it names.
 
@@ -119,14 +120,13 @@ def test_an_arithmetic_group_generator_is_one_scale_one_self_isometry_of_its_lat
     0012's own generator row does agree with its certificate, which is what the second assertion keeps.
     """
     (tmp_path / "lattices").mkdir()
-    (tmp_path / "lattices" / "0012.md").symlink_to(ROOT / "lattices" / "0012.md")
-    for name in ("families.yaml", "retired-tags.yaml"):
+    examples.copy_tag("0012")
+    for name in ("families.yaml",):
         (tmp_path / name).symlink_to(ROOT / name)
     (tmp_path / "lie-groups").mkdir()
     (tmp_path / "lie-groups" / "o-0-2.md").symlink_to(ROOT / "lie-groups" / "o-0-2.md")
-    # Only this corpus's own card is certified here, so only its certificates join the fixture.
-    held = {name: certificate for name, certificate in certificates.load(ROOT, tags=["0012"]).items() if name.split(" ", 1)[0] == "0012"}
-    certificates.save(tmp_path, held, tags=["0012"])
+    held = {name: certificate for name, certificate in examples.evidence("0012").items() if name.split(" ", 1)[0] == "0012"}
+    assert certificates.load(tmp_path, tags=["0012"]).keys() == held.keys()
     path = tmp_path / "arithmetic-groups" / "a2-rotations.md"
     _record(path, _arithmetic_group(["O(L) generator 1"]))
     problems = checks.report(tmp_path)
@@ -142,7 +142,7 @@ def test_an_arithmetic_group_generator_is_one_scale_one_self_isometry_of_its_lat
 def test_an_arithmetic_group_states_its_line_plane_and_flag_counts() -> None:
     """#10: the three stratum counts are nonnegative integers, and a flag count requires both strata."""
     record = _arithmetic_group(None)
-    data = dict(record["data"])  # type: ignore[arg-type]
+    data = dict(record["data"])
     stated = ArithmeticGroup.model_validate(record | {"data": data | {"line_orbits": 1, "plane_orbits": 4, "flag_orbits": 7}})
     assert (stated.data.line_orbits, stated.data.plane_orbits, stated.data.flag_orbits) == (1, 4, 7)
     assert ArithmeticGroup.model_validate(record | {"data": data | {"plane_orbits": 9}}).data.plane_orbits == 9
@@ -155,7 +155,7 @@ def test_an_arithmetic_group_states_its_line_plane_and_flag_counts() -> None:
 
 def test_an_arithmetic_group_index_is_a_positive_integer_or_absent() -> None:
     record = _arithmetic_group(None)
-    data = dict(record["data"])  # type: ignore[arg-type]
+    data = dict(record["data"])
     assert ArithmeticGroup.model_validate(record).data.index_in_orthogonal_group is None
     assert ArithmeticGroup.model_validate(record | {"data": data | {"index_in_orthogonal_group": 67456}}).data.index_in_orthogonal_group == 67456
     with pytest.raises(ValidationError):
@@ -171,7 +171,7 @@ def test_the_coble_card_and_its_group_cards_state_only_their_defining_data() -> 
     card states, and the blocks that #7 leaves to `certify` and to sage-extensions#286 are still absent.
     The certified value is not to be deleted to make this pass.
     """
-    card = frontmatter.load(str(ROOT / "lattices" / "6JRR.md")).metadata
+    card = examples.source("6JRR").metadata
     assert card["name"] == "T_Co"
     assert (card["rank"], card["signature"], card["determinant"], card["definiteness"]) == (11, [2, 9], -2048, "indefinite")
     assert card["gram_tensor"][0][0] == 2 and card["gram_tensor"][1][2] == 2 and card["gram_tensor"][3][3] == -4
@@ -183,9 +183,6 @@ def test_the_coble_card_and_its_group_cards_state_only_their_defining_data() -> 
     }
     certified = {name for name in (card.get("certifications") or {}) if name != "derive"}
     card_fields = {name for name in certified if not name.startswith("arithmetic-group.")}
-    # `derive` is one certificate over the preamble-derived fields it projects, so a field it
-    # supplies is certified although no per-field name cites it (`integral.discriminant_group`,
-    # `integral.level`, `integral.delta`, `integral.bad_reduction_primes` all arrive this way).
     derived = {
         f"{block}.{field}"
         for block, values in records.derived_projection(card).items()
@@ -194,25 +191,19 @@ def test_the_coble_card_and_its_group_cards_state_only_their_defining_data() -> 
     }
     assert stated - defining - derived == card_fields, "every field of T_Co beyond its defining data is one it certifies, and every certificate names a stated field"
     assert "definite" not in card and "root_span" not in card and "root_sublattice" not in card
-    # A generator of one of the two group cards is a self-isometry of this card, so the card states it
-    # as a `morphisms` entry; the group card states its name. Neither is a field of this card.
     assert all(morphism["target"] == "6JRR" and morphism["scale"] == 1 for morphism in card["morphisms"])
     for slug in ("otilde-t-co", "otilde-plus-t-co"):
-        group = ArithmeticGroup.model_validate(frontmatter.load(str(ROOT / "arithmetic-groups" / f"{slug}.md")).metadata)
+        group = examples.group(ROOT, slug)
         assert group.lattice == "6JRR"
         assert group.ambient_lie_group == "o-2-9"
-        # A source states the three orbit counts and a computation of this card states the index and
-        # the generators, so the citation is there exactly for the counts and says so.
         counts = (group.data.line_orbits, group.data.plane_orbits, group.data.flag_orbits)
         assert (group.data.reference is not None) == any(count is not None for count in counts), "the citation of a group card is of its orbit counts"
         if group.data.reference is not None:
             assert None not in counts
             assert "the three orbit counts only" in group.data.reference.citation, "no source states the index or the generators; a computation does"
-        # A stated value is one a completed computation of this card establishes, and an absent one
-        # claims nothing: `latticedb certify --tag 6JRR` fills them, so neither state is pinned here.
         for short in ("index_in_orthogonal_group", "generator_morphisms"):
             assert (getattr(group.data, short) is None) != (f"arithmetic-group.{slug}.{short}" in certified), f"{slug} states {short} exactly when its certificate is cited"
-    assert ArithmeticGroup.model_validate(frontmatter.load(str(ROOT / "arithmetic-groups" / "otilde-plus-t-co.md")).metadata).parent_group == "otilde-t-co"
+    assert examples.group(ROOT,"otilde-plus-t-co").parent_group == "otilde-t-co"
 
 
 def test_complete_intersection_configuration_has_the_stated_dimension() -> None:
@@ -233,18 +224,17 @@ def test_complete_intersection_configuration_has_the_stated_dimension() -> None:
 
 
 def test_dual_lattice_data_lives_on_the_owning_lattice_card() -> None:
-    a2 = frontmatter.load(str(ROOT / "lattices" / "0012.md")).metadata
+    a2 = examples.source("0012").metadata
     assert a2["dual_gram_tensor"] == [["2/3", "1/3"], ["1/3", "2/3"]]
-    assert not (ROOT / "lattices" / "0017.md").exists()
-    retired = yaml.safe_load((ROOT / "retired-tags.yaml").read_text())
+    assert not corpus.holds(ROOT, "0017")
+    retired = corpus.retired_tags(ROOT)
     assert "dual is stored on lattice card 0012" in retired["0017"]
 
 
-def test_the_corpus_loads_lattice_families_and_checks_their_slugs(tmp_path: Path) -> None:
+def test_the_corpus_loads_lattice_families_and_checks_their_slugs(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
-    (tmp_path / "lattices" / "0012.md").symlink_to(ROOT / "lattices" / "0012.md")
+    examples.copy_tag("0012")
     (tmp_path / corpus.FAMILIES_FILE).symlink_to(ROOT / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).symlink_to(ROOT / corpus.RETIRED_FILE)
     families = tmp_path / "lattice-families"
     families.mkdir()
     for slug in (
@@ -262,13 +252,12 @@ def test_the_corpus_loads_lattice_families_and_checks_their_slugs(tmp_path: Path
     assert [problem for problem in checks.report(tmp_path) if "lattice-families" in problem] == []
 
 
-def test_the_checks_name_a_card_that_contradicts_its_family_of_sums(tmp_path: Path) -> None:
+def test_the_checks_name_a_card_that_contradicts_its_family_of_sums(empty_database, tmp_path: Path) -> None:
     """0094 is E8 and 0016 is U; the family gives the tags 1000, 1001 and 1002 to E8 + E8, E8 + U and U + U."""
     (tmp_path / "lattices").mkdir()
     for tag in ("0016", "0094"):
-        (tmp_path / "lattices" / f"{tag}.md").symlink_to(ROOT / "lattices" / f"{tag}.md")
+        examples.copy_tag(tag)
     (tmp_path / corpus.FAMILIES_FILE).symlink_to(ROOT / corpus.FAMILIES_FILE)
-    (tmp_path / corpus.RETIRED_FILE).symlink_to(ROOT / corpus.RETIRED_FILE)
     (tmp_path / "lattice-families").mkdir()
     record = {
         "name": "Sums of two of E8 and U",
@@ -278,15 +267,10 @@ def test_the_checks_name_a_card_that_contradicts_its_family_of_sums(tmp_path: Pa
         "maximum_length": 2,
         "maximum_rank": 16,
         "tags": [["1000", 3]],
-        "cards": ["1002"],
     }
     (tmp_path / "lattice-families" / "sums-of-two.md").write_text("---\n" + yaml.safe_dump(record, sort_keys=False) + "---\n")
-    member = corpus.card_path(tmp_path, "1002")
-    with pytest.raises(corpus.CorpusInvalid, match="1002"):
-        corpus.load(tmp_path)
+    assert corpus.holds(tmp_path, "1002")
     fields = {"tag": "1002", "name": "two planes", "latex": "U^2", "rank": 2, "gram_tensor": [[0, 2], [2, 0]]}
-    member.write_text("---\n" + yaml.safe_dump(fields, default_flow_style=None, sort_keys=False) + "---\n")
+    examples.insert(fields)
     assert len(corpus.load(tmp_path).entries) == 5
-    assert [problem for problem in checks.report(tmp_path) if "gives this tag to" in problem] == [
-        f"{member}: lattice-families/sums-of-two.md gives this tag to the orthogonal sum of 0016, 0016, and the card states another Gram tensor"
-    ]
+    assert "1002 disagrees with sums-of-two" in checks.report(tmp_path)

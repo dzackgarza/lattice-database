@@ -1,5 +1,6 @@
 """Geometric objects use their Hodge numbers and the lattice corpus together."""
 
+import examples
 import re
 from pathlib import Path
 
@@ -14,7 +15,7 @@ from latticedb.graphs import WeightedGraph
 ROOT = Path(__file__).parent.parent
 
 
-def test_k3_hodge_diamond_and_lattice_link_are_published(tmp_path: Path) -> None:
+def test_k3_hodge_diamond_and_lattice_link_are_published(empty_database, tmp_path: Path) -> None:
     lattice_directory = tmp_path / "lattices"
     lattice_directory.mkdir()
     for tag in (
@@ -27,8 +28,8 @@ def test_k3_hodge_diamond_and_lattice_link_are_published(tmp_path: Path) -> None
         "027Z",
         "0283",
     ):
-        (lattice_directory / f"{tag}.md").symlink_to(ROOT / "lattices" / f"{tag}.md")
-    for name in ("families.yaml", "retired-tags.yaml", "geometric-bibliography.bib"):
+        examples.copy_tag(tag)
+    for name in ("families.yaml", "geometric-bibliography.bib"):
         (tmp_path / name).symlink_to(ROOT / name)
     (tmp_path / "theory").symlink_to(ROOT / "theory", target_is_directory=True)
     geometric = tmp_path / "geometric-objects"
@@ -64,12 +65,11 @@ def test_k3_hodge_diamond_and_lattice_link_are_published(tmp_path: Path) -> None
     assert "<span>1</span><span>5</span><span>96</span><span>5</span><span>1</span>" in kummer
 
 
-def test_symmetric_spaces_and_analytic_variety_are_published(tmp_path: Path) -> None:
+def test_symmetric_spaces_and_analytic_variety_are_published(empty_database, tmp_path: Path) -> None:
     (tmp_path / "lattices").mkdir()
     for tag in ("0001", "0002", "0011", "0013", "0016", "0151"):
-        (tmp_path / "lattices" / f"{tag}.md").symlink_to(ROOT / "lattices" / f"{tag}.md")
+        examples.copy_tag(tag)
     (tmp_path / "families.yaml").symlink_to(ROOT / "families.yaml")
-    (tmp_path / "retired-tags.yaml").symlink_to(ROOT / "retired-tags.yaml")
     (tmp_path / "geometric-bibliography.bib").symlink_to(ROOT / "geometric-bibliography.bib")
     (tmp_path / "theory").symlink_to(ROOT / "theory", target_is_directory=True)
     (tmp_path / "geometric-objects").mkdir()
@@ -132,10 +132,6 @@ def test_graph_cards_derive_distinct_datum_from_shared_coxeter_order() -> None:
         "Coxeter",
         "hyperbolic Coxeter polytope",
     )
-    # Four walls of norm 1 whose adjacent pairs have Gram entry -1 and whose opposite
-    # pairs have Gram entry -3: the Gram determinant is (a + 1)^3 (a - 3) at a = 3, so
-    # zero, and the signature is (2, 1, 1).  One negative eigenvalue, but a radical,
-    # so these are not the walls of an acute-angled hyperbolic Coxeter polytope.
     walls = ("w1", "w2", "w3", "w4")
     degenerate = WeightedGraph.model_validate(
         {
@@ -162,10 +158,6 @@ def test_graph_cards_derive_distinct_datum_from_shared_coxeter_order() -> None:
         }
     )
     assert degenerate.properties() == ("Coxeter",)
-    # One black node on A2 with the identity involution: X = {alpha1} gives
-    # rho_X^vee = h_1 / 2 and alpha2(rho_X^vee) = -1/2, which is not an integer,
-    # so the pair is not admissible (Kolb, Quantum symmetric Kac-Moody pairs,
-    # Definition 2.3 (3)).
     invalid_satake = card("a2-su21-satake").model_dump()
     invalid_satake["vertices"][0]["weight"]["satake"] = "black"
     invalid_satake["edges"] = invalid_satake["edges"][:1]
@@ -211,12 +203,11 @@ def test_graph_cards_derive_distinct_datum_from_shared_coxeter_order() -> None:
     assert arbitrary.properties() == ()
 
 
-def test_cohomology_link_must_match_the_stored_betti_number(tmp_path: Path) -> None:
+def test_cohomology_link_must_match_the_stored_betti_number(empty_database, tmp_path: Path) -> None:
     lattices = tmp_path / "lattices"
     lattices.mkdir()
-    (lattices / "0016.md").symlink_to(ROOT / "lattices" / "0016.md")
+    examples.copy_tag("0016")
     (tmp_path / "families.yaml").symlink_to(ROOT / "families.yaml")
-    (tmp_path / "retired-tags.yaml").symlink_to(ROOT / "retired-tags.yaml")
     source = frontmatter.load(str(ROOT / "geometric-objects" / "k3-surface.md"))
     source.metadata["cohomology_lattices"][0]["tag"] = "0016"
     geometric = tmp_path / "geometric-objects"
@@ -264,8 +255,6 @@ def test_the_hyperbolic_triangle_card_states_its_gram_signature_and_coxeter_data
     rank = gram.tensor_shape()[0]
     assert rank == 3, "three walls"
 
-    # The stated Gram, entry by entry, as exact rationals of the owner's ring. Integer multiples are
-    # compared rather than fractions constructed, so the comparison needs no rational conversion.
     assert all(gram[index, index] == QQ(1) for index in range(rank)), "every wall has norm 1"
     position = {vertex.id: index for index, vertex in enumerate(card.vertices)}
     wall1, wall2, wall3 = position["wall1"], position["wall2"], position["wall3"]
@@ -274,22 +263,15 @@ def test_the_hyperbolic_triangle_card_states_its_gram_signature_and_coxeter_data
     assert gram[wall1, wall3] == QQ(0), "the (1,3) entries are 0, an angle of pi/2"
     assert gram.is_symmetric(), "a Gram matrix is symmetric"
 
-    # The determinant and the signature the Gram has, not a number the card claims.
     assert form.determinant() * 4 == QQ(-1), "the determinant is -1/4"
     signature = form.signature_pair()
     assert (signature.first(), signature.second()) == (2, 1), "signature (2, 1): an acute-angled polytope in H^2"
     assert signature.first() + signature.second() == rank, "nonzero determinant, so no radical"
 
-    # The Coxeter data, read off the invariant matrix of the mirror pairs: 4 b^2 / (q q') is
-    # 1 for an angle of pi/3 and 3 for pi/2, and the entry is infinite for a negative product.
     invariants = card.vinberg_invariant_matrix()
     assert invariants is not None
     coxeter = invariants.coxeter_matrix()
-    # The matrix is the family of its entries in row-major order over the card's vertices, which is how
-    # the owner presents it; the diagonal is 1 by convention and the pairs are symmetric.
-    # The positions are the Python integers of the enumeration, not the owner's rank element: the
-    # family's constructor admits a position, and an owned element is not one.
-    entry = lambda left, right: coxeter[len(card.vertices) * left + right]  # noqa: E731
+    entry = lambda left, right: coxeter[len(card.vertices) * left + right]
     assert entry(wall1, wall1) == entry(wall2, wall2) == entry(wall3, wall3) == 1
     assert entry(wall1, wall2) == entry(wall2, wall1) == 3, "the angle pi/3 is the Coxeter entry 3"
     assert entry(wall1, wall3) == entry(wall3, wall1) == 2, "the angle pi/2 is the Coxeter entry 2"
@@ -297,7 +279,3 @@ def test_the_hyperbolic_triangle_card_states_its_gram_signature_and_coxeter_data
     assert not invariants.is_simply_laced(), "the diagram has a bond that is not 2 or 3"
     assert invariants.is_acute_angled_hyperbolic_polytope_gram()
     assert card.properties() == ("Coxeter", "hyperbolic Coxeter polytope")
-
-
-
-

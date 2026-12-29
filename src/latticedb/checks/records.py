@@ -34,33 +34,7 @@ def shared_gram_problems(loaded: Corpus, cards: frozenset[str] | None = None) ->
 
 
 def duplicate_gram_problems(root: Path, cards: frozenset[str] | None = None) -> list[str]:
-    """One problem per Gram tensor stated by more than one card, from the durable index when it covers the corpus.
-
-    `corpus.stored_gram_index` states every card's tensor without loading the cards and without writing, so a shard of
-    `latticedb verify` keeps the corpus-wide check its narrowed read would otherwise lose (#6). `cards` selects the
-    duplicates that one of the shard's own cards belongs to, so the union over the shards reports every pair once. An
-    index that no longer describes the cards on disk is not read, and the duplicates of the cards at hand are reported
-    instead.
-    """
-    index = corpus.stored_gram_index(root)
-    if index is not None:
-        return duplicate_gram_messages(corpus.Tensors(root, index).repeated(), cards)
-    scanned: dict[str, list[str]] = {}
-    for tag, path in corpus.indexed_paths(root).items():
-        gram = corpus.front_matter(corpus.read_card(path)).get("gram_tensor")
-        if gram is not None:
-            scanned.setdefault(corpus.gram_key(records.gram_tensor(gram)), []).append(tag)
-    return duplicate_gram_messages(corpus.Tensors(root, scanned).repeated(), cards)
-
-
-def member_problems(root: Path, loaded: Corpus, cards: frozenset[str]) -> list[str]:
-    """The cards of `cards` whose tag a family of orthogonal sums gives to a member with another Gram tensor."""
-    return [
-        f"{entry.path}: {corpus.LATTICE_FAMILIES}/{sums.record.slug}.md gives this tag to the {sums.construction(member)}, and the card states another Gram tensor"
-        for sums in corpus.sum_families(root)
-        for entry in loaded.entries
-        if entry.lattice.tag in cards and (member := sums.of_tag(entry.lattice.tag)) is not None and entry.lattice.gram_tensor != sums.gram(member)
-    ]
+    return duplicate_gram_messages(corpus.tensors(root).repeated(), cards)
 
 
 def problems(loaded: Corpus, held: Certificates, cards: frozenset[str] | None = None) -> list[str]:

@@ -1,38 +1,31 @@
 """Seed, author, enrich, verify, and publish lattice cards."""
 
+import psycopg
 import json
 import os
 import signal
 import sys
-import time
 from pathlib import Path
 from types import FrameType
 from typing import Annotated, Literal
 from urllib.request import Request, urlopen
 
 from cyclopts import App, Parameter
-from pydantic import TypeAdapter
 
 from latticedb import (
     addresses,
     bulk_index,
     bulk_sources,
-    certificates,
     checks,
     corpus,
     deflatdb,
-    failures,
-    genus,
-    joins,
-    keyed_merge,
     records,
-    regular_ternaries,
-    seed,
     site,
     summands,
 )
-from latticedb.model import GramTensor, Yaml
+from latticedb.model import Yaml
 from latticedb.sum_family import tag_number
+from latticedb.store import __main__ as db, documents, records as stored
 
 SERVED = Path("/var/www/static-sites/lattice-database")
 ADDRESS = "http://127.0.0.1/"
@@ -61,64 +54,8 @@ def _refuse(found: list[str]) -> None:
         sys.exit(1)
 
 
-def _author(root: Root, declared: dict[str, Yaml], prose: str) -> Path:
-    """Write a new card with a filename-only tag allocation."""
-    tag = corpus.next_tag(root)
-    path = corpus.card_path(root, tag)
-    with path.open("x") as output:
-        output.write(records.record_text({"tag": tag, **declared}, prose))
-    return path
-
-
-@app.command
-def new(
-    *,
-    gram: Annotated[
-        str,
-        Parameter(help="The components b(e_i, e_j) as JSON rows of integers or strings `p/q`: `[[2, 1], [1, 2]]`."),
-    ],
-    name: Annotated[str, Parameter(help="Name as plain text.")],
-    latex: Annotated[str, Parameter(help="Name as TeX, without math delimiters.")],
-    alias: Aliases = (),
-    family: Families = (),
-    reference: Annotated[
-        tuple[str, ...],
-        Parameter(help="A bibliographic citation as plain text; repeat for each one."),
-    ] = (),
-    prose: Annotated[str, Parameter(help="The notes of the record, in Pandoc Markdown.")] = "",
-    root: Root = Path(),
-) -> None:
-    """Write a lattice card from authored fields, without computation or verification.
-
-    Refuses a Gram tensor that a card of the corpus already states: the
-    corpus records a lattice once, so a second card with the same tensor is
-    never written.
-    """
-    try:
-        parsed = records.gram_tensor(json.loads(gram))
-    except AssertionError as error:
-        print(f"--gram: {error}", file=sys.stderr)
-        sys.exit(1)
-    tensors = corpus.tensors(root)
-    stated = tensors.tags(parsed)
-    if stated:
-        print(
-            f"gram_tensor: the corpus already holds this tensor at {' '.join(stated)}",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-    declared: dict[str, Yaml] = {
-        "name": name,
-        "latex": latex,
-        "aliases": list(alias),
-        "gram_tensor": json.loads(gram),
-        "families": list(family),
-        "related": [],
-        "references": [{"citation": citation} for citation in reference],
-    }
-    path = _author(root, declared, prose)
-    tensors.append(path.stem, parsed)
-    print(path)
+for command in (db.new, db.next_tag, db.deduplicate, db.seed, db.regular_ternaries, db.certification_failures, db.retry_computation, db.certify, db.card, db.tensor, db.initialize):
+    app.command(command)
 
 
 @app.command(name="populate-standard-sums")
@@ -234,12 +171,6 @@ def populate_overlattices(
     print(f"{result.new_cards} cards authored; {result.existing_cards} presentations already held")
 
 
-@app.command(name="merge-keyed-map")
-def merge_keyed_map(base: Path, ours: Path, theirs: Path) -> None:
-    """Git merge driver for the files of `certificates/` and `exceeded.yaml`: merge them key by key into OURS."""
-    keyed_merge.merge_files(base, ours, theirs)
-
-
 @app.command(name="bulk-source-fetch")
 def bulk_source_fetch(root: Root = Path()) -> None:
     """Store the published Nipp, Brandt–Intrau, and Watson bulk source tables."""
@@ -252,36 +183,6 @@ def bulk_index_write(root: Root = Path()) -> None:
     """Store parsed bulk source rows without deriving mathematical invariants."""
     for source, count in bulk_index.write(root).items():
         print(f"sources/normalized/{source}.jsonl.gz: {count} rows")
-
-
-@app.command(name="seed")
-def seed_cards(*, limit: int | None = None, root: Root = Path()) -> None:
-    """Write permanent lattice cards from stored source rows without verification or enrichment."""
-    seeded, attached, without_gram = seed.run(root, limit)
-    print(f"{seeded} lattice cards written; {attached} source rows joined the card that states their Gram tensor; {len(without_gram)} source rows need a defining Gram tensor")
-
-
-@app.command(name="regular-ternaries")
-def regular_ternaries_seed(root: Root = Path()) -> None:
-    """Write a card for each form of the stored regular and spinor regular ternary tables, its value certified by the table's citation.
-
-    A form whose exact Gram tensor a card already states gets the value and the
-    citation on that card, so the corpus still records each tensor once.
-    """
-    tensors = corpus.tensors(root)
-    held = certificates.load(root)
-    written = 0
-    for entry in regular_ternaries.entries():
-        gram = TypeAdapter(GramTensor).validate_python(entry.gram_tensor)
-        if not tensors.tags(gram):
-            path = _author(root, *regular_ternaries.record(entry))
-            tensors.append(path.stem, gram)
-            written += 1
-        for tag in tensors.tags(gram):
-            for field, reference in entry.certified.items():
-                genus.cite(corpus.card_path(root, tag), field, entry.proved, reference, held)
-    certificates.save(root, held)
-    print(f"{written} lattice cards written; {len(regular_ternaries.entries())} table rows certified by citation")
 
 
 @app.command
@@ -310,8 +211,6 @@ def morphism(
     root: Root = Path(),
 ) -> None:
     """Author a morphism on the source lattice card."""
-    path = corpus.card_path(root, source)
-    document = corpus.read_card(path)
     added: dict[str, Yaml] = {
         "target": target,
         "name": name,
@@ -323,11 +222,15 @@ def morphism(
         added["description"] = description
     if scale is not None:
         added["scale"] = scale
-    metadata = corpus.front_matter(document)
-    existing = TypeAdapter(list[dict[str, Yaml]]).validate_python(metadata.get("morphisms", []))
-    metadata["morphisms"] = [*existing, added]
-    corpus.write_card(path, metadata, document.content)
-    print(path)
+    from latticedb.model import Lattice
+
+    with psycopg.connect() as connection:
+        stored.read(connection, root, target)
+        before = stored.locked(connection, root, source)
+        after = {**before, "morphisms": [*before.get("morphisms", []), added]}
+        Lattice.model_validate(after)
+        documents.change(connection, before, after)
+    print(source)
 
 
 @app.command
@@ -377,22 +280,6 @@ def duplicates(root: Root = Path()) -> None:
 
 
 @app.command
-def deduplicate(root: Root = Path()) -> None:
-    """Join every record into the earliest record of its Gram tensor, retire its tag, and report what moved.
-
-    Values that both records state must agree. The kept record takes the values, names, citations,
-    morphisms and prose that it lacks, and a certificate of each value that only the retired record
-    certified. `retired-tags.yaml` names the record that keeps them.
-    """
-    joined = joins.run(root)
-    for pair in joined:
-        print(f"{pair.retired} joins {pair.kept}: {', '.join(pair.moved)}")
-        for certificate in pair.certificates:
-            print(f"  {certificate.field}: certificate {certificate.before} reissued as {certificate.after}, by {certificate.by}")
-    print(f"{len(joined)} records joined the earliest record of their Gram tensor")
-
-
-@app.command
 def enrich(
     *,
     tag: Annotated[
@@ -402,89 +289,24 @@ def enrich(
     root: Root = Path(),
 ) -> None:
     """Compute ordinary derived card fields without certifying them."""
-    loaded = corpus.load(root)
-    selected = set(tag)
-    for entry in loaded.entries:
-        lattice = entry.lattice
-        if lattice.gram_tensor is None or (selected and lattice.tag not in selected):
-            continue
-        document = corpus.read_card(entry.path)
-        derived = records.derive(corpus.front_matter(document))
-        if corpus.write_card(entry.path, derived, document.content):
-            print(f"{entry.path}: derived values written")
+    with psycopg.connect() as connection:
+        selected = tag or documents.selected_tags(connection, None, (0, 1))
+        connection.commit()
+        for address in selected:
+            with connection.transaction():
+                before = stored.locked(connection, root, address)
+                if before.get("gram_tensor") is None:
+                    continue
+                derived = records.derive(dict(before))
+                if derived != before:
+                    documents.change(connection, before, derived)
+                    print(f"{address}: derived values written")
 
 
 @app.command
 def enrich_summand_maps(*, root: Root = Path()) -> None:
     """Write preamble-computed orthogonal summand maps over the corpus."""
     _refuse(summands.store(root, corpus.load(root)))
-
-
-@app.command
-def certification_failures(root: Root = Path()) -> None:
-    """Show the durable triage ledger, including error evidence and retry history."""
-    print(json.dumps({key: value.model_dump(mode="json") for key, value in failures.load(root).items()}, indent=2))
-
-
-@app.command
-def retry_computation(tag: str, computation: str, *, note: str, root: Root = Path()) -> None:
-    """Release one failed computation after recording its repair or triage decision."""
-    failures.retry(root, f"{tag} {computation}", note)
-
-
-@app.command
-def certify(
-    *,
-    tag: Annotated[
-        tuple[str, ...],
-        Parameter(help="Tag of a card to certify; repeat for each one. All cards when absent."),
-    ] = (),
-    minutes: Annotated[
-        int,
-        Parameter(help="Minutes until the job's timeout ends this run; a computation still running then stays in `exceeded.yaml`."),
-    ],
-    workers: Annotated[
-        int,
-        Parameter(help="Sage processes computing at once; a search that never returns holds only one. Defaults to the CPU count."),
-    ] = os.cpu_count() or 1,
-    shard: Annotated[
-        str,
-        Parameter(help="`i/n`: certify only the cards whose tag falls in shard `i` of `n`, so `n` jobs share the corpus."),
-    ] = "0/1",
-    phase: Annotated[
-        str,
-        Parameter(help="`all` runs the terminating fields and then the semi-decision searches; `fields` leaves the searches to another run; `searches` takes only them."),
-    ] = "all",
-    field: Annotated[
-        tuple[str, ...],
-        Parameter(help="Computation to run, such as `primitive_orbits` or one part of a row such as `primitive_orbits[Otilde].planes`; repeat for each. Every field when absent."),
-    ] = (),
-    root: Root = Path(),
-) -> None:
-    """Compute uncertified card values, replace disagreements, and certify the computed results."""
-    deadline = time.time() + 60 * minutes
-    index, count = (int(part) for part in shard.split("/"))
-    if not 0 <= index < count:
-        raise ValueError(f"shard {shard} names no shard of {count}")
-    visible: tuple[str, ...] = tag
-    if not visible and (index, count) != (0, 1):
-        visible = tuple(name for name in corpus.tags(root) if genus.in_shard(name, (index, count)))
-    if visible:
-        loaded = corpus.cards(root, visible)
-        held = certificates.load(root, visible)
-    else:
-        loaded = corpus.load(root)
-        held = certificates.load(root)
-    match phase:
-        case "all":
-            searches = None
-        case "fields":
-            searches = False
-        case "searches":
-            searches = True
-        case _:
-            raise ValueError(f"phase {phase} is not one of all, fields or searches")
-    genus.certify(root, loaded, held, tag, deadline, workers, (index, count), searches, field)
 
 
 @app.command
@@ -508,12 +330,6 @@ def deploy(root: Root = Path()) -> None:
     with urlopen(Request(ADDRESS, headers={"Host": HOST})) as response:
         assert response.status == 200, f"{ADDRESS} with host {HOST} returned {response.status}"
     print(f"http://{HOST}/")
-
-
-@app.command
-def next_tag(root: Root = Path()) -> None:
-    """Print the tag for the next new record."""
-    print(corpus.next_tag(root))
 
 
 deflatdb_app = App(name="deflatdb", help="Query and collate the pinned DefLatDB source.")

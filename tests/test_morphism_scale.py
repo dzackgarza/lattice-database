@@ -1,5 +1,7 @@
 """Missing morphism metadata never supplies a scale to a computation."""
 
+import examples
+from latticedb import corpus
 import pytest
 from pydantic import ValidationError
 
@@ -30,17 +32,17 @@ def test_explicit_morphism_scale_is_retained_and_zero_is_rejected() -> None:
 
 
 @pytest.mark.parametrize("scale", [None, 1])
-def test_authoring_preserves_whether_scale_was_stated(tmp_path, scale: int | None) -> None:
-    import frontmatter
+def test_authoring_preserves_whether_scale_was_stated(empty_database, tmp_path, scale: int | None) -> None:
 
     from latticedb.cli import morphism
 
     cards = tmp_path / "lattices"
     cards.mkdir()
     path = cards / "0001.md"
-    path.write_text("---\ntag: '0001'\nname: source\n---\n")
+    examples.put("---\ntag: '0001'\nname: source\nlatex: S\n---\n")
+    examples.insert({"tag": "0002", "name": "target", "latex": "T"})
     morphism("0001", "0002", name="map", matrix="[[1]]", scale=scale, root=tmp_path)
-    stored = frontmatter.load(str(path))["morphisms"][0]
+    stored = corpus.read_card(path)["morphisms"][0]
     if scale is None:
         assert "scale" not in stored
     else:

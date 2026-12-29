@@ -4,15 +4,7 @@ A database of lattices and the mathematical knowledge accumulated about them.
 A *lattice* here is a free module $L$ of finite rank over $\mathbb{Z}$ with a symmetric bilinear form $b \colon L \times L \to \mathbb{Q}$.
 The form can be definite, indefinite or degenerate, and its values need not be integers.
 
-Each lattice has one record. The record of a lattice about which something particular is stored is a Markdown file, the *card* `lattices/<TAG>.md`: its YAML front matter is the record, and its body is prose about the lattice.
-A lattice that is only an orthogonal sum of standard lattices has no file. It is a member of a family in `lattice-families/`, which states the summands and the rule once, and its record is generated from them ("Families of orthogonal sums" below).
-The build reads the records, writes one page for each lattice, and writes one table, with one row per record, that the database page filters, sorts and exports.
-
-The cards are the durable store of computations: invariants, identifications, relations
-and maps. A lattice's Gram tensor supplies the input for further computations owned by
-`dzack_research.preamble`. As those computations finish, their results become stored
-knowledge about that lattice. A fixed collection of lattices can therefore support an
-expanding corpus of mathematical results.
+Each lattice has one permanent address. PostgreSQL holds the presentation, computed values, evidence and attempts. A family in `lattice-families/` supplies the presentations that follow directly from its rule. Git holds the family definitions, source material, authored catalogues and the notes in `notes/<TAG>.md`. The site gives every address a page. The research preamble supplies the lattice operations.
 
 A stored field and its certificate describe two parts of that knowledge. The field
 holds the value; the certificate records the completed computation or cited proof
@@ -22,11 +14,35 @@ computational evidence, whether it confirms the claim or replaces it.
 
 The site is served locally at <http://lattice-database.localhost/>, and published at <https://dzackgarza.github.io/lattice-database/> by `.github/workflows/pages.yml`. Its mathematics comes from `dzack_research.preamble` in the [research repository](https://github.com/dzackgarza/research): every recipe and workflow puts that repository's `src/` on `PYTHONPATH` (locally `~/research/src`).
 
+## Open a local copy
+
+Use PostgreSQL 18 and the same checkout for the authored catalogues and notes. The [database release](https://github.com/dzackgarza/lattice-database/releases/tag/database) supplies a custom-format archive. Restore into a fresh database with a role that may create tables.
+
+```sh
+gh release download database --pattern latticedb.dump
+export PGDATABASE=lattice_local
+createdb "$PGDATABASE"
+pg_restore --exit-on-error --no-owner --no-acl --dbname="$PGDATABASE" latticedb.dump
+just card 0012
+just tensor '[[2]]'
+```
+
+The command line and `lookup.sage` use the libpq connection settings. With a container, make the server socket or host reachable from inside it. `just card TAG` prints the complete record with its prose and certificates. `just tensor` returns the permanent tag for an exact ordered Gram tensor. `latticedb initialize` creates the schema for a new empty database.
+
+On the rack, the recipes use the private socket when no connection settings are supplied. Set the libpq variables explicitly for a Sage session or a local restore. For the rack installation, use the following environment before starting the project launcher.
+
+```sh
+export PGHOST="$HOME/.local/share/latticedb/socket" PGPORT=5447 PGUSER="$(id -un)" PGDATABASE=latticedb
+export PYTHONPATH="$PWD/src:$HOME/.local/share/latticedb/python:$HOME/research/src"
+```
+
+The rack runs PostgreSQL on loopback port 5447. The owner's private socket is under `$HOME/.local/share/latticedb/socket`. The user units in `scripts/database/` expose the socket to Sage and run a daily backup at 02:15 UTC. The newest three complete archives are kept in `$HOME/.local/share/latticedb/backups`. Restore a backup into a separate database with the command above. The schema grants in `src/latticedb/store/grants.sql` apply to the runner roles on the server.
+
 ## Layout
 
 | Path | Contents |
 | --- | --- |
-| `lattices/<TAG>.md` | The record and the prose of one lattice |
+| `notes/<TAG>.md` | Authored prose for a presentation |
 | `geometric-objects/<slug>.md` | One locally ringed geometric space, its specialized data and cited prose |
 | `geometric-families/<slug>.md` | One parameterized geometric family and its cited prose |
 | `graphs/<slug>.md` | One weighted graph with stored classification labels and cited prose |
@@ -39,7 +55,7 @@ The site is served locally at <http://lattice-database.localhost/>, and publishe
 | `integral-local-systems/`, `picard-fuchs-operators/` | Integral monodromy and period operators with geometric realizations |
 | `geometric-bibliography.bib` | BibTeX entries cited by geometric object and family prose |
 | `families.yaml` | Every family that a record may name, with one line of its meaning |
-| `retired-tags.yaml` | Every permanent tag whose former record has been retired, with the reason and its current owner when one exists |
+| `src/latticedb/store/schema.sql` | Presentations, results, addresses, provenance and attempts |
 | `pages/<slug>.md` | One collection page: conditions on the database rows, and prose |
 | `theory/<slug>.md` | One theory page: the definitions and conventions that the other pages link to |
 | `src/latticedb/model.py` | The schema of a lattice card, including its outgoing morphisms, and its validators |
@@ -60,7 +76,7 @@ The site is served locally at <http://lattice-database.localhost/>, and publishe
 | `sources/brandt_intrau/` | Brandt–Intrau–Schiemann's odd and even ternary form tables, read by `src/latticedb/brandt_intrau.py` |
 | `sources/watson/watson.txt` | Watson's single-class genus representatives, read by `src/latticedb/watson.py` |
 | `sources/normalized/*.jsonl.gz` | Reproducible source-row index: parsed Nipp, Brandt–Intrau–Schiemann, and Watson rows, plus every named Nebe–Sloane archive entry with its source sections and ordinal; the index computes no new mathematical invariants |
-| `failures/` | The manual triage ledger for failed certification computations, one shard per group of card tags: each entry with its defining inputs, stderr, runtime, CI provenance and retry history |
+| `src/latticedb/store/certify.py` | Worker sessions, claims, completion and recovery |
 | `sources/hashimoto/table_10_2.json`, `table_10_3.json` | Tables 10.2 and 10.3 of K. Hashimoto, arXiv:1012.2682, as printed, each row linked to the records of $\Lambda_G$ and $\Lambda^G$ by a twist and a change of basis |
 | `sources/hoehn_mason/leech.json`, `lattices_<i>_<j>.json` | The Leech lattice and the 40 entries `lattices[i,j]` of the Magma file of G. Höhn and G. Mason, arXiv:1505.06420, whose coinvariant lattice is $\Lambda_G(-1)$ for a row of Table 10.2 of Hashimoto: the bases and the stabilizer generators as printed, each linked to its record by a twist and a change of basis |
 | `tests/` | Tests of the validators, of the record commands and of the built site |
@@ -172,7 +188,7 @@ The 14 forms that Lemke Oliver proves regular under the generalized Riemann hypo
 A cited value is never recomputed.
 For any other lattice, `L.is_regular()` or `L.is_spinor_regular()` searches for a value that the genus, or the spinor genus, represents and $L$ does not, and certification stores `false` when it finds one.
 For a primitive ternary form the search always ends, because both lists are complete.
-Otherwise the search does not end on a regular lattice whose genus has more than one class; that computation runs for a whole job and is then logged in `exceeded.yaml`. The Hermite invariant and packing density are exact functions of rank, determinant and minimum; a source decimal is never stored as an exact value.
+Otherwise the search does not end on a regular lattice whose genus has more than one class; that computation runs for a whole job and is then logged in the interruption log. The Hermite invariant and packing density are exact functions of rank, determinant and minimum; a source decimal is never stored as an exact value.
 
 Projective complex variety cards can also store Pontryagin numbers, a Beauville–Bogomolov Riemann–Roch polynomial, $\operatorname{Aut}^0$, homotopy groups, Fano and surface data, and a homogeneous, horospherical, Calabi–Yau complete-intersection or toric anticanonical construction.
 A complete-intersection configuration stores its projective factors and equation multidegrees; the schema asks the preamble whether the configuration satisfies the Calabi–Yau degree and dimension equations.
@@ -289,7 +305,7 @@ A computation decides a row in three cases that need no generating family of $\G
 `integral.polarization_counts` maps the degree $2d$ of a numerical polarization of an Enriques surface, written as its decimal text (`'2'`, `'4'`, ..., `'72'`) because a stored mapping has string keys, to the line of Dutour Sikirić–Hulek's Table 4 for that degree (arXiv:2302.01679, p. 17), whose two entries are stored under the names the table gives them: `#h` is the number of orbits of primitive vectors of degree $2d$ in $M(1/2) = U \oplus E_8(-1) = \operatorname{Num}(S)$, the lattice the polarization lies in (Section 2, p. 6), and `#Γ̄_h` is the number of conjugacy classes of the modular groups $\bar\Gamma_h = \pi_M(O(M, h)) \subset O^+(\mathbb{F}_2^{10})$ that those polarizations define ((5) and Question 2.1, p. 7). The table prints that second line as `#Γ_h`, the conjugacy classes of $\Gamma_h = \pi_N^{-1}(\pi_M(O(M, h))) \subset O(N)$, and the two counts agree because $\pi_N$ is onto with its kernel in every $\Gamma_h$.
 Each row cites the table and its page, and the two cumulative columns of the table are not stored, each being the sum of the rows up to its degree.
 The field is certified by the table's citation, never recomputed: `latticedb certify` does not request it (`genus.applies`), and `genus.cite` writes it with the citation as the certificate's provenance.
-`integral.discriminant_form` states three invariants of $(A_L, q_L)$: `orthogonal_group_order` is $|O(A_L, q_L)|$, `isotropic_classes` is the number of classes with $q_L(x) = 0$ and `isotropic_orbits` the number of $O(A_L, q_L)$-orbits on them (`theory/discriminant-forms.md`). `latticedb certify` computes them from the Gram tensor at the owner's discriminant quadratic form, and requests them on every even integral card: the class partition is the owner's call, and a card whose class set outruns the job is recorded in `exceeded.yaml` rather than withheld here.
+`integral.discriminant_form` states three invariants of $(A_L, q_L)$: `orthogonal_group_order` is $|O(A_L, q_L)|$, `isotropic_classes` is the number of classes with $q_L(x) = 0$ and `isotropic_orbits` the number of $O(A_L, q_L)$-orbits on them (`theory/discriminant-forms.md`). `latticedb certify` computes them from the Gram tensor at the owner's discriminant quadratic form, and requests them on every even integral card: the class partition is the owner's call, and a card whose class set outruns the job is recorded in the interruption log rather than withheld here.
 
 ### Orthogonal, arithmetic and Lie groups
 
@@ -398,7 +414,7 @@ A record that is not definite and has no `root_span` block is not decided, and i
 
 A member is a nondecreasing sequence of positions in `blocks`. The members are in lexicographic order, a sequence before its extensions, so the rule and the runs give the tag of every member and the member of every tag without a list of either.
 `corpus.read_card` gives the record of a member without a card in the form of a card: the Gram tensor is the orthogonal sum, and the relations to its summands and the inclusion of each summand come from the same rule. Search, verification, certification and the site read members and cards alike.
-A command that stores a value of a member, such as `certify`, writes the card `lattices/<TAG>.md` with the generated record and the new value. The family still gives its tag. A card that Git tracks and the worktree lacks is an error, never a generated record.
+The first evidence for a member materializes its presentation in the transaction that stores that evidence.
 
 `latticedb member standard-sums 0002=3 0012=1` prints the member with three copies of `0002` and one of `0012`: its blocks, its Gram tensor and its permanent tag. A block count must be nonnegative. Zero copies of a known block have the same effect as omitting it. Without blocks the command lists members, from `--from`, at most `--count` of them, and with `--containing TAG` only those that contain a block.
 
@@ -410,20 +426,20 @@ The answer names the permanent tag when a record states the same ordered Gram te
 
 A tag is at least four characters from `0-9` and `A-Z`. Tags continue in base 36 past `ZZZZ`; the name of a card is its tag.
 A tag is permanent: it never moves to another lattice, and a record is never renumbered.
-When a record leaves the corpus, its tag goes to `retired-tags.yaml` with the lattice that was there and why it is not a record.
-When the lattice of a retired tag is stated by another record, the entry ends with `its Gram tensor is stated by lattice card <TAG>`, and the site keeps a page at the retired address with a link to that record.
+The table `retired` reserves the addresses of retired records and records the reason for each retirement.
+The column `replaced_by` gives the permanent address for the same tensor when records have been joined.
 Verification reports a reused tag, and an entry that names an absent record.
 The address of a lattice is `tag/<TAG>.html`.
 
 ## Workflows
 
-**Seed:** `just seed` converts stored source rows into `lattices/<TAG>.md`. Each card keeps its permanent tag, defining Gram tensor, source identity and citation.
+**Seed** uses `just seed` to attach stored source rows to permanent records.
 Seeding reads the source rows and writes cards.
 A row whose Gram tensor a card already states joins that card: its citation, families, related lattices and prose are added there, its other stated values must agree with the card's, and no second card is written.
 A source that proves a value of its rows certifies it: `just regular-ternaries` stores each regular or spinor regular ternary form's value with a certificate whose provenance is the row's citation.
 A row of `integral.primitive_orbits` is certified the same way by `genus.cite_orbit_row`: it stores the row under its group key, joins the citation with its locator to the card's references, and writes the field's one certificate, whose hash commits to the projected row set and whose provenance names the citation of every row that carries one, the cited row's first.
 
-**Author:** Write or edit `lattices/<TAG>.md` for a lattice without a stored source row.
+**Author** uses `just new` to allocate the next tag. Edit its prose in `notes/<TAG>.md`. Use `latticedb deduplicate TAG --gram JSON` to identify a record whose defining tensor is newly known.
 The tag names its permanent page.
 State only data and claims that the card can support.
 `just populate-standard-sums` authors a card for each of the preamble's known untwisted
@@ -460,11 +476,7 @@ evidence; a disagreeing value is replaced by the computed result. A matching com
 certificate makes the stored result reusable in subsequent certification runs.
 
 A consumer that needs one card's values certifies that card alone: `latticedb certify --tag 6JRR --minutes 30`, or from the checkout `just certify --tag 6JRR --minutes 30`, which runs the same command with the research preamble on `PYTHONPATH` and the repository's Sage Python.
-Run it from the checkout that holds `lattices/` and `certificates/`, repeat `--tag` to name several cards, and leave `--tag` off only for the CI phase, which takes the whole corpus and divides it with `--shard i/n`.
-It writes the card `lattices/<TAG>.md`, which a member of a family of sums gains with its first value, and whose computed fields are replaced and whose `certifications` gain one entry per completed value, `certificates/<group>.yaml` with each certificate's hash and provenance, and `failures.yaml` for a computation whose worker died; a computation still running when `--minutes` ends stays in `exceeded.yaml` and certifies nothing.
-It prints each card's stored values as it stores them and exits 0 unless a worker failed on an error.
-A preamble call that raises, or an owner value the database rejects (`_rational`, #4), ends that Sage worker and not the run: its input and stderr go to `failures.yaml`, every value completed before the raise is stored and certified, and the command then exits non-zero with `ChildProcessError: <path>/sage_genus.py failed on <TAG> (exit status 1)` and the worker's traceback on stderr, which quarantines that computation until `retry-computation` releases it.
-A worker that the run itself ended is not such an error. When the machine runs out of memory, or a signal kills the worker, the card is left as it was, the computation's cost is logged in `exceeded.yaml` with the memory the worker held and the floor the run was keeping (`peak_bytes`, `limit_bytes`) or with the signal, and the command continues with the rest of its queue and still exits 0.
+Repeat `--tag` to select several records. An empty selection within a shard succeeds immediately. A worker error quarantines the matching input and the command reports the failed computation. Memory limits and interrupted work retain their cost. A scheduled run can continue with the rest of its queue.
 
 **Verify:** `just verify` is read-only.
 A Gram tensor determines its lattice, so two cards stating one Gram tensor are a verification error.
@@ -477,11 +489,7 @@ Archived intake sources are not verification oracles.
 ## Certificates
 
 For a fixed input, a completed computation certifies its value permanently.
-The value itself is stored only on the lattice card.
-The card's `certifications` map cites one SHA-256 certificate hash for each completed computation.
-That hash commits to the computation name, the card's Gram tensor and the stored result.
-`certificates/` stores the same hash with the program and version that computed it, but does not duplicate the result.
-`certificates/<group>.yaml` holds the certificates of the cards whose tag hash falls in `<group>`, one of 256 buckets of the SHA-256 hash that also assigns certification shards, so no file outgrows the Git host's 100 MB limit, a checkpoint rewrites only the groups whose cards changed, and no two of the sixteen shards write the same file.
+Each row of `result` stores the value, its digest and a reference to its provenance. The `certifications` mapping in a card export is derived from those rows. The digest commits to the computation name, the ordered tensor and the value.
 Thus a certificate states a fact $I(G)=v$ without creating a second store of $v$.
 It does not expire when the implementation changes.
 Editing $G$ or $v$ breaks the card's hash commitment; a computation that times out or otherwise does not finish has no certificate.
@@ -493,7 +501,7 @@ Editing $G$ or $v$ breaks the card's hash commitment; a computation that times o
 | `<tag> arithmetic-group.<slug>.<field>` | The index of an arithmetic-group card in $O(L)$, or the self-isometries of $L$ that generate it, named as the group card's `data.index_in_orthogonal_group` and `data.generator_morphisms` | The Gram tensor |
 
 `latticedb certify` requests a preamble computation exactly when the card does not already cite the matching completed certificate.
-It writes the returned result to the card whether or not an authored value was already present, then writes the hash citation to `certifications` and writes only the hash and computation provenance to `certificates/`. Derivation runs in the same streamed queue, immediately before the remaining computations for its card.
+The returned result and its digest are written together, with the provenance of the computation.
 Cards with a source identity and no Gram tensor are sparse permanent records awaiting
 defining data. Once a Gram tensor is supplied, certification can construct the lattice;
 a Gram-only card first receives its derived hypotheses, which select the applicable
@@ -503,12 +511,12 @@ later computations.
 
 The scheduled certification workflow is a computation-and-storage loop over the cards.
 Each run requests eligible computations that lack matching completed certificates,
-stores completed results and their certificates, and pushes progress to `main`.
+commits completed results and their certificates to PostgreSQL.
 Subsequent runs reuse the certified values and spend their budgets on the remaining
 eligible work. The queue and interruption log determine which unfinished work is
 retried. A run may preserve useful results even when another computation fails.
 
-Measure daily growth from persisted changes on `main`, using UTC day boundaries.
+Measure daily growth from consecutive database snapshots, using UTC day boundaries.
 For each card and named computation, compare the stored result and its matching
 certificate before and after the interval:
 
@@ -531,88 +539,16 @@ persisted output over that same interval; record manual runs alongside the days 
 contributed to. Workflow conclusions describe execution status, while the committed
 card and certificate changes establish what the database retained.
 
-`exceeded.yaml` is the permanent log of computations that a certification job ended before they finished.
-An entry maps the computation name — `<tag> <stage>`, or `<tag> worker` for a worker that died before it announced a stage — to a hash of that name and the Gram tensor, and to the seconds the computation had run when the job's timeout ended it.
-Certification starts the entry at zero elapsed seconds, checkpoints actual runtime every thirty seconds and on graceful termination, and deletes it when the computation finishes.
-A hard kill retains the latest checkpoint; an early interruption remains eligible for retry.
-An entry also says what ended the computation when the run killed it: `killed_by` is `memory` when the run killed the worker to keep its memory floor and otherwise the signal that killed it, with `peak_bytes` the memory the worker held when the run measured it and `limit_bytes` the floor the run keeps available.
-A computation that ran for at least five hours is held for manual triage and an
-explicit retry decision.
-A computation that ran for less is requested first in its phase by the next job, after any required derivation.
-An entry is `lost` from the start of its computation until the job's final checkpoint.
-An entry that is still lost was running when its runner died. The next certification
-run recovers it into manual triage before scheduling further work.
-If a worker crashes on a card, certification records the failed computation in
-`failures.yaml`. A fresh worker takes the card's computations that had not started,
-then the other cards, and certification fails once the queue is done.
-A worker that crashes before starting any computation is not replaced.
-A changed Gram tensor changes the hash, so the entry no longer applies.
-After a faster implementation lands, record the repair and release the computation
-with `just retry-computation`, as described below.
-
-The queue runs on `--workers` Sage processes, by default one per CPU. A worker holds one card at a time and takes the next only when that card is done, so a computation that never returns holds back only its own worker.
-After the interrupted computations, cards are queued by rank and then absolute determinant, so each job reaches as many cards as it can.
-While other requests wait, resumed computations hold at most all but one worker,
-leaving capacity for further work. Actual progress depends on those computations
-finishing and their results being persisted.
-The semi-decisions (`roots`, `norms`, `reflective`, `regular`, `spinor_regular`) of every card are queued after all the other fields of every card, since one that does not return holds its worker for the rest of the job.
-A cut search leads that phase: every job ends inside a search, and resuming it at the start of the next job would hold its workers through the fields that every procedure finishes.
-A card that still needs derivation carries its record into that later request, and the worker derives it again only to select the searches that apply.
-When less than a tenth of the machine's memory is available, certification kills the worker holding the most memory and reports that card as a cost, so a computation that outgrows the runner costs its own card and not the whole job.
-Its computation enters the manual triage ledger and stays out of automatic retries
-while its disposition is `open`, and its `exceeded.yaml` entry keeps the memory it held
-and the floor it crossed.
-A worker killed by any other signal is recorded the same way, with the signal that ended
-it; a container out-of-memory kill arrives as signal 9. Neither ends the run.
-The nightly workflow runs `--shard i/16` on sixteen runners; a card belongs to the shard given by a SHA-256 hash of its tag, so the shards partition the corpus.
-Every half hour and at the end of its job, each shard pushes what it has certified since its last push onto `main` (`.github/scripts/persist.sh`), so a runner that dies loses at most half an hour.
-The shard takes a snapshot of its files in a separate Git index. It compares this tree with its own snapshot at the last successful push, starting from the checkout tree for the first push.
-It merges that change into the current `main` and pushes a fast-forward. The merged tree may contain another runner's certificates that the shard has never read. Using it as the base for the next comparison would turn those missing local entries into deletions.
-A path `main` also changed is merged by the driver `.gitattributes` names for it, one path at a time, and a path the drivers cannot merge — or a push `main` does not take — is reported as that shard's failure and named, with the run continuing.
-`.gitattributes` merges the files of `certificates/`, `exceeded.yaml` and `failures/`
-key by key with `latticedb merge-keyed-map`. The fields and searches workflows can both update the same bucket.
-It merges a card key by key too, with `python -m latticedb.card_merge` (`latticedb/card_merge.py`):
-the fields run and the searches run reach the same card and each rewrites it from the copy it checked
-out, so a certification block is a map two runs add entries to, and a whole-file resolution would
-leave a certificate in `certificates/` that its card no longer cites.
-Each key's change comes from the side that made one, and a key both runs changed takes the incoming
-run — the one that computed it.
-
 ### Manual triage and retry
 
-`failures/` is the durable work queue for ordinary worker errors, memory failures
-and computations that exhaust a full certification window. Each computation has an
-`open`, `retry` or `resolved` disposition and a history of attempts. An attempt records
-its Gram tensor and input hash, reason, captured stderr (including any traceback),
-elapsed seconds and timestamp. Hosted attempts also name the CI run and the exact
-database and research revisions. A process killed without emitting stderr still has
-its exit reason, input and provenance.
-
-An `open` entry quarantines that computation on that input. Other computations remain
-eligible. An error before a worker announces its first computation creates a
-`<TAG> worker` entry, which quarantines that card's requests until its worker problem
-is investigated. A changed defining input is eligible independently of the old failure.
-
-Inspect the evidence and record the repair or investigation that justifies a retry:
+The open row in `attempt` records the input and time of an unfinished computation. A session lock distinguishes a running worker from a lost one. A replacement can claim the work after the server releases the lock. Completion requires the same open attempt, and one transaction stores its value, certificate and resolution. Failures retain their input, elapsed time, diagnostic output and revision information. A matching open failure quarantines that computation.
 
 ```sh
 just certification-failures
-just retry-computation 3GRU integral.discriminant_sequence --note 'Describe the preamble repair or reproduction experiment'
+just retry-computation 3GRU integral.discriminant_sequence --note 'Describe the repair or reproduction experiment'
 ```
 
-Commit the triage decision for the next CI run, or reproduce on that one card locally
-with `just certify --tag 3GRU --minutes 10 --workers 1`. Retry clears the matching
-interruption entry while retaining the failure evidence and note. A completed result
-resolves its matching entry; another failure appends an attempt and reopens it.
-At startup, certification also resolves entries whose matching completed certificates
-have since landed from another runner.
-CI checkpoints, recovery patches and final pushes include the triage ledger alongside
-completed results. Certification also recovers matching historical full-window timeouts
-and lost-runner entries from `exceeded.yaml`. Recovered attempts name that file as their
-evidence source; their recorded time and run provenance describe when they entered
-triage, while the original exception output may be available only in older CI logs.
-
-Run ordinary enrichment for selected cards with `just enrich --tag <tag>`. Certification is run by the nightly CI certification workflow; a selected card can be certified explicitly with `just certify --tag <tag>` when debugging that workflow.
+A retry appends the reason for release and preserves the earlier failure evidence. A successful retry resolves the entry. Verification and publication each use a consistent read-only snapshot. The certification workflows connect through a forwarding-only SSH account and use the worker role.
 
 ## Morphisms
 

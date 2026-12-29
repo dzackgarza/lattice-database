@@ -5,14 +5,13 @@ from __future__ import annotations
 import json
 import os
 import time
-from functools import partial
 from pathlib import Path
 
 import psycopg
 from cyclopts import App
 
 from latticedb.card_serialization import gram_tensor, record_text
-from latticedb.store import documents, files, records
+from latticedb.store import documents, records
 from latticedb.store.snapshot import Snapshot
 
 app = App(name="latticedb-store")
@@ -23,28 +22,6 @@ def initialize() -> None:
     """Create the tables in an empty database."""
     with psycopg.connect() as connection:
         documents.create(connection)
-
-
-@app.command
-def ingest(source: Path, destination: Path) -> None:
-    """Import an immutable source checkout and write its notes to a separate directory."""
-    destination.mkdir(parents=True, exist_ok=True)
-    if (destination / files.NOTES).exists():
-        raise FileExistsError(destination / files.NOTES)
-    with psycopg.connect() as connection:
-        notes = files.load(connection, source)
-        files.write_notes(destination, notes)
-    print(f"Imported records and wrote {len(notes)} notes")
-
-
-@app.command
-def compare(source: Path, destination: Path, *, root: Path = Path()) -> None:
-    """Export one snapshot and compare it with the immutable checkout used for the import."""
-    files.export(partial(psycopg.connect, ""), root / files.NOTES, destination)
-    discrepancies = files.differences(source, destination)
-    if discrepancies:
-        raise SystemExit("\n".join(discrepancies))
-    print("Every record and ledger entry agrees")
 
 
 @app.command
@@ -68,7 +45,7 @@ def tensor(gram: str, *, root: Path = Path()) -> None:
 
 
 @app.command
-def certification_failures() -> None:
+def certification_failures(*, root: Path = Path()) -> None:
     """Show the triage ledger and every previous attempt."""
     with psycopg.connect() as connection:
         connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
@@ -88,7 +65,7 @@ def certification_failures() -> None:
 
 
 @app.command
-def retry_computation(tag: str, computation: str, *, note: str) -> None:
+def retry_computation(tag: str, computation: str, *, note: str, root: Path = Path()) -> None:
     """Record the reason for releasing an open computation."""
     with psycopg.connect() as connection:
         records.retry(connection, tag, computation, note)
@@ -171,8 +148,12 @@ def new(
         "families": list(family),
         "references": [{"citation": citation} for citation in reference],
     }
-    with psycopg.connect() as connection:
-        print(records.author(connection, root, fields, prose))
+    try:
+        with psycopg.connect() as connection:
+            tag = records.author(connection, root, fields, prose)
+    except (ValueError, AssertionError) as error:
+        raise SystemExit(str(error)) from error
+    print(tag)
 
 
 @app.command
@@ -202,7 +183,9 @@ def seed(*, limit: int | None = None, root: Path = Path()) -> None:
     with psycopg.connect() as connection:
         for path in sorted((root / "lattices" / "source").glob("*.md"))[:limit]:
             fields, prose = source_card(corpus.front_matter(corpus.read_card(path)))
-            _, created = records.attach(connection, root, fields, prose)
+            with connection.transaction():
+                _, created = records.attach(connection, root, fields, prose)
+            path.unlink()
             seeded += created
             attached += not created
             missing += "gram_tensor" not in fields

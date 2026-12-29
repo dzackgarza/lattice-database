@@ -1,12 +1,11 @@
 """A family of orthogonal sums stands for its members: their tags, tensors, records and links follow from one rule."""
 
+import examples
 import json
-import subprocess
 from fractions import Fraction
 from itertools import combinations_with_replacement
 from pathlib import Path
 
-import frontmatter
 import pytest
 import yaml
 
@@ -138,17 +137,15 @@ def test_the_tags_of_the_runs_count_in_base_36() -> None:
 
 
 @pytest.fixture
-def root(tmp_path: Path) -> Path:
+def root(empty_database, tmp_path: Path) -> Path:
     """A corpus with the five blocks as cards and every other lattice a member of the family."""
     (tmp_path / "lattices").mkdir()
     (tmp_path / "lattice-families").mkdir()
     (tmp_path / "families.yaml").write_text("{}\n")
-    (tmp_path / "retired-tags.yaml").write_text("{}\n")
     for tag, rows in BLOCKS.items():
         fields: dict[str, Yaml] = {"tag": tag, "name": f"block {tag}", "latex": f"B_{{{int(tag)}}}", "rank": len(rows), "gram_tensor": [[*row] for row in rows]}
-        (tmp_path / "lattices" / f"{tag}.md").write_text(record_text(fields, "A block."))
+        examples.put(record_text(fields, "A block."))
     write_family(tmp_path)
-    corpus.gram_index(tmp_path)
     return tmp_path
 
 
@@ -189,8 +186,8 @@ def test_a_member_reads_as_a_record_and_takes_a_card_with_its_first_change(root:
     assert not corpus.write_card(path, corpus.front_matter(document), document.content)
     assert not path.exists(), "a record that states nothing beyond the rule stays without a card"
     assert corpus.write_card(path, {**corpus.front_matter(document), "definiteness": "positive_definite"}, document.content)
-    assert frontmatter.load(str(path)).metadata["definiteness"] == "positive_definite"
-    with pytest.raises(FileNotFoundError):
+    assert corpus.read_card(path).metadata["definiteness"] == "positive_definite"
+    with pytest.raises(KeyError):
         corpus.read_card(corpus.card_path(root, "0009"))
 
 
@@ -211,30 +208,9 @@ def test_the_tensor_lookup_finds_a_member_and_refuses_it_a_second_card(root: Pat
     assert len(dict(tensors.items())) == len(corpus.tags(root))
 
 
-def test_a_sparse_checkout_reads_a_member_from_the_index_of_tensors(root: Path) -> None:
-    for tag in BLOCKS:
-        corpus.card_path(root, tag).unlink()
-    touched = root / "lattice-families" / "sums-of-five-blocks.md"
-    touched.write_text(touched.read_text() + "\n")
+def test_a_member_uses_the_stored_blocks_in_a_fresh_checkout(root: Path) -> None:
+    assert not list((root / "lattices").glob("*.md"))
     assert corpus.read_card(corpus.card_path(root, "00ZX")).metadata["gram_tensor"] == [[1, 0], [0, 1]]
-
-
-def test_a_card_that_the_record_lists_and_the_corpus_lacks_is_an_error(root: Path) -> None:
-    write_family(root, cards=["00ZX"])
-    with pytest.raises(FileNotFoundError):
-        corpus.read_card(corpus.card_path(root, "00ZX"))
-
-
-def test_a_card_that_git_tracks_and_the_checkout_lacks_is_not_generated_anew(root: Path) -> None:
-    path = corpus.card_path(root, "00ZX")
-    document = corpus.read_card(path)
-    corpus.write_card(path, {**corpus.front_matter(document), "definiteness": "positive_definite"}, document.content)
-    subprocess.run(["git", "init", "-q"], cwd=root, check=True)
-    subprocess.run(["git", "add", "."], cwd=root, check=True)
-    path.unlink()
-    corpus.absent_cards.cache_clear()
-    with pytest.raises(FileNotFoundError):
-        corpus.read_card(path)
 
 
 def test_a_sum_and_its_summands_are_related_without_a_stored_link(root: Path) -> None:
@@ -251,12 +227,3 @@ def test_a_sum_and_its_summands_are_related_without_a_stored_link(root: Path) ->
     containing = [member for member in listed((1, 1, 2, 2, 3), 2, 6, 6) if 2 in member]
     assert [link.tag for link in links] == sorted(tag for member in containing if (tag := parents.tag(member)) is not None)
     assert links[0].relation.startswith(f"This presentation contributes to {links[0].tag} by orthogonal sum of ")
-
-
-@pytest.mark.parametrize("style", [True, False])
-def test_the_index_states_a_tensor_in_either_style_of_a_yaml_list(tmp_path: Path, style: bool) -> None:
-    (tmp_path / "lattices").mkdir()
-    rows = [[2, 1], [1, 2]]
-    block = yaml.dump({"gram_tensor": rows}, default_flow_style=None if style else False)
-    (tmp_path / "lattices/0003.md").write_text(f"---\ntag: '0003'\n{block}---\n")
-    assert corpus.gram_index(tmp_path) == {"2,1;1,2": ["0003"]}

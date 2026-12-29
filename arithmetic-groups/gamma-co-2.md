@@ -5,7 +5,6 @@ latex: \Gamma_{\mathrm{Co},2}
 lattice: 6JRR
 ambient_lie_group: o-2-9
 data:
-  index_in_orthogonal_group: 67456
   cardinality: aleph0
   line_orbits: 4
   plane_orbits: 7

@@ -25,7 +25,7 @@ from pathlib import Path
 import frontmatter
 from pydantic import TypeAdapter
 
-from latticedb import corpus, records
+from latticedb import corpus
 from latticedb.model import Yaml
 
 REVISION = "287b70c9791a898e35a9400fd57b276ef599812d"
@@ -70,13 +70,13 @@ def restore(root: Path, archive: Path) -> tuple[Path, ...]:
     changed: list[Path] = []
     for relative, archived_text in archived_cards(archive).items():
         path = root / relative
-        if not path.is_file():
+        try:
+            document = corpus.read_card(path)
+        except KeyError:
             continue
-        text = path.read_text()
-        if "\nmorphisms:\n" not in text:
-            continue
-        document = frontmatter.loads(text)
         metadata = corpus.front_matter(document)
+        if not metadata.get("morphisms"):
+            continue
         morphisms = MORPHISMS.validate_python(metadata["morphisms"], strict=True)
         if all(morphism.get("scale") is not None for morphism in morphisms):
             continue
@@ -86,11 +86,10 @@ def restore(root: Path, archive: Path) -> tuple[Path, ...]:
         for morphism in morphisms:
             if morphism.get("scale") is None and _key(morphism) in source:
                 declared = source[_key(morphism)]
-                # Absence is exactly 1 in this pinned source format's schema.
                 morphism["scale"] = declared["scale"] if "scale" in declared else 1
                 edited = True
         if edited:
             metadata["morphisms"] = [morphism for morphism in morphisms]
-            path.write_text(records.record_text(metadata, document.content))
+            corpus.write_card(path, metadata, document.content)
             changed.append(path)
     return tuple(changed)

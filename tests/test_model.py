@@ -1,12 +1,12 @@
 """A record validates exactly when its fields have the shapes of the schema and each block is present exactly when its hypothesis holds."""
 
+import examples
 import ast
 import math
 from collections.abc import Callable
 from fractions import Fraction
 from pathlib import Path
 
-import frontmatter
 import pytest
 from pydantic import ValidationError
 
@@ -104,8 +104,6 @@ def test_an_indefinite_card_states_its_generators_and_its_order() -> None:
     assert lattice.automorphisms.automorphism_group_generator_morphisms == ("the swap", "minus the identity")
     assert lattice.automorphisms.automorphism_group_order == 4
 
-    # |O(U)| is finite, and the order of an indefinite lattice where it is not is the owner's
-    # countably infinite cardinal, which the schema states as `aleph0`.
     infinite = record | {"automorphisms": {"automorphism_group_order": "aleph0"}}
     validated = Lattice.model_validate(infinite)
     assert validated.automorphisms is not None and validated.automorphisms.automorphism_group_order == "aleph0"
@@ -158,7 +156,6 @@ def e8() -> dict[str, Yaml]:
             "automorphism_group_order": 696729600,
             "theta_series": [1, 0, 240, 0, 2160, 0, 6720, 0, 17520],
             "root_system": ["E8"],
-            # E8 in its basis of simple roots.
             "roots": [{"type": "E8", "scale": 1, "simple_roots": [[int(i == j) for j in range(8)] for i in range(8)]}],
         },
         "root_sublattice": {"invariant_factors": [1] * 8, "norms": [2]},
@@ -181,7 +178,6 @@ def hyperbolic_plane() -> dict[str, Yaml]:
     }
 
 
-# The roots (1, 1) and (1, -1) of U have b(v, v) = 2 and -2 and are orthogonal: their span is M(2) + M(-2) for the record 0001 of rank 1.
 ROOT_SPAN_SUMMANDS_OF_U: list[Yaml] = [{"tag": "0001", "scale": 2}, {"tag": "0001", "scale": -2}]
 
 
@@ -200,7 +196,6 @@ def a2_dual() -> dict[str, Yaml]:
             "minimum": "2/3",
             "kissing_number": 6,
             "automorphism_group_order": 12,
-            # A2* is A2 with the form b / 3, so its roots are those of A2: type G2, with b(e_1, e_1) = 2/3 and b(-e_1 + e_2, -e_1 + e_2) = 2.
             "roots": [{"type": "G2", "scale": "1/3", "simple_roots": [[1, 0], [-1, 1]]}],
         },
         "root_sublattice": {"invariant_factors": [1, 1], "norms": ["2/3"]},
@@ -239,10 +234,8 @@ def binary_form_of_determinant_19() -> dict[str, Yaml]:
             "kissing_number": 2,
             "theta_series": [1, 0, 2, 0, 0, 0, 0, 0, 2, 0, 4, 0, 0],
             "root_system": ["A1"],
-            # Two orthogonal components of type A1, with b(r, r) = 2 and b(r, r) = 38.
             "roots": [{"type": "A1", "scale": 1, "simple_roots": [[1, -1]]}, {"type": "A1", "scale": 19, "simple_roots": [[1, 1]]}],
         },
-        # (1, -1) and (1, 1) generate the vectors with even coordinate sum.
         "root_sublattice": {"invariant_factors": [1, 2]},
     }
 
@@ -280,7 +273,6 @@ def square_lattice() -> dict[str, Yaml]:
             "kissing_number": 4,
             "theta_series": [1, 4, 4, 0, 4, 8, 0, 0, 4, 4, 8, 0, 0],
             "root_system": ["A1", "A1"],
-            # The simple roots e_1 - e_2 (long) and e_2 (short) of type B2; a short root has b(r, r) = 1.
             "roots": [{"type": "B2", "scale": "1/2", "simple_roots": [[1, -1], [0, 1]]}],
         },
         "root_sublattice": {"invariant_factors": [1, 1], "norms": [1]},
@@ -343,7 +335,6 @@ def a2() -> dict[str, Yaml]:
             "kissing_number": 6,
             "theta_series": [1, 0, 6, 0, 0, 0, 6, 0, 6, 0, 0, 0, 0],
             "root_system": ["A2"],
-            # The simple roots e_1 (short) and -e_1 + e_2 (long, b = 6) of type G2, with b(e_1, -e_1 + e_2) = -3.
             "roots": [{"type": "G2", "scale": 1, "simple_roots": [[1, 0], [-1, 1]]}],
         },
         "root_sublattice": {"invariant_factors": [1, 1], "norms": [2]},
@@ -380,7 +371,6 @@ def with_root_span(record: dict[str, Yaml], span: dict[str, Yaml], sublattice: d
     return record | {"root_span": span, "root_sublattice": sublattice}
 
 
-# The roots (1, 1) and (1, -1) of U, with b(r, r) = 2 and -2, generate a sublattice of index 2.
 ROOT_SPAN_OF_U: dict[str, Yaml] = {"roots": [[1, 1], [1, -1]], "norms": [2, -2], "summands": ROOT_SPAN_SUMMANDS_OF_U, "embedding": [[1, 1], [1, -1]]}
 ROOT_SUBLATTICE_OF_U: dict[str, Yaml] = {"invariant_factors": [1, 2]}
 
@@ -405,7 +395,6 @@ def with_orbits(record: dict[str, Yaml], **series: list[int]) -> dict[str, Yaml]
 
 
 def test_the_series_of_orbits_of_a2_is_accepted() -> None:
-    # O~(A2) = W(A2) is simply transitive on the 6 roots, and its subgroup of rotations has 2 orbits on them.
     one, two = [0, 1, 0, 0], [0, 2, 0, 0]
     lattice = Lattice.model_validate(with_orbits(a2(), O=one, SO=one, O_plus=one, SO_plus=one, Otilde=one, SOtilde=two, Otilde_plus=two, SOtilde_plus=two))
     assert lattice.integral is not None and lattice.integral.primitive_orbits is not None
@@ -625,7 +614,7 @@ def test_the_enriques_plane_orbit_lengths_are_stated_and_sum_to_their_total() ->
     The split of the source's sentence — 527 and 23715 — is a structured row now, so a library reads
     each length by tag instead of parsing the citation.
     """
-    record = frontmatter.load(str(ROOT / "lattices" / "029J.md")).metadata
+    record = examples.source("029J").metadata
     orbits = Lattice.model_validate(record).integral.primitive_orbits
     assert orbits["Otilde+"].orbit_lengths == (527, 23715)
     assert sum(orbits["Otilde+"].orbit_lengths) == orbits["Otilde+"].planes == 24242
@@ -754,7 +743,7 @@ def test_the_enriques_cusp_chambers_are_the_sources_walls_and_the_cards_own_form
     form on those walls, the count is the number of them, the walls span v^perp/Zv over Q, and the
     stored diagram is the pairs with |g_ij| = cos(pi/m) of the source's table (Sterk, Fig. 2, p. 18).
     """
-    record = frontmatter.load(str(ROOT / "lattices" / "029J.md")).metadata
+    record = examples.source("029J").metadata
     lattice = Lattice.model_validate(record)
     assert lattice.integral is not None and lattice.integral.cusp_chambers is not None
     gram = [[Fraction(entry) for entry in row] for row in lattice.gram_tensor]
@@ -852,7 +841,6 @@ def test_a_root_class_row_refuses_a_count_that_is_not_of_its_orbits() -> None:
     }
     with pytest.raises(ValidationError, match="orbit_count"):
         Lattice.model_validate(with_block(a2(), "integral", cusp_root_orbits={"gamma-en-2": [{**row, "orbit_count": 1}]}))
-    # A multiple of the cusp is the zero class of K_J, which is isotropic and not a root.
     with pytest.raises(ValidationError, match="no multiple of the cusp"):
         Lattice.model_validate(
             with_block(
@@ -861,7 +849,6 @@ def test_a_root_class_row_refuses_a_count_that_is_not_of_its_orbits() -> None:
                 cusp_root_orbits={"gamma-en-2": [{**row, "orbits": [{"representative": [1, 0], "classes": [[1, 0]]}], "orbit_count": 1}]},
             )
         )
-    # [1, 1] and [2, 1] differ by the cusp, so they are one class and not two orbits.
     with pytest.raises(ValidationError, match="stated by two orbits"):
         Lattice.model_validate(
             with_block(
@@ -892,7 +879,7 @@ def test_the_root_classes_of_the_enriques_cusps_are_the_walls_of_square_minus_tw
     $v$. So the root classes of the cusp are computed from the card's Gram tensor alone, and this is the family
     whose $\\Gamma_{\\mathrm{En},2}$-orbits the issue asks a row to count.
     """
-    record = frontmatter.load(str(ROOT / "lattices" / "029J.md")).metadata
+    record = examples.source("029J").metadata
     lattice = Lattice.model_validate(record)
     assert lattice.integral is not None and lattice.integral.cusp_chambers is not None
     gram = [[Fraction(entry) for entry in row] for row in lattice.gram_tensor]

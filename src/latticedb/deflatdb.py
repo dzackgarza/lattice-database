@@ -20,7 +20,6 @@ import io
 import json
 import re
 import shutil
-import subprocess
 import sys
 import tarfile
 
@@ -238,34 +237,10 @@ def members(root: Path, label: str, source: Path | None = None, *, start: int = 
     return result
 
 
-def _sparse(root: Path) -> bool:
-    return (root / ".git").exists() and subprocess.run(
-        ["git", "-C", str(root), "config", "--get", "--bool", "core.sparseCheckout"],
-        capture_output=True, text=True,
-    ).stdout.strip() == "true"
-
-
 def _tensors(root: Path, *, writing: bool = False) -> corpus.Tensors:
     from latticedb import corpus
 
-    if _sparse(root):
-        index = corpus.GramIndex.model_validate_json((root / corpus.GRAM_INDEX_FILE).read_text())
-        tracked = subprocess.check_output(["git", "-C", str(root), "ls-files", "-z", "--", ":(glob)lattices/*.md"], text=True)
-        tags = {Path(path).stem for path in tracked.split("\0") if path} | set(corpus.tags(root))
-        if {tag for matches in index.grams.values() for tag in matches} | set(index.without) != tags - corpus.member_tags(root):
-            raise ValueError("Sparse checkout Gram index does not cover all tracked cards")
-        return corpus.Tensors(root, index.grams)
-    if writing:
-        return corpus.tensors(root)
-    index = corpus.stored_gram_index(root)
-    if index is not None:
-        return corpus.Tensors(root, index)
-    result: dict[str, list[str]] = {}
-    for tag, path in corpus.indexed_paths(root).items():
-        lattice = Lattice.model_validate(corpus.read_card(path).metadata)
-        if lattice.gram_tensor is not None:
-            result.setdefault(corpus.gram_key(lattice.gram_tensor), []).append(tag)
-    return corpus.Tensors(root, result)
+    return corpus.tensors(root)
 
 
 def existing_tags(tensors: corpus.Tensors, gram: list[list[int | str]]) -> list[str]:
@@ -340,24 +315,24 @@ def _attach(root: Path, tag: str, fields: dict[str, Yaml]) -> dict[str, list[Yam
             conflicts[key] = [present, value]
         elif present is None:
             incoming[key] = value
-    seed.attach(path, incoming, "")
+    import psycopg
+    from latticedb.store import documents, records
+
+    with psycopg.connect() as connection:
+        before = records.locked(connection, root, tag)
+        merged = dict(before)
+        seed.merge_fields(merged, incoming, tag)
+        Lattice.model_validate(merged)
+        documents.change(connection, before, merged)
     return conflicts
 
 
 def _create_card(root: Path, fields: dict[str, Yaml], tensors: corpus.Tensors) -> str:
-    from latticedb import corpus
-    from latticedb.card_serialization import record_text
+    import psycopg
+    from latticedb.store.records import allocate
 
-    if _sparse(root):
-        raise ValueError("Materializing a new permanent tag requires a complete checkout")
-    tag = corpus.next_tag(root)
-    metadata = {"tag": tag, **fields}
-    card = Lattice.model_validate(metadata)
-    assert card.gram_tensor is not None
-    with (root / "lattices" / f"{tag}.md").open("x") as output:
-        output.write(record_text(metadata, ""))
-    tensors.append(tag, card.gram_tensor)
-    return tag
+    with psycopg.connect() as connection:
+        return allocate(connection, root, fields)
 
 
 def materialize(
@@ -541,7 +516,7 @@ def collate(root: Path, tag: str, source: Path | None = None) -> dict[str, Yaml]
 
 
 def benchmark(root: Path, label: str, source: Path | None = None, *, ordinal: int | None = None) -> dict[str, Yaml]:
-    from latticedb import certificates, corpus, genus as computations, seed
+    from latticedb import certificates, genus as computations, seed
 
     entry = _genus(root, label)
     assert entry.class_number is not None and entry.mass is not None
@@ -553,7 +528,9 @@ def benchmark(root: Path, label: str, source: Path | None = None, *, ordinal: in
     held = certificates.load(root, tags)
     fields = ("genus_mass", "genus_class_count", "automorphism_group_order", "genus_symbol")
     with redirect_stdout(sys.stderr):
-        computations.certify(root, corpus.cards(root, tags), held, tags, float("inf"), fields=fields)
+        import time
+        from latticedb.store.certify import certify
+        certify("", root, tuple(tags), time.time() + 1800, fields=fields)
     held = certificates.load(root, tags)
     enumerated = tuple(actual_genus.representatives())
     rows = []

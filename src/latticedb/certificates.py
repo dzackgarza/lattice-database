@@ -1,20 +1,4 @@
-"""Certificates of completed computations.
-
-`certificates/` maps the name of a computation to one hash of the
-computation name, the Gram tensor, and the value stored on the card. The card
-is the only place that stores the value itself. A name begins with the tag of
-its card, and `certificates/<group>.yaml` holds the names whose tag falls in
-`<group>`, one of `GROUPS` buckets of the tag's SHA-256 hash. No file outgrows a
-Git host's limit, and a checkpoint rewrites only the groups whose cards changed.
-Certification shards split the same hash (`genus.in_shard`), and `GROUPS` is a
-multiple of the shard count, so no two shards write the same file.
-
-A computation that does not finish has no certificate. Authored or seeded
-card values have no certification status until the certification phase
-computes them and writes a certificate, except a value that a seeded source
-proves: its certificate names that source's citation, and the value is never
-recomputed.
-"""
+"""The digest and provenance of a completed lattice computation."""
 
 from __future__ import annotations
 
@@ -23,10 +7,8 @@ import json
 from collections.abc import Iterable
 from pathlib import Path
 
-import yaml
-from pydantic import Field, TypeAdapter
+from pydantic import Field
 
-from latticedb import storage
 from latticedb.model import Lattice, Record
 
 CERTIFICATES_DIR = "certificates"
@@ -56,48 +38,14 @@ def group(tag: str) -> str:
     return f"{tag_hash(tag) % GROUPS:02x}"
 
 
-def _group_of(name: str) -> str:
-    return group(name.split(" ", 1)[0])
-
-
 def load(root: Path, tags: Iterable[str] | None = None) -> Certificates:
-    """The completed computations of every group, or of the groups `tags` fall in.
+    import psycopg
+    from latticedb.store import documents
 
-    A per-tag request reads one card's groups and not the 2.4 million entries of the other 240
-    (#30). `save` writes a group whole, so a caller that passes `tags` here must pass the same tags
-    there: the groups it writes are then the ones it read in full.
-    """
-    chosen = None if tags is None else {group(tag) for tag in tags}
-    held: Certificates = {}
-    for path in sorted((root / CERTIFICATES_DIR).glob("*.yaml")):
-        if chosen is not None and path.stem not in chosen:
-            continue
-        held.update(TypeAdapter(Certificates).validate_python(yaml.load(path.read_text(), Loader=yaml.CSafeLoader) or {}))
-    return held
-
-
-def save(root: Path, certificates: Certificates, tags: Iterable[str] | None = None) -> None:
-    """Write the certificate groups of `tags`, or every group when `tags` is not given.
-
-    Writing every group also removes the file of a group that no longer holds a certificate.
-    """
-    directory = root / CERTIFICATES_DIR
-    groups: dict[str, Certificates] = {}
-    for name, certificate in certificates.items():
-        groups.setdefault(_group_of(name), {})[name] = certificate
-    chosen = set(groups) if tags is None else {group(tag) for tag in tags}
-    if tags is None and directory.exists():
-        chosen |= {path.stem for path in directory.glob("*.yaml")}
-    for name in sorted(chosen):
-        path = directory / f"{name}.yaml"
-        members = groups.get(name, {})
-        if not members:
-            if path.exists():
-                path.unlink()
-            continue
-        data = {key: certificate.model_dump(exclude_none=True) for key, certificate in sorted(members.items())}
-        directory.mkdir(exist_ok=True)
-        storage.write_text(path, yaml.dump(data, Dumper=yaml.CSafeDumper, sort_keys=False, allow_unicode=True))
+    with psycopg.connect() as connection:
+        connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        selected = list(tags) if tags is not None else documents.selected_tags(connection, None, (0, 1))
+        return documents.ledger(connection, selected)
 
 
 def digest(text: str) -> str:

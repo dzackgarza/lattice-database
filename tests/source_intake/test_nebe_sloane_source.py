@@ -4,6 +4,7 @@ These tests exercise archived-source parsing and source-to-card transcription.
 They are provenance/importer checks, not mathematical certification.
 """
 
+import examples
 import gzip
 import shutil
 from fractions import Fraction
@@ -38,9 +39,8 @@ def _corpus(directory: Path) -> Path:
     lattices = directory / "lattices"
     lattices.mkdir()
     shutil.copy(REPOSITORY / corpus.FAMILIES_FILE, directory / corpus.FAMILIES_FILE)
-    (directory / corpus.RETIRED_FILE).write_text("{}\n")
     record = _declared("I_{1,0}", [[1]]) | {"rank": 1}
-    (lattices / "0001.md").write_text(records.record_text(record, ""))
+    examples.put(records.record_text(record, ""))
     return directory
 
 
@@ -78,7 +78,7 @@ def test_nebe_sloane_refuses_a_group_order_whose_forms_disagree() -> None:
         nebe_sloane.order("48 = 2^5 * 3")
 
 
-def test_nebe_sloane_reads_a_determinant_and_a_group_order_from_the_archive(tmp_path: Path) -> None:
+def test_nebe_sloane_reads_a_determinant_and_a_group_order_from_the_archive(empty_database, tmp_path: Path) -> None:
     archive = _archive(
         tmp_path,
         "%NAME\nTwoByTwo\n%DIMENSION\n2\n%DETERMINANT\n5\n%MINIMAL_NORM\n2\n%KISSING_NUMBER\n4\n%GROUP_ORDER\n24 = 2^3 * 3\n%GRAM\n2\n2 1\n1 2\n",
@@ -90,7 +90,7 @@ def test_nebe_sloane_reads_a_determinant_and_a_group_order_from_the_archive(tmp_
     assert declared["definite"] == {"minimum": 2, "kissing_number": 4, "automorphism_group_order": 24}
 
 
-def test_nebe_sloane_names_a_card_that_disagrees_with_its_archive_row(tmp_path: Path) -> None:
+def test_nebe_sloane_names_a_card_that_disagrees_with_its_archive_row(empty_database, tmp_path: Path) -> None:
     """The archived-source check has teeth: it reports the card, not only the absence of trouble."""
     root = _corpus(tmp_path)
     source = root / "sources" / "nebe_sloane"
@@ -101,17 +101,17 @@ def test_nebe_sloane_names_a_card_that_disagrees_with_its_archive_row(tmp_path: 
     entry = nebe_sloane.archive_entry(archive, "Line")
     declared, prose = nebe_sloane.record(entry, "Line", "L", (), ())
     (source / "Line.json").write_text(entry.model_dump_json() + "\n")
-    (root / "lattices" / "0002.md").write_text(records.record_text(declared | {"tag": "0002"}, prose))
+    examples.put(records.record_text(declared | {"tag": "0002"}, prose))
     assert nebe_sloane.stored_problems(root, corpus.load(root)) == []
     disagreed = declared | {"tag": "0002", "definite": declared["definite"] | {"automorphism_group_order": 24}}
-    (root / "lattices" / "0002.md").write_text(records.record_text(disagreed, prose))
+    examples.put(records.record_text(disagreed, prose))
     assert nebe_sloane.stored_problems(root, corpus.load(root)) == [
         f"{source / 'Line.json'}: source-stated fields differ from record 0002"
     ]
 
 
 def test_nebe_sloane_writes_the_record_of_a_stored_entry_with_its_reference(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     root = _corpus(tmp_path)
     source = root / "sources" / "nebe_sloane"
@@ -133,7 +133,7 @@ def test_nebe_sloane_writes_the_record_of_a_stored_entry_with_its_reference(
 
 
 def test_nebe_sloane_intakes_a_named_entry_from_the_union_archive(
-    tmp_path: Path,
+    empty_database, tmp_path: Path,
 ) -> None:
     root = _corpus(tmp_path)
     source = root / "sources" / "nebe_sloane"
@@ -143,7 +143,7 @@ def test_nebe_sloane_intakes_a_named_entry_from_the_union_archive(
     (source / "BGF.2.2112.json").write_text(entry.model_dump_json() + "\n")
     declared, prose = nebe_sloane.record(entry, "BGF.2.2112", r"\mathrm{BGF.2.2112}", (), ())
     authored = declared | {"tag": "0002"}
-    (root / "lattices" / "0002.md").write_text(records.record_text(authored, prose))
+    examples.put(records.record_text(authored, prose))
     lattice = corpus.load(root).entries[1].lattice
     assert (lattice.gram_tensor, lattice.determinant) == (((2, 1), (1, 12)), 23)
     assert lattice.definite is not None
@@ -180,14 +180,9 @@ def test_nebe_sloane_reads_the_full_matrix_of_shimada_86() -> None:
     integers = ZZ
     rationals = QQ
     module = integers.free_module(entry.dimension)
-    # The values are the rational numbers restricted to the integers, each entry an element of that
-    # module (`records.rational_gram`), as `records.derive` states the form of a card.
     values = Modules(rationals).restriction_of_scalars(integers.fraction_field_map())(rationals.regular_module())
     formed = FormModules(integers)(module.bilinear_hom_space(values)(records.rational_gram(entry.gram_tensor)))
-    # Inertia needs ordered scalar values, so it is read on the rational extension.
     signature = Lattices(rationals)(entry.gram_tensor).signature_pair()
     assert (int(signature.first()), int(signature.second()), 0) == (86, 0, 0)
-    # The owner's determinant is a rational element, not an int: read it the way `records.derive`
-    # reads the same value, through its own numerator and denominator.
     determinant = formed.determinant()
     assert Fraction(int(determinant.numerator()), int(determinant.denominator())) == entry.determinant

@@ -1,10 +1,9 @@
 """Convert stored source rows into permanent lattice Markdown cards."""
 
-from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from latticedb import corpus, nebe_sloane, records
+from latticedb import nebe_sloane
 from latticedb.model import Yaml
 
 _IDENTITY = ("tag", "name", "latex", "aliases", "certifications")
@@ -112,22 +111,6 @@ def card(row: dict[str, Yaml]) -> tuple[dict[str, Yaml], str]:
     return fields, prose
 
 
-def attach(path: Path, fields: dict[str, Yaml], prose: str) -> None:
-    """Add a second statement of the lattice of the card at `path` to that card.
-
-    The statement's references, families, related lattices and prose join the
-    card. Every other field it states must agree with the card's value, which a
-    field the card lacks takes, and an empty list states nothing. Its name, TeX name and aliases stay out of the
-    card: a source's name for an entry is not always a name of the lattice the
-    entry's Gram tensor states, and the prose records it.
-    """
-    document = corpus.read_card(path)
-    held = corpus.front_matter(document)
-    merge_fields(held, fields, str(path))
-    text = document.content.strip()
-    corpus.write_card(path, held, text if prose in text else f"{text}\n\n{prose}".strip())
-
-
 def merge_fields(held: dict[str, Yaml], fields: dict[str, Yaml], path: str) -> None:
     """Combine agreeing statements and preserve the order of references and maps."""
     for key, value in fields.items():
@@ -156,41 +139,22 @@ def merge_fields(held: dict[str, Yaml], fields: dict[str, Yaml], path: str) -> N
         held[key] = value
 
 
-def run(root: Path, limit: int | None = None) -> tuple[int, int, tuple[str, ...]]:
-    """Move source entries into their permanent `lattices/<TAG>.md` cards.
+def attach(path, fields: dict[str, Yaml], origin: str) -> None:
+    """Add source statements to the identified presentation in one transaction."""
+    import psycopg
 
-    An entry whose Gram tensor a card already states joins that card; it
-    writes no second card.
-    """
-    source_directory = root / "lattices" / "source"
-    paths = sorted(source_directory.glob("*.md"))
-    if limit is not None:
-        paths = paths[:limit]
-    tensors = corpus.tensors(root)
-    seeded = 0
-    attached = 0
-    missing: list[str] = []
-    for path in paths:
-        document = corpus.read_card(path)
-        row = corpus.front_matter(document)
-        fields, prose = card(row)
-        if "gram_tensor" not in fields:
-            missing.append(f"{row.get('source')}:{row.get('id')}")
-        else:
-            gram = records.gram_tensor(fields["gram_tensor"])
-            held = tensors.tags(gram)
-            if held:
-                attach(corpus.card_path(root, held[0]), fields, prose)
-                path.unlink()
-                attached += 1
-                continue
-        destination = root / "lattices" / f"{path.stem}.md"
-        if path != destination:
-            if destination.exists():
-                raise FileExistsError(destination)
-            path.rename(destination)
-        destination.write_text(records.record_text(fields, prose))
-        if "gram_tensor" in fields:
-            tensors.append(path.stem, records.gram_tensor(fields["gram_tensor"]))
-        seeded += 1
-    return seeded, attached, tuple(missing)
+    from latticedb.model import Lattice
+    from latticedb.store import documents, records
+
+    with psycopg.connect() as connection:
+        before = records.locked(connection, path.parent.parent, path.stem)
+        merged = dict(before)
+        merge_fields(merged, fields, path.stem)
+        Lattice.model_validate(merged)
+        documents.change(connection, before, merged)
+        if origin:
+            connection.execute(
+                """UPDATE lattice SET origin = concat_ws(E'\\n\\n', nullif(origin, ''), %s::text)
+                   WHERE tag = %s AND strpos(coalesce(origin,''), %s) = 0""",
+                [origin, path.stem, origin],
+            )

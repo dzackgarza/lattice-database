@@ -5,10 +5,9 @@ Scattone, *On the compactification of moduli spaces for algebraic K3 surfaces* (
 the standard E8 lattice from Sage's `CartanMatrix(['E', 8])`, negated; it is unimodular.
 """
 
+import examples
 from pathlib import Path
 
-import frontmatter
-import yaml
 from sage.all import CartanMatrix, block_diagonal_matrix, matrix, ZZ
 from sage_extensions.categories.lattices import Lattices
 from sage_extensions.rings import ZZ as OWNED_ZZ
@@ -50,7 +49,7 @@ def stored(tag: str) -> Lattice:
 
 def front_matter(tag: str) -> dict:
     """The card as written, whose `primitive_orbits` rows are the raw series the certificate covers."""
-    return frontmatter.load(REPOSITORY / "lattices" / f"{tag}.md").metadata
+    return examples.source(tag).metadata
 
 
 def test_the_two_scattone_cards_are_the_lattices_of_equation_1_1_1() -> None:
@@ -82,14 +81,11 @@ def test_the_cited_scattone_rows_are_retained_and_certified_against_the_correcte
             for field, value in fields.items():
                 assert getattr(row, field) == value, f"{tag} {group}.{field}"
             assert row.reference is not None and "Scattone" in row.reference.citation
-        # The commitment is over the stored counts and the corrected Gram, and it is what
-        # `latticedb verify` recomputes: the projection takes the front matter's raw rows, not
-        # the validated series, and it drops each row's citation.
         counts = genus.certified_value("primitive_orbits", front_matter(tag)["integral"]["primitive_orbits"], card)
         assert counts == EXPECTED_COUNTS[tag]
         name = f"{tag} integral.primitive_orbits"
         assert card.certifications.get("integral.primitive_orbits") == certificates.certification_hash(
             name, card, counts
         )
-        shard = yaml.safe_load((REPOSITORY / "certificates" / f"{certificates.group(tag)}.yaml").read_text()) or {}
-        assert shard[name]["hash"] == card.certifications["integral.primitive_orbits"]
+        shard = examples.evidence(tag)
+        assert shard[name].hash == card.certifications["integral.primitive_orbits"]

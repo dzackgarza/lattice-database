@@ -24,8 +24,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from latticedb import certificates, corpus, genus
-from latticedb.checks import catalogues, records, relations
+from latticedb import corpus
+from latticedb.checks import catalogues as catalogues, records as records
+
 
 SHARDS = 8
 """How many processes verify the corpus, each holding the structures of its own shard.
@@ -118,60 +119,12 @@ CATALOGUE_DIRECTORIES = (
 """Every catalogue `corpus.load` reads, in the order it reads them: each is read whole in every shard."""
 
 
-def shard_closure(root: Path, tags: frozenset[str], cards: tuple[str, ...]) -> tuple[str, ...]:
-    """Every card a shard's checks read: its own, and what they and the catalogues name, transitively.
-
-    The checks compare records with the records they name, so a narrowed read has to be closed under naming or the
-    absence of a named card reads as a reference problem. The catalogues are read whole in every shard and name the
-    lattices they belong to (`arithmetic-groups/`, `geometric-objects/`, `graphs/`, `lattice-families/`), so their
-    targets are part of the closure of every shard; a family of orthogonal sums names its blocks, and its runs of tags
-    are its members, which no check of the family reads. A card's own references are read from its front matter, which is
-    the same read `corpus.tags` makes. The closure is transitive: a named card naming a third one is loaded, and its
-    own references are then checked by this shard as well, harmlessly and in every shard that reads it.
-    """
-    reached = set(cards)
-    frontier = list(cards)
-    for directory in CATALOGUE_DIRECTORIES:
-        for path in sorted((root / directory).glob("*.md")):
-            fields = corpus.front_matter(corpus.read_card(path))
-            if "blocks" in fields:
-                fields = {"blocks": fields["blocks"]}
-            reached |= referenced_tags(fields, tags)
-    while frontier:
-        tag = frontier.pop()
-        path = corpus.card_path(root, tag)
-        if not path.exists():
-            continue
-        for named in referenced_tags(corpus.front_matter(corpus.read_card(path)), tags):
-            if named not in reached:
-                reached.add(named)
-                frontier.append(named)
-    return tuple(sorted(reached & tags))
-
-
 def one_shard(root: Path, shard: tuple[int, int]) -> tuple[int, list[str]]:
-    """Verify the cards whose tag falls in `shard` of the corpus, in this process.
+    import psycopg
+    from latticedb.store.snapshot import Snapshot
 
-    The read is the shard's closure (`shard_closure`) rather than the corpus: those cards, the cards they and the
-    catalogues name, and the certificates of those tags. What the union of the shards therefore checks is what one
-    corpus-wide run checks, with two exceptions stated here rather than silently lost: a duplicate *Gram tensor* is
-    still corpus-wide, read from the durable index (`records.duplicate_gram_problems`), while a duplicate *name* and
-    a `hyperbolic_index` bound a morphism of another shard's card would supply are seen only within a shard's closure.
-    """
-    tags = frozenset(corpus.tags(root))
-    cards = tuple(sorted(tag for tag in tags if genus.in_shard(tag, shard)))
-    closure = shard_closure(root, tags, cards)
-    loaded = corpus.load(root, closure)
-    held = certificates.load(root, tags=closure)
-    selected = frozenset(cards)
-    problems = [
-        *records.duplicate_gram_problems(root, selected),
-        *records.member_problems(root, loaded, selected),
-        *records.problems(loaded, held, selected),
-        *relations.problems(loaded, root, selected, tags),
-        *catalogues.problems(loaded),
-    ]
-    return len(selected), problems
+    with psycopg.connect() as connection:
+        return Snapshot(connection, root).verify(shard)
 
 
 def in_its_own_process(root: Path, index: int, count: int) -> tuple[int, list[str]]:
@@ -207,7 +160,7 @@ def in_its_own_process(root: Path, index: int, count: int) -> tuple[int, list[st
 
 def report(root: Path) -> tuple[str, ...]:
     """Every problem of the corpus under `root`, one line each."""
-    return tuple(run(root)[1])
+    return tuple(one_shard(root, (0, 1))[1])
 
 
 def peak() -> str:

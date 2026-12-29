@@ -43,19 +43,19 @@ ROOT = Path(__file__).parent.parent
 def exists(times_plus: int, times_minus: int, a: int, delta: int) -> bool:
     """Whether an even 2-elementary lattice with these invariants exists: conditions 1)-7)."""
     difference = times_plus - times_minus
-    if a > times_plus + times_minus:  # 1)
+    if a > times_plus + times_minus:
         return False
-    if (a + times_plus + times_minus) % 2 != 0:  # 2)
+    if (a + times_plus + times_minus) % 2 != 0:
         return False
-    if delta == 0 and difference % 4 != 0:  # 3)
+    if delta == 0 and difference % 4 != 0:
         return False
-    if a <= 1 and difference % 8 not in {(a % 8), (-a) % 8}:  # 4)
+    if a <= 1 and difference % 8 not in {(a % 8), (-a) % 8}:
         return False
-    if a == 0 and delta != 0:  # 5)
+    if a == 0 and delta != 0:
         return False
-    if a == 2 and difference % 8 == 4 and delta != 0:  # 6)
+    if a == 2 and difference % 8 == 4 and delta != 0:
         return False
-    if a == times_plus + times_minus and delta == 0 and difference % 8 != 0:  # 7)
+    if a == times_plus + times_minus and delta == 0 and difference % 8 != 0:
         return False
     return True
 
@@ -93,8 +93,6 @@ def dn(n: int) -> list[list[int]]:
     gram = [[0] * n for _ in range(n)]
     for i in range(n):
         gram[i][i] = -2
-    # The diagram of D_n is the chain 1-2-...-(n-1) with n attached to n-2, not a chain:
-    # the tridiagonal matrix is A_n's Cartan matrix, and D_4's is a star.
     for i in range(n - 2):
         gram[i][i + 1] = gram[i + 1][i] = 1
     gram[n - 3][n - 1] = gram[n - 1][n - 3] = 1
@@ -104,7 +102,6 @@ def dn(n: int) -> list[list[int]]:
 def elementary_divisors(gram: list[list[int]]) -> list[int]:
     """The invariant factors of an integer matrix, by the gcd of its minors."""
     size = len(gram)
-    minors = [[gram[i][j] for j in range(size)] for i in range(size)]
     divisors = []
     previous = 1
     for order in range(1, size + 1):
@@ -381,28 +378,15 @@ def test_every_triple_of_rank_eleven_to_twenty_is_an_orthogonal_sum_of_the_piece
 FAMILY = "nikulin-two-elementary"
 
 
-def card_heads() -> Iterator[tuple[str, str]]:
-    """Each card's tag and the YAML head of its file, unparsed: the test below reads every card."""
-    for path in (ROOT / "lattices").glob("*.md"):
-        text = path.read_text(encoding="utf-8")
-        end = text.find("\n---", 4)
-        yield path.stem, text[:end] if end != -1 else text
+def family_records() -> Iterator[tuple[str, str]]:
+    """Select exactly the presentations listed in the family."""
+    import psycopg
+    from latticedb.store import documents
 
-
-def lists_family(head: str, family: str) -> bool:
-    """Whether a card's head lists the family, inline after `families:` or one per line under it."""
-    lines = head.splitlines()
-    for index, line in enumerate(lines):
-        if not line.startswith("families:"):
-            continue
-        if family in line:
-            return True
-        for following in lines[index + 1:]:
-            if not following.startswith("- "):
-                break
-            if family in following:
-                return True
-    return False
+    with psycopg.connect() as connection:
+        tags = [tag for tag, in connection.execute("SELECT tag FROM lattice WHERE %s = ANY(families)", [FAMILY])]
+        for tag, fields in documents.cards(connection, tags).items():
+            yield tag, str(fields)
 
 
 def test_the_family_holds_one_record_for_each_of_the_75_triples() -> None:
@@ -418,9 +402,7 @@ def test_the_family_holds_one_record_for_each_of_the_75_triples() -> None:
     stated = re.search(r"The table has (\d+) rows", page)
     assert stated is not None, "the page no longer states how many rows the table has"
     recorded: list[tuple[str, tuple[int, int, int]]] = []
-    for tag, head in card_heads():
-        if not lists_family(head, FAMILY):
-            continue
+    for tag, head in family_records():
         found = re.search(r"\((?:r, a, delta)\) = \((\d+), (\d+), ([01])\)", head)
         assert found is not None, f"{tag} is in the family and states no (r, a, delta)"
         recorded.append((tag, (int(found.group(1)), int(found.group(2)), int(found.group(3)))))

@@ -1,6 +1,9 @@
 name: Lattice database Sage environment
 description: Provision the research preamble, lattice database and pinned Julia/Oscar bridge in sage-env.
 inputs:
+  network:
+    description: Docker network used by the Sage process
+    default: bridge
   check-site-links:
     description: Install the offline site checker in the Sage environment.
     default: "false"
@@ -22,8 +25,6 @@ runs:
       id: week
       run: date +name=%G-%V >> "$GITHUB_OUTPUT"
       shell: bash
-    # The installs below build nine packages from Git sources. `uv cache prune --ci` keeps those
-    # built wheels and drops what a registry serves (https://docs.astral.sh/uv/concepts/cache/).
     - name: Restore the uv cache
       uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
       with:
@@ -31,14 +32,10 @@ runs:
         key: ${{ runner.os }}-sage-env-uv-${{ hashFiles('pyproject.toml', 'research/pyproject.toml', '.github/actions/sage/*.txt') }}-${{ steps.week.outputs.name }}
         restore-keys: ${{ runner.os }}-sage-env-uv-
       id: uv-cache
-    # `develop-ci` is `develop` without Lean and Mathlib, which nothing here imports. The unpacked
-    # `develop` can fill the disk of the runner (run 51548344085). The user of the container does not
-    # own the checkout, and the record reader asks Git which cards are tracked, so Git gets the
-    # checkout as a safe directory.
     - name: Start the canonical research Sage environment
       run: |-
         mkdir -p "$RUNNER_TEMP/julia" "$RUNNER_TEMP/uv"
-        docker run --detach --name sage-env \
+        docker run --detach --network "${{ inputs.network }}" --name sage-env \
           --volume "$GITHUB_WORKSPACE:$GITHUB_WORKSPACE" \
           --volume "$RUNNER_TEMP/julia:/julia" \
           --env JULIA_DEPOT_PATH=/julia/depot:/opt/julia-depot: \
@@ -92,10 +89,6 @@ runs:
         key: ${{ steps.uv-cache.outputs.cache-primary-key }}
     - name: Instantiate the Oscar project of sage-julia-bridge
       run: |-
-        # The preamble reaches Oscar through sage-julia-bridge, which starts Julia in
-        # the bridge's own project (`julia_env`). The image provides Julia and Oscar
-        # in its read-only /opt/julia-depot; the project resolves into the cached
-        # writable depot in front of it.
         docker exec -i sage-env bash -euc '
           project="$(/sage/.venv/bin/python -c "import pathlib, sage_julia_bridge; print(pathlib.Path(sage_julia_bridge.__file__).with_name(\"julia_env\"))")"
           julia --project="$project" --startup-file=no --color=no -e "

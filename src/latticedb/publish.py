@@ -15,6 +15,9 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Annotated
 
+import psycopg
+from latticedb.store import pages
+from latticedb.store.snapshot import Snapshot
 from cyclopts import App, Parameter
 from pydantic import TypeAdapter
 
@@ -45,22 +48,23 @@ def _linked_by_fragment(own: set[str], sources: dict[str, tuple[str, ...]]) -> s
     return found
 
 
-def _checked_cards(root: Path, scratch: Path, own: Sequence[str]) -> site.Listing:
+def _checked_cards(snapshot: Snapshot, scratch: Path, own: Sequence[str]) -> site.Listing:
     """Write the pages of `own` to `scratch/tag`, check their links there, and return what the lists read of them.
 
     `scratch` becomes a site that holds these pages, every page that they reach by a fragment, the
     pages of the catalogues, and an empty file for each other page of a lattice or a graph.
     """
     site.require_checker()
-    every = corpus.tags(root)
-    sources = corpus.morphism_sources(root)
+    root = snapshot.root
+    every = snapshot.tags
+    sources = snapshot.sources
     (scratch / "tag").mkdir(parents=True)
     print(f"publish: render {len(own)} of {len(every)} lattice pages", flush=True)
-    listing = site.write_cards(root, scratch, own, sources)
-    others = (_linked_by_fragment(set(own), sources) | site.catalogue_tags(root)).difference(own)
-    beside = site.write_cards(root, scratch, others, sources)
-    site.write_lists(
-        root,
+    listing = pages.cards(snapshot, scratch, own)
+    others = (_linked_by_fragment(set(own), sources) | site.catalogue_tags(snapshot.catalogues, snapshot.tags)).difference(own)
+    beside = pages.cards(snapshot, scratch, others)
+    pages.lists(
+        snapshot,
         scratch,
         site.Listing(listing.rows + beside.rows, {**listing.orthogonal_groups, **beside.orthogonal_groups}),
         every_lattice=False,
@@ -82,8 +86,10 @@ def _checked_cards(root: Path, scratch: Path, own: Sequence[str]) -> site.Listin
 def cards(shard: str, output: Path, *, root: Root = Path(), scratch: Path = Path("_shard")) -> None:
     """Write the pages of shard K/N to `output/tag` and what the lists read of them to `output/listing-K.json`, their links checked."""
     index, count = _shard(shard)
-    own = site.evenly(root, corpus.tags(root), count)[index - 1]
-    listing = _checked_cards(root, scratch, own)
+    with psycopg.connect() as connection:
+        snapshot = Snapshot(connection, root)
+        own = sorted(snapshot.tags)[index - 1::count]
+        listing = _checked_cards(snapshot, scratch, own)
     (output / "tag").mkdir(parents=True)
     (output / LISTING_FILE.format(index=index)).write_bytes(_LISTING.dump_json(listing))
     for tag in own:
@@ -92,7 +98,7 @@ def cards(shard: str, output: Path, *, root: Root = Path(), scratch: Path = Path
 
 REPRESENTATIVES = (
     "0036", "0099", "0125", "0128", "0178", "0220", "0269", "029J", "02AC", "05CW", "06MS", "3EUC", "4RF9", "5F55", "6JRR",
-)  # fmt: skip
+)
 """Cards that together hold every field that a card of the corpus holds, so their pages use every part of the page template."""
 
 
@@ -102,10 +108,11 @@ def check(*, changed: Path, root: Root = Path(), scratch: Path = Path("_check"))
 
     A page lists the morphisms into its lattice, so a changed card also brings the targets of its morphisms.
     """
-    tags = set(corpus.tags(root))
-    named = {Path(line).stem for line in changed.read_text().splitlines()}
-    targets = {tag for tag, sources in corpus.morphism_sources(root).items() if named.intersection(sources)}
-    _checked_cards(root, scratch, sorted(tags.intersection(named | targets | set(REPRESENTATIVES))))
+    with psycopg.connect() as connection:
+        snapshot = Snapshot(connection, root)
+        named = {Path(line).stem for line in changed.read_text().splitlines()}
+        targets = {tag for tag, sources in snapshot.sources.items() if named.intersection(sources)}
+        _checked_cards(snapshot, scratch, sorted(snapshot.tags.intersection(named | targets | set(REPRESENTATIVES))))
     print("publish: check the links of the other pages", flush=True)
     site.check_links(scratch, ("*.html", *(f"{path.name}/**/*.html" for path in sorted(scratch.iterdir()) if path.is_dir() and path.name not in ("tag", "graphs"))))
 
@@ -133,7 +140,8 @@ def assemble(target: Path, *, root: Root = Path()) -> None:
     every = corpus.tags(root)
     written = {path.stem for path in (target / "tag").glob("*.html")}
     assert sorted(str(row["tag"]) for row in rows) == list(every) and written == set(every), "the shards do not hold each lattice of the corpus once"
-    site.write_lists(root, target, site.Listing(rows, {tag: group for listing in listings for tag, group in listing.orthogonal_groups.items()}))
+    with psycopg.connect() as connection:
+        pages.lists(Snapshot(connection, root), target, site.Listing(rows, {tag: group for listing in listings for tag, group in listing.orthogonal_groups.items()}))
     print("publish: check the links of the other pages", flush=True)
     site.check_links(target, ("*.html", *(f"{path.name}/**/*.html" for path in sorted(target.iterdir()) if path.is_dir() and path.name != "tag")))
 

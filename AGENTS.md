@@ -74,13 +74,13 @@ rule therefore writes a family record, never one card for each member, and a mem
 when something particular to it is stored: a computed value, a name, a citation, a morphism or prose.
 
 Every reader of records goes through `latticedb.corpus` (`read_card`, `tags`, `holds`, `tensors`),
-which gives members and cards alike. A reader that lists `lattices/*.md` misses the members. The
+which gives members and cards alike. The
 blocks, bounds and tag runs of a family never change, because the tags of its members follow from
 them.
 
 ## Independent workflows
 
-Seeding reads a stored source and writes a permanent `lattices/<TAG>.md` card from its defining
+Seeding reads a stored source and writes a permanent PostgreSQL record from its defining
 data, source identity and citation. It uses the assigned tag. A row whose Gram tensor a card already
 states joins that card instead, because a Gram tensor determines its lattice and a lattice has one
 card. Seeding does not derive invariants or run verification.
@@ -95,8 +95,7 @@ card may enter the site.
 Certification is a separate CI phase. It asks the preamble to compute each uncertified value from
 the card's defining mathematical input. If an authored or seeded value disagrees, the preamble
 result replaces it. The
-resulting card value then receives a certificate hash, and `certificates/` records that hash
-with computation provenance. A value that a seeded source proves, such as the regularity of a form
+result, certificate hash and computation provenance commit together. A value that a seeded source proves, such as the regularity of a form
 in the Jagy–Kaplansky–Schiemann list, is certified when it is seeded: its certificate names the
 source's citation as provenance, and certification never computes it.
 
@@ -175,24 +174,11 @@ after a CI timeout.
 
 ## A certified computation never runs again
 
-The lattice card is the only store of a computed value. Its `certifications` map cites a SHA-256
-certificate hash that commits to the computation name, the Gram tensor and that stored result.
-`certificates/` stores the same hash with computation provenance, never a second copy of the
-result. A matching completed certificate is permanent: implementation/version changes do not make
-it stale. Changing the Gram tensor or result breaks the hash and requires a new computation.
-A timeout or unfinished computation has no certificate. A computation that ran for a whole
-certification job without finishing is logged in `exceeded.yaml` and held for manual triage,
-so later CI runs spend their budgets on other work until an explicit retry is justified.
+A PostgreSQL result row holds the value, its SHA-256 digest and provenance. The digest commits to the computation name, the defining tensor and the stored result. Matching certificates remain valid across implementation changes.
 
-Worker errors and memory failures enter `failures/` with their input, stderr,
-runtime and CI provenance. A worker the run itself ended — killed for memory or by a
-signal — is a cost, not an error: its computation is logged in `exceeded.yaml` with the
-memory it held and the floor it crossed, the card is left as it was, and the run
-continues. Open entries quarantine the matching computation and input
-for manual triage. An explicit retry records the repair or investigation, releases the
-computation and retains its evidence; a successful retry resolves it. Completed values
-and the triage ledger are persisted together. `README.md` owns the inspection and
-retry commands.
+The worker owns a session lock while its attempt is open. Store each completed field with its certificate and the resolution of that attempt in one transaction. Keep interruption costs, worker errors, diagnostic output and revision information for triage. An open failure quarantines its computation on that input. Record the reason for retrying it, retain previous attempts and resolve the entry on success. See README for inspection and retry commands.
+
+Use the local restore for experiments. The rack database is authoritative. Git owns handwritten prose in `notes/<TAG>.md` and family definitions. A runner may change only the records of its own work. See DATA001.
 
 The scheduled certification job runs in CI, never during seeding, authoring, enrichment or site
 rendering. A test computes on one small specimen, such as $A_2$ (record `0012`); the full

@@ -8,7 +8,7 @@ Load it into a Sage session started with ``~/research/src`` and ``src`` on ``PYT
     'E8'
     sage: lattice("0094").discriminant_module()
 
-``card`` returns the validated record of a tag, which a card ``lattices/<tag>.md`` or a family of
+``card`` returns the validated record of a tag, which PostgreSQL or a family of
 orthogonal sums states; ``lattice`` builds the
 preamble lattice of that record's Gram tensor.
 """
@@ -16,7 +16,8 @@ from pathlib import Path
 
 import latticedb
 from sage_extensions.categories.lattices import Lattices
-from latticedb import corpus
+import psycopg
+from latticedb.store import records
 from latticedb.model import Lattice
 
 ROOT = Path(latticedb.__file__).resolve().parents[2r]
@@ -24,9 +25,10 @@ ROOT = Path(latticedb.__file__).resolve().parents[2r]
 
 def card(tag: str) -> Lattice:
     r"""The validated record whose permanent identifier is ``tag``."""
-    record = Lattice.model_validate(corpus.read_card(corpus.card_path(ROOT, tag)).metadata)
-    assert record.tag == tag, f"lattices/{tag}.md states tag {record.tag}"
-    return record
+    with psycopg.connect() as connection:
+        connection.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+        fields, _ = records.read(connection, ROOT, tag)
+        return Lattice.model_validate(fields)
 
 
 def lattice(tag: str) -> Lattices.ParentMethods:

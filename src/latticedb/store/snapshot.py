@@ -58,22 +58,17 @@ class Snapshot:
 
     @cached_property
     def catalogues(self) -> corpus.Catalogues:
-        authored = corpus.catalogues(self.root)
-        groups = authored.arithmetic_groups
-        values = documents.group_values(
-            self.connection, sorted({entry.value.lattice for entry in groups})
-        )
-
-        def stated(
-            entry: corpus.CatalogueEntry[ArithmeticGroup],
-        ) -> corpus.CatalogueEntry[ArithmeticGroup]:
-            fields = entry.value.model_dump(mode="json", exclude_none=True)
-            fields.setdefault("data", {}).update(values.get(entry.value.slug, {}))
-            return replace(entry, value=ArithmeticGroup.model_validate(fields))
-
-        return replace(
-            authored, arithmetic_groups=tuple(stated(entry) for entry in groups)
-        )
+        authored = [
+            (path, corpus.read_card(path))
+            for path in sorted((self.root / "arithmetic-groups").glob("*.md"))
+        ]
+        values = documents.group_values(self.connection, sorted({doc["lattice"] for _, doc in authored}))
+        groups = []
+        for path, doc in authored:
+            fields = corpus.front_matter(doc)
+            fields.setdefault("data", {}).update(values.get(fields["slug"], {}))
+            groups.append(corpus.CatalogueEntry(ArithmeticGroup.model_validate(fields), doc.content, path))
+        return corpus.catalogues(self.root, tuple(groups))
 
     def generated(self, tag: str) -> tuple[dict[str, Yaml], str]:
         for family in self.sums:
@@ -114,10 +109,9 @@ class Snapshot:
         return tuple(result)
 
     def load(self, tags: Iterable[str]) -> corpus.Corpus:
-        loaded = corpus.assemble(
-            self.root, self.entries(tags), self.catalogues.families, self.retired, []
+        return corpus.assemble(
+            self.root, self.entries(tags), self.catalogues.families, self.retired, [], self.catalogues.arithmetic_groups
         )
-        return replace(loaded, arithmetic_groups=self.catalogues.arithmetic_groups)
 
     def closure(self, tags: Iterable[str]) -> set[str]:
         from latticedb.checks import CATALOGUE_DIRECTORIES, referenced_tags

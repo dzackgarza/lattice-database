@@ -1,17 +1,15 @@
 name: pages
 'on':
-  # The whole site is 302,506 pages. A push checks the pages that it can break in site-check.yml;
-  # this run publishes all of them each night (3:41 AM in Taipei), after a certification, or by hand.
   schedule:
-    - cron: 41 19 * * *
+  - cron: 41 19 * * *
   workflow_dispatch: null
   workflow_run:
     workflows:
-      - certify
+    - certify
     types:
-      - completed
+    - completed
     branches:
-      - main
+    - main
 permissions:
   contents: read
   pages: write
@@ -21,97 +19,120 @@ concurrency:
   cancel-in-progress: false
 env:
   PYTHONPATH: ${{ github.workspace }}/src:${{ github.workspace }}/sage-extensions/src
-# One process rendered the 302,506 pages in about 40 minutes and one lychee read them in 9. Every page
-# now belongs to one shard, which renders it and checks its links (src/latticedb/publish.py). Only the
-# pages of the weighted graphs ask Sage anything, so only their job pulls the Sage image.
 jobs:
+  snapshot:
+    uses: ./.github/workflows/snapshot.yml
+    secrets:
+      LATTICE_HOST: ${{ secrets.LATTICE_HOST }}
+      LATTICE_HOST_KEY: ${{ secrets.LATTICE_HOST_KEY }}
+      LATTICE_SSH_KEY: ${{ secrets.LATTICE_SSH_KEY }}
+      LATTICE_READER_PASSWORD: ${{ secrets.LATTICE_READER_PASSWORD }}
   cards:
     name: cards (${{ matrix.shard }}/12)
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      # The scheduled site leaves the other runners of the account to the push checks.
       max-parallel: 4
       matrix:
-        shard: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+        shard:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        - 9
+        - 10
+        - 11
+        - 12
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: ./.github/actions/site-tools
-      - name: Render the pages of this shard and check their links
-        run: site-python -m latticedb.publish cards ${{ matrix.shard }}/12 "$RUNNER_TEMP/part" --scratch "$RUNNER_TEMP/shard"
-      # One archive, because the artifact service takes 25,000 files far slower than one.
-      - run: tar --create --file "$RUNNER_TEMP/cards.tar" --use-compress-program 'zstd -3 -T0' --directory "$RUNNER_TEMP/part" .
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: site-cards-${{ matrix.shard }}
-          path: ${{ runner.temp }}/cards.tar
-          compression-level: 0
-          retention-days: 1
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    - uses: ./.github/actions/database
+    - uses: ./.github/actions/site-tools
+    - name: Render the pages of this shard and check their links
+      run: site-python -m latticedb.publish cards ${{ matrix.shard }}/12 "$RUNNER_TEMP/part" --scratch "$RUNNER_TEMP/shard"
+    - run: tar --create --file "$RUNNER_TEMP/cards.tar" --use-compress-program 'zstd -3 -T0' --directory "$RUNNER_TEMP/part" .
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: site-cards-${{ matrix.shard }}
+        path: ${{ runner.temp }}/cards.tar
+        compression-level: 0
+        retention-days: 1
+    needs:
+    - snapshot
   graphs:
     runs-on: ubuntu-latest
     steps:
-      # The checkout and the pull of the image each take minutes, so they run side by side; the
-      # `docker run` of the provisioning action joins the pull.
-      - name: Start the pull of the Sage image
-        run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop-ci > "$RUNNER_TEMP/pull.log" 2>&1 &
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: ./.github/actions/site-tools
-      # The pages depend on the catalogues, on this package and on the preamble in the image. The
-      # image takes most of the time of this job, so a site with the same inputs reuses its pages.
-      - name: Name the inputs of these pages
-        id: inputs
-        run: |
-          echo "image=$(docker buildx imagetools inspect ghcr.io/dzackgarza/sage:develop-ci --format '{{.Manifest.Digest}}')" >> "$GITHUB_OUTPUT"
-          echo "total=$(site-python -m latticedb.publish count)" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
-        id: cache
-        with:
-          path: graphs-site
-          key: graph-pages-${{ hashFiles('src/latticedb/**', 'families.yaml', 'graphs/*', 'geometric-*/*', 'geometric-bibliography.bib', 'arithmetic-groups/*', 'lie-groups/*', 'lattice-families/*') }}-${{ steps.inputs.outputs.total }}-${{ steps.inputs.outputs.image }}
-      - name: Provision the shared Sage environment
-        if: steps.cache.outputs.cache-hit != 'true'
-        uses: ./.github/actions/sage
-      - name: Render the pages of the weighted graphs
-        if: steps.cache.outputs.cache-hit != 'true'
-        run: |
-          docker exec -i \
-            --env "PYTHONPATH=$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
-            sage-env /sage/.venv/bin/python -m latticedb.publish graphs graphs-site
-      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
-        if: steps.cache.outputs.cache-hit != 'true'
-        with:
-          path: graphs-site
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-      - run: tar --create --file "$RUNNER_TEMP/graphs.tar" --directory graphs-site .
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: site-graphs
-          path: ${{ runner.temp }}/graphs.tar
-          retention-days: 1
-      - name: Stop the Sage environment
-        if: always() && steps.cache.outputs.cache-hit != 'true'
-        run: docker rm --force sage-env
+    - name: Start the pull of the Sage image
+      run: nohup docker pull --quiet ghcr.io/dzackgarza/sage:develop-ci > "$RUNNER_TEMP/pull.log" 2>&1 &
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    - uses: ./.github/actions/database
+    - uses: ./.github/actions/site-tools
+    - name: Name the inputs of these pages
+      id: inputs
+      run: |
+        echo "image=$(docker buildx imagetools inspect ghcr.io/dzackgarza/sage:develop-ci --format '{{.Manifest.Digest}}')" >> "$GITHUB_OUTPUT"
+        echo "total=$(site-python -m latticedb.publish count)" >> "$GITHUB_OUTPUT"
+    - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830
+      id: cache
+      with:
+        path: graphs-site
+        key: graph-pages-${{ hashFiles('src/latticedb/**', 'families.yaml', 'graphs/*', 'geometric-*/*', 'geometric-bibliography.bib', 'arithmetic-groups/*',
+          'lie-groups/*', 'lattice-families/*') }}-${{ steps.inputs.outputs.total }}-${{ steps.inputs.outputs.image }}
+    - name: Provision the shared Sage environment
+      if: steps.cache.outputs.cache-hit != 'true'
+      uses: ./.github/actions/sage
+      with:
+        network: host
+    - name: Render the pages of the weighted graphs
+      if: steps.cache.outputs.cache-hit != 'true'
+      run: |
+        docker exec -i \
+          --env "PYTHONPATH=$GITHUB_WORKSPACE/research/src:$GITHUB_WORKSPACE/src:/repos/sage-extensions/src" \
+          -e PGHOST -e PGPORT -e PGUSER -e PGDATABASE sage-env /sage/.venv/bin/python -m latticedb.publish graphs graphs-site
+    - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830
+      if: steps.cache.outputs.cache-hit != 'true'
+      with:
+        path: graphs-site
+        key: ${{ steps.cache.outputs.cache-primary-key }}
+    - run: tar --create --file "$RUNNER_TEMP/graphs.tar" --directory graphs-site .
+    - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+      with:
+        name: site-graphs
+        path: ${{ runner.temp }}/graphs.tar
+        retention-days: 1
+    - name: Stop the Sage environment
+      if: always() && steps.cache.outputs.cache-hit != 'true'
+      run: docker rm --force sage-env
+    needs:
+    - snapshot
   build:
-    needs: [cards, graphs]
+    needs:
+    - cards
+    - graphs
+    - snapshot
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: ./.github/actions/site-tools
-      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
-        with:
-          pattern: site-*
-          path: ${{ runner.temp }}/parts
-      - name: Put the parts together and write the pages that list lattices
-        run: |
-          mkdir _site
-          for part in "$RUNNER_TEMP"/parts/*/*.tar; do
-            tar --extract --auto-compress --file "$part" --directory _site
-          done
-          site-python -m latticedb.publish assemble _site
-      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
-      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
-        with:
-          path: _site
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    - uses: ./.github/actions/database
+    - uses: ./.github/actions/site-tools
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        pattern: site-*
+        path: ${{ runner.temp }}/parts
+    - name: Put the parts together and write the pages that list lattices
+      run: |
+        mkdir _site
+        for part in "$RUNNER_TEMP"/parts/*/*.tar; do
+          tar --extract --auto-compress --file "$part" --directory _site
+        done
+        site-python -m latticedb.publish assemble _site
+    - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+    - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa
+      with:
+        path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -119,5 +140,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+    - id: deployment
+      uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e

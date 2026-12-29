@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+socket="$HOME/.local/share/latticedb/socket"
+if [[ -z ${PGSERVICE:-}${PGHOST:-}${PGDATABASE:-}${PGPORT:-}${PGUSER:-} && -S "$socket/.s.PGSQL.5447" ]]; then
+    export PGHOST="$socket" PGUSER="$(id -un)" PGDATABASE=latticedb PGPORT=5447
+fi
+python="${SAGE_PYTHON_BIN:-sage-docker-python}"
+if ! command -v "$python" >/dev/null; then
+    python="$(just -f ~/ai-review-ci/justfiles/sage.just -d . _sage-python)"
+fi
+export PYTHONPATH="src:$HOME/.local/share/latticedb/python:$HOME/research/src:/repos/sage-extensions/src"
+exec "$python" -c '
+import os, sys, runpy
+keys = ("PGHOST", "PGPORT", "PGUSER", "PGDATABASE", "PGSERVICE", "PGSERVICEFILE", "PGPASSFILE")
+os.environ.update({key: value for key, value in zip(keys, sys.argv[1:]) if value})
+del sys.argv[1:1 + len(keys)]
+runpy.run_module("latticedb", run_name="__main__")
+' "${PGHOST:-}" "${PGPORT:-}" "${PGUSER:-}" "${PGDATABASE:-}" "${PGSERVICE:-}" "${PGSERVICEFILE:-}" "${PGPASSFILE:-}" "$@"

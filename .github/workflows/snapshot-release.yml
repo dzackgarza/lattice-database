@@ -1,0 +1,34 @@
+name: Publish database archive
+'on':
+  schedule:
+  - cron: 20 2 * * *
+  workflow_dispatch: null
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    uses: ./.github/workflows/snapshot.yml
+    secrets:
+      LATTICE_HOST: ${{ secrets.LATTICE_HOST }}
+      LATTICE_HOST_KEY: ${{ secrets.LATTICE_HOST_KEY }}
+      LATTICE_SSH_KEY: ${{ secrets.LATTICE_SSH_KEY }}
+      LATTICE_READER_PASSWORD: ${{ secrets.LATTICE_READER_PASSWORD }}
+  publish:
+    needs: snapshot
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+      with:
+        name: database
+    - name: Publish the compressed archive
+      env:
+        GH_TOKEN: ${{ github.token }}
+        GH_REPO: ${{ github.repository }}
+      run: |
+        if gh release view database >/dev/null 2>&1; then
+          gh release upload database latticedb.dump --clobber
+        else
+          gh release create database latticedb.dump --title "Lattice database" --notes "PostgreSQL 18 archive. See README for restoration." --latest=false
+        fi

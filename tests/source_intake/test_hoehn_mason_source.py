@@ -4,9 +4,9 @@ These tests exercise one representative importer path. They are provenance
 checks, not mathematical certification of lattice records.
 """
 
+import examples
 from pathlib import Path
 
-import frontmatter
 
 from latticedb import hoehn_mason
 from latticedb.model import Lattice, Morphism
@@ -15,7 +15,7 @@ REPOSITORY = Path(__file__).resolve().parent.parent.parent
 
 
 def _lattice(tag: str) -> Lattice:
-    return Lattice.model_validate(frontmatter.load(str(REPOSITORY / "lattices" / f"{tag}.md")).metadata)
+    return Lattice.model_validate(examples.source(tag).metadata)
 
 
 def _morphisms(source: str, target: str) -> tuple[Morphism, ...]:

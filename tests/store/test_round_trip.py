@@ -10,7 +10,8 @@ import psycopg
 import pytest
 from psycopg import Connection
 from psycopg.conninfo import make_conninfo
-from selected_corpus import CHOSEN, MEMBER, REPOSITORY, sessions
+import reference_export
+from selected_corpus import CHOSEN, MEMBER, sessions
 
 from latticedb import certificates, corpus
 from latticedb.store import documents, files
@@ -45,8 +46,8 @@ def test_every_chosen_record_is_the_same_after_an_import_and_an_export(
     store.commit()
     files.write_notes(tmp_path, notes)
     exported = tmp_path / "export"
-    files.export(sessions(store), tmp_path / files.NOTES, exported)
-    assert files.differences(selection, exported) == []
+    reference_export.export(sessions(store), tmp_path / files.NOTES, exported)
+    assert reference_export.differences(selection, exported) == []
     tags = cards(selection)
     assert cards(exported) == tags
     assert {"0012", "0016"} <= notes.keys()
@@ -65,24 +66,24 @@ def test_each_kind_of_difference_is_named(
     files.write_notes(tmp_path, files.load(store, selection))
     store.commit()
     exported = tmp_path / "export"
-    files.export(sessions(store), tmp_path / files.NOTES, exported)
+    reference_export.export(sessions(store), tmp_path / files.NOTES, exported)
     group = certificates.group("0012")
     path = corpus.card_path(exported, "0011")
     assert "morphisms:" not in path.read_text()
     path.write_text(path.read_text().replace("---\n", "---\nmorphisms: []\n", 1))
-    assert files._statement(selection, "0011") == files._statement(exported, "0011")
+    assert reference_export._statement(selection, "0011") == reference_export._statement(exported, "0011")
     changes = {
         "lattices/0012.md": ("\nrank: 2\n", "\nrank: 3\n"),
         f"certificates/{group}.yaml": ("0012 derive:", "0012 derived:"),
         "exceeded.yaml": ("seconds: ", "seconds: 1"),
-        "retired-tags.yaml": ("6JRX:", "6JRZ:"),
+        "retired-tags.yaml": ("6JRX:", "ZZZZ:"),
     }
     for file, (old, new) in changes.items():
         text = (exported / file).read_text()
         assert old in text
         (exported / file).write_text(text.replace(old, new, 1))
     corpus.card_path(exported, "0110").unlink()
-    assert files.differences(selection, exported) == [
+    assert reference_export.differences(selection, exported) == [
         f"certificates/{group}.yaml: 0012 derive",
         f"certificates/{group}.yaml: 0012 derived",
         "exceeded.yaml",
@@ -129,11 +130,7 @@ def test_the_values_of_an_arithmetic_subgroup_are_results_of_its_lattice(
         ),
         (
             "lattices/ZZZZ.md",
-            lambda _: (
-                (corpus.card_path(REPOSITORY, "0110"))
-                .read_text()
-                .replace("tag: '0110'", "tag: ZZZZ")
-            ),
+            lambda text: text.replace("tag: '0110'", "tag: ZZZZ"),
             "state the same ordered Gram tensor",
         ),
         (
@@ -158,6 +155,8 @@ def test_a_contradiction_is_refused_by_name_and_nothing_is_stored(
     root = tmp_path / "changed"
     copytree(selection, root)
     path = root / file
+    if file == "lattices/ZZZZ.md":
+        path.write_text(corpus.card_path(selection, "0110").read_text())
     before = path.read_text() if path.exists() else ""
     path.write_text(change(before))
     assert path.read_text() != before

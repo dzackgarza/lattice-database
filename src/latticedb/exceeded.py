@@ -28,12 +28,10 @@ longer applies. After a repair or an investigation that justifies retrying, use
 ``retry-computation`` to record the decision and release the matching input.
 """
 
-from pathlib import Path
 
-import yaml
-from pydantic import Field, TypeAdapter
+from pydantic import Field
 
-from latticedb import certificates, storage
+from latticedb import certificates
 from latticedb.model import Lattice, Record
 
 EXCEEDED_FILE = "exceeded.yaml"
@@ -65,18 +63,6 @@ class Interruption(Record):
 
 
 Interruptions = dict[str, Interruption]
-
-
-def load(root: Path) -> Interruptions:
-    path = root / EXCEEDED_FILE
-    if not path.exists():
-        return {}
-    return TypeAdapter(Interruptions).validate_python(yaml.load(path.read_text(), Loader=yaml.CSafeLoader) or {})
-
-
-def save(root: Path, log: Interruptions) -> None:
-    data = {name: entry.model_dump(exclude_defaults=True) for name, entry in sorted(log.items())}
-    storage.write_text(root / EXCEEDED_FILE, yaml.dump(data, Dumper=yaml.CSafeDumper, sort_keys=False, allow_unicode=True))
 
 
 def input_hash(name: str, lattice: Lattice) -> str:

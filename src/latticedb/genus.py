@@ -20,9 +20,12 @@ import sys
 import time
 from collections import deque
 from collections.abc import Callable, Generator, Iterable
-from contextlib import ExitStack, closing, suppress
+from contextlib import ExitStack, suppress
 from fractions import Fraction
 from pathlib import Path
+
+import psycopg
+from latticedb.store import documents, records as stored_records
 from tempfile import TemporaryFile
 from typing import BinaryIO, NotRequired, TypedDict
 
@@ -35,7 +38,6 @@ from latticedb import (
     exceeded,
     failures,
     records,
-    storage,
 )
 from latticedb.catalogues import ArithmeticGroup
 from latticedb.certificates import Certificate, Certificates
@@ -213,6 +215,7 @@ class Request(TypedDict):
     record: NotRequired[dict[str, Yaml]]
     arithmetic_groups: NotRequired[list[dict[str, Yaml]]]
     """The arithmetic-group cards whose fields this request computes, each by `slug` and `standard_name`."""
+    priority: NotRequired[int]
     resumed: NotRequired[bool]
     """A computation of these fields was cut short by an earlier job."""
 
@@ -584,7 +587,8 @@ def requests(
     def by_size(request: Request) -> tuple[int, Fraction]:
         return sizes[request["tag"]]
 
-    return resumed + sorted(chosen, key=by_size) + resumed_searches + sorted(searches, key=by_size) + sorted(lost, key=by_size)
+    queues = (resumed, sorted(chosen, key=by_size), resumed_searches, sorted(searches, key=by_size), sorted(lost, key=by_size))
+    return [{**request, "priority": level} for level, queue in enumerate(queues) for request in queue]
 
 
 MEMORY_RESERVE = 0.1
@@ -679,6 +683,8 @@ def computed(
                 print(text, file=sys.stderr, end="", flush=True)
             return text
 
+        finished = {}
+
         def assign(process: subprocess.Popen[bytes], request: Request) -> None:
             """Hand `request` to `process`.
 
@@ -690,6 +696,7 @@ def computed(
             assert process.stdin is not None
             holding[process] = request
             started[process] = set()
+            finished[process] = set()
             try:
                 process.stdin.write((json.dumps(request) + "\n").encode())
                 process.stdin.flush()
@@ -750,9 +757,10 @@ def computed(
                         process.wait()
                         del pending[process]
                         request = holding.pop(process, None)
-                        begun = started.pop(process, set())
+                        completed_fields = finished.pop(process, set())
+                        begun = started.pop(process, set()) - completed_fields
                         if request is not None:
-                            unstarted = [field for field in request["fields"] if field not in begun]
+                            unstarted = [field for field in request["fields"] if field not in begun and field not in completed_fields]
                             if begun and unstarted and "derive" not in request["fields"]:
                                 queue.appendleft({**request, "fields": unstarted})
                             signal_number = -process.returncode if process.returncode is not None and process.returncode < 0 else None
@@ -782,6 +790,10 @@ def computed(
                         if "done" not in values:
                             if "started" in values:
                                 started[process] |= set(values["started"])
+                            else:
+                                finished[process].update(values)
+                                if "derived" in values:
+                                    finished[process].add("derive")
                             yield values
                             continue
                         stderr(process)
@@ -1040,19 +1052,6 @@ def with_group_values(
     return lattice, {**group, "data": written}, stored
 
 
-def store_arithmetic_group(root: Path, tag: str, slug: str, values: dict[str, Yaml]) -> list[tuple[str, Yaml]]:
-    """Write the computed fields of the arithmetic-group card `slug` of the lattice `tag`, and return each with the value its certificate commits to."""
-    lattice_path, group_path = corpus.card_path(root, tag), root / "arithmetic-groups" / f"{slug}.md"
-    document, group = corpus.read_card(lattice_path), corpus.read_card(group_path)
-    metadata, written, stored = with_group_values(tag, corpus.front_matter(document), corpus.front_matter(group), values)
-    if stored:
-        text = card_serialization.catalogue_text(written, group.content)
-        if text != group_path.read_text():
-            storage.write_text(group_path, text)
-        corpus.write_card(lattice_path, metadata, document.content)
-    return stored
-
-
 def by_group(values: dict[str, Yaml]) -> dict[str, dict[str, Yaml]]:
     """The computed fields of the arithmetic-group cards among `values`, by the slug of their card."""
     held: dict[str, dict[str, Yaml]] = {}
@@ -1087,194 +1086,6 @@ def _matrix_order(matrix: object) -> tuple[int, ...]:
     return tuple(int(entry) for row in matrix for entry in row)
 
 
-def certify(
-    root: Path,
-    loaded: corpus.Corpus,
-    held: Certificates,
-    tags: tuple[str, ...],
-    deadline: float,
-    workers: int = 1,
-    shard: tuple[int, int] = (0, 1),
-    searches: bool | None = None,
-    fields: tuple[str, ...] = (),
-) -> None:
-    """Compute every uncertified value on `workers` processes, replace its card scope, and certify the result.
-
-    `searches` takes one phase of the queue: `False` the terminating fields alone, `True` the
-    semi-decision searches alone. A search can hold a worker for a whole job, so a dispatched run
-    that only wants the fields does not wait for one, and the searches are a job of their own.
-    `fields` narrows the queue to the named computations, a field (`primitive_orbits`) taking the
-    rows of that field with it: a card whose other fields are expensive can be asked for the one
-    value a run is about, without a ledger entry standing in for the reason. A row's plane count
-    is the one value a row does not carry by naming the row, because it costs the owner's plane
-    walk rather than its line walk: a run asks for it as `primitive_orbits[Otilde].planes`.
-    `deadline` is the time, in seconds since the epoch, at which the job's timeout
-    ends this run. A computation in progress is logged in `exceeded.yaml` until it
-    finishes, checkpointing the seconds actually spent in this run. A worker that
-    fails on a card ends no other card's computations; the run raises after the
-    queue is done, so the failure is reported with every completed value stored.
-    A worker the run ends rather than the card — killed because the machine ran out
-    of memory, or by a signal — costs only its own card: its computation is logged
-    in `exceeded.yaml` with what the run observed of the kill, and the card is left
-    as it was, so the run reports the cost and still exits 0 (#46).
-    """
-    by_tag = {entry.lattice.tag: entry for entry in loaded.entries}
-    selected = [entry for entry in loaded.entries if (not tags or entry.lattice.tag in tags) and in_shard(entry.lattice.tag, shard)]
-    log = exceeded.load(root)
-    failed = failures.recover(root, {entry.lattice.tag: entry.lattice for entry in selected}, log)
-    reconciled = completed(selected, held, failed)
-    for computation in reconciled:
-        failed[computation] = failed[computation].model_copy(update={"disposition": "resolved"})
-        log.pop(computation, None)
-    if reconciled:
-        failures.save(root, failed)
-        exceeded.save(root, log)
-    running: dict[str, float] = {}
-    worker_failures: list[str] = []
-    unsaved: set[str] = set()
-
-    def checkpoint(final: bool = False) -> None:
-        if unsaved:
-            certificates.save(root, held, unsaved)
-            unsaved.clear()
-        if running:
-            for computation, started_at in running.items():
-                log[computation] = exceeded.Interruption(hash=log[computation].hash, seconds=int(time.monotonic() - started_at), lost=not final)
-                if final and log[computation].seconds >= exceeded.WINDOW_SECONDS:
-                    tag = computation.split(" ", 1)[0]
-                    failed[computation] = failures.record(root, computation, by_tag[tag].lattice, "certification budget exhausted", "", log[computation].seconds)
-            exceeded.save(root, log)
-
-    try:
-        chosen = narrowed(requests(loaded, held, log, tags, shard, failed=failed, wanted=fields), fields)
-        with closing(computed(in_phase(chosen, searches), deadline, workers)) as stream:
-            for values in stream:
-                if "checkpoint" in values:
-                    checkpoint()
-                    continue
-                if "deadline" in values:
-                    print("Certification time budget exhausted", flush=True)
-                    break
-                if "failed" in values:
-                    tag = str(values["tag"])
-                    lattice = by_tag[tag].lattice
-                    begun = TypeAdapter(list[str]).validate_python(values["begun"])
-                    killed = values.get("killed")
-                    kill = killed if isinstance(killed, dict) else None
-                    active = [computation for field in begun if (computation := name(tag, field, lattice.definiteness)) in running]
-                    for computation in active or [f"{tag} worker"]:
-                        started_at = running.pop(computation, None)
-                        elapsed = time.monotonic() - started_at if started_at is not None else 0.0
-                        failed[computation] = failures.record(root, computation, lattice, str(values["failed"]), str(values.get("stderr", "")), elapsed)
-                        if kill is None:
-                            log.pop(computation, None)
-                            continue
-                        peak, limit = kill.get("peak"), kill.get("limit")
-                        log[computation] = exceeded.Interruption(
-                            hash=exceeded.input_hash(computation, lattice),
-                            seconds=int(elapsed),
-                            lost=True,
-                            killed_by=str(kill["by"]),
-                            peak_bytes=peak if isinstance(peak, int) else None,
-                            limit_bytes=limit if isinstance(limit, int) else None,
-                        )
-                    exceeded.save(root, log)
-                    if kill is None:
-                        worker_failures.append(f"{tag} ({values['failed']})")
-                    continue
-                entry = by_tag[str(values["tag"])]
-                worker_name = f"{entry.lattice.tag} worker"
-                if "started" not in values and worker_name in failed and failed[worker_name].disposition == "retry":
-                    failures.resolve(root, worker_name, entry.lattice)
-                    failed[worker_name] = failures.load(root)[worker_name]
-                match values:
-                    case {"started": list() as started}:
-                        for field in started:
-                            computation = name(entry.lattice.tag, str(field), entry.lattice.definiteness)
-                            log[computation] = exceeded.Interruption(
-                                hash=exceeded.input_hash(computation, entry.lattice),
-                                seconds=0,
-                                lost=True,
-                            )
-                            running[computation] = time.monotonic()
-                        exceeded.save(root, log)
-                        continue
-                    case {"derived": dict() as derived}:
-                        stored_lattice = Lattice.model_validate(derived)
-                        computation = name(stored_lattice.tag, "derive")
-                        certificate_hash = certificates.certification_hash(computation, stored_lattice, records.derived_projection(derived))
-                        derived["certifications"] = {**stored_lattice.certifications, "derive": certificate_hash}
-                        corpus.write_card(entry.path, keep_other_computations(front_matter(entry), derived), entry.prose)
-                        held[computation] = Certificate(hash=certificate_hash, by=str(values["by"]))
-                        if computation in failed:
-                            failures.resolve(root, computation, stored_lattice)
-                        unsaved.add(stored_lattice.tag)
-                        log.pop(computation, None)
-                        running.pop(computation, None)
-                        exceeded.save(root, log)
-                        print(stored_lattice.tag, "derive", flush=True)
-                        continue
-                arithmetic_fields = [field for field in values if isinstance(field, str) and field.startswith(ARITHMETIC_PREFIX)]
-                row_fields = [field for field in values if isinstance(field, str) and orbit_row_of(field) is not None]
-                for field in (*BLOCKS, *row_fields, *arithmetic_fields):
-                    if field in values:
-                        log.pop(name(entry.lattice.tag, field, entry.lattice.definiteness), None)
-                        running.pop(name(entry.lattice.tag, field, entry.lattice.definiteness), None)
-                exceeded.save(root, log)
-                store(entry.path, values)
-                committed = {
-                    f"{ARITHMETIC_PREFIX}{slug}.{short}": value
-                    for slug, group_values in by_group(values).items()
-                    for short, value in store_arithmetic_group(root, entry.lattice.tag, slug, group_values)
-                }
-                stored = front_matter(entry)
-                digests = certified(stored, values, committed)
-                stored_lattice = Lattice.model_validate(stored)
-                held.update({f"{stored_lattice.tag} {field}": Certificate(hash=digest, by=str(values["by"])) for field, digest in digests.items()})
-                finished = [*(f"{stored_lattice.tag} {field}" for field in digests), *(name(stored_lattice.tag, row, stored_lattice.definiteness) for row in row_fields)]
-                for computation in finished:
-                    if computation in failed:
-                        failures.resolve(root, computation, stored_lattice)
-                if stored_lattice.certifications or digests:
-                    stored["certifications"] = {**stored_lattice.certifications, **digests}
-                corpus.write_card(entry.path, stored, corpus.read_card(entry.path).content)
-                unsaved.add(entry.lattice.tag)
-                print(
-                    entry.lattice.tag,
-                    {field: values[field] for field in (*BLOCKS, *row_fields, *arithmetic_fields) if field in values},
-                    flush=True,
-                )
-    finally:
-        checkpoint(final=True)
-    if worker_failures:
-        raise ChildProcessError(f"{SAGE_MODULE} failed on " + ", ".join(worker_failures))
-
-
-def cite(path: Path, field: str, value: Yaml, reference: dict[str, str], held: Certificates) -> None:
-    """Store `value` of `field` on the card at `path` and certify it by the source that proves it.
-
-    The certificate's provenance is the citation, so certification never
-    recomputes the value. A different value already on the card contradicts
-    the source and stops the run.
-    """
-    document = corpus.read_card(path)
-    metadata = corpus.front_matter(document)
-    block_name, model = stored_in(field, metadata.get("definiteness"))
-    block = TypeAdapter(dict[str, Yaml]).validate_python(metadata.get(block_name) or {}, strict=True)
-    assert block.get(field) in (None, value), f"{path}: {block_name}.{field} is {block.get(field)}, the source proves {value}"
-    block[field] = value
-    metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
-    references = TypeAdapter(list[Yaml]).validate_python(metadata.get("references") or [], strict=True)
-    if reference not in references:
-        metadata["references"] = [*references, {key: value for key, value in reference.items()}]
-    lattice = Lattice.model_validate(metadata)
-    computation = name(lattice.tag, field, lattice.definiteness)
-    certificate_hash = certificates.certification_hash(computation, lattice, certified_value(field, value, lattice))
-    metadata["certifications"] = {**lattice.certifications, f"{block_name}.{field}": certificate_hash}
-    held[computation] = Certificate(hash=certificate_hash, by=reference["citation"])
-    corpus.write_card(path, metadata, document.content)
-
-
 def cite_orbit_row(
     path: Path,
     group: str,
@@ -1290,27 +1101,29 @@ def cite_orbit_row(
     every row that carries one, this row's first; certification therefore never recomputes a
     cited row, and a different value already on the card contradicts the source.
     """
-    document = corpus.read_card(path)
-    metadata = corpus.front_matter(document)
-    block_name, model = stored_in("primitive_orbits", metadata.get("definiteness"))
-    block = TypeAdapter(dict[str, Yaml]).validate_python(metadata.get(block_name) or {}, strict=True)
-    rows = block.get("primitive_orbits")
-    series_of_group = dict(TypeAdapter(dict[str, Yaml]).validate_python(rows or {}, strict=True))
-    assert series_of_group.get(group) in (None, series), (
-        f"{path}: {block_name}.primitive_orbits.{group} is {series_of_group.get(group)}, the source proves {series}"
-    )
-    series_of_group[group] = series
-    block["primitive_orbits"] = {key: series_of_group[key] for key in sorted(series_of_group)}
-    metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
-    references = TypeAdapter(list[Yaml]).validate_python(metadata.get("references") or [], strict=True)
-    if reference not in references:
-        metadata["references"] = [*references, {key: value for key, value in reference.items()}]
-    lattice = Lattice.model_validate(metadata)
-    computation = name(lattice.tag, "primitive_orbits", lattice.definiteness)
-    certificate_hash = certificates.certification_hash(computation, lattice, certified_value("primitive_orbits", block["primitive_orbits"], lattice))
-    metadata["certifications"] = {**lattice.certifications, f"{block_name}.primitive_orbits": certificate_hash}
-    held[computation] = Certificate(hash=certificate_hash, by=_orbit_provenance(block["primitive_orbits"], reference))
-    corpus.write_card(path, metadata, document.content)
+    with psycopg.connect() as connection:
+        before = stored_records.locked(connection, path.parent.parent, path.stem)
+        metadata = dict(before)
+        block_name, model = stored_in("primitive_orbits", metadata.get("definiteness"))
+        block = TypeAdapter(dict[str, Yaml]).validate_python(metadata.get(block_name) or {}, strict=True)
+        rows = block.get("primitive_orbits")
+        series_of_group = dict(TypeAdapter(dict[str, Yaml]).validate_python(rows or {}, strict=True))
+        assert series_of_group.get(group) in (None, series), (
+            f"{path}: {block_name}.primitive_orbits.{group} is {series_of_group.get(group)}, the source proves {series}"
+        )
+        series_of_group[group] = series
+        block["primitive_orbits"] = {key: series_of_group[key] for key in sorted(series_of_group)}
+        metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
+        references = TypeAdapter(list[Yaml]).validate_python(metadata.get("references") or [], strict=True)
+        if reference not in references:
+            metadata["references"] = [*references, {key: value for key, value in reference.items()}]
+        lattice = Lattice.model_validate(metadata)
+        computation = name(lattice.tag, "primitive_orbits", lattice.definiteness)
+        certificate_hash = certificates.certification_hash(computation, lattice, certified_value("primitive_orbits", block["primitive_orbits"], lattice))
+        metadata["certifications"] = {**lattice.certifications, f"{block_name}.primitive_orbits": certificate_hash}
+        evidence = Certificate(hash=certificate_hash, by=_orbit_provenance(block["primitive_orbits"], reference))
+        documents.change(connection, before, metadata, {f"{block_name}.primitive_orbits": certificate_hash}, evidence.by)
+    held[computation] = evidence
 
 
 STATED_IN_A_CHAMBER_ROW = ("cusp", "statement", "printed_page", "figure")
@@ -1388,29 +1201,31 @@ def _write_cusp_chambers(
     held: Certificates,
 ) -> None:
     """Store the rows of one subgroup on the loaded block and write the field's one certificate."""
-    document = corpus.read_card(path)
-    metadata = corpus.front_matter(document)
-    block_name, model = stored_in("cusp_chambers", metadata.get("definiteness"))
-    block = TypeAdapter(dict[str, Yaml]).validate_python(metadata.get(block_name) or {}, strict=True)
-    chambers = block.get("cusp_chambers")
-    rows_of_group = dict(TypeAdapter(dict[str, Yaml]).validate_python(chambers or {}, strict=True))
-    stored = TypeAdapter(list[Yaml]).validate_python(rows_of_group.get(group) or [], strict=True)
-    for row in stored:
-        problem = _chamber_read_further(dict(TypeAdapter(dict[str, Yaml]).validate_python(row, strict=True)), rows)
-        assert problem is None, f"{path}: {block_name}.cusp_chambers.{group}: {problem}"
-    rows_of_group[group] = rows
-    block["cusp_chambers"] = {key: rows_of_group[key] for key in sorted(rows_of_group)}
-    metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
-    if reference is not None:
-        references = TypeAdapter(list[Yaml]).validate_python(metadata.get("references") or [], strict=True)
-        if reference not in references:
-            metadata["references"] = [*references, {key: value for key, value in reference.items()}]
-    lattice = Lattice.model_validate(metadata)
-    computation = name(lattice.tag, "cusp_chambers", lattice.definiteness)
-    certificate_hash = certificates.certification_hash(computation, lattice, certified_value("cusp_chambers", block["cusp_chambers"], lattice))
-    metadata["certifications"] = {**lattice.certifications, f"{block_name}.cusp_chambers": certificate_hash}
-    held[computation] = Certificate(hash=certificate_hash, by=by)
-    corpus.write_card(path, metadata, document.content)
+    with psycopg.connect() as connection:
+        before = stored_records.locked(connection, path.parent.parent, path.stem)
+        metadata = dict(before)
+        block_name, model = stored_in("cusp_chambers", metadata.get("definiteness"))
+        block = TypeAdapter(dict[str, Yaml]).validate_python(metadata.get(block_name) or {}, strict=True)
+        chambers = block.get("cusp_chambers")
+        rows_of_group = dict(TypeAdapter(dict[str, Yaml]).validate_python(chambers or {}, strict=True))
+        stored = TypeAdapter(list[Yaml]).validate_python(rows_of_group.get(group) or [], strict=True)
+        for row in stored:
+            problem = _chamber_read_further(dict(TypeAdapter(dict[str, Yaml]).validate_python(row, strict=True)), rows)
+            assert problem is None, f"{path}: {block_name}.cusp_chambers.{group}: {problem}"
+        rows_of_group[group] = rows
+        block["cusp_chambers"] = {key: rows_of_group[key] for key in sorted(rows_of_group)}
+        metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
+        if reference is not None:
+            references = TypeAdapter(list[Yaml]).validate_python(metadata.get("references") or [], strict=True)
+            if reference not in references:
+                metadata["references"] = [*references, {key: value for key, value in reference.items()}]
+        lattice = Lattice.model_validate(metadata)
+        computation = name(lattice.tag, "cusp_chambers", lattice.definiteness)
+        certificate_hash = certificates.certification_hash(computation, lattice, certified_value("cusp_chambers", block["cusp_chambers"], lattice))
+        metadata["certifications"] = {**lattice.certifications, f"{block_name}.cusp_chambers": certificate_hash}
+        evidence = Certificate(hash=certificate_hash, by=by)
+        documents.change(connection, before, metadata, {f"{block_name}.cusp_chambers": certificate_hash}, evidence.by)
+    held[computation] = evidence
 
 
 def store_cusp_root_orbits(
@@ -1431,32 +1246,34 @@ def store_cusp_root_orbits(
     A row already stored at one of these cusps is neither dropped nor changed: a second computation that states that
     cusp differently stops the writer, and one that states a further cusp adds that row and keeps the rest.
     """
-    document = corpus.read_card(path)
-    metadata = corpus.front_matter(document)
-    block_name, model = stored_in("cusp_root_orbits", metadata.get("definiteness"))
-    block = TypeAdapter(dict[str, Yaml]).validate_python(metadata.get(block_name) or {}, strict=True)
-    stated = block.get("cusp_root_orbits")
-    rows_of_group = dict(TypeAdapter(dict[str, Yaml]).validate_python(stated or {}, strict=True))
-    stored = TypeAdapter(list[Yaml]).validate_python(rows_of_group.get(group) or [], strict=True)
-    cusps: dict[tuple[int, ...], dict[str, Yaml]] = {}
-    for row in stored:
-        cusp = tuple(TypeAdapter(list[int]).validate_python(row.get("cusp") or [], strict=True))
-        cusps[cusp] = dict(TypeAdapter(dict[str, Yaml]).validate_python(row, strict=True))
-    for row in rows:
-        cusp = tuple(TypeAdapter(list[int]).validate_python(row.get("cusp") or [], strict=True))
-        if cusp in cusps:
-            assert cusps[cusp] == row, f"{path}: {block_name}.cusp_root_orbits.{group}: the row at the cusp {list(cusp)} is stated twice, differently"
-        else:
-            cusps[cusp] = row
-    rows_of_group[group] = [cusp for _, cusp in sorted(cusps.items())]
-    block["cusp_root_orbits"] = {key: rows_of_group[key] for key in sorted(rows_of_group)}
-    metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
-    lattice = Lattice.model_validate(metadata)
-    computation = name(lattice.tag, "cusp_root_orbits", lattice.definiteness)
-    certificate_hash = certificates.certification_hash(computation, lattice, certified_value("cusp_root_orbits", block["cusp_root_orbits"], lattice))
-    metadata["certifications"] = {**lattice.certifications, f"{block_name}.cusp_root_orbits": certificate_hash}
-    held[computation] = Certificate(hash=certificate_hash, by=by)
-    corpus.write_card(path, metadata, document.content)
+    with psycopg.connect() as connection:
+        before = stored_records.locked(connection, path.parent.parent, path.stem)
+        metadata = dict(before)
+        block_name, model = stored_in("cusp_root_orbits", metadata.get("definiteness"))
+        block = TypeAdapter(dict[str, Yaml]).validate_python(metadata.get(block_name) or {}, strict=True)
+        stated = block.get("cusp_root_orbits")
+        rows_of_group = dict(TypeAdapter(dict[str, Yaml]).validate_python(stated or {}, strict=True))
+        stored = TypeAdapter(list[Yaml]).validate_python(rows_of_group.get(group) or [], strict=True)
+        cusps: dict[tuple[int, ...], dict[str, Yaml]] = {}
+        for row in stored:
+            cusp = tuple(TypeAdapter(list[int]).validate_python(row.get("cusp") or [], strict=True))
+            cusps[cusp] = dict(TypeAdapter(dict[str, Yaml]).validate_python(row, strict=True))
+        for row in rows:
+            cusp = tuple(TypeAdapter(list[int]).validate_python(row.get("cusp") or [], strict=True))
+            if cusp in cusps:
+                assert cusps[cusp] == row, f"{path}: {block_name}.cusp_root_orbits.{group}: the row at the cusp {list(cusp)} is stated twice, differently"
+            else:
+                cusps[cusp] = row
+        rows_of_group[group] = [cusp for _, cusp in sorted(cusps.items())]
+        block["cusp_root_orbits"] = {key: rows_of_group[key] for key in sorted(rows_of_group)}
+        metadata[block_name] = {key: block[key] for key in model.model_fields if key in block}
+        lattice = Lattice.model_validate(metadata)
+        computation = name(lattice.tag, "cusp_root_orbits", lattice.definiteness)
+        certificate_hash = certificates.certification_hash(computation, lattice, certified_value("cusp_root_orbits", block["cusp_root_orbits"], lattice))
+        metadata["certifications"] = {**lattice.certifications, f"{block_name}.cusp_root_orbits": certificate_hash}
+        evidence = Certificate(hash=certificate_hash, by=by)
+        documents.change(connection, before, metadata, {f"{block_name}.cusp_root_orbits": certificate_hash}, evidence.by)
+    held[computation] = evidence
 
 
 def _orbit_provenance(series_of_group: dict[str, Yaml], reference: dict[str, str]) -> str:

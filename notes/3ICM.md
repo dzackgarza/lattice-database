@@ -1,0 +1,1 @@
+Row 24 of `sources/earnest_haensch/spinor_regular_ternaries.txt` gives the coefficients $(a, b, c, d, e, f) = (13, 13, 16, -8, 8, 10)$ of $Q = ax^2 + by^2 + cz^2 + dyz + ezx + fxy$; the Gram tensor is that of $b(x, x) = Q(x)$.

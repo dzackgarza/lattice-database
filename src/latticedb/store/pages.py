@@ -58,13 +58,13 @@ def cards(snapshot: Snapshot, target: Path, wanted: Iterable[str]) -> site.Listi
     return site.Listing(tuple(rows), groups)
 
 
-def lists(snapshot: Snapshot, target: Path, listing: site.Listing) -> None:
+def lists(snapshot: Snapshot, target: Path, listing: site.Listing, *, every_lattice: bool = True) -> None:
     """Publish all the lists, including redirects and the arithmetic-group catalogue."""
     site.render_lists(
         snapshot.root,
         target,
         listing,
-        True,
+        every_lattice,
         snapshot.catalogues,
         len(snapshot.tags),
         corpus.replacements(snapshot.retired),

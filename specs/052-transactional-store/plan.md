@@ -93,12 +93,11 @@ The schema tests use a separate server. The frozen migration selection in `tests
 
 ## Cutover
 
-1. The entry points of `latticedb/store` for certification, verification, the site and the lookup are complete and tested against an import of the current corpus. No command and no workflow uses them yet.
-2. Every workflow that writes to the repository is disabled. The last run ends. The corpus is imported, exported and compared.
-3. One commit, whose parent is the imported commit, deletes the files, `persist.sh`, the merge drivers and the YAML ledger code, changes the workflows and amends the governing documents.
-4. The workflows are enabled. One certification run, one verification and one site build are read to their end.
+The export of the import from `f8ab5a08a1` matched all 162,310 records, 2,921,938 certificate entries across 256 groups, failure and interruption ledgers, retired tags and ten arithmetic group values. An empty morphism list and an omitted list both denote zero morphisms. Git retains the 636 authored notes.
 
-A failure before step 3 leaves the files authoritative. After step 3 the commit before it and the export are the way back.
+The last six writers saved their checkpoints before the switch. The only change in the input through `75e06c4ad7` was seven interruptions. After applying those changes, all 4,338 interruption entries matched. A fresh restore of the production archive matched all eleven tables by SHA-256 of binary COPY in primary key order. The parent `75e06c4ad7` preserves the last file representation.
+
+Immediately before the switch the tree contained 163,734 files (1,739,496,503 bytes). The generated records, ledgers and index accounted for 162,825 files (1,714,942,783 bytes).
 
 ## History
 

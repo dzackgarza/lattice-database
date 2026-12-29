@@ -17,6 +17,7 @@ singleton under the certified generators is not. A row's `chamber_symmetries` is
 pp. 17-18), recomputed here from the card's Gram tensor.
 """
 
+import examples
 from fractions import Fraction
 from pathlib import Path
 
@@ -80,8 +81,6 @@ def problems(*rows: dict, key: str = "O") -> list[str]:
         lie_groups=(),
         arithmetic_groups=(),
     )
-    # The fixture corpus is card 029J alone, so the checks of the arithmetic-group cards it names report
-    # their absence; what this file is about is the field, and this keeps the rest out of the assertion.
     return [problem for problem in checks.catalogues.reference_problems(loaded) if "cusp_root_orbits" in problem]
 
 
@@ -239,7 +238,7 @@ def test_a_second_row_at_one_cusp_is_refused_when_it_changes_the_first() -> None
     stored = metadata["integral"]["cusp_root_orbits"]["gamma-en-2"][0]
     changed = {
         **stored,
-        "chamber_symmetries": {"order": 2, "generators": [list(range(10))[::-1]]},  # (4.3.6) has ten walls
+        "chamber_symmetries": {"order": 2, "generators": [list(range(10))[::-1]]},
     }
     path = ROOT / "lattices" / "029J.md"
     with pytest.raises(AssertionError, match="is stated twice, differently"):
@@ -255,7 +254,6 @@ def test_the_coble_group_card_states_the_index_its_computation_certifies() -> No
     Gram tensor: each line holds exactly two singular points with $B = 1$. It also checks that 6JRR cites the
     certificate its shard holds.
     """
-    from latticedb.catalogues import ArithmeticGroup
 
     root = ROOT
     metadata = corpus.front_matter(corpus.read_card(root / "lattices" / "6JRR.md"))
@@ -264,7 +262,7 @@ def test_the_coble_group_card_states_the_index_its_computation_certifies() -> No
     form = lambda x, y: sum(x[i] * half[i][j] * y[j] for i in range(10) for j in range(10))
     singular = [x for x in points if form(x, x) // 2 % 2 == 0]
     lines = sum(1 for x in singular for y in singular if form(x, y) % 2 == 1) // 2
-    card = ArithmeticGroup.model_validate(corpus.front_matter(corpus.read_card(root / "arithmetic-groups" / "gamma-co-2.md")))
+    card = examples.group(root, "gamma-co-2")
     assert card.lattice == "6JRR" and card.parent_group is None
     assert card.data.index_in_orthogonal_group == lines == 67456
     assert card.data.cardinality == "aleph0"
@@ -392,7 +390,7 @@ def test_each_stored_chamber_symmetry_group_is_the_diagram_symmetries_of_the_cha
         wall_gram = [[pairing(walls[i], walls[j]) for j in range(count)] for i in range(count)]
         symmetries: list[list[int]] = []
 
-        def extend(partial: list[int]) -> None:
+        def extend(partial: list[int], count=count, symmetries=symmetries, wall_gram=wall_gram) -> None:
             index = len(partial)
             if index == count:
                 symmetries.append(list(partial))
@@ -570,7 +568,7 @@ def test_card_6jrr_states_the_chamber_symmetries_of_each_gamma_co_2_cusp_face_wi
         assert [[QQ(x) for x in r] for r in stored[cusp].gram] == g
         symmetries = []
 
-        def extend(p):
+        def extend(p, w=w, symmetries=symmetries, g=g):
             i = len(p)
             if i == len(w):
                 symmetries.append(tuple(p))
