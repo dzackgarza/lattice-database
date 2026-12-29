@@ -146,9 +146,10 @@ def sum_families(root: Path) -> tuple[Sums, ...]:
 
 @lru_cache(maxsize=4)
 def _sum_families(root: Path, files: tuple[tuple[Path, int, int], ...]) -> tuple[Sums, ...]:
+    records = sum_records([path for path, _, _ in files])
     found: list[str] = []
     families: list[Sums] = []
-    for entry in _lattice_families([path for path, _, _ in files], found)[1]:
+    for entry in records:
         try:
             families.append(Sums(entry.value, _block_grams(root, entry.value.blocks)))
         except (FileNotFoundError, ValueError) as error:
@@ -156,6 +157,15 @@ def _sum_families(root: Path, files: tuple[tuple[Path, int, int], ...]) -> tuple
     if found:
         raise CorpusInvalid(tuple(found))
     return tuple(families)
+
+
+def sum_records(paths: Iterable[Path]) -> tuple[CatalogueEntry[SumFamily], ...]:
+    """The records of the families of orthogonal sums among the files `paths` of `lattice-families/`."""
+    found: list[str] = []
+    records = _lattice_families(paths, found)[1]
+    if found:
+        raise CorpusInvalid(tuple(found))
+    return records
 
 
 def _block_grams(root: Path, blocks: tuple[str, ...]) -> tuple[GramTensor, ...]:
