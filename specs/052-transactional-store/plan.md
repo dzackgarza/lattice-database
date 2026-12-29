@@ -99,6 +99,12 @@ The last six writers saved their checkpoints before the switch. The only change 
 
 Immediately before the switch the tree contained 163,734 files (1,739,496,503 bytes). The generated records, ledgers and index accounted for 162,825 files (1,714,942,783 bytes).
 
+At [the cutover](https://github.com/dzackgarza/lattice-database/commit/d880cbdd26b0fd2d6b18bc30be8aa9a384eadbef), `git ls-tree -rl HEAD` listed 1,539 files totaling 24,704,849 bytes. A fresh `git clone --depth 1` from GitHub occupied 29,634,560 bytes for the working files and 10,063,872 bytes for `.git`, measured with `du -sB1` as in [the family measurements](../053-recipe-families/plan.md#measurements). The combined size fell from 3,179,925,504 bytes before both migrations to 39,698,432 bytes. GitHub reported 1,815,881 KB for the repository with history.
+
+The [production connection check](https://github.com/dzackgarza/lattice-database/actions/runs/52534859002) passed with both roles. The rack resolved all 302,504 tags, returned `0002` for `[[2]]` and A2 for `0012`, and constructed the rank-eight positive definite lattice E8 from `0094` in Sage.
+
+The [first public archive](https://github.com/dzackgarza/lattice-database/actions/runs/52534868437) contained 239,198,872 bytes. Downloading the asset from the release and restoring it to an empty PostgreSQL 18 database reproduced the production hashes of all eleven tables. The [site check](https://github.com/dzackgarza/lattice-database/actions/runs/52534873410) passed. The pages of `0012`, `0029`, `0125`, `0289`, `028A` and `4COM` rendered from the production database matched the bytes of the [last publication from files](https://github.com/dzackgarza/lattice-database/actions/runs/52451509842).
+
 ## History
 
 `git filter-repo` on a mirror removes the generated paths from every commit. The saving is measured on the copy. GitHub keeps unreachable objects for a time and keeps those that pull requests refer to, so the plan names what its reported size does afterwards as a measurement and not as a promise. The commits that failure attempts name as database revisions change their hashes. A table from old to new hashes is therefore published with the rewrite, and the original history is kept as one bundle outside the repository. This step is in neither issue. It waits for the owner's explicit yes.

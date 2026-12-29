@@ -1,0 +1,465 @@
+{
+  "schema_version": "speckit.plan.v1",
+  "feature": "052-transactional-store",
+  "title": "Tasks for Keep records, certificates and attempts in one transactional database",
+  "issue": "dzackgarza/lattice-database#52",
+  "workflow": "owner-sdd",
+  "requirements": [
+    {
+      "id": "FR-008",
+      "statement": "Requirement FR-008 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-008"
+    },
+    {
+      "id": "FR-002",
+      "statement": "Requirement FR-002 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-002"
+    },
+    {
+      "id": "FR-005",
+      "statement": "Requirement FR-005 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-005"
+    },
+    {
+      "id": "FR-001",
+      "statement": "Requirement FR-001 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-001"
+    },
+    {
+      "id": "FR-003",
+      "statement": "Requirement FR-003 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-003"
+    },
+    {
+      "id": "FR-004",
+      "statement": "Requirement FR-004 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-004"
+    },
+    {
+      "id": "FR-006",
+      "statement": "Requirement FR-006 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-006"
+    },
+    {
+      "id": "FR-007",
+      "statement": "Requirement FR-007 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-007"
+    },
+    {
+      "id": "FR-012",
+      "statement": "Requirement FR-012 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-012"
+    },
+    {
+      "id": "FR-009",
+      "statement": "Requirement FR-009 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-009"
+    },
+    {
+      "id": "FR-010",
+      "statement": "Requirement FR-010 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-010"
+    },
+    {
+      "id": "FR-011",
+      "statement": "Requirement FR-011 (see spec.md)",
+      "acceptance": "Verified by tasks referencing FR-011"
+    }
+  ],
+  "milestones": [
+    {
+      "id": "v1.1",
+      "title": "a slice of the corpus round trips through PostgreSQL",
+      "deliverable": "A schema, an import and an export that keep every field of a real slice.",
+      "inspect": "Start PostgreSQL, import the cards that spec.md names, and compare their export.",
+      "acceptance_cmd": "`just test-file tests/store/test_round_trip.py`",
+      "budget_hours": 9
+    },
+    {
+      "id": "v1.2",
+      "title": "the whole corpus round trips and its size is known",
+      "deliverable": "An imported copy of the corpus that equals the files, with its size.",
+      "inspect": "Read the comparison report and the size table in plan.md.",
+      "acceptance_cmd": "`just test-file tests/store/test_round_trip.py`",
+      "budget_hours": 4
+    },
+    {
+      "id": "v1.3",
+      "title": "every workflow runs on the database",
+      "deliverable": "Certification, verification, triage, the command line, the Sage lookup and the site work against a PostgreSQL server.",
+      "inspect": "Certify `0012` against a local server, kill a second run, and list the lost attempt.",
+      "acceptance_cmd": "`just test-file tests/store/test_certify.py`",
+      "budget_hours": 8
+    },
+    {
+      "id": "v1.4",
+      "title": "the database is the only store",
+      "deliverable": "The repository on main has no generated state, and certification writes to the database.",
+      "inspect": "Clone main with depth 1 and compare its size with plan.md; read the last certification run.",
+      "acceptance_cmd": "`just test-file tests/store/test_certify.py`",
+      "budget_hours": 10
+    },
+    {
+      "id": "v1.5",
+      "title": "the published history is small",
+      "deliverable": "A rewritten history that is measured on a copy, and published after the owner's yes.",
+      "inspect": "Read the measured saving in plan.md.",
+      "acceptance_cmd": "`just check-history-copy`",
+      "budget_hours": 3
+    }
+  ],
+  "units": [
+    {
+      "id": "U01",
+      "milestone_id": "v1.1",
+      "paths": [
+        "specs/052-transactional-store/plan.md"
+      ],
+      "budget_hours": 1,
+      "agent_class": "standard",
+      "task_ids": [
+        "T001"
+      ]
+    },
+    {
+      "id": "U02",
+      "milestone_id": "v1.1",
+      "paths": [
+        "src/latticedb/corpus.py",
+        "src/latticedb/cli.py",
+        "src/latticedb/seed.py",
+        "src/latticedb/site.py",
+        "src/latticedb/publish.py",
+        "src/latticedb/templates/",
+        "tests/",
+        "lattices/",
+        "certificates/",
+        "retired-tags.yaml",
+        "gram-index.json"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T002"
+      ]
+    },
+    {
+      "id": "U03",
+      "milestone_id": "v1.1",
+      "paths": [
+        "src/latticedb/store/",
+        "tests/store/",
+        "pyproject.toml",
+        ".github/workflows/tests.yml"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T003",
+        "T004"
+      ]
+    },
+    {
+      "id": "U04",
+      "milestone_id": "v1.2",
+      "paths": [
+        "src/latticedb/store/",
+        "specs/052-transactional-store/plan.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T005",
+        "T006"
+      ]
+    },
+    {
+      "id": "U05",
+      "milestone_id": "v1.3",
+      "paths": [
+        "src/latticedb/genus.py",
+        "src/latticedb/certificates.py",
+        "src/latticedb/store/",
+        "src/latticedb/cli.py",
+        "tests/store/"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T007",
+        "T008"
+      ]
+    },
+    {
+      "id": "U06",
+      "milestone_id": "v1.3",
+      "paths": [
+        "src/latticedb/site.py",
+        "src/latticedb/publish.py",
+        "src/latticedb/checks/",
+        "lookup.sage",
+        "tests/store/"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T009"
+      ]
+    },
+    {
+      "id": "U07",
+      "milestone_id": "v1.4",
+      "paths": [
+        "deploy/postgresql/",
+        "README.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T010"
+      ]
+    },
+    {
+      "id": "U08",
+      "milestone_id": "v1.4",
+      "paths": [
+        "lattices/",
+        "notes/",
+        "certificates/",
+        "failures/",
+        "exceeded.yaml",
+        "retired-tags.yaml",
+        "arithmetic-groups/",
+        "gram-index.json",
+        ".gitattributes",
+        "justfile",
+        "lookup.sage",
+        ".github/",
+        "src/latticedb/",
+        "tests/",
+        "AGENTS.md",
+        "README.md",
+        "CONTRIBUTING.md",
+        "HANDOFF.md",
+        ".specify/memory/constitution.md",
+        "specs/052-transactional-store/plan.md"
+      ],
+      "budget_hours": 4,
+      "agent_class": "standard",
+      "task_ids": [
+        "T011"
+      ]
+    },
+    {
+      "id": "U09",
+      "milestone_id": "v1.4",
+      "paths": [
+        "specs/052-transactional-store/plan.md",
+        "src/latticedb/",
+        "tests/",
+        ".github/workflows/"
+      ],
+      "budget_hours": 2,
+      "agent_class": "standard",
+      "task_ids": [
+        "T012"
+      ]
+    },
+    {
+      "id": "U10",
+      "milestone_id": "v1.5",
+      "paths": [
+        "justfile",
+        "specs/052-transactional-store/plan.md"
+      ],
+      "budget_hours": 3,
+      "agent_class": "standard",
+      "task_ids": [
+        "T013",
+        "T014"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "description": "Measure the free disk, free memory and running services of the rack host, and write them into plan.md. Open one connection from a GitHub runner to the host by the way that plan.md names, after the owner's yes to the key on the host. If the host is too small or a runner cannot reach it, name the other machine of the owner that can hold the database.",
+      "prerequisites": [],
+      "requirements": [
+        "FR-008"
+      ],
+      "acceptance": "plan.md states the measured capacity and whether the host holds a database of the size of the present files with its backups, and a runner reached the host.",
+      "expected_evidence": "Free disk, memory and operating system of the host, and one connection from a runner"
+    },
+    {
+      "id": "T002",
+      "description": "With the certification workflows disabled, correct `deduplicate` so that it moves each value that the kept card lacks with its certificate, citation and provenance, treats an empty list as absent, and keeps the retired names as aliases. Give the site a page at the address of each retired tag whose entry names the card that states the same tensor, with a link to that card, so that no published address is lost. Join `6JRX` to `0289` and `6JRY` to `028A` with it. Restore the 127 certificates that twelve cards cite and the ledger lacks from the commits that held them; where no commit holds one, remove the citation so that the value is certified again.",
+      "prerequisites": [],
+      "requirements": [
+        "FR-002",
+        "FR-005"
+      ],
+      "acceptance": "For each pair the report lists values, digests, provenance, citations, morphisms, names and prose before and after, and nothing is lost. No two records state the same ordered tensor, every citation of a card names a ledger entry whose digest matches its value, both retired tags resolve to the kept ones, `tag/6JRX.html` and `tag/6JRY.html` exist and link to them, and verification reports no contradiction for these cards.",
+      "expected_evidence": "Focused test output, a report for each pair, and one verification run"
+    },
+    {
+      "id": "T003",
+      "description": "Write the schema with its constraints and the start of a real PostgreSQL server for tests, in GitHub Actions and in an agent container.",
+      "prerequisites": [],
+      "requirements": [
+        "FR-001",
+        "FR-002",
+        "FR-003"
+      ],
+      "acceptance": "The server refuses a second record with the same ordered tensor, a second digest for one certificate name, and a value of a tag that has no record.",
+      "expected_evidence": "Focused test output"
+    },
+    {
+      "id": "T004",
+      "description": "Write the import of cards, certificates, failure attempts, exceeded entries, computed values of arithmetic groups and retired tags, which reads the raw YAML and refuses duplicate keys, duplicate tensors, a certificate name in two files and citations without a matching certificate, and the export back to the same documents.",
+      "prerequisites": [
+        "T003",
+        "T002",
+        {
+          "issue": "dzackgarza/lattice-database#53",
+          "task": "T009"
+        }
+      ],
+      "requirements": [
+        "FR-004",
+        "FR-006"
+      ],
+      "acceptance": "The cards of spec.md with their certificates and attempts are equal after a round trip. They include a relation and a morphism whose target is a member without a card. Hand-written prose goes to `notes/`. A file with a duplicate key is refused by name and nothing is stored. An interrupted import that runs again gives the same database.",
+      "expected_evidence": "Focused test output"
+    },
+    {
+      "id": "T005",
+      "description": "Import all records, certificates, attempts and exceeded entries of the current main, export them and compare every field and digest.",
+      "prerequisites": [
+        "T004"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-005"
+      ],
+      "acceptance": "The comparison reports no difference, and each stored value still gives the digest of its certificate.",
+      "expected_evidence": "Comparison report"
+    },
+    {
+      "id": "T006",
+      "description": "Measure the database, its indexes, the compressed export and the time to read one tag and one tensor, and add them to plan.md.",
+      "prerequisites": [
+        "T005"
+      ],
+      "requirements": [
+        "FR-007"
+      ],
+      "acceptance": "plan.md states the sizes beside those of the files that they replace.",
+      "expected_evidence": "Size table"
+    },
+    {
+      "id": "T007",
+      "description": "Store a value, its certificate and the resolution of its attempt in one transaction; claim attempts with session locks; refuse a completion whose attempt is no longer open; charge a killed worker's time; keep quarantine, retry and exceeded computations.",
+      "prerequisites": [
+        "T004"
+      ],
+      "requirements": [
+        "FR-005"
+      ],
+      "acceptance": "Two processes store different fields of `0012` at once and both are kept. A process killed before its commit leaves no value, and its attempt is reported as lost while a live one is not. A worker whose session the server ended cannot store its result after another worker took over. A certified value is not computed again.",
+      "expected_evidence": "Focused test output"
+    },
+    {
+      "id": "T008",
+      "description": "Select work by shard in SQL, so that an empty shard selects nothing, and move `certification-failures`, `retry-computation`, reads by tag and tensor, authoring with the allocation of tags, `deduplicate`, seeding and the generators to entry points on the store.",
+      "prerequisites": [
+        "T007"
+      ],
+      "requirements": [
+        "FR-005",
+        "FR-012"
+      ],
+      "acceptance": "Shard `2/4` of the tags `0012`, `0016`, `0026` certifies nothing and exits with success, and shard `0/1` selects all three without loading an unrelated record. Two concurrent allocations give two tags, and the allocation of a retired tag or of the tensor of a family member is refused. `deduplicate` on a record without a tensor that turns out to have a stored one joins the two in one transaction and leaves unrelated evidence unchanged. Each command gives the output and exit code that it gives on the files.",
+      "expected_evidence": "Focused test output"
+    },
+    {
+      "id": "T009",
+      "description": "Add the entry points that read verification, the site and the Sage lookup from the database, and add the export of one readable card and the `pg_dump` snapshot with its restore into a local server and the workflow that publishes it.",
+      "prerequisites": [
+        "T007"
+      ],
+      "requirements": [
+        "FR-005",
+        "FR-007"
+      ],
+      "acceptance": "The pages and `lattices.json` of the imported corpus equal those built from the files, and verification reports the same problems.",
+      "expected_evidence": "Pages compared"
+    },
+    {
+      "id": "T010",
+      "description": "After the owner's yes to an installation on the host, install PostgreSQL there with loopback access, the roles of plan.md, the restricted SSH key for the runners, scheduled backups and one restore test.",
+      "prerequisites": [
+        "T001",
+        "T006"
+      ],
+      "requirements": [
+        "FR-008"
+      ],
+      "acceptance": "A runner reads and writes through the tunnel with its role, cannot change the schema, and a restored backup equals the database.",
+      "expected_evidence": "Configuration, one backup and one restore"
+    },
+    {
+      "id": "T011",
+      "description": "Disable every workflow that writes to main, import the last main, compare it, and land one commit that deletes the files, `persist.sh`, the merge drivers and the YAML ledger code, changes the callers and the workflows and amends the governing documents.",
+      "prerequisites": [
+        "T008",
+        "T009",
+        "T010"
+      ],
+      "requirements": [
+        "FR-001",
+        "FR-009",
+        "FR-010"
+      ],
+      "acceptance": "The parent of the commit is the imported one, the export of the database equals its files, and main holds no generated state and no code that writes it.",
+      "expected_evidence": "Final comparison and the cutover commit"
+    },
+    {
+      "id": "T012",
+      "description": "Enable the schedules, read one run of each workflow to its end, correct what they show, and add the sizes after the cutover to plan.md.",
+      "prerequisites": [
+        "T011"
+      ],
+      "requirements": [
+        "FR-005",
+        "FR-007"
+      ],
+      "acceptance": "All runs pass, the certification run adds no commit, the site equals its last state from files apart from new results, and plan.md states each size before and after.",
+      "expected_evidence": "Runs of certification, verification, tests and site on main"
+    },
+    {
+      "id": "T013",
+      "description": "Remove the generated paths from every commit of a mirror with `git filter-repo`, compare the tree of its last commit with main by a private recipe `check-history-copy` that also runs `git fsck --full`, and write the size before and after into plan.md. Keep the original history as a bundle and prepare the table from old to new commit hashes.",
+      "prerequisites": [
+        "T012"
+      ],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "The tree of the last commit is equal to that of main, the copy passes `git fsck --full`, and plan.md states the saving.",
+      "expected_evidence": "Measured copy, hash table and bundle"
+    },
+    {
+      "id": "T014",
+      "description": "After the owner's explicit yes, publish the rewritten history with the hash table and measure a new clone.",
+      "prerequisites": [
+        "T013"
+      ],
+      "requirements": [
+        "FR-011"
+      ],
+      "acceptance": "A new clone has the measured size, and every database revision that a failure attempt names resolves through the table.",
+      "expected_evidence": "The owner's yes and the size that GitHub reports"
+    }
+  ]
+}
