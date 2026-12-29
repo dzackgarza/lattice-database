@@ -226,6 +226,11 @@ class Sums:
 
     def member(self, copies: Mapping[str, int]) -> Member:
         """The member with these multiplicities of the blocks."""
+        for tag, number in copies.items():
+            if number < 0:
+                raise ValueError(f"{self.record.slug}: negative multiplicity {number} for block {tag}")
+        if sum(copies.values()) > self.rule.maximum_length:
+            raise ValueError(f"{self.record.slug}: {dict(copies)} is outside the bounds of the family")
         member = tuple(sorted(position for tag, number in copies.items() for position in [self.position(tag)] * number))
         if member not in self.rule:
             raise ValueError(f"{self.record.slug}: {dict(copies)} is outside the bounds of the family")

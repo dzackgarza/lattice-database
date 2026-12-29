@@ -29,7 +29,7 @@ A person or a workflow asks for a tag, a Gram tensor or a page of a lattice whos
 **Acceptance Scenarios**:
 
 1. **Given** the 302,506 cards of the baseline, **When** the family replaces the recipe-only sum cards, **Then** every tag of the baseline resolves, and its Gram tensor, name, LaTeX, rank, prose, stored values, certificates, morphisms, references and authored links are equal to those of the baseline.
-2. **Given** card `4COM`, the sum of `0001`, `0002`, `0002`, `0002`, `3IFH`, **When** its record is read without a file, **Then** it states that recipe, the block-diagonal Gram tensor in that order, and links to its four distinct summands; the page of `0002` links back to `4COM`.
+2. **Given** card `4COM`, the sum of `0001`, `0002`, `0002`, `0002`, `3IFH`, **When** its record is read without a file, **Then** it states that recipe, the block-diagonal Gram tensor in that order, and links to its three distinct summands. The page of `0002` links back to `4COM`.
 3. **Given** a sum card that holds a computed value, a citation or an authored link, **When** the family is introduced, **Then** that card stays a card and loses only the generated links that the family gives.
 4. **Given** the family of 32 blocks of ranks `1 + (i mod 4)`, exactly 8 blocks and rank at most 16, **When** members are counted and addressed, **Then** the count is 9,888,366, ordinal 4,944,182 is `[1, 16, 17, 18, 24, 29, 29, 29]`, and no other member is constructed. A window of members from any ordinal, and the number and a window of the members that contain a given block, are read without the others, and a member with a repeated block appears once. #53 gives this member the ordinal 4,944,183 in descending lexicographic order. The family uses the ascending order of the generator, which is the reverse, so the ordinal is `9,888,366 - 1 - 4,944,183`.
 
@@ -70,11 +70,13 @@ A tensor is stored either as a typed construction or as an explicit matrix with 
 
 **Acceptance Scenarios**:
 
-1. **Given** the family `d >= 1 -> Sum(U, U, Scale(-1, E8), Scale(-1, E8), Line(-2d))`, **When** `d = 3` is resolved, **Then** the ordered tensor of rank 19 is exact, and no card is written.
+1. **Given** the family `d >= 1 -> Sum(U, U, Scale(-1, E8), Scale(-1, E8), Line(-2d))`, **When** `d = 3` is resolved, **Then** the ordered tensor of rank 21 and signature (2, 19) is exact, and no card is written.
 2. **Given** the families `Root(A, r)` for `r >= 1`, `I(p, q)` for `p, q >= 0` with `p + q >= 1`, and `II(p, q)` for `p, q > 0` with `p - q` divisible by 8, **When** a window of bounded rank is listed, **Then** exactly the admissible parameters are given, and a member whose tensor has a card gives that card's tag.
 3. **Given** the three OG6 families, **When** they are stated as constructions, **Then** their members for the first ten parameter values equal those of the present templates.
 
 ### Edge Cases
+
+- A block multiplicity is a nonnegative integer. Zero copies of a known block have the same effect as omitting the block. Both the API and the command line reject negative counts before expanding any blocks.
 
 - A sum whose tensor was already a card before the generator ran keeps that card's tag; its run has length 1.
 - Two recipes with the same ordered tensor resolve to one tag. The family assigns no second tag.

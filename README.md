@@ -400,7 +400,7 @@ A member is a nondecreasing sequence of positions in `blocks`. The members are i
 `corpus.read_card` gives the record of a member without a card in the form of a card: the Gram tensor is the orthogonal sum, and the relations to its summands and the inclusion of each summand come from the same rule. Search, verification, certification and the site read members and cards alike.
 A command that stores a value of a member, such as `certify`, writes the card `lattices/<TAG>.md` with the generated record and the new value. The family still gives its tag. A card that Git tracks and the worktree lacks is an error, never a generated record.
 
-`latticedb member standard-sums 0002=3 0012=1` prints the member with three copies of `0002` and one of `0012`: its blocks, its Gram tensor and its permanent tag. Without blocks the command lists members, from `--from`, at most `--count` of them, and with `--containing TAG` only those that contain a block.
+`latticedb member standard-sums 0002=3 0012=1` prints the member with three copies of `0002` and one of `0012`: its blocks, its Gram tensor and its permanent tag. A block count must be nonnegative. Zero copies of a known block have the same effect as omitting it. Without blocks the command lists members, from `--from`, at most `--count` of them, and with `--containing TAG` only those that contain a block.
 
 `latticedb member k3-polarized d=3` prints the member of a family with parameters. `latticedb member root-a --from 2 --count 3` lists its members, those with the least sum of parameters first, and `--maximum-rank` bounds them by the rank; a family without a last member needs one of the two bounds.
 `latticedb member "Sum((II(1, 1), 2), Scale(-1, Root(E, 8)), Line(-6))"` prints the lattice of any construction, with its exact encoding.
@@ -566,10 +566,11 @@ A worker killed by any other signal is recorded the same way, with the signal th
 it; a container out-of-memory kill arrives as signal 9. Neither ends the run.
 The nightly workflow runs `--shard i/16` on sixteen runners; a card belongs to the shard given by a SHA-256 hash of its tag, so the shards partition the corpus.
 Every half hour and at the end of its job, each shard pushes what it has certified since its last push onto `main` (`.github/scripts/persist.sh`), so a runner that dies loses at most half an hour.
-The commit is made on the `main` it is pushed onto and pushed as a fast-forward, so the shard's change is never rebased onto a base that has moved; only the paths its run wrote are carried, so a worktree that lags `main` never reverts another shard's card.
+The shard takes a snapshot of its files in a separate Git index. It compares this tree with its own snapshot at the last successful push, starting from the checkout tree for the first push.
+It merges that change into the current `main` and pushes a fast-forward. The merged tree may contain another runner's certificates that the shard has never read. Using it as the base for the next comparison would turn those missing local entries into deletions.
 A path `main` also changed is merged by the driver `.gitattributes` names for it, one path at a time, and a path the drivers cannot merge — or a push `main` does not take — is reported as that shard's failure and named, with the run continuing.
 `.gitattributes` merges the files of `certificates/`, `exceeded.yaml` and `failures/`
-key by key with `latticedb merge-keyed-map`, since shards own disjoint tags.
+key by key with `latticedb merge-keyed-map`. The fields and searches workflows can both update the same bucket.
 It merges a card key by key too, with `python -m latticedb.card_merge` (`latticedb/card_merge.py`):
 the fields run and the searches run reach the same card and each rewrites it from the copy it checked
 out, so a certification block is a map two runs add entries to, and a whole-file resolution would
