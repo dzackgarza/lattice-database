@@ -63,7 +63,7 @@ Measured on commit `89582335` (2026-12-24); the method is in [the plan of 053](.
 
 - **FR-001**: PostgreSQL MUST be the only store of records, certificates, failure attempts and exceeded entries. There is no period with two authoritative stores, no fallback to files, and no abstraction over several engines.
 - **FR-002**: The ordered Gram tensor MUST be unique among records that state one. The key is the SHA-256 digest of the canonical text that `corpus.gram_key` gives today, not of the storage encoding, so a change of the encoding cannot change identity.
-- **FR-003**: A certificate digest MUST be stored once, as 32 bytes. The digests that a card repeats today are read from the certificate rows. No digest is computed again.
+- **FR-003**: A certificate digest MUST be stored once, as 32 bytes. It is a part of the row of the value that it certifies, so no citation is stored. No digest is computed again.
 - **FR-004**: Tensors, matrices of values and rectangular morphism matrices MUST be stored in the encoding of 053, FR-010.
 - **FR-005**: The commands `certify`, `verify`, `certification-failures`, `retry-computation`, `deduplicate`, the certification of source citations, the release of a quarantine, the selected reads by tag and by tensor, and their exit codes MUST keep their meaning.
 - **FR-006**: The import MUST be repeatable and MUST detect duplicate YAML keys in the raw text.
@@ -71,7 +71,7 @@ Measured on commit `89582335` (2026-12-24); the method is in [the plan of 053](.
 - **FR-007**: The site, a readable card for one tag, and a complete compressed snapshot MUST be exports of the database.
 - **FR-008**: Backups MUST exist before the files leave the repository, and one restore MUST have been carried out and compared.
 - **FR-009**: The constitution (L4, L6), AGENTS.md, README.md, CONTRIBUTING.md and HANDOFF.md MUST be amended in the change that cuts over. The constitution's version rises by a major number.
-- **FR-013**: Prose that a person wrote MUST stay in Git, as `notes/<TAG>.md`, and the database MUST NOT hold a copy. #53 asks for this, and Git then keeps its edit history. Sentences that a generator writes are generated again.
+- **FR-013**: Prose that a person wrote MUST stay in Git, as `notes/<TAG>.md`, and the database MUST NOT hold a copy. #53 asks for this, and Git then keeps its edit history. Sentences that a generator writes on the source of a tensor are data of the record and move to the database.
 - **FR-010**: `persist.sh`, the merge drivers, `gram-index.json`, `exceeded.yaml`, `retired-tags.yaml` and the YAML ledger code MUST be deleted at the cutover.
 - **FR-011**: The rewrite of history is in neither issue. It is an option beyond them, listed because the measurements show that history is the largest part of a full clone. Published history MUST NOT be rewritten without the owner's explicit yes. The rewrite is prepared, tested on a copy and measured before that question is put.
 

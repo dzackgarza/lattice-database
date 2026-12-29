@@ -1,0 +1,11 @@
+[Unit]
+Description=Expose the local lattice database in the owner's Sage container
+
+[Service]
+UMask=0077
+ExecStartPre=/usr/bin/install -d -m 0700 %h/.local/share/latticedb/socket
+ExecStart=/usr/bin/socat UNIX-LISTEN:%h/.local/share/latticedb/socket/.s.PGSQL.5447,fork,mode=0600,unlink-early UNIX-CONNECT:/run/postgresql/.s.PGSQL.5447
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

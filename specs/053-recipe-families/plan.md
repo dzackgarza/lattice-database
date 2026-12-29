@@ -4,13 +4,13 @@
 
 ## Order of #53 and #52
 
-| Step | Issue | Result | Tracked bytes and checkout | Full clone | Site | T008 |
-| --- | --- | --- | --- | --- | --- |
-| 0 | #52, T002 | Contradictory and duplicate records are repaired with their evidence | Unchanged | Unchanged | The pages of `6JRX` and `6JRY` become pages that name the kept record and link to it | T008 |
-| 1 | #53 | One family record replaces 140,252 cards and 1,177,904 generated links | Smaller | Unchanged | Same pages | T008 |
-| 2 | #53 | One exact encoding of constructions and matrices | Unchanged | Unchanged | Unchanged | T008 |
-| 3 | #52 | PostgreSQL holds records, certificates and attempts; Git holds code and sources | Smaller: about 1.89 GB of generated data leaves the tree | Stops growing with each certification push | Same pages, built from the database | T008 |
-| 4 | #52 | Published history without the generated data | Unchanged | Smaller | Unchanged | T008 |
+| Step | Issue | Result | Tracked bytes and checkout | Full clone | Site |
+| --- | --- | --- | --- | --- |
+| 0 | #52, T002 | Contradictory and duplicate records are repaired with their evidence | Unchanged | Unchanged | The pages of `6JRX` and `6JRY` become pages that name the kept record and link to it |
+| 1 | #53 | One family record replaces 140,229 cards and 1,177,904 generated links | Smaller | Unchanged | Same pages |
+| 2 | #53 | One exact encoding of constructions and matrices | Unchanged | Unchanged | Unchanged |
+| 3 | #52 | PostgreSQL holds records, certificates and attempts; Git holds code and sources | Smaller: about 1.89 GB of generated data leaves the tree | Stops growing with each certification push | Same pages, built from the database |
+| 4 | #52 | Published history without the generated data | Unchanged | Smaller | Unchanged |
 
 Step 0 comes first, because a move of records that contradict their certificates cannot be verified. #53 comes before the new store for three reasons. It needs no server. It removes data that must not be imported: #52 says that a move of inflated records into another store does not replace #53. Its family record is source material that stays in Git after #52. Step 2 comes before step 3 because the database stores that encoding.
 
@@ -18,7 +18,7 @@ Step 4 rewrites published history. That cannot be undone for existing clones, so
 
 ## Measurements
 
-Every size is measured at a named commit with these commands, before and after a step.
+The checkout columns compare the initial tree and the migration. The last four rows use the published build at `0c5b280115` on 2026-12-29 for the second measurement.
 
 | Quantity | Command | `89582335`, 2026-12-24 | `afb566f0`, after the migration |
 | --- | --- | --- | --- |
@@ -30,12 +30,16 @@ Every size is measured at a named commit with these commands, before and after a
 | `sources/` | | 17,880,346 bytes | 17,880,346 bytes |
 | Fresh checkout without `.git` | `du -s --block-size=1 --exclude=.git` | 2,691,944,448 bytes | 2,014,695,424 bytes |
 | `.git` of a clone with depth 1 | `du -s --block-size=1 .git` | 487,981,056 bytes | 437,465,088 bytes |
-| Repository with history, as GitHub reports it | `gh api repos/dzackgarza/lattice-database --jq .size` | 1,448,507 KB | T008 |
-| Published site artifact, compressed (built from `fffa5476`) | `gh api repos/dzackgarza/lattice-database/actions/artifacts?name=github-pages` | 210,975,938 bytes | T008 |
-| Published site, uncompressed, without the pages of the weighted graphs | `site.write_cards` for four shards of `site.evenly`, then `site.write_lists`; the bytes of all files, summed | 3,628,637,061 bytes, 302,772 files, of which 302,506 are pages of lattices | T008 |
-| `lattices.json` | the same build | 219,372,562 bytes | T008 |
+| Repository with history, as GitHub reports it | `gh api repos/dzackgarza/lattice-database --jq .size` | 1,448,507 KB | 1,814,134 KB |
+| Published site artifact, compressed | `gh api repos/dzackgarza/lattice-database/actions/artifacts?name=github-pages` | 210,975,938 bytes at `fffa5476` | 211,279,422 bytes at `0c5b280115` |
+| Published site, uncompressed, without the pages of the weighted graphs | `site.write_cards` for four shards of `site.evenly`, then `site.write_lists`; the bytes of all files, summed | 3,628,637,061 bytes, 302,772 files, of which 302,506 are pages of lattices | 3,631,389,436 bytes, 303,221 files, including 302,504 lattice pages and 451 retired addresses |
+| `lattices.json` | the same build | 219,372,562 bytes | 219,375,577 bytes |
 
 The uncompressed site was built from the baseline with the Python packages and the pandoc release that `.github/actions/site-tools` pins. The pages of the weighted graphs need Sage, do not depend on the storage of the lattices, and are left out of both measurements.
+
+[Pages run 52451509842](https://github.com/dzackgarza/lattice-database/actions/runs/52451509842) took 887 seconds from the first build job starting to assembly finishing, and 999 seconds including queueing and deployment. Sum regular file sizes in `artifact.tar` from the `github-pages` artifact, excluding `graphs/` and `graphs.html` to match the baseline. Including them gives 3,631,409,152 bytes in 303,227 files. The published pages for `0002` and `4COM` link to each other. The pages for `6JRX` and `6JRY` link to `0289` and `028A` respectively.
+
+On rack in the Sage container at `0c5b280115`, the first call in the process to `corpus.read_card` for `4COM` took 3.386 seconds. Loading `corpus.tensors` took 5.113 seconds. Its `tags` lookup of that ordered tensor took 0.000485 seconds and returned only `4COM`. These are single wall-clock observations with `time.perf_counter`. At `603797da1c`, the tracked tree held 1,739,191,449 bytes in 163,703 files, including 1,093,221,204 bytes in 162,310 cards. The history still contains the earlier files.
 
 Every explicit matrix of the records that the migration leaves was written in three forms, each decoded from the encoding and compared with the record. Bytes are those of the matrix alone, without its key.
 
@@ -98,7 +102,7 @@ The site and any other reader of links ask the family for the summands of a memb
 
 A one-time program, run from a commit and deleted in the next one, reads each sum card and removes it when its document equals the generated one after the generated links are taken out. A card of which a computation has an attempt in `failures/` or `exceeded.yaml` stays too, because its triage is about that card. On every other card it removes only the entries that the family gives. The comparison program reads the baseline commit through `git cat-file` and the new tree through `corpus`, and compares each field of each record. It runs first on the members of rank at most 2, then of rank at most 4, then on everything.
 
-Certification runs of up to sixteen shards push to main every half hour from checkouts that still hold the removed cards. `persist.sh` leaves out a card that main retired but pushes its certificate, so a run that stores a value on a removed card and crosses the migration would lose the value. Such a run has to compute a field of a card that the migration removes, and it logs that computation in `exceeded.yaml` when it starts. Before the push, none of the 126,675 cards that certification changed since 2026-12-21 and no entry of `exceeded.yaml` was one of the 140,229 removed cards, and the eight running shards were at long orbit rows of kept cards. The migration was therefore pushed as one fast-forward with the workflows enabled, and shards that start later check out the migrated main. The search for a certificate without a card repeats when the last shard of the old checkout has ended.
+Certification runs of up to sixteen shards push to main every half hour from checkouts that still hold the removed cards. `persist.sh` leaves out a card that main retired but pushes its certificate, so a run that stores a value on a removed card and crosses the migration would lose the value. Such a run has to compute a field of a card that the migration removes, and it logs that computation in `exceeded.yaml` when it starts. Before the push, none of the 126,675 cards that certification changed since 2026-12-21 and no entry of `exceeded.yaml` was one of the 140,229 removed cards, and the eight running shards were at long orbit rows of kept cards. The migration was therefore pushed as one fast-forward with the workflows enabled, and shards that start later check out the migrated main. After [run 51566847376](https://github.com/dzackgarza/lattice-database/actions/runs/51566847376) finished, the complete ledger at `0c5b280115` contained 2,921,695 entries for 126,710 tags. Every one had a physical card with a matching citation. In the reverse direction, 45 cards cited 195 missing entries. Commit `603797da1c` restored all 195 from their original ledger blobs with the cited digests and provenance. The record and member checks found no discrepancies on those cards. See DATA001 for the checkpoint rule.
 
 After the migration two workflows can write the first evidence of the same member. Neither side has a base version, and `card_merge` refuses the empty base that Git's protocol passes in that case. It then reads an empty base as a card without fields, which merges the two cards key by key. `genus.store` always writes `morphisms`, also when it has none, so a merge without a base must not let an empty list replace a filled one: an absent list and an empty list are the same thing for the merge, and two filled lists of morphisms are joined by target, name and matrix.
 
@@ -106,12 +110,17 @@ The migration program and the comparison program are in `scripts/recipe-migratio
 
 ### Result of the migration
 
-- The full suite passed on the migrated tree in the Sage container: run 51611863742, parts 1 to 11 and 13 to 16. In part 12, `test_independent_benchmark` expected no page for a retired tag whose tensor another record states. The site now writes that page, and the test expects it since `afb566f0`.
+At `603797da1c` the [project tests](https://github.com/dzackgarza/lattice-database/actions/runs/52501901751), [all sixteen verification shards](https://github.com/dzackgarza/lattice-database/actions/runs/52501897914) and [site check](https://github.com/dzackgarza/lattice-database/actions/runs/52501879224) passed. The earlier full Pages and certification runs below also used the family representation.
+
+- In run 51611863742, parts 1 to 11 and 13 to 16 passed. In part 12, `test_independent_benchmark` expected no page for a retired tag whose tensor another record states. The site now writes that page, and the test expects it since `afb566f0`.
 - The comparison program compared every record with the parent commit and reported no difference in tags, tensors, values, citations, morphisms, prose, certificates, failure attempts and exceeded entries. It reported each error that was planted for a test.
-- 140,229 cards were removed. 162,275 remain, and the family record gives the members without a card.
+- Comparing `79f0acd900` with its child `afb566f0b4` accounts for all 302,504 tags. The 160,617 cards outside the family and its blocks were byte-identical. For the 141,807 members and 80 blocks, the stored fields and prose plus 1,177,904 links generated by the family reproduced the parent records, including link multiplicities. The migration removed 140,229 files and left 162,275 cards. Commit `c8b14c3c50` deleted the migration programs.
+- At `603797da1c`, looking up all 302,438 ordered tensors of `79f0acd900` returned exactly one tag each, the same tag as before. The same 66 records lacked a tensor. All 35 family members that gained cards since the migration have certificates. The record and member checks passed for them, the two joined records and the twelve cards repaired before the migration.
+- A second scan at `603797da1c` matched all 2,921,890 ledger entries on 126,718 tags to physical cards by tag, field and digest. Every citation on the 162,310 cards also matched a ledger entry.
 - 407 sampled pages are equal to the pages of the baseline, apart from the order of the entries of the list of related lattices.
 - The nightly certification asks for the same work. For shard 8/16, `genus.requests` gave 25,372 requests over 18,852 records on the baseline and on the migrated main. The migrated main asks for 102 fields fewer, all on `3YIH`, `4B1A`, `4EX5`, `4EXN` and `4GG2`, whose lost certificates the migration restored, and for no other field. Reading the shard and making its queue took 188 s and 1,348 MB on the baseline and 162 s and 1,302 MB on the migrated main, in one container that ran other work at the same time, so the times show no regression and no speedup. This compares the queue; it runs no computation. Shards 0 to 7 of run 51566847376 checked out the old storage, and shards 8 to 15 start on the new one.
-- Twelve cards cited 127 certificates that the ledger had lost. They were restored from the Git history with the cited digests. `6JRX` and `6JRY` stated the tensors of `0289` and `028A` and were joined to them.
+- [The report on the two joins](../052-transactional-store/plan.md#t002-record-joins-and-certificates) records the recovery of 127 certificates on twelve cards and the transfer of values from `6JRX` and `6JRY` to `0289` and `028A`.
+- [Certification run 52288234889](https://github.com/dzackgarza/lattice-database/actions/runs/52288234889) passed on the migrated tree at `55057eab24`. [Shard 15](https://github.com/dzackgarza/lattice-database/actions/runs/52288234889/job/161705088344) computed values for `6E4U` and `6EKN`. [Commit c1ec9d88c8](https://github.com/dzackgarza/lattice-database/commit/c1ec9d88c891b9e3ffc9cbd6b35cb5c1257db0fe) added their first cards.
 
 ### Encoding
 
