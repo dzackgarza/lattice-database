@@ -684,7 +684,7 @@ def test_a_card_continues_on_a_new_worker_after_one_computation_fails(tmp_path: 
     monkeypatch.setattr(genus, "WORKER", [sys.executable, str(tmp_path / "worker.py")])
     assert _pool(tmp_path, ["genus_symbol", "raises", "regular"]) == [
         {"tag": "0012", "genus_symbol": True},
-        {"tag": "0012", "failed": "exit status 1"},
+        {"tag": "0012", "failed": "exit status 1", "begun": ["raises"]},
         {"tag": "0012", "regular": True},
     ]
 
@@ -703,14 +703,14 @@ def test_the_largest_worker_is_killed_when_memory_runs_low(tmp_path: Path, monke
 def test_a_worker_killed_by_a_signal_is_reported_with_its_signal(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     """A container out-of-memory kill reaches the driver as SIGKILL and no traceback (#46)."""
     monkeypatch.setattr(genus, "WORKER", [sys.executable, str(tmp_path / "worker.py")])
-    assert _pool(tmp_path, ["dies"]) == [{"tag": "0012", "failed": "killed by signal 9", "killed": {"by": "signal 9"}}]
+    assert _pool(tmp_path, ["dies"]) == [{"tag": "0012", "failed": "killed by signal 9", "begun": ["dies"], "killed": {"by": "signal 9"}}]
 
 
 def test_a_worker_that_fails_before_computing_is_not_replaced(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(genus, "WORKER", [sys.executable, "-c", "raise SystemExit(3)"])
     requests: list[genus.Request] = [{"tag": tag, "gram": [[2]], "integral": True, "fields": ["genus_symbol"], "series_bound": 1} for tag in ("0011", "0012")]
     stream = genus.computed(requests, time.time() + 60, 1)
-    assert [values for values in stream if "checkpoint" not in values] == [{"tag": "0011", "failed": "exit status 3"}]
+    assert [values for values in stream if "checkpoint" not in values] == [{"tag": "0011", "failed": "exit status 3", "begun": []}]
 
 
 def test_an_underived_seeded_card_requests_its_invariants_with_its_derivation(tmp_path: Path) -> None:
@@ -1098,7 +1098,7 @@ def test_a_derivation_keeps_a_result_another_computation_wrote(tmp_path: Path) -
     derived = dict(stored)
     derived["definite"] = {"minimum": 1, "kissing_number": 6}
     derived["certifications"] = {"derive": "cc" * 32}
-    kept = genus.keep_other_computations(path, derived)
+    kept = genus.keep_other_computations(stored, derived)
     assert kept["definite"]["regular"] is True
     assert kept["definite"]["spinor_regular"] is True
     assert kept["definite"]["minimum"] == 1, "the derivation's own values win"
@@ -1110,8 +1110,9 @@ def test_a_derivation_keeps_a_result_another_computation_wrote(tmp_path: Path) -
 def test_a_derivation_of_another_lattice_carries_nothing_over(tmp_path: Path) -> None:
     """A derivation whose Gram tensor differs is another lattice, and its blocks are its own."""
     path = _regularity_card(tmp_path)
-    derived = {**corpus.front_matter(corpus.read_card(path)), "gram_tensor": [[2, 0], [0, 2]], "definite": {"minimum": 2}, "certifications": {}}
-    kept = genus.keep_other_computations(path, derived)
+    stored = corpus.front_matter(corpus.read_card(path))
+    derived = {**stored, "gram_tensor": [[2, 0], [0, 2]], "definite": {"minimum": 2}, "certifications": {}}
+    kept = genus.keep_other_computations(stored, derived)
     assert kept["definite"] == {"minimum": 2}
     assert "definite.regular" not in kept["certifications"]
 
