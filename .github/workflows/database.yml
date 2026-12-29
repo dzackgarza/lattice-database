@@ -1,0 +1,33 @@
+name: Database connectivity
+'on':
+  workflow_dispatch: null
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    - name: Open the database tunnel
+      env:
+        LATTICE_HOST: ${{ secrets.LATTICE_HOST }}
+        LATTICE_HOST_KEY: ${{ secrets.LATTICE_HOST_KEY }}
+        LATTICE_SSH_KEY: ${{ secrets.LATTICE_SSH_KEY }}
+      run: .github/scripts/database.sh
+    - name: Check lattice_reader
+      env:
+        PGUSER: lattice_reader
+        PGPASSWORD: ${{ secrets.LATTICE_READER_PASSWORD }}
+      run: "psql -X -v ON_ERROR_STOP=1 <<'SQL'\nBEGIN;\nSET LOCAL statement_timeout = '10s';\nSELECT current_user, count(*) FROM lattice;\nDO\
+        \ $$\nBEGIN\n    IF has_schema_privilege('public', 'CREATE') OR has_database_privilege(current_database(), 'CREATE')\n       OR has_table_privilege('result',\
+        \ 'INSERT') <> (current_user = 'lattice_worker') THEN\n        RAISE EXCEPTION 'unexpected database permissions';\n    END IF;\nEND $$;\n\
+        ROLLBACK;\nSQL\n"
+    - name: Check lattice_worker
+      env:
+        PGUSER: lattice_worker
+        PGPASSWORD: ${{ secrets.LATTICE_WORKER_PASSWORD }}
+      run: "psql -X -v ON_ERROR_STOP=1 <<'SQL'\nBEGIN;\nSET LOCAL statement_timeout = '10s';\nSELECT current_user, count(*) FROM lattice;\nDO\
+        \ $$\nBEGIN\n    IF has_schema_privilege('public', 'CREATE') OR has_database_privilege(current_database(), 'CREATE')\n       OR has_table_privilege('result',\
+        \ 'INSERT') <> (current_user = 'lattice_worker') THEN\n        RAISE EXCEPTION 'unexpected database permissions';\n    END IF;\nEND $$;\n\
+        INSERT INTO field(name) VALUES ('probe.' || gen_random_uuid()::text);\nROLLBACK;\nSQL\n"
