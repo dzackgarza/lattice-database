@@ -61,7 +61,7 @@ def _archive_card(row: dict[str, Yaml], source_id: str) -> tuple[dict[str, Yaml]
     if isinstance(stated_determinant, list) and stated_determinant and isinstance(stated_determinant[0], str):
         try:
             fields["determinant"] = nebe_sloane.determinant(stated_determinant[0])
-        except ArithmeticError, AssertionError, ValueError:
+        except (ArithmeticError, AssertionError, ValueError):
             pass
     gram = sections.get("GRAM_MATRIX") or sections.get("GRAM")
     if isinstance(gram, list) and gram:
@@ -73,7 +73,7 @@ def _archive_card(row: dict[str, Yaml], source_id: str) -> tuple[dict[str, Yaml]
             else:
                 matrix = nebe_sloane.components(gram)
             fields["gram_tensor"] = [list(line) for line in matrix]
-        except ArithmeticError, AssertionError, KeyError, ValueError, IndexError, SyntaxError:
+        except (ArithmeticError, AssertionError, KeyError, ValueError, IndexError, SyntaxError):
             pass
     prose = f"Catalogue of Lattices archive entry `{source_id}` names `{title}`."
     notes = sections.get("NOTES")
@@ -123,6 +123,13 @@ def attach(path: Path, fields: dict[str, Yaml], prose: str) -> None:
     """
     document = corpus.read_card(path)
     held = corpus.front_matter(document)
+    merge_fields(held, fields, str(path))
+    text = document.content.strip()
+    corpus.write_card(path, held, text if prose in text else f"{text}\n\n{prose}".strip())
+
+
+def merge_fields(held: dict[str, Yaml], fields: dict[str, Yaml], path: str) -> None:
+    """Combine agreeing statements and preserve the order of references and maps."""
     for key, value in fields.items():
         if key in _IDENTITY or value in _UNSTATED:
             continue
@@ -139,14 +146,14 @@ def attach(path: Path, fields: dict[str, Yaml], prose: str) -> None:
             for field, field_value in value.items():
                 if field_value in _UNSTATED:
                     continue
-                assert merged.get(field) in (*_UNSTATED, field_value), f"{path}: {key}.{field} is {merged[field]}, the second statement {field_value}"
+                if merged.get(field) not in (*_UNSTATED, field_value):
+                    raise AssertionError(f"{path}: {key}.{field} is {merged[field]}, the second statement {field_value}")
                 merged[field] = field_value
             held[key] = merged
             continue
-        assert held.get(key) in (*_UNSTATED, value), f"{path}: {key} is {held[key]}, the second statement {value}"
+        if held.get(key) not in (*_UNSTATED, value):
+            raise AssertionError(f"{path}: {key} is {held[key]}, the second statement {value}")
         held[key] = value
-    text = document.content.strip()
-    corpus.write_card(path, held, text if prose in text else f"{text}\n\n{prose}".strip())
 
 
 def run(root: Path, limit: int | None = None) -> tuple[int, int, tuple[str, ...]]:
