@@ -38,6 +38,8 @@ export PYTHONPATH="$PWD/src:$HOME/.local/share/latticedb/python:$HOME/research/s
 
 The rack runs PostgreSQL on loopback port 5447. The owner's private socket is under `$HOME/.local/share/latticedb/socket`. The user units in `scripts/database/` expose the socket to Sage and run a daily backup at 02:15 UTC. The newest three complete archives are kept in `$HOME/.local/share/latticedb/backups`. Restore a backup into a separate database with the command above. The schema grants in `src/latticedb/store/grants.sql` apply to the runner roles on the server.
 
+For a database revision recorded before the history rewrite, look up its full hash in the first column of the [commit map](https://github.com/dzackgarza/lattice-database/releases/download/database/commit-map.txt). The second column identifies the corresponding commit in the current history. Use a fresh clone for development. The [migration measurements](specs/052-transactional-store/plan.md#history) identify the original archive.
+
 ## Layout
 
 | Path | Contents |

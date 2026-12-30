@@ -107,9 +107,15 @@ The [first public archive](https://github.com/dzackgarza/lattice-database/action
 
 The [first production certification](https://github.com/dzackgarza/lattice-database/actions/runs/52534863205) ran on `0012` through the worker tunnel. It passed and added no commit. From a fresh checkout with the restored release, `just card 0012` returned A2, `just tensor '[[2]]'` returned `0002` and `just card 4COM` returned the rank-ten family member. Use `just verify --shard 0/65536` for a small verification of the cutover data.
 
+The full [verification](https://github.com/dzackgarza/lattice-database/actions/runs/52534878432), [test suite](https://github.com/dzackgarza/lattice-database/actions/runs/52534884010) and [Pages publication](https://github.com/dzackgarza/lattice-database/actions/runs/52536175570) passed. Both site artifacts held the same 303,227 paths. Only 19 files changed, all pages of records updated since the previous publication.
+
 ## History
 
-`git filter-repo` on a mirror removes the generated paths from every commit. The saving is measured on the copy. GitHub keeps unreachable objects for a time and keeps those that pull requests refer to, so the plan names what its reported size does afterwards as a measurement and not as a promise. The commits that failure attempts name as database revisions change their hashes. A table from old to new hashes is therefore published with the rewrite, and the original history is kept as one bundle outside the repository. This step is in neither issue. It waits for the owner's explicit yes.
+On 2026-12-30 `git filter-repo` rewrote 10,084 commits across 13 branches and the `database` tag. The original and rewritten tips of main (`98c87a85f0` and `e9c62e9393`) have tree `8c0b775e437799a14909c6b3de23465ef908620f`. Comparing every commit against the original after filtering its root entries verified the trees, parent links, authors, dates and messages. Use `just check-history-copy PATH` to check a full clone against main.
+
+The original Git pack from GitHub occupied 1,771,646,155 bytes. The rewritten mirror's pack occupied 12,692,221 bytes. A fresh full clone from GitHub used 13,844,480 bytes in `.git` and 29,675,520 bytes in working files. GitHub reported 1,826,471 KB both before and immediately after publication. The hosting service can retain objects referenced by pull requests and delay garbage collection.
+
+All 312 distinct database revisions in the failure history resolved through the [commit map](https://github.com/dzackgarza/lattice-database/releases/download/database/commit-map.txt) to commits in that clone. The original bundle is archived separately. Its SHA-256 is `29454108a901c458117801cdf7201381709d111bfa087841055b9388269b911b`.
 
 ## Constitution Check
 

@@ -11,6 +11,15 @@ ai_review_ci_default_branch := "main"
 default:
     @just --list
 
+[doc("Check a full clone against main and the tree recorded before the history rewrite.")]
+[private]
+check-history-copy copy=".":
+    git -C {{quote(copy)}} fsck --full
+    @test "$(git -C {{quote(copy)}} rev-parse --is-shallow-repository)" = false
+    @test "$(git -C {{quote(copy)}} rev-parse 'main^{tree}')" = "$(git rev-parse 'main^{tree}')"
+    @test "$(git -C {{quote(copy)}} rev-parse 'e9c62e9393069a4b088a3b8e259383af31a070ff^{tree}')" = 8c0b775e437799a14909c6b3de23465ef908620f
+    @found=$(git -C {{quote(copy)}} rev-list --all --max-count=1 -- lattices certificates certificates.yaml failures failures.yaml exceeded.yaml retired-tags.yaml gram-index.json) && test -z "$found"
+
 [doc("Run lattice-database workflows in the repository's Sage Python with both source trees visible.")]
 [private]
 [positional-arguments]
