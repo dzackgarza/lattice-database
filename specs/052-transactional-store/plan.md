@@ -83,7 +83,7 @@ The last certification checkpoints on `880cb4d5cb` changed seven interruptions. 
 
 ## Exports and backups
 
-`pg_dump` in its custom format is the backup and the compressed snapshot; `pg_restore` into a local server gives the same command line to a person without access to the host. Only the export of one readable card is our code. A scheduled workflow publishes the snapshot as an asset of one release of the repository, which it replaces each time.
+The [daily publication](../../.github/workflows/snapshot-release.yml) replaces one compressed PostgreSQL archive on the database release. Use the [streaming restore](../../README.md#open-a-local-copy) for recovery and for local work. The only rack user unit in this project exposes the database socket. Retire `latticedb-backup.timer` and `latticedb-backup.service` on existing installations. Keep no local dump or second archive.
 
 ## Tests
 
